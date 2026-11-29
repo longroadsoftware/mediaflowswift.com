@@ -69,6 +69,7 @@ Honest, dated comparisons against other ways of getting footage off a card.
 
 ## Key pages
 - Overview and plans: https://mediaflowswift.com/
+- Studio vs Studio Pro, side by side: https://mediaflowswift.com/compare/
 - Download: https://mediaflowswift.com/download.html
 - What's new in each version: https://mediaflowswift.com/changes/
 - Manual: https://mediaflowswift.com/manual/
