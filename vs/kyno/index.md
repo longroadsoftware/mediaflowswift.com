@@ -1,11 +1,12 @@
 ---
 layout: guide
-title: "MediaFlowSwift vs Kyno: Which One Fits Your Workflow?"
-description: "Kyno and MediaFlowSwift both back up, check and organize footage. See what each does better, what each costs in US dollars, and which fits how you work."
+title: "Kyno Alternative for Mac: MediaFlowSwift vs Kyno"
+description: "Looking for a Kyno alternative for Mac? See how MediaFlowSwift compares to Kyno: what each does better, what each costs in US dollars, and which fits how you work."
 published: "2026-11-05"
+updated: "2026-11-24"
 permalink: /vs/kyno/
 ---
-# MediaFlowSwift vs Kyno: Which One Fits Your Workflow?
+# Kyno Alternative for Mac: MediaFlowSwift vs Kyno
 
 <p class="vs-answer">These two are closer than most. Kyno is a media browser: you preview, log, tag, rename, convert and back up footage where it sits, on Mac or Windows. MediaFlowSwift turns each card into a project and follows it all the way through: proved copy, sorting and review, freeing the card, archiving and publishing.</p>
 
@@ -33,7 +34,7 @@ Both apps let you log and tag clips. MediaFlowSwift adds steps that Kyno's own p
 
 - MediaFlowSwift writes no MHL file and no DIT-style transfer report. Kyno writes MHL.
 - MediaFlowSwift does not transcode, apply LUTs or export subclips. Kyno does.
-- MediaFlowSwift copies each import to one destination. Its second copy comes later, when you archive the project to another drive. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
+- MediaFlowSwift can copy a card to two places in one import, with Also copy to on the Import sheet. It reads the card once and checks each copy against the card. A second copy can also come later, when you archive the project to another drive. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later. A Windows version is not out yet. Kyno runs on macOS and Windows.
 
 ## How is each one priced?
