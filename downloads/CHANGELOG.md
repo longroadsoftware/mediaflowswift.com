@@ -2,6 +2,12 @@
 
 What's new in each version of MediaFlowSwift, newest first.
 
+## 1.12.2 · November 30, 2026
+
+**A security fix for licence checks.**
+
+- **Bug fixes.** A security fix to how your licence is checked. If this Mac hasn't checked your licence since early October 2026, connect it to the internet and click Check now in Settings › Plan to get your plan back.
+
 ## 1.12.1 · November 30, 2026
 
 **Sign in to YouTube with your Google account, with nothing to set up.**
