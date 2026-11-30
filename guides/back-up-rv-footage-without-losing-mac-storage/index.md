@@ -3,7 +3,7 @@ layout: guide
 title: "How to Back Up RV Trip Footage Without Losing Your Mac's Storage"
 description: "Watch your drive before it fills up on the road, keep two checked copies of every day's footage, then safely clear space on your Mac once an archive proves safe."
 published: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-11-30"
 permalink: /guides/back-up-rv-footage-without-losing-mac-storage/
 ---
 # How to Back Up RV Trip Footage Without Losing Your Mac's Storage
@@ -18,7 +18,7 @@ A full drive on a travel day is one of the worst times to find out you're out of
 
 ## Don't trust "copied" until it's checked
 
-Dragging a card's files into a Finder folder tells you the copy finished, not that it's intact. A dropped bit can leave a file that still has the right name and size, and still opens and plays for a few seconds, while being quietly broken. That's a bad thing to discover three states later, back home, editing. MediaFlowSwift checks every copy by computing a SHA-256 checksum from the original and reading the copy all the way back from the drive, not from the Mac's memory, to compare the two. That happens at Import, again when the clip is organized into its Category and Camera folder (a full read-back by default; it can be turned off in Settings › Storage), and once more, from scratch, right before Clear Card deletes a file from the card. A copy that doesn't match at import or organize is made once more; if it still fails, that clip is named. Clear Card never retries: a file that fails its check stays on the card, so you know to try that card again before you leave it behind.
+Dragging a card's files into a Finder folder tells you the copy finished, not that it's intact. A dropped bit can leave a file that still has the right name and size, and still opens and plays for a few seconds, while being quietly broken. That's a bad thing to discover three states later, back home, editing. MediaFlowSwift checks every copy by computing a SHA-256 checksum from the original and reading the copy all the way back from the drive, not from the Mac's memory, to compare the two. That happens at Import, again when the clip is organized into its Category and Camera folder (a full read-back by default; it can be turned off in Settings › Storage), and once more, from scratch, right before Clear Card deletes a file from the card. A copy that doesn't match is made once more. If it still fails at Import, the whole import stops and names the file; at Organize, only that clip is reported as failed, and its original is left where it was. Clear Card never retries: a file that fails its check stays on the card, so you know to try that card again before you leave it behind.
 
 ## Get a second checked copy before you leave the campground
 
