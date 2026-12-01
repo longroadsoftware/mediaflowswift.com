@@ -2,6 +2,12 @@
 
 What's new in each version of MediaFlowSwift, newest first.
 
+## 1.12.3 · November 30, 2026
+
+**The inspector's clip name and tabs stay in view.**
+
+- **Bug fixes.** With banners at the top of the window, the inspector's clip name and its row of tabs no longer slide out of view; the tab underneath scrolls instead.
+
 ## 1.12.2 · November 30, 2026
 
 **A security fix for licence checks.**
