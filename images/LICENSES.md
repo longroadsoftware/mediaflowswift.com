@@ -16,6 +16,8 @@ demo-video-poster.jpg is a frame of `videos/mediaflowswift-demo.mp4`, the MediaF
 
 hero-offload.jpg and hero-offload.webp are a crop of hero-card-import.jpg (the laptop screen, which showed another app, is out of frame). Camera data was removed. Same Envato licence. Used on the home page.
 
+hero-offload-800 and storage-devices-800 (.jpg, .webp) are the same pictures as hero-offload and storage-devices, 800 pixels wide for phones, and memory-cards.webp is memory-cards.jpg re-encoded as WebP (Pillow, metadata removed, 2026-11-27). Same licence.
+
 The .webp files beside app-lake-day-grid(-1272).jpg and storage-devices.jpg are the same pictures re-encoded as WebP (cwebp -q 80, metadata removed), under the same terms as their .jpg.
 
 The process diagrams in `images/guides/` are not photographs or app screenshots. Each is a hand-written SVG made for this site by Long Road Software (2026-10-20), drawn from the steps its guide describes:
