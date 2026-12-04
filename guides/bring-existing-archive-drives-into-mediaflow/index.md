@@ -2,8 +2,8 @@
 layout: guide
 title: "Bring Your Existing Archive Drives into MediaFlow"
 description: "Catalog a drive you filled by hand so Search finds its clips and MediaFlow says which drive to pull off the shelf. Nothing on the drive is changed."
-published: "2026-11-16"
-updated: "2026-11-16"
+published: "2026-12-03"
+updated: "2026-12-03"
 permalink: /guides/bring-existing-archive-drives-into-mediaflow/
 ---
 # Bring Your Existing Archive Drives into MediaFlow
@@ -24,11 +24,11 @@ Turn on "Take checksums now" and MediaFlow reads every clip in full to fingerpri
 
 ## The marker is optional too
 
-MediaFlow can write one small marker file at the top of the drive, plus a short note inside each project's folder listing its clips. Those two kinds of file are the only things Catalog Archive Drive ever writes to the drive itself, and only when you allow it. Turn the marker off, or catalog a read-only drive, and nothing at all is written there — MediaFlow instead remembers the drive by its own identity. A drive that already carries MediaFlow's marker keeps it; the marker itself is never rewritten.
+MediaFlow can write one small marker file at the top of the drive, plus a short note inside each project's folder listing its clips. With the marker allowed and checksums on, a project's folder that has no Proof Copy receipt also gets one (see below). Those are the only things Catalog Archive Drive ever writes to the drive itself, and only when you allow it. Turn the marker off, or catalog a read-only drive, and nothing at all is written there — MediaFlow instead remembers the drive by its own identity. A drive that already carries MediaFlow's marker keeps it; the marker itself is never rewritten.
 
 ## Does it check against Proof Copy receipts?
 
-If you use Proof Copy to offload cards, its receipts land in the folder it copied into. With "Take checksums now" on, MediaFlow compares the receipt at the top of a project's folder with the clips it just read, and says if anything doesn't match, is missing, or couldn't be checked. With checksums off, receipts aren't read.
+If you use Proof Copy to offload cards, its receipts land in the folder it copied into. With "Take checksums now" on, MediaFlow compares the receipt at the top of a project's folder with the clips it just read, and says if anything doesn't match, is missing, or couldn't be checked. With checksums off, receipts aren't read. With checksums and the marker both on, a project's folder that has no receipt gets one, never written over anything already there.
 
 ## What if I catalog the same drive twice?
 
@@ -61,4 +61,4 @@ For more than one drive, File → Catalog a Stack of Drives… walks you through
 
 ## Bring your own shelf in
 
-Catalog Archive Drive is built into MediaFlowSwift. [Download it](/download.html) to try the complete app for 14 days — no card up front, on a Mac with Apple silicon running macOS 13 or later.
+Catalog Archive Drive is built into MediaFlowSwift. [Download it](/download.html) to try the complete app for 14 days — no card up front, on an Apple silicon or Intel Mac running macOS 13 or later.
