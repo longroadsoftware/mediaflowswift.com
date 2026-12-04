@@ -15,7 +15,7 @@
 <title>{{ full_title | escape }}</title>
 <meta name="description" content="{{ page.description | escape }}">
 <meta name="keywords" content="{{ page.keywords | escape }}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+{% if page.noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large">{% endif %}
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 <link rel="alternate" type="application/rss+xml" title="MediaFlowSwift Blog" href="{{ site.url }}/blog/feed.xml">
 <meta property="og:site_name" content="MediaFlowSwift">
@@ -69,6 +69,7 @@
       <a href="/download.html">Download</a>
       <a href="/#how">How it works</a>
       <a href="/#plans">Plans</a>
+      <a href="/compare/">Compare plans</a>
       <a href="/manual/">Manual</a>
       <a href="/guides/">Guides</a>
       <a href="/blog/" aria-current="page">Blog</a>
@@ -156,7 +157,7 @@
   </nav>
   {% endif %}
 
-  <p class="post-cta">MediaFlowSwift checks every card copy before anything is erased, files footage into the same folders every time, and numbers your archive drives. <a href="/download.html">Try it free for 14 days</a> on a Mac with Apple silicon, no card asked for.</p>
+  <p class="post-cta">MediaFlowSwift checks every card copy before anything is erased, files footage into the same folders every time, and numbers your archive drives. <a href="/download.html">Try it free for 14 days</a> on an Apple silicon or Intel Mac, no card asked for.</p>
 </article>
 </main>
 

@@ -70,9 +70,10 @@ The Final Cut Pro export is the one built to carry your organization (categories
 ## Other guides
 
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rate and tag clips before you generate a dailies report.
+- [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — keep a record of which numbered drive each project's footage is archived to.
 
 [All guides](/guides/) — the full list.
 
 ## Send your first report or hand-off file
 
-Generate Dailies and NLE Template Export are both built into MediaFlowSwift, the app covered above. [Download it](/download.html) for a 14-day trial of the full app — no card needed, running on macOS 13 or later with Apple silicon.
+Generate Dailies and NLE Template Export are both built into MediaFlowSwift, the app covered above. [Download it](/download.html) for a 14-day trial of the full app — no card needed, running on macOS 13 or later on an Apple silicon or Intel Mac.

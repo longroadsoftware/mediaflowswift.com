@@ -85,9 +85,10 @@ NLE Template Export for Final Cut Pro puts the place name and GPS coordinates on
 ## Other guides
 
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — narrowing to a location's clips is one more way to focus a review session.
+- [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — the map shows where clips were shot; Organize Media files them into Category and Camera folders.
 
 [All guides](/guides/) — the full list.
 
 ## See your own shoot on the map
 
-The Shoot Map is part of MediaFlowSwift, the app described above. [Download it](/download.html) — the full app is free to try for 14 days, no card required, and it needs macOS 13 or later and Apple silicon.
+The Shoot Map is part of MediaFlowSwift, the app described above. [Download it](/download.html) — the full app is free to try for 14 days, no card required, and it needs macOS 13 or later on an Apple silicon or Intel Mac.
