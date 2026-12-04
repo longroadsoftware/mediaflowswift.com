@@ -12,7 +12,7 @@ Most people who shoot video already have a shelf of drives: a backup made in Fin
 
 ## What does Catalog Archive Drive actually do?
 
-Connect the drive and choose File → Catalog Archive Drive…. MediaFlow looks at what's on the drive — names, sizes and dates only — and works out which folders should become projects. Nothing is written until you confirm, and even then nothing already on the drive is moved, renamed, changed or deleted. MediaFlow only writes a record of what it found, so Search can find those clips afterward and the app can tell you which drive to go pull off the shelf.
+Connect the drive and choose File → Catalog Archive Drive…. Cataloging needs the shared database, the one that records which drive holds each project. MediaFlow looks at what's on the drive — names, sizes and dates only — and works out which folders should become projects. Nothing is written until you confirm, and even then nothing already on the drive is moved, renamed, changed or deleted. MediaFlow only writes a record of what it found, so Search can find those clips afterward and the app can tell you which drive to go pull off the shelf.
 
 ## One project per folder, or the whole drive as one
 
@@ -24,11 +24,11 @@ Turn on "Take checksums now" and MediaFlow reads every clip in full to fingerpri
 
 ## The marker is optional too
 
-MediaFlow can write one small marker file at the top of the drive, plus a short note inside each project's folder listing its clips. With the marker allowed and checksums on, a project's folder that has no Proof Copy receipt also gets one (see below). Those are the only things Catalog Archive Drive ever writes to the drive itself, and only when you allow it. Turn the marker off, or catalog a read-only drive, and nothing at all is written there — MediaFlow instead remembers the drive by its own identity. A drive that already carries MediaFlow's marker keeps it; the marker itself is never rewritten.
+MediaFlow can write one small marker file at the top of the drive, plus a short note inside each project's folder listing its clips. With the marker allowed and checksums on, a project's folder that has no Proof Copy receipt can also get one (see below). Those are the only things Catalog Archive Drive ever writes to the drive itself, and only when you allow it. Turn the marker off, or catalog a read-only drive, and nothing at all is written there — MediaFlow instead remembers the drive by its own identity. A drive that already carries MediaFlow's marker keeps it; the marker itself is never rewritten.
 
 ## Does it check against Proof Copy receipts?
 
-If you use Proof Copy to offload cards, its receipts land in the folder it copied into. With "Take checksums now" on, MediaFlow compares the receipt at the top of a project's folder with the clips it just read, and says if anything doesn't match, is missing, or couldn't be checked. With checksums off, receipts aren't read. With checksums and the marker both on, a project's folder that has no receipt gets one, never written over anything already there.
+If you use Proof Copy to offload cards, its receipts land in the folder it copied into. With "Take checksums now" on, MediaFlow compares the receipt at the top of a project's folder with the clips it just read, and says if anything doesn't match, is missing, or couldn't be checked. With checksums off, receipts aren't read. With checksums and the marker both on, a project's folder that has no receipt gets one when every clip in it was read, never written over anything already there and never at the top of the drive.
 
 ## What if I catalog the same drive twice?
 
@@ -36,11 +36,11 @@ A drive is cataloged once. Pick it again and MediaFlow says it's already catalog
 
 ## What happens with a clip I already have?
 
-Some drives hold a backup of a backup — footage you already have, archived or not. MediaFlow doesn't record that clip twice. It's kept once, with every drive and project it's found on listed against it, so Search can show you each place a clip lives.
+Some drives hold a backup of a backup — footage you already have, archived or not. MediaFlow usually doesn't record that clip twice. It's kept once, with every drive and project it's found on listed against it, so Search can show you each place a clip lives. Without checksums, clips are matched by name, size and date, and on some older drive formats the dates can be off by whole hours, so a clip may be recorded again. Taking checksums on a backup drive avoids that.
 
 ## Can I get a project back off the drive afterward?
 
-Yes. Right-click a cataloged project and choose Restore from Archive…. MediaFlow copies the clips the catalog recorded into a folder you pick and checks each one as it comes back. It only works from the drive it actually recognizes as the one it cataloged.
+Usually. Right-click a cataloged project and choose Restore from Archive…. MediaFlow copies the clips the catalog recorded into a folder you pick and checks each one as it comes back. It only works from the drive it actually recognizes as the one it cataloged. A project whose folder holds copies of clips MediaFlow already keeps elsewhere doesn't come back this way: MediaFlow says so and restores nothing.
 
 ## Cataloging a whole shelf at once
 
@@ -48,7 +48,7 @@ For more than one drive, File → Catalog a Stack of Drives… walks you through
 
 ## Read more
 
-- [Managing Archive Volumes](/manual/project-management/) — the drive catalog Catalog Archive Drive adds to.
+- [Bringing Your Existing Archive Drives into MediaFlow](/manual/project-management/#bringing-your-existing-archive-drives-into-mediaflow) — the full manual section on Catalog Archive Drive.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — numbering and tracking drives MediaFlow archived to itself.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — how MediaFlow checks a copy before anything is deleted.
 
