@@ -111,6 +111,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs Kyno](/vs/kyno/)**
   Both back up, check and tag footage. Where Kyno's browsing and converting fit, and where MediaFlowSwift's project flow does.
 
+- **[MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/)**
+  Bridge is a free browser for rating and keywording files already on your drives; what MediaFlowSwift adds from the card onward.
+
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.
 
