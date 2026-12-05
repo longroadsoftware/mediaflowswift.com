@@ -88,6 +88,10 @@ A dash means the feature is not offered, or is not listed on that app's own page
 
 For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro. To browse and convert footage on Mac or Windows, look at Kyno. For a free, light offload tool, look at habitat flow. If you shoot and edit your own footage on a Mac and want one app from card to archive, [try MediaFlowSwift free for 14 days](/download.html), with no card.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## Sources
 
 <ul class="vs-sources">
