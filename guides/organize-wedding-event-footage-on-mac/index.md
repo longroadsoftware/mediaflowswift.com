@@ -1,0 +1,104 @@
+---
+layout: guide
+title: "How to Organize Wedding and Event Videography Footage on a Mac"
+description: "Import footage from several cameras at a wedding or event with every copy checked, keep each camera and each part of the day apart, and get clips in front of the couple or a client fast."
+published: "2026-12-05"
+permalink: /guides/organize-wedding-event-footage-on-mac/
+faq:
+  - q: "Can I keep the ceremony camera, the reception camera and a drone apart in the same project?"
+    a: "Yes. Import each card with the Camera picker set to that camera's own name, such as \"Ceremony A7III\" or \"Reception FX3\". Organize Media then copies each clip into a folder named for its category and a folder named for its camera, so the cameras never mix."
+  - q: "Does MediaFlowSwift sync footage from several wedding cameras onto one timeline?"
+    a: "No. MediaFlowSwift imports, checks, categorizes and hands off each camera's clips; it doesn't multicam-sync audio and video together. Bring the organized clips into your editing app and sync them there."
+  - q: "Can I see which ceremony or toast clips have bad audio before I send dailies?"
+    a: "Yes. Run the Audio pass in Workflow → Analyze…, then search audio:issues or audio:silent to find the clips the pass flagged as low, clipping or silent, so you catch a bad lav mic before it goes out in a recap."
+  - q: "Can I erase a wedding's cards once the footage is organized?"
+    a: "Use Clear Card. It deletes only clips whose organized copy it has read back in full and found to match. A clip no project imported, such as a photographer's separate card, reads \"Not imported\" and is kept."
+---
+# How to Organize Wedding and Event Videography Footage on a Mac
+
+To organize wedding or event footage on a Mac, import every card from the day in MediaFlowSwift with the Camera picker set to the camera that shot it, then run Organize Media. Each camera's clips are copied into a folder for their category and a folder for their camera, and every copy is checked against the card, so the ceremony camera's footage never lands in the same folder as the reception camera's, the drone's, or a second shooter's.
+
+Next: what's on a wedding or event shoot's cards, how to import several cameras without mixing them up, how to tell the parts of the day apart, and how to clear the cards safely once the clips are filed.
+
+## What's on a wedding or event shoot's cards?
+
+A wedding or event shoot usually comes home with cards from more than one source: a ceremony camera, a reception camera, a second shooter, a drone for the venue, maybe a GoPro for getting-ready shots. Each camera writes its own small bookkeeping files beside the clips, and MediaFlowSwift's import leaves those out quietly:
+
+> Two kinds are left out without being counted: hidden files, and the small files a camera or phone writes for its own use beside the clips, because they are the card's bookkeeping rather than footage: a GoPro's LRV and THM, a DJI drone's LRF and SRT, …
+
+So the list you review on each card is just the footage: the video clips and any JPG or DNG photos the camera also shot that day.
+
+## How do I import footage from several cameras?
+
+Put each card in a reader, or the Mac's SD slot, and import it on its own. For each card, follow these steps from the manual:
+
+1. Choose File → Import…
+2. Under Source, pick Cards & drives. A single connected card is picked for you
+3. MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files
+4. Review the file list and untick anything you don't want
+5. Set the Camera picker to the camera that shot this card. If it isn't listed, click New camera… and name it for the shooter or the role, for example "Ceremony A7III", "Reception FX3", "Drone" or "GoPro – Getting Ready"
+6. Click Import Selected
+
+The camera name you pick becomes the camera folder later, so import each card under its own name rather than one generic "Camera" for the whole day. Each file is checked as it's copied:
+
+> As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two.
+
+Importing never deletes anything from the card, so a second shooter's card can be handed back the moment its import finishes.
+
+## How do I keep ceremony, reception and toasts apart?
+
+MediaFlowSwift's built-in categories, such as A-roll, B-roll and Interview, don't know the parts of a wedding day. The category list belongs to the project, so add your own:
+
+> The category list belongs to the project. It is stored in the project file and can differ from shoot to shoot.
+
+Open Settings › Categories and add the parts of your day: Getting Ready, Ceremony, Cocktail Hour, Reception, Toasts, First Dance. Click Also use for new projects once, and every event you start after that begins with the same list, so you're not retyping it per wedding. On the day, select a camera's clips and set the category from the Edit tab or the selection bar; with clips named by the camera in bursts (ceremony clips first, reception clips after), a range select and one Apply Category covers most of a card at once.
+
+## How do I sort the clips into folders?
+
+Once clips are categorized, choose Workflow → Organize Media… and confirm. MediaFlowSwift copies each clip into this layout at the project's destination, checking every copy as it goes:
+
+> The layout is Destination / Category / Camera / Filename.
+
+So a ceremony clip from the main camera ends up in a path like `Smith Wedding/Ceremony/Ceremony A7III/C0042.MP4`, and a drone shot of the venue lands in `Smith Wedding/B-roll/Drone/DJI_0012.MP4`. The destination can be an external drive, a network share or a folder on the Mac. A second shooter's card stays apart automatically, because it was imported under its own camera name.
+
+## How do I find the best vows and toast clips fast?
+
+Rate clips with stars, or mark them Hero, Maybe or Reject, while reviewing, the same way for every camera in the project. The toolbar search field (Cmd+F) and its chips then narrow the list to exactly what a recap or a rough cut needs:
+
+- `cat:toasts` or `cat:ceremony` finds one part of the day
+- `camera:drone` finds one camera's clips
+- `select:hero` finds only the clips marked Hero
+- `audio:issues` finds clips the Audio pass flagged as low or clipping, useful for catching a bad lav mic on a toast before it goes into a recap
+
+Chips of different kinds must all match, so `cat:toasts select:hero` finds only the best toast clips.
+
+## Can I erase the cards once the footage is organized?
+
+Use Clear Card, not Finder. When the clips came from a card, Clear Card's review opens as soon as you click Done after Organize Media. It deletes only the clips whose organized copy it has read back in full and found to match:
+
+> "Verified at destination" — the clip is organized, a checksum was recorded, the organized copy is present and the same size, and the card file passed the check below. The only state that can be deleted; it is checked for you.
+
+Clear Card only looks in the card's own DCIM-style folder, so a file no project imported, such as a photographer's separate card handed to you for safekeeping, reads "Not imported" and is kept. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) explains what each check proves.
+
+## Read more
+
+- [Importing from a Card, Drive or Folder](/manual/importing-media/#importing-from-a-card-drive-or-folder) — the Import sheet, the Camera picker and what is left out, in full
+- [Working with Categories](/manual/tags-categories/#working-with-categories) — adding, saving and reusing a project's category list
+- [Organizing Media to Storage](/manual/organizing-media/#organizing-media-to-storage) — the folder layout and how each copy is checked
+- [Filtering and Searching](/manual/managing-clips/#filtering-and-searching) — every search chip, including category, camera, select status and audio
+- [Clear Card](/manual/organizing-media/#clear-card) — what it deletes from a card, and what it keeps
+
+## Other guides
+
+- [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) — a by-day report for a director or planner, and a separate export for your editor's software.
+- [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in, in quality order.
+
+[All guides](/guides/) — the full list.
+
+## Organize your own wedding and event footage
+
+Checked imports, per-camera folders and project categories you can reuse from one event to the next are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
