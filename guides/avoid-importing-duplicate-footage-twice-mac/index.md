@@ -18,7 +18,7 @@ Here's the rule, from the manual:
 
 > Files that are already in the project are marked Duplicate in the list. A file counts as already in the project when a clip there has the same name as the card file and exactly the same size, so a different clip that only shares its name, such as C0001.MP4 from a second card, is not marked. Two different clips that have the same name and exactly the same size, from two cards, are still marked Duplicate. A clip imported without a recorded size is still compared by name alone. A line at the bottom of the sheet says how many duplicates were detected, and they are skipped when you import.
 
-So name and size both have to match. A camera that restarts its numbering on every card, as most do, will often hand you two different clips both called C0001.MP4. If they happen to be the same size too, MediaFlowSwift treats the second one as the same file and skips it. That's rare, but it's why the check isn't foolproof: it's a name-and-size match, not a byte-for-byte one.
+So name and size both have to match. A camera that restarts its numbering on each card can hand you two different clips both called C0001.MP4. If they happen to be the same size too, MediaFlowSwift treats the second one as the same file and skips it. That's rare, but it's why the check isn't foolproof: it's a name-and-size match, not a byte-for-byte one.
 
 Duplicates are skipped automatically. You don't untick anything, and nothing on the card is touched: Importing never deletes or changes files on the card. The Import sheet tells you the count, so you can see at a glance that your re-import of a card only brought in what was new.
 
@@ -30,7 +30,7 @@ That's a different case, and MediaFlowSwift treats it differently:
 
 A clip belonging to two projects on purpose covers things like b-roll you shot once and want in both a short cut and the full documentary. MediaFlowSwift tells you it's already elsewhere, but leaves the choice to you: leave it ticked to bring it into this project too, or untick it to skip it here. Either way, nothing about the other project changes.
 
-With a shared database on Studio Pro, this check looks at every project any Mac on the database has, not just projects on the Mac you're importing on. Without a shared database, it only knows about the projects already in this Mac's own projects list.
+With a shared database, this check looks at every project in the database, not just projects on the Mac you're importing on. That can be a database file, which works with any plan and is used by one Mac at a time, or a database server on Studio Pro, which several Macs use at once. Without a shared database, it only knows about the projects already in this Mac's own projects list.
 
 ## Does importing from an iPhone work the same way?
 
@@ -38,7 +38,7 @@ Mostly, with one more thing checked. From the manual's iPhone import steps:
 
 > An item already in the project is marked Duplicate and is skipped, matched by name, size and the date the phone reports for it; an item imported before this matching was added, or a card, drive or folder clip that happens to share its name, is still compared by name alone.
 
-An iPhone match adds the date the phone reports for the item, on top of name and size, which makes an accidental false match less likely than with a card. MediaFlowSwift talks to the phone through Apple's [Image Capture framework](https://developer.apple.com/documentation/imagecaptureframework), which is also why a locked iPhone has to be unlocked and trusted before an import can see what's on it.
+An iPhone match adds the date the phone reports for the item, on top of name and size, which makes an accidental false match less likely than with a card. MediaFlowSwift talks to the phone through Apple's Image Capture, which is also why a locked iPhone has to be unlocked and trusted before an import can see what's on it.
 
 ## If you're not sure a card is fully imported
 
