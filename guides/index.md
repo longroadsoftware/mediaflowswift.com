@@ -101,6 +101,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs Silverstack and Offload Manager](/vs/silverstack/)**
   Pomfort's tools for DITs on set, next to MediaFlowSwift for people who shoot and edit their own footage.
 
+- **[MediaFlowSwift vs Offload Manager](/vs/offload-manager/)**
+  Both prove a card copy. Offload Manager stops at the offload and report on set; what MediaFlowSwift adds after it.
+
 - **[MediaFlowSwift vs Kyno](/vs/kyno/)**
   Both back up, check and tag footage. Where Kyno's browsing and converting fit, and where MediaFlowSwift's project flow does.
 
