@@ -67,7 +67,7 @@ A dash means the feature is not offered, or is not listed on that app's own page
 Pick Offload Manager if your job ends at the offload and you need ASC MHL, offload reports, three or more destinations, or a hand-off to Silverstack. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project. Try MediaFlowSwift free for 14 days, with no card, and see which one fits how you work.
 
 <div class="hero-actions">
-  <a class="cta" href="/get" rel="nofollow">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## Sources
@@ -80,4 +80,4 @@ Pick Offload Manager if your job ends at the offload and you need ASC MHL, offlo
   <li><a href="/manual/importing-media/#also-copy-to">Also copy to, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/)
