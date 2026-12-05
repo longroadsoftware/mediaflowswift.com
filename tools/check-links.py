@@ -21,6 +21,8 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 
 SITE = "https://mediaflowswift.com"
+# Answered by a Cloudflare Worker, not by a file: /get is the download counter (lrs-downloads).
+WORKER_ROUTES = {"/get"}
 ROOT = os.path.realpath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
 problems = []
 
@@ -140,6 +142,8 @@ for url, page in sorted(pages.items()):
             continue
         checked += 1
         path, fragment = unquote(parts.path) or "/", unquote(parts.fragment)
+        if path in WORKER_ROUTES:
+            continue
         target = pages.get(path)
         if target is None:
             if not os.path.isfile(os.path.join(ROOT, path.lstrip("/"))):

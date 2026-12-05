@@ -37,7 +37,7 @@ Offload Manager copies to several destinations at once with xxHash, MD5 or SHA-1
 
 - **Not for you if:** you'd rather not pay again when the licence ends. Every licence is for a set time.
 - **Price:** $49 for 14 days, $75 for a month or $199 for a year, before tax. There is a free 10-day trial ([pomfort.com](https://pomfort.com/store/offloadmanager/licenses/)).
-- **More:** [MediaFlowSwift vs Silverstack and Offload Manager](/vs/silverstack/)
+- **More:** [MediaFlowSwift vs Offload Manager](/vs/offload-manager/)
 
 ## 4. Pomfort Silverstack XT: the full DIT workstation
 
