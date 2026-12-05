@@ -23,6 +23,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Stop sorting folders by hand | [Automate File Organization](/guides/automate-video-file-organization-on-mac/) |
 | Sort GoPro clips and keep long recordings together | [Organize GoPro Footage](/guides/organize-gopro-footage-on-mac/) |
 | Sort drone clips and find them by date and place | [Organize Drone Footage](/guides/organize-drone-footage-on-mac/) |
+| Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
 | Know which shelf drive holds an old project | [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/) |
 | Bring a drive you filled by hand into MediaFlow | [Bring Your Existing Archive Drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/) |
 | Get from 300 clips to your best 30 | [Review and Pick Selects](/guides/review-and-pick-selects-on-a-mac/) |
@@ -57,6 +58,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/)**
   Import a drone card with every copy checked, file the clips by category and camera, and find them by date, place or tag.
+
+- **[How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/)**
+  Import from a phone, a GoPro and a drone on the same trip, keep each one's folder straight, and find one stop's clips later by date, place or tag.
 
 - **[How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/)**
   Every archive drive gets a number, and the app keeps the record of what went where. One sticker per drive, not a spreadsheet.
