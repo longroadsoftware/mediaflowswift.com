@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-05"
+updated: "2026-12-06"
 permalink: /guides/
 ---
 # Guides
@@ -25,6 +25,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Sort GoPro clips and keep long recordings together | [Organize GoPro Footage](/guides/organize-gopro-footage-on-mac/) |
 | Sort drone clips and find them by date and place | [Organize Drone Footage](/guides/organize-drone-footage-on-mac/) |
 | Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
+| Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
 | Import a Sony or Canon card without breaking its folders | [Organize Sony and Canon Footage](/guides/organize-sony-canon-camera-footage-on-mac/) |
 | Copy an Insta360 card safely and file its 360° clips | [Organize Insta360 Footage](/guides/organize-insta360-footage-on-mac/) |
 | Keep a wedding or event shoot's cameras and parts of the day apart | [Organize Wedding and Event Footage](/guides/organize-wedding-event-footage-on-mac/) |
@@ -54,6 +55,11 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[Footage Missing After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/)**
   Your clips aren't lost. Library Moved repoints every project, and checks each file before it changes anything. Nothing is copied or deleted.
+
+## On the road: dash cams and RV cameras
+
+- **[How to Organize Dash Cam and RV Backup Camera Footage on a Mac](/guides/organize-dash-cam-rv-backup-camera-footage-mac/)**
+  Dash cams and RV backup cameras loop and overwrite old clips. Get footage off the card, checked, before that happens.
 
 ## Keeping a shelf of drives straight
 

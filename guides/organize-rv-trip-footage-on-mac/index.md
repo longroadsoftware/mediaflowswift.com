@@ -101,6 +101,7 @@ A file no project imported reads "Not imported" and is kept. [Is It Safe to Eras
 
 ## Other guides
 
+- [How to Organize Dash Cam and RV Backup Camera Footage on a Mac](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) — pulling clips off a looping dash cam or backup camera card before they're overwritten.
 - [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — Storage Forecast, a second checked copy, and clearing space safely on the road.
 - [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) — the same import and folder routine for a GoPro card, with long recordings kept together.
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — the same routine for a drone card, plus GPS Scenes and the Shoot Map in more detail.
