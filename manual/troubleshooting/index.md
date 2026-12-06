@@ -4,6 +4,13 @@ title: "Troubleshooting — MediaFlowSwift Manual"
 description: "A red X in the Where column means MediaFlow cannot find the file; usually a drive or share is not mounted, or the file moved."
 permalink: /manual/troubleshooting/
 generated: tools/import-guide.sh
+faq:
+  - q: "Why does a clip show as Missing in MediaFlowSwift?"
+    a: "A red X and the word Missing in the Where column mean MediaFlowSwift cannot find the file at any path it has recorded for it. The usual causes are a drive or network share that isn't mounted, a file moved or renamed outside the app, or a share that mounted under a different name than before. Mount the drive or share, then choose Workflow → Repair → Re-check files; if the files moved, use Relink Missing Media instead and point it at the folder they are in now."
+  - q: "Why does Import show no files, or leave some out?"
+    a: "Import lists only these by file extension: video (MP4, MOV, M4V, AVI), images (JPG, JPEG, PNG, HEIC, DNG) and audio (WAV, MP3, AAC, M4A). Anything else, including camera raw stills other than DNG, is left out and counted at the bottom of the sheet. If the list is empty because the source itself isn't being read, check that a card or drive appears in the Finder and click Rescan, or unlock an iPhone and tap Trust, then click Refresh."
+  - q: "Why does a clip read 'Not downloaded' from iCloud or another cloud service?"
+    a: "When a folder MediaFlowSwift uses is kept in iCloud, Google Drive, OneDrive or Dropbox, the service can later move a clip's file off the Mac and leave a placeholder with the same name and size. That clip reads Not downloaded (or Online-only) in the Where column; it is not Missing and isn't counted toward Free Up Space. Download it back in the Finder, then choose Workflow → Repair → Re-check files."
 ---
 # Troubleshooting
 

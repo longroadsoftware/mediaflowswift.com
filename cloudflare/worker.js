@@ -83,6 +83,15 @@ export default {
     // streamed back, never redirected: the app's updater refuses redirects. Same bytes as latest.json's sha256.
     const zip = path.match(/^\/downloads\/(MediaFlowswift-(\d+(?:\.\d+)+)\.zip)$/);
     if (zip && (request.method === "GET" || request.method === "HEAD")) {
+      // #130: versions before 1.12.2 can be unlocked with a hand-made licence (VideoProductionManager#1958), so they are
+      // no longer offered. Checked here, before the edge-cached GitHub fetch, so a cached old zip can't still be served.
+      const v = zip[2].split(".").map(Number), min = [1, 12, 2];
+      let older = false;
+      for (let i = 0; i < Math.max(v.length, min.length); i++) {
+        const a = v[i] || 0, b = min[i] || 0;
+        if (a !== b) { older = a < b; break; }
+      }
+      if (older) return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
       const src = `https://github.com/longroadsoftware/mediaflowswift.com/releases/download/v${zip[2]}/${zip[1]}`;
       const r = await fetch(src, { method: request.method, redirect: "follow", cf: { cacheEverything: true, cacheTtl: 86400 } });
       if (r.status !== 200) return new Response("Not found", { status: 404 });

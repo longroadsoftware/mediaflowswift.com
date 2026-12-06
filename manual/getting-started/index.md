@@ -4,6 +4,13 @@ title: "Getting Started — MediaFlowSwift Manual"
 description: "What MediaFlow does for a video creator, the basic workflow from card to archive, and where to find help."
 permalink: /manual/getting-started/
 generated: tools/import-guide.sh
+faq:
+  - q: "What does MediaFlow do?"
+    a: "MediaFlow keeps track of the footage from a shoot. You import clips from cards, phones and folders, sort them into categories, review them, and copy them into a tidy folder structure at the project's destination folder, ready for editing and archiving."
+  - q: "What are the basic steps for working on a new project in MediaFlow?"
+    a: "The basic workflow is five steps: create or open a project, import media from your cards, phones and folders, categorize and review your clips, organize the clips to the project's destination folder, then generate a report for your editor and archive the project. The pipeline strip under the toolbar follows these steps and always offers the next one."
+  - q: "What happens the first time you open MediaFlowSwift?"
+    a: "MediaFlowSwift first shows its terms of use, which you agree to before anything else happens. A short tour then explains the app, followed by a Setup Wizard that asks where your footage and your organized media should go. You can skip any question and answer it later from Settings › General › Run Setup Again…"
 ---
 # Getting Started
 
