@@ -45,7 +45,7 @@ Each file is checked as it's copied:
 
 > As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac’s memory, and compares the two.
 
-Importing never deletes anything from the card. A file already in the project, with the same name and exactly the same size, is marked Duplicate and skipped, so you can import the same card again after another flight without copying the first flight twice.
+Importing never deletes anything from the card. A file already in the project, with the same name and exactly the same size, is marked Duplicate and skipped, so you can import the same card again after another flight without copying the first flight twice. [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) explains exactly what counts as a match.
 
 ## How do I sort the drone clips into folders?
 
@@ -101,6 +101,9 @@ A file no project imported reads "Not imported" and is kept. [Is It Safe to Eras
 
 - [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) — the same routine for a GoPro card, with long recordings kept together.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders for every camera, and templates that chain the routine.
+- [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — the same drone-import routine as part of a whole road trip's footage.
+- [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — keeping a venue drone's clips apart from the ceremony and reception cameras.
+- [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — exactly what counts as a match when you re-import a card after another flight.
 
 [All guides](/guides/) — the full list.
 
@@ -110,4 +113,5 @@ Checked imports, Category and Camera folders, and search by date and place are b
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

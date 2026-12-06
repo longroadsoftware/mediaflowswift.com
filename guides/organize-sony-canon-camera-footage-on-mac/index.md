@@ -63,7 +63,7 @@ Each file is checked as it's copied:
 
 > As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac’s memory, and compares the two.
 
-Importing never deletes anything from the card. If you shoot with two bodies, import each card with its own camera name, so their clips stay apart. To have a second checked copy from the start, turn on Also copy to on the Import sheet. [How to Keep Two Checked Copies of a Memory Card](/guides/two-checked-copies-of-a-card-on-a-mac/) shows how.
+Importing never deletes anything from the card. If you shoot with two bodies, import each card with its own camera name, so their clips stay apart. To have a second checked copy from the start, turn on Also copy to on the Import sheet. [How to Keep Two Checked Copies of a Memory Card](/guides/two-checked-copies-of-a-card-on-a-mac/) shows how. Re-importing the same card later, say after a dailies check, doesn't double your footage either: [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) explains exactly what counts as a match.
 
 ## How do I file the clips by shoot?
 
@@ -116,6 +116,9 @@ Clips in DCIM are deleted only when their organized copy has been read back in f
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second checked copy before the card goes back in the camera.
 - [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) — the same routine for a GoPro card, with long recordings kept together.
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — the same routine for a drone card, with clips found by date and place.
+- [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — importing several Sony and Canon bodies from the same day without mixing up their cards.
+- [How to Organize Insta360 and 360° Camera Footage on a Mac](/guides/organize-insta360-footage-on-mac/) — the same checked-import routine for a 360° camera riding alongside a mirrorless body.
+- [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-import a card without copying clips already in the project.
 
 [All guides](/guides/) — the full list.
 
@@ -125,4 +128,5 @@ Checked imports from the card's own folders, Category and Camera folders, and a 
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

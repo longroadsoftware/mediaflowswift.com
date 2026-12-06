@@ -105,6 +105,8 @@ A file no project imported reads "Not imported" and is kept. [Is It Safe to Eras
 - [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — Storage Forecast, a second checked copy, and clearing space safely on the road.
 - [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) — the same import and folder routine for a GoPro card, with long recordings kept together.
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — the same routine for a drone card, plus GPS Scenes and the Shoot Map in more detail.
+- [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — the same checked-import routine for a dedicated camera riding along on the trip.
+- [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-import a card after another stop without copying the same clips twice.
 - [How to Find Where Each Clip in Your Project Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) — the Shoot Map's pins, clusters and privacy settings, in full.
 
 [All guides](/guides/) — the full list.
@@ -115,4 +117,5 @@ Checked imports, Category and Camera folders for every device, and search by dat
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

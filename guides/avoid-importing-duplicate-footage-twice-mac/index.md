@@ -21,6 +21,8 @@ If you import a card twice, by mistake or on purpose, MediaFlowSwift marks the f
 
 This only applies to files you bring in with File → Import…. It doesn't scan a drive for files you copied in some other way, and it can't tell two different clips apart if a camera happened to give them the same name and the same size.
 
+This comes up most on a trip or a shoot with more than one import session: a multi-stop [RV trip](/guides/organize-rv-trip-footage-on-mac/) where you import along the way, a [DJI drone card](/guides/organize-drone-footage-on-mac/) you bring back in after another flight, or a [wedding or event](/guides/organize-wedding-event-footage-on-mac/) where a second shooter's card gets handed over more than once.
+
 ## What makes MediaFlowSwift call a file a duplicate?
 
 A clip already in the project with the same name as the card file and exactly the same size is what gets a card file marked Duplicate. Here's the exact rule, from the manual:
@@ -63,9 +65,12 @@ Import the card again. The duplicate count at the bottom of the Import sheet is 
 
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second copy as you import, or archived to a second drive later.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what gets checked before Clear Card will touch a card.
+- [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — re-importing the same drone card after another flight without copying the first one twice.
+- [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — importing along a multi-week road trip without doubling up on a card you already brought in.
+- [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — a second shooter's card imported without duplicating clips already in the project.
 
 [All guides](/guides/) — the full list.
 
 ## Check your own cards for duplicates
 
-Duplicate detection on import ships in MediaFlowSwift, the app this guide is about. [Download it](/download.html); the full app runs 14 days with no card asked for, on an Apple silicon or Intel Mac with macOS 13 or later.
+Duplicate detection on import ships in MediaFlowSwift, the app this guide is about. [Download it](/download.html); the full app runs 14 days with no card asked for, on an Apple silicon or Intel Mac with macOS 13 or later. [See plans and pricing](/#plans).

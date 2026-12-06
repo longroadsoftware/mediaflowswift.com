@@ -43,7 +43,7 @@ The camera name you pick becomes the camera folder later, so import each card un
 
 > As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two.
 
-Importing never deletes anything from the card, so a second shooter's card can be handed back the moment its import finishes. Just don't let anyone format it until Clear Card says it is safe (see below).
+Importing never deletes anything from the card, so a second shooter's card can be handed back the moment its import finishes. Just don't let anyone format it until Clear Card says it is safe (see below). Running a card's import twice by mistake doesn't double your footage either: [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) explains what MediaFlowSwift matches on.
 
 ## How do I keep ceremony, reception and toasts apart?
 
@@ -67,7 +67,7 @@ Once clips are categorized, choose Workflow → Organize Media… and confirm. M
 
 > The layout is Destination / Category / Camera / Filename.
 
-So a ceremony clip from the main camera ends up in a path like `Smith Wedding/Ceremony/Ceremony A7III/C0042.MP4`, and a drone shot of the venue lands in `Smith Wedding/B-roll/Drone/DJI_0012.MP4`. The destination can be an external drive, a network share or a folder on the Mac. A second shooter's card stays apart automatically, because it was imported under its own camera name.
+So a ceremony clip from the main camera ends up in a path like `Smith Wedding/Ceremony/Ceremony A7III/C0042.MP4`, and a drone shot of the venue lands in `Smith Wedding/B-roll/Drone/DJI_0012.MP4`. The destination can be an external drive, a network share or a folder on the Mac. A second shooter's card stays apart automatically, because it was imported under its own camera name. [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) covers the venue drone's own card in more detail.
 
 ## How do I find the best vows and toast clips fast?
 
@@ -88,7 +88,7 @@ On a card where the camera keeps its own list of clips (Sony XAVC cameras such a
 
 > Clear Card checks every clip on the whole card instead and deletes nothing.
 
-When every clip has an organized copy that matches, it says "Safe to format this card in the camera": eject the card and format it from the camera's menu. Until then it says "Not safe to format yet" and lists each clip without a verified copy.
+When every clip has an organized copy that matches, it says "Safe to format this card in the camera": eject the card and format it from the camera's menu. Until then it says "Not safe to format yet" and lists each clip without a verified copy. [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) covers these cards and their own folders in full.
 
 On a card with a DCIM folder, such as a GoPro's or a drone's, Clear Card scans only that folder and deletes only the clips whose organized copy it has read back in full and found to match:
 
@@ -109,6 +109,9 @@ Any file no project imported, such as a clip you left out of the import, reads "
 
 - [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) — a by-day report for a director or planner, and a separate export for your editor's software.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in, in quality order.
+- [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — what's on the camera bodies' own cards, and why Clear Card treats them differently.
+- [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — the same import and folder routine for the venue drone's card.
+- [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-import a second shooter's card without doubling up on clips already in the project.
 
 [All guides](/guides/) — the full list.
 
@@ -118,4 +121,5 @@ Checked imports, per-camera folders and project categories you can reuse from on
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta quiet" href="/#plans">See the plans</a>
 </div>
