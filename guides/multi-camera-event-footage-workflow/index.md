@@ -10,7 +10,7 @@ faq:
   - q: "Can MediaFlowSwift put the main camera, the GoPro and the drone on one timeline?"
     a: "It doesn't build a multicam timeline, but Audio Sync works out how far apart the cameras were started by comparing their sound, including a GoPro's audio or a separate sound recorder's file. Use the offsets it gives you to set up the multicam edit in your editing app."
   - q: "Can I see where the drone's shots were filmed once everything is mixed into one project?"
-    a: "Yes, for clips that carry GPS data. The Shoot Map (Cmd+Opt+M) pins them by location once you turn on Maps in Settings › Privacy, and the camera search chip, for example camera:drone, narrows the map or the list to just that camera first."
+    a: "Yes, for clips that carry GPS data. The Shoot Map (Cmd+Opt+M) pins them by location once you turn on Maps in Settings › Privacy. The map shows every clip with GPS data and filters only by category or rating; click a pin to select its clips in the media list, where the table's Camera column shows which camera shot each one."
   - q: "Can I erase all the cards once the event's footage is organized?"
     a: "It depends on the card. A GoPro's or a drone's card has a DCIM folder, and Clear Card deletes only the clips there whose organized copy it has read back in full and matched. A camera that keeps its own list of clips, such as a Sony or Canon body, isn't touched file by file; Clear Card checks the whole card and tells you when it's safe to format from the camera's menu."
 ---
@@ -29,7 +29,7 @@ A wedding is the clearest example, but the same pattern shows up at a concert, a
 Put each card in a reader, or the Mac's SD slot, and import it on its own. For each card, follow these steps from the manual:
 
 1. Choose File → Import…
-2. Under Source, pick Cards & drives. A single connected card is picked for you
+2. Under Source, pick Cards & drives, then choose the card from the Choose Card… menu. A single connected card is picked for you; Rescan looks again
 3. MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files
 4. Review the file list and untick anything you don't want
 5. Set the Camera picker to the camera that shot this card. If it isn't listed, click New camera… and name it for the device or its role, for example "Main A7III", "GoPro – Getting Ready" or "Drone"
@@ -55,7 +55,7 @@ MediaFlowSwift doesn't build a multicam timeline, but Audio Sync works out how f
 
 > Use it to line up several cameras, or a sound recorder's file (a .WAV, for example) with your camera clips, before you set up a multi-camera edit in your NLE.
 
-Select the clips you want lined up, whether that's the main camera and the GoPro for one angle, or every camera that was running during a speech or a first dance, then choose Workflow → Analyze… → Audio Sync. Each pair gets an offset, such as "GX012324.MP4 starts 8.112s after C0042.MP4", and you carry those offsets into your editing app to set up the multicam edit. A drone's clips rarely have usable audio to sync by, so line the drone up by eye by a shared moment in frame instead.
+Select the clips you want lined up, whether that's the main camera and the GoPro for one angle, or every camera that was running during a speech or a first dance, then choose Workflow → Analyze… → Audio Sync. With fewer than two clips selected, it compares every clip with sound in the project. Each pair gets an offset, such as "GX012324.MP4 starts 8.112s after C0042.MP4", and you carry those offsets into your editing app to set up the multicam edit. Clips need to share at least five seconds of sound, or half the shorter clip if it is under ten seconds; where they don't, Audio Sync says "Couldn't find a confident match" and gives no offset, so line up a clip without shared sound, such as a drone shot, by eye by a shared moment in frame instead.
 
 ## How do I find one camera's or one moment's clips later?
 
@@ -66,7 +66,7 @@ Use the toolbar search field (Cmd+F). Chips of different kinds all have to match
 - `cat:toasts` or `cat:ceremony`, or whatever categories you set up for the event, finds one part of the day
 - `tag:speech` finds clips you tagged by hand for a moment that doesn't map to a category
 
-So `camera:gopro tag:speech` finds only the GoPro's clips from the speech, out of an event's worth of footage from three or four cameras. For the drone's shots, the Shoot Map (Cmd+Opt+M) pins clips that carry GPS data once Maps is turned on in Settings › Privacy; narrow it to `camera:drone` first if the main camera or the GoPro also recorded GPS data.
+So `camera:gopro tag:speech` finds only the GoPro's clips from the speech, out of an event's worth of footage from three or four cameras. For the drone's shots, the Shoot Map (Cmd+Opt+M) pins every clip that carries GPS data once Maps is turned on in Settings › Privacy, and its own filters are category and rating. If the main camera or the GoPro also recorded GPS data, click a pin to select its clips in the media list and check the Camera column to see which camera shot each one.
 
 ## Can I erase the cards once the event's footage is organized?
 
