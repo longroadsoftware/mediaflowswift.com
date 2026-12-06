@@ -1,0 +1,47 @@
+{
+  "about": "FAQs for the online manual's chapters, for AI answer engines. tools/import-guide.py reads this and writes each chapter's `faq` front matter; _layouts/manual.html turns that into a visible Frequently Asked Questions section and FAQPage structured data. Keyed by chapter slug (the page's address under /manual/). Grounded only in what the chapter itself already says. After editing, run tools/import-guide.sh and commit manual/ together with this file.",
+  "faqs": {
+    "troubleshooting": [
+      {
+        "q": "Why does a clip show as Missing in MediaFlowSwift?",
+        "a": "A red X and the word Missing in the Where column mean MediaFlowSwift cannot find the file at any path it has recorded for it. The usual causes are a drive or network share that isn't mounted, a file moved or renamed outside the app, or a share that mounted under a different name than before. Mount the drive or share, then choose Workflow → Repair → Re-check files; if the files moved, use Relink Missing Media instead and point it at the folder they are in now."
+      },
+      {
+        "q": "Why does Import show no files, or leave some out?",
+        "a": "Import lists only these by file extension: video (MP4, MOV, M4V, AVI), images (JPG, JPEG, PNG, HEIC, DNG) and audio (WAV, MP3, AAC, M4A). Anything else, including camera raw stills other than DNG, is left out and counted at the bottom of the sheet. If the list is empty because the source itself isn't being read, check that a card or drive appears in the Finder and click Rescan, or unlock an iPhone and tap Trust, then click Refresh."
+      },
+      {
+        "q": "Why does a clip read 'Not downloaded' from iCloud or another cloud service?",
+        "a": "When a folder MediaFlowSwift uses is kept in iCloud, Google Drive, OneDrive or Dropbox, the service can later move a clip's file off the Mac and leave a placeholder with the same name and size. That clip reads Not downloaded (or Online-only) in the Where column; it is not Missing and isn't counted toward Free Up Space. Download it back in the Finder, then choose Workflow → Repair → Re-check files."
+      }
+    ],
+    "importing-media": [
+      {
+        "q": "How does MediaFlowSwift make sure an import copied correctly?",
+        "a": "As each file copies, MediaFlowSwift computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive and compares the two. A copy that doesn't match is made once more; if it fails again, the import stops and names the file. Nothing is ever deleted from the card during an import."
+      },
+      {
+        "q": "Which file types does MediaFlowSwift import?",
+        "a": "Import takes only these by file extension: video (MP4, MOV, M4V, AVI), images (JPG, JPEG, PNG, HEIC, DNG) and audio (WAV, MP3, AAC, M4A). Everything else, such as camera raw stills other than DNG, AVCHD and Insta360 recordings, MXF, BRAW, R3D and TIFF, is left out and counted at the bottom of the Import sheet, so convert what you need first."
+      },
+      {
+        "q": "Can MediaFlowSwift copy a card to two places at once?",
+        "a": "Yes. The Also copy to line on the Import sheet copies each clip to a second folder or drive as well, so you leave a shoot with two checked copies besides the card, not one. The card is read once for both copies; each is then read back from its own drive and checked against the checksum taken from the card."
+      }
+    ],
+    "tags-categories": [
+      {
+        "q": "What's the difference between a category and a tag in MediaFlowSwift?",
+        "a": "A category says what kind of clip this is, such as a close-up, a reaction or a way stop, and each clip has exactly one; it decides the folder Organize Media files the clip into. A tag is a free-form label for how you mean to cut it, such as a J cut or a dissolve, and a clip can carry any number of them."
+      },
+      {
+        "q": "Can MediaFlowSwift suggest categories for me?",
+        "a": "Yes. Workflow → Analyze… → Categories examines every clip whose category is empty or Uncategorized and proposes one from filename keywords, your own past choices for that camera or duration, frame rate and clip length, each with a confidence badge. Accept All applies every suggestion as one undoable step, and the suggester learns from the categories you actually choose."
+      },
+      {
+        "q": "What happens to organized files when I change a clip's category?",
+        "a": "The change applies at once, and if MediaFlowSwift already has a record of organizing that clip, it moves the organized copy into the folder for the new category in the background; you don't start or confirm this. If a move fails, the clip keeps its new category but the file stays in the old folder until you run Workflow → Repair → Re-file folders by category."
+      }
+    ]
+  }
+}

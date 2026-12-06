@@ -32,6 +32,7 @@ SITEMAP_BEGIN = "<!-- manual: written by tools/import-guide.sh, do not edit by h
 SITEMAP_END = "<!-- end of manual -->"
 DESCRIPTION_LIMIT = 154  # characters, so it stays under the 155 search engines show
 SCREENSHOTS = "tools/manual-screenshots.json"  # pictures put under headings; the guide itself has none
+FAQS = "tools/manual-faqs.json"  # FAQPage data per chapter, for AI answer engines; the guide itself has none
 
 
 def fail(message):
@@ -191,8 +192,37 @@ def yaml_string(text):
     return json.dumps(text, ensure_ascii=False)  # a JSON string is a valid YAML double-quoted scalar
 
 
-def front_matter(fields):
-    return "---\n" + "".join(f"{k}: {v}\n" for k, v in fields) + "---\n"
+def front_matter(fields, extra=""):
+    return "---\n" + "".join(f"{k}: {v}\n" for k, v in fields) + extra + "---\n"
+
+
+def faqs_for(root, slugs):
+    """Chapter slug -> list of {"q", "a"} from tools/manual-faqs.json, or {} if the file is missing.
+
+    Every chapter named must be one the guide still has, so a renamed chapter stops the import instead of its
+    FAQs quietly disappearing. Rendered into the chapter's `faq` front matter, which _layouts/manual.html turns
+    into visible questions and FAQPage structured data."""
+    path = os.path.join(root, FAQS)
+    if not os.path.isfile(path):
+        return {}
+    try:
+        data = json.load(open(path, encoding="utf-8"))["faqs"]
+    except (ValueError, KeyError, TypeError) as e:
+        fail(f"{FAQS} is not readable: {e}")
+    for slug, items in data.items():
+        if slug not in slugs:
+            fail(f"{FAQS}: no chapter '{slug}' in the guide (was it renamed?)")
+        for item in items:
+            q, a = item.get("q", "").strip(), item.get("a", "").strip()
+            if not q or not a:
+                fail(f"{FAQS}: chapter '{slug}' has a question or answer missing")
+            if "{{" in q + a or "{%" in q + a:
+                fail(f"{FAQS}: chapter '{slug}' contains {{{{ or {{%, which Jekyll would read as Liquid")
+    return data
+
+
+def faq_front_matter(items):
+    return "faq:\n" + "".join(f"  - q: {yaml_string(i['q'].strip())}\n    a: {yaml_string(i['a'].strip())}\n" for i in items)
 
 
 def main():
@@ -327,6 +357,7 @@ def main():
 
     # --- The pages ----------------------------------------------------------------------------------------------
     pictures, waiting = screenshots(root, chapters)
+    faqs = faqs_for(root, slugs)
     pages = {}  # path relative to root -> content
     for n, c in enumerate(chapters):
         nav = ['<div class="chapter-nav" role="navigation" aria-label="Chapters">']
@@ -349,7 +380,7 @@ def main():
             ("description", yaml_string(c["description"])),
             ("permalink", f"/manual/{c['slug']}/"),
             ("generated", "tools/import-guide.sh"),
-        ])
+        ], extra=faq_front_matter(faqs[c["slug"]]) if c["slug"] in faqs else "")
         page = escaped(lines[starts[n]] + "\n" + "\n".join(c["body"])).split("\n")
         text += "\n".join(with_pictures(page, c["slug"], pictures)) + "\n\n" + "\n".join(nav) + "\n"
         pages[f"manual/{c['slug']}/index.md"] = text

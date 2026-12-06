@@ -4,6 +4,13 @@ title: "Importing Media — MediaFlowSwift Manual"
 description: "Pick a card, drive or folder, choose the files and the camera that shot them, and copy them into your project."
 permalink: /manual/importing-media/
 generated: tools/import-guide.sh
+faq:
+  - q: "How does MediaFlowSwift make sure an import copied correctly?"
+    a: "As each file copies, MediaFlowSwift computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive and compares the two. A copy that doesn't match is made once more; if it fails again, the import stops and names the file. Nothing is ever deleted from the card during an import."
+  - q: "Which file types does MediaFlowSwift import?"
+    a: "Import takes only these by file extension: video (MP4, MOV, M4V, AVI), images (JPG, JPEG, PNG, HEIC, DNG) and audio (WAV, MP3, AAC, M4A). Everything else, such as camera raw stills other than DNG, AVCHD and Insta360 recordings, MXF, BRAW, R3D and TIFF, is left out and counted at the bottom of the Import sheet, so convert what you need first."
+  - q: "Can MediaFlowSwift copy a card to two places at once?"
+    a: "Yes. The Also copy to line on the Import sheet copies each clip to a second folder or drive as well, so you leave a shoot with two checked copies besides the card, not one. The card is read once for both copies; each is then read back from its own drive and checked against the checksum taken from the card."
 ---
 # Importing Media
 
