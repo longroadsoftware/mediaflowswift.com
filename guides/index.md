@@ -154,6 +154,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs Keeping Videos in Apple Photos](/vs/apple-photos/)**
   What Photos does well for phone videos, and where a footage library on external drives outgrows it.
 
+- **[MediaFlowSwift vs Organizing in Final Cut Pro Libraries](/vs/final-cut-pro-libraries/)**
+  What Final Cut does well for the edit, and where a checked offload and a searchable archive help around it.
+
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.
 
