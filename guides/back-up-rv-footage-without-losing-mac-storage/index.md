@@ -52,6 +52,7 @@ Check Storage Forecast before a shoot day you can't offload during. Import each 
 
 ## Other guides
 
+- [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — a camera name per device, Category and Camera folders, and finding one stop's clips by date, place or tag.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — Also copy to at import, or archiving to a second drive later.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — one sticker per drive, not a spreadsheet, for a shelf of look-alike USB drives.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what has to be true before Clear Card will touch a card.
