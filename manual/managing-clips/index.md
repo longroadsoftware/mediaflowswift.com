@@ -4,6 +4,13 @@ title: "Managing Clips — MediaFlowSwift Manual"
 description: "Browse your media as a table with sortable columns or as a grid of thumbnail cards, and switch between them."
 permalink: /manual/managing-clips/
 generated: tools/import-guide.sh
+faq:
+  - q: "What's the difference between Table view and Grid view in MediaFlowSwift?"
+    a: "Table view lists one row per clip in columns; click a header such as Filename, Date, Where or Rating to sort by it. Grid view shows the same clips as thumbnail cards in a layout that adapts to the window's width, each card carrying the filename, category, rating and any Hero, Maybe or Reject badge. Use the Table/Grid control in the toolbar to switch between them."
+  - q: "How does MediaFlowSwift show a GoPro recording that's split into several files?"
+    a: "A GoPro splits a long recording into several files, such as GX012324 and GX022324. In Table view they appear as one row, the first chapter, with a label such as '2 chapters · 20:54' giving the count and total length; click the arrow at the left of the row to show the other chapters beneath it. Each row is still one file, so rating, tagging or playing the first row only affects that file."
+  - q: "What happens when the same video file ends up in a project twice?"
+    a: "Choose Projects → Find Clips Added Twice… to see each group of duplicate clips side by side, with what differs between them shown in bold. Click Keep This One to keep one copy, or Keep Both to leave the group as it is. The clip you keep picks up the other's rating, category and other details where it has none. Nothing on your disk is ever changed or deleted by this; the other clip is only taken out of the project once you confirm."
 ---
 # Managing Clips
 

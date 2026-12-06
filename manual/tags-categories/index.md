@@ -4,6 +4,13 @@ title: "Tags & Categories — MediaFlowSwift Manual"
 description: "Give each clip one category; the category groups your clips and names the folder Organize Media files them into."
 permalink: /manual/tags-categories/
 generated: tools/import-guide.sh
+faq:
+  - q: "What's the difference between a category and a tag in MediaFlowSwift?"
+    a: "A category says what kind of clip this is, such as a close-up, a reaction or a way stop, and each clip has exactly one; it decides the folder Organize Media files the clip into. A tag is a free-form label for how you mean to cut it, such as a J cut or a dissolve, and a clip can carry any number of them."
+  - q: "Can MediaFlowSwift suggest categories for me?"
+    a: "Yes. Workflow → Analyze… → Categories examines every clip whose category is empty or Uncategorized and proposes one from filename keywords, your own past choices for that camera or duration, frame rate and clip length, each with a confidence badge. Accept All applies every suggestion as one undoable step, and the suggester learns from the categories you actually choose."
+  - q: "What happens to organized files when I change a clip's category?"
+    a: "The change applies at once, and if MediaFlowSwift already has a record of organizing that clip, it moves the organized copy into the folder for the new category in the background; you don't start or confirm this. If a move fails, the clip keeps its new category but the file stays in the old folder until you run Workflow → Repair → Re-file folders by category."
 ---
 # Tags & Categories
 
