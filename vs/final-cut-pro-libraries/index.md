@@ -44,8 +44,8 @@ Apple's guide describes searching the library, events or folders you select in t
 
 - MediaFlowSwift is not an editor, and doesn't open or read a Final Cut Pro library. It leaves libraries alone when it catalogs a drive, and keeps a library's shortcuts as shortcuts when it moves or archives the project folder that holds it.
 - Rejected clips don't arrive as rejected in Final Cut Pro. They carry a keyword for their select status, so you can filter on it there.
-- The Final Cut Pro file MediaFlowSwift writes may be newer than older versions of Final Cut Pro or other editors accept, so try it on a small project first.
-- MediaFlowSwift imports MP4, MOV, M4V and AVI video, and JPG, PNG, HEIC and DNG stills. It leaves out other formats, such as MTS, MXF, BRAW and R3D.
+- If you also take footage into DaVinci Resolve, the Final Cut Pro file MediaFlowSwift writes may be newer than your version of Resolve accepts, so try it on a small project first.
+- MediaFlowSwift imports MP4, MOV, M4V and AVI video, and JPG, JPEG, PNG, HEIC and DNG stills. It leaves out other formats, such as MTS, MXF, BRAW and R3D.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later.
 - Apple's Final Cut Pro guide describes no checksum check of an import, no camera or category folders on your drives and no record of numbered archive drives.
 
@@ -65,7 +65,7 @@ Apple's guide describes searching the library, events or folders you select in t
   <tr><td>Archive to numbered drives with a record of what went where</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td colspan="3" class="group">Finding a clip</td></tr>
   <tr><td>Search by what was said in the clip</td><td>&#10003;</td><td>&#10003;</td></tr>
-  <tr><td>One search across every project, including archived ones</td><td>&#10003;</td><td>&mdash;</td></tr>
+  <tr><td>One search across every project, including archived ones (with a shared database)</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td colspan="3" class="group">Editing</td></tr>
   <tr><td>Edit a project</td><td>&mdash;</td><td>&#10003;</td></tr>
 </table>
