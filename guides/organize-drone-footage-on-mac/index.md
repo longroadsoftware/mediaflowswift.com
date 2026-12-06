@@ -43,7 +43,7 @@ The camera name you pick becomes the camera folder later. If you fly two drones,
 
 Each file is checked as it's copied:
 
-> As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two.
+> As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac’s memory, and compares the two.
 
 Importing never deletes anything from the card. A file already in the project, with the same name and exactly the same size, is marked Duplicate and skipped, so you can import the same card again after another flight without copying the first flight twice. [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) explains exactly what counts as a match.
 
