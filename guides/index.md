@@ -23,6 +23,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Stop sorting folders by hand | [Automate File Organization](/guides/automate-video-file-organization-on-mac/) |
 | Sort GoPro clips and keep long recordings together | [Organize GoPro Footage](/guides/organize-gopro-footage-on-mac/) |
 | Sort drone clips and find them by date and place | [Organize Drone Footage](/guides/organize-drone-footage-on-mac/) |
+| Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
 | Import a Sony or Canon card without breaking its folders | [Organize Sony and Canon Footage](/guides/organize-sony-canon-camera-footage-on-mac/) |
 | Copy an Insta360 card safely and file its 360° clips | [Organize Insta360 Footage](/guides/organize-insta360-footage-on-mac/) |
 | Know which shelf drive holds an old project | [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/) |
@@ -59,6 +60,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/)**
   Import a drone card with every copy checked, file the clips by category and camera, and find them by date, place or tag.
+
+- **[How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/)**
+  Import from a phone, a GoPro and a drone on the same trip, keep each one's folder straight, and find one stop's clips later by date, place or tag.
 
 - **[How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/)**
   Where each maker puts the clips, why the card's folders stay untouched, and when the card is safe to format in the camera.
