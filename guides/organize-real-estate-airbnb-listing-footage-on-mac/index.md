@@ -53,7 +53,7 @@ MediaFlowSwift's built-in categories, such as A-roll, B-roll and Interview, don'
 
 Open Settings › Categories and add the rooms and shots you cover: Exterior, Aerial, Living Room, Kitchen, Primary Bedroom, Bathroom, Amenities, Twilight. Click Also use for new projects once, and every listing you start after that begins with the same list, so you're not retyping it per property. Then select clips and set their category with Apply Category in the Edit tab, or Set Category in the bar under the selected clips.
 
-A separate project for each listing keeps two properties shot the same day from mixing in the first place, the same way a project keeps any job's footage apart. If a card does hold more than one listing, importing it twice and ticking only one property's files each time keeps them apart without losing anything, since importing never deletes from the card. When clips do carry GPS data, such as from a phone or drone, a place:main-st search chip or the Places list in the sidebar is a fast way to check which clips belong to which address.
+A separate project for each listing keeps two properties shot the same day from mixing in the first place, the same way a project keeps any job's footage apart. If a card does hold more than one listing, import it once into each listing's own project, ticking only that property's files each time; importing never deletes from the card, so nothing is lost. When clips do carry GPS data, such as from a phone or drone, the Places section in the sidebar groups them by where they were shot, and the Shoot Map (Workflow → Plan & Deliver → Shoot Map) shows clips shot at the same place under one pin, so you can check which clips belong to which property.
 
 ## How do I sync a separate audio recorder with the walkthrough?
 
@@ -71,7 +71,7 @@ Once clips are categorized, choose Workflow → Organize Media… and confirm. M
 
 > The layout is Destination / Category / Camera / Filename.
 
-So a kitchen clip from the walkthrough camera ends up in a path like `123 Main St/Kitchen/Gimbal/C0042.MP4`, and a drone shot of the backyard lands in `123 Main St/Exterior/Drone/DJI_0012.MP4`. The destination can be an external drive, a network share or a folder on the Mac. A second shooter's card stays apart automatically, because it was imported under its own camera name.
+Name each listing's project after the property, such as 123 Main St, and use a destination folder with that name; if you pick a parent folder instead, such as Listings › 2026, Organize Media offers to make the 123 Main St folder inside it. So a kitchen clip from the walkthrough camera ends up in a path like `123 Main St/Kitchen/Gimbal/C0042.MP4`, and a drone shot of the backyard lands in `123 Main St/Exterior/Drone/DJI_0012.MP4`. The destination can be an external drive, a network share or a folder on the Mac. A second shooter's card stays apart automatically, because it was imported under its own camera name.
 
 ## How do I find the best kitchen, exterior or twilight clips fast?
 
