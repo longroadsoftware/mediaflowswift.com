@@ -36,7 +36,7 @@ CatDV's own pages are written for a cataloger working across an archive, not for
 
 ## What are the limits on each side?
 
-- MediaFlowSwift imports MP4, MOV, M4V and AVI video, JPG, JPEG, PNG, HEIC and DNG stills, and WAV, MP3, AAC and M4A audio. It leaves out MXF, BRAW and R3D. It does no scene detection within a file, no EDL or FCPXML sequence export, no batch codec conversion, and doesn't catalog documents or project files the way CatDV does.
+- MediaFlowSwift imports MP4, MOV, M4V and AVI video, JPG, JPEG, PNG, HEIC and DNG stills, and WAV, MP3, AAC and M4A audio. It leaves out MXF, BRAW and R3D. It does no scene detection within a file, doesn't assemble a rough-cut sequence (it hands clips to an editor as an FCPXML file or an EDL CSV, but not as an edited sequence), no batch codec conversion, and doesn't catalog documents or project files the way CatDV does.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later. CatDV's client runs on both Mac and Windows.
 - CatDV's own guide and License FAQ don't describe a checksum check of an import or a safe-delete step tied to a camera card; that isn't what the product is for.
 - CatDV's [License FAQ](https://docs.squarebox.com/faqs/general/CatDV-License-FAQ.html) describes three different desktop client license types (Pegasus, Enterprise and Browse-only), each locked to one machine, and full team sharing needs the separate CatDV Server and Worker Node applications. None of CatDV's own pages publish a price for an individual buyer; you contact sales for a quote.
@@ -53,7 +53,7 @@ CatDV's own pages are written for a cataloger working across an archive, not for
   <tr><td colspan="3" class="group">Cataloging footage</td></tr>
   <tr><td>Automatic scene detection within a file</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td>Catalogs documents and project files alongside media</td><td>&mdash;</td><td>&#10003;</td></tr>
-  <tr><td>EDL / FCPXML sequence export</td><td>&mdash;</td><td>&#10003;</td></tr>
+  <tr><td>Assemble a rough-cut sequence and export it as EDL / FCPXML</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td>Runs on Windows</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td colspan="3" class="group">After the copy</td></tr>
   <tr><td>Categorize, then file into Category and Camera folders</td><td>&#10003;</td><td>&mdash;</td></tr>
