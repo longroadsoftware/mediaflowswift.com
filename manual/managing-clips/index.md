@@ -10,7 +10,7 @@ faq:
   - q: "How does MediaFlowSwift show a GoPro recording that's split into several files?"
     a: "A GoPro splits a long recording into several files, such as GX012324 and GX022324. In Table view they appear as one row, the first chapter, with a label such as '2 chapters · 20:54' giving the count and total length; click the arrow at the left of the row to show the other chapters beneath it. Each row is still one file, so rating, tagging or playing the first row only affects that file."
   - q: "What happens when the same video file ends up in a project twice?"
-    a: "Choose Projects → Find Clips Added Twice… to see each group of duplicate clips side by side, with what differs between them shown in bold. Click Keep This One to keep one copy, or Keep Both to leave the group as it is. The clip you keep picks up the other's rating, category and other details where it has none; nothing on disk is changed or deleted until you confirm."
+    a: "Choose Projects → Find Clips Added Twice… to see each group of duplicate clips side by side, with what differs between them shown in bold. Click Keep This One to keep one copy, or Keep Both to leave the group as it is. The clip you keep picks up the other's rating, category and other details where it has none. Nothing on your disk is ever changed or deleted by this; the other clip is only taken out of the project once you confirm."
 ---
 # Managing Clips
 
