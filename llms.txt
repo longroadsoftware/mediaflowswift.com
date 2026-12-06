@@ -46,6 +46,7 @@ Plain answers to the questions people ask when moving footage off a card on a Ma
 - How to organize RV trip footage on a Mac: https://mediaflowswift.com/guides/organize-rv-trip-footage-on-mac/ — checked import from every camera on a road trip, filed by category and camera, one stop's clips found again by place, date or tag
 - How to organize dash cam and RV backup camera footage on a Mac: https://mediaflowswift.com/guides/organize-dash-cam-rv-backup-camera-footage-mac/ — these cameras loop and overwrite old footage; copy clips off the card with a checksum, sort them by camera, and erase the card only once the copy is proved
 - How to organize wedding and event footage on a Mac: https://mediaflowswift.com/guides/organize-wedding-event-footage-on-mac/ — checked import from several cameras, each camera and each part of the day kept apart
+- How to organize multi-camera event footage on a Mac: https://mediaflowswift.com/guides/multi-camera-event-footage-workflow/ — checked import from a main camera, a GoPro and a drone kept in their own camera folders, then lined up with Audio Sync for a multicam edit
 - How to organize real estate and Airbnb listing footage on a Mac: https://mediaflowswift.com/guides/organize-real-estate-airbnb-listing-footage-on-mac/ — drone, gimbal and phone footage from a listing shoot imported with every copy checked, each room and each property kept apart
 
 ## Blog
@@ -88,6 +89,7 @@ Honest, dated comparisons against other ways of getting footage off a card.
 - MediaFlowSwift vs Adobe Bridge: https://mediaflowswift.com/vs/adobe-bridge/ — Bridge is a free browser for rating and keywording files already on your drives; MediaFlowSwift works from the card onward
 - MediaFlowSwift vs DaVinci Resolve's Clone tool: https://mediaflowswift.com/vs/davinci-resolve-clone-tool/ — both make checked copies of a camera card; when Resolve alone is enough, and what MediaFlowSwift adds after the copy
 - MediaFlowSwift vs YoYotta: https://mediaflowswift.com/vs/yoyotta/ — both prove a copy with a checksum; YoYotta adds LTO tape archiving, conform and transcode for production and post, MediaFlowSwift adds review, speech search and YouTube publishing
+- MediaFlowSwift vs ChronoSync: https://mediaflowswift.com/vs/chronosync/ — ChronoSync is a general Mac backup and sync app with no camera-card features and can make a bootable clone; MediaFlowSwift is built around the card and keeps sorting, reviewing and archiving footage after it
 - Hedge and OffShoot alternatives for Mac: https://mediaflowswift.com/alternatives/hedge-offshoot/ — six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site
 
 ## Key pages
