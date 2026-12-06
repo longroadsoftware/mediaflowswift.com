@@ -60,7 +60,7 @@
     "managing-clips": [
       {
         "q": "What's the difference between Table view and Grid view in MediaFlowSwift?",
-        "a": "Table view lists one row per clip with sortable columns such as Filename, Date, Category, Camera and Where. Grid view shows the same clips as thumbnail cards in a layout that adapts to the window's width, each card carrying the filename, category, rating and any Hero, Maybe or Reject badge. Use the Table/Grid control in the toolbar to switch between them."
+        "a": "Table view lists one row per clip in columns; click a header such as Filename, Date, Where or Rating to sort by it. Grid view shows the same clips as thumbnail cards in a layout that adapts to the window's width, each card carrying the filename, category, rating and any Hero, Maybe or Reject badge. Use the Table/Grid control in the toolbar to switch between them."
       },
       {
         "q": "How does MediaFlowSwift show a GoPro recording that's split into several files?",
