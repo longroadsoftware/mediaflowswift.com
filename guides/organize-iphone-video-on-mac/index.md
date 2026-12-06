@@ -109,4 +109,5 @@ Checked imports straight from the phone and Category and Camera folders are buil
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta quiet" href="/#plans">See the plans</a>
 </div>
