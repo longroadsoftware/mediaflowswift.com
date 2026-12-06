@@ -5,6 +5,15 @@ description: "MediaFlowSwift marks a card file Duplicate when it matches a clip 
 published: "2026-11-27"
 updated: "2026-11-27"
 permalink: /guides/avoid-importing-duplicate-footage-twice-mac/
+faq:
+  - q: "What makes MediaFlowSwift mark a file as a duplicate?"
+    a: "A clip already in the project with the same name as the card file and exactly the same size. A clip imported without a recorded size is compared by name alone. Duplicates are skipped automatically, and nothing on the card is touched."
+  - q: "What if the same clip belongs in two projects?"
+    a: "It's marked with the other project's name, such as In Beach Day, but it isn't skipped, because a clip can belong to two projects on purpose. Leave it ticked to bring it in here too, or untick it to skip it."
+  - q: "Does importing from an iPhone check for duplicates the same way?"
+    a: "Mostly, with one more thing checked. An iPhone item already in the project is matched by name, size and the date the phone reports for it, which makes an accidental false match less likely than with a card."
+  - q: "How do I know if a card is fully imported?"
+    a: "Import the card again. A duplicate count close to the card's full file count means the first import already got everything. To confirm one clip has a verified copy rather than just a recognized file, check the Where column instead."
 ---
 # How to Avoid Importing the Same Footage Twice on a Mac
 
@@ -14,7 +23,7 @@ This only applies to files you bring in with File → Import…. It doesn't scan
 
 ## What makes MediaFlowSwift call a file a duplicate?
 
-Here's the rule, from the manual:
+A clip already in the project with the same name as the card file and exactly the same size is what gets a card file marked Duplicate. Here's the exact rule, from the manual:
 
 > Files that are already in the project are marked Duplicate in the list. A file counts as already in the project when a clip there has the same name as the card file and exactly the same size, so a different clip that only shares its name, such as C0001.MP4 from a second card, is not marked. Two different clips that have the same name and exactly the same size, from two cards, are still marked Duplicate. A clip imported without a recorded size is still compared by name alone. A line at the bottom of the sheet says how many duplicates were detected, and they are skipped when you import.
 
@@ -24,7 +33,7 @@ Duplicates are skipped automatically. You don't untick anything, and nothing on 
 
 ## What if the same clip belongs in two projects?
 
-That's a different case, and MediaFlowSwift treats it differently:
+It's marked with the other project's name rather than skipped, because MediaFlowSwift leaves the choice to you — a clip can belong to two projects on purpose. Here's the exact rule, from the manual:
 
 > A file already imported into another project is marked with that project's name, such as In Beach Day, or In Beach Day + 2 more when several projects have it; point at it to see them all. It is not skipped, because a clip can belong to two projects on purpose: untick it if you don't want it in this project too. A card, drive or folder file counts when a clip in the other project has its name and exactly its size, and an iPhone item when one has its name, size and the date the phone reports. With a shared database, every project in the database is looked at; without one, the projects in this Mac's projects list.
 
@@ -40,9 +49,9 @@ Mostly, with one more thing checked. From the manual's iPhone import steps:
 
 An iPhone match adds the date the phone reports for the item, on top of name and size, which makes an accidental false match less likely than with a card. MediaFlowSwift talks to the phone through Apple's Image Capture, which is also why a locked iPhone has to be unlocked and trusted before an import can see what's on it.
 
-## If you're not sure a card is fully imported
+## How do I know if a card is fully imported?
 
-The duplicate count at the bottom of the Import sheet is the quickest check: import the card again, and a number close to the card's full file count tells you the first import already got everything. If you want to confirm a specific clip made it into the project with a verified copy, not just that MediaFlowSwift recognized the file, that's a separate question answered by the Where column. See [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) for what each badge there means.
+Import the card again. The duplicate count at the bottom of the Import sheet is the quickest check: a number close to the card's full file count tells you the first import already got everything. If you want to confirm a specific clip made it into the project with a verified copy, not just that MediaFlowSwift recognized the file, that's a separate question answered by the Where column. See [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) for what each badge there means.
 
 ## Read more
 
