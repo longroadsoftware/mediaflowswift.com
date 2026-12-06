@@ -2,8 +2,8 @@
 layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
-description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, avoid duplicate imports, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-11-27"
+description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
+updated: "2026-12-05"
 permalink: /guides/
 ---
 # Guides
@@ -17,11 +17,19 @@ The guides are grouped by the moment you need them. That means before you erase 
 | If you want to… | Read |
 |---|---|
 | Format a card and be sure the footage is safe | [Is It Safe to Erase Your Card?](/guides/verify-footage-copied-before-erasing-card/) |
-| Have a second copy before the card goes back in the camera | [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) |
 | Stop a re-imported card from doubling up your footage | [Avoid Importing the Same Footage Twice](/guides/avoid-importing-duplicate-footage-twice-mac/) |
+| Have a second copy before the card goes back in the camera | [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) |
+| Clear space on a travel Mac without risking footage | [Back Up RV Trip Footage](/guides/back-up-rv-footage-without-losing-mac-storage/) |
 | Fix clips that show as missing after a drive change | [Footage Missing After a Move](/guides/footage-missing-after-moving-to-external-drive/) |
 | Stop sorting folders by hand | [Automate File Organization](/guides/automate-video-file-organization-on-mac/) |
+| Sort GoPro clips and keep long recordings together | [Organize GoPro Footage](/guides/organize-gopro-footage-on-mac/) |
+| Sort drone clips and find them by date and place | [Organize Drone Footage](/guides/organize-drone-footage-on-mac/) |
+| Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
+| Import a Sony or Canon card without breaking its folders | [Organize Sony and Canon Footage](/guides/organize-sony-canon-camera-footage-on-mac/) |
+| Copy an Insta360 card safely and file its 360° clips | [Organize Insta360 Footage](/guides/organize-insta360-footage-on-mac/) |
+| Keep a wedding or event shoot's cameras and parts of the day apart | [Organize Wedding and Event Footage](/guides/organize-wedding-event-footage-on-mac/) |
 | Know which shelf drive holds an old project | [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/) |
+| Bring a drive you filled by hand into MediaFlow | [Bring Your Existing Archive Drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/) |
 | Get from 300 clips to your best 30 | [Review and Pick Selects](/guides/review-and-pick-selects-on-a-mac/) |
 | Find the clip where someone said a phrase | [Search by What Was Said](/guides/search-video-by-what-was-said/) |
 | Send a director a day's report, or an editor a file | [Dailies Report and Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) |
@@ -33,11 +41,14 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/)**
   Checksums, not playback, prove a copy is safe. What gets checked at import, at organize and before Clear Card, and what never does.
 
+- **[How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/)**
+  A re-imported card is marked Duplicate by name and size, and skipped. What counts as a match, and what MediaFlowSwift can't catch.
+
 - **[How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/)**
   Turn on Also copy to and import to two places at once, or archive to a second drive later. Two checked copies, either way.
 
-- **[How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/)**
-  A re-imported card is marked Duplicate by name and size, and skipped. What counts as a match, and what MediaFlowSwift can't catch.
+- **[How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/)**
+  See when your drive will fill, keep two checked copies of each day's footage, then clear your Mac once the copies are proven.
 
 ## When something looks wrong
 
@@ -49,8 +60,29 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/)**
   Category and Camera folders, sorted every time, with Workflow Templates to chain the routine into one command.
 
+- **[How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/)**
+  Import a GoPro card with every copy checked, keep a long recording's chapters together, and file the clips by category and camera.
+
+- **[How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/)**
+  Import a drone card with every copy checked, file the clips by category and camera, and find them by date, place or tag.
+
+- **[How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/)**
+  Import from a phone, a GoPro and a drone on the same trip, keep each one's folder straight, and find one stop's clips later by date, place or tag.
+
+- **[How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/)**
+  Where each maker puts the clips, why the card's folders stay untouched, and when the card is safe to format in the camera.
+
+- **[How to Organize Insta360 and 360° Camera Footage on a Mac](/guides/organize-insta360-footage-on-mac/)**
+  Copy an Insta360 card with every file checked, export 360° clips to MP4, then file and find them by date, place or tag.
+
+- **[How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/)**
+  Import several cameras from a wedding or event with every copy checked, keep ceremony, reception and toasts apart, and get the best clips in front of the couple or a client fast.
+
 - **[How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/)**
   Every archive drive gets a number, and the app keeps the record of what went where. One sticker per drive, not a spreadsheet.
+
+- **[Bring Your Existing Archive Drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/)**
+  Catalog a drive you filled by hand, so Search finds its clips and MediaFlow says which drive to fetch. No footage on it is changed.
 
 ## Reviewing, finding and handing off footage
 
@@ -84,14 +116,26 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs Just Using Finder and a Spreadsheet](/vs/finder-and-spreadsheet/)**
   What you give up going manual, how to check a copy by hand, and when the free way is good enough.
 
+- **[MediaFlowSwift vs Organizing Footage Yourself in Finder](/vs/organizing-footage-in-finder/)**
+  Folders you name yourself, where that breaks down, and when finding a clip by what it is beats finding it by folder name.
+
 - **[MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/)**
   Both prove a card copy. ShotPut Pro stops at the offload and report; what MediaFlowSwift adds, and what each costs.
 
 - **[MediaFlowSwift vs Silverstack and Offload Manager](/vs/silverstack/)**
   Pomfort's tools for DITs on set, next to MediaFlowSwift for people who shoot and edit their own footage.
 
+- **[MediaFlowSwift vs Offload Manager](/vs/offload-manager/)**
+  Both prove a card copy. Offload Manager stops at the offload and report on set; what MediaFlowSwift adds after it.
+
 - **[MediaFlowSwift vs Kyno](/vs/kyno/)**
   Both back up, check and tag footage. Where Kyno's browsing and converting fit, and where MediaFlowSwift's project flow does.
+
+- **[MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/)**
+  Bridge is a free browser for rating and keywording files already on your drives; what MediaFlowSwift adds from the card onward.
+
+- **[MediaFlowSwift vs DaVinci Resolve's Clone tool](/vs/davinci-resolve-clone-tool/)**
+  Both make checked copies of a camera card; when Resolve alone is enough, and what MediaFlowSwift adds after the copy.
 
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.

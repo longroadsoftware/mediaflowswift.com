@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mediaflowswift.com/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://mediaflowswift.com/download.html</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://mediaflowswift.com/changes/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://mediaflowswift.com/changes/</loc><lastmod>2026-11-30</lastmod></url>
   <!-- manual: written by tools/import-guide.sh, do not edit by hand -->
   <url><loc>https://mediaflowswift.com/manual/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://mediaflowswift.com/manual/getting-started/</loc><lastmod>2026-11-24</lastmod></url>
@@ -23,30 +23,43 @@
   <url><loc>https://mediaflowswift.com/manual/troubleshooting/</loc><lastmod>2026-11-24</lastmod></url>
   <!-- end of manual -->
   <url><loc>https://mediaflowswift.com/faq.html</loc><lastmod>2026-10-21</lastmod></url>
-  <url><loc>https://mediaflowswift.com/guides/verify-footage-copied-before-erasing-card/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://mediaflowswift.com/guides/verify-footage-copied-before-erasing-card/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://mediaflowswift.com/guides/footage-missing-after-moving-to-external-drive/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://mediaflowswift.com/guides/two-checked-copies-of-a-card-on-a-mac/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://mediaflowswift.com/guides/avoid-importing-duplicate-footage-twice-mac/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://mediaflowswift.com/guides/label-and-catalog-archive-drives-for-video/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://mediaflowswift.com/guides/two-checked-copies-of-a-card-on-a-mac/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://mediaflowswift.com/guides/back-up-rv-footage-without-losing-mac-storage/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://mediaflowswift.com/guides/label-and-catalog-archive-drives-for-video/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://mediaflowswift.com/guides/bring-existing-archive-drives-into-mediaflow/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://mediaflowswift.com/guides/automate-video-file-organization-on-mac/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://mediaflowswift.com/guides/review-and-pick-selects-on-a-mac/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://mediaflowswift.com/guides/search-video-by-what-was-said/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://mediaflowswift.com/guides/avoid-importing-duplicate-footage-twice-mac/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://mediaflowswift.com/guides/dailies-report-and-hand-off-file-for-editor/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://mediaflowswift.com/guides/find-where-footage-was-filmed-shoot-map/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://mediaflowswift.com/guides/write-youtube-title-description-chapters-tags/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://mediaflowswift.com/guides/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://mediaflowswift.com/guides/organize-gopro-footage-on-mac/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mediaflowswift.com/guides/organize-drone-footage-on-mac/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mediaflowswift.com/guides/organize-rv-trip-footage-on-mac/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mediaflowswift.com/guides/organize-sony-canon-camera-footage-on-mac/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mediaflowswift.com/guides/organize-insta360-footage-on-mac/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mediaflowswift.com/guides/organize-wedding-event-footage-on-mac/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mediaflowswift.com/guides/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://mediaflowswift.com/vs/offshoot/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://mediaflowswift.com/vs/habitat-flow/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://mediaflowswift.com/vs/finder-and-spreadsheet/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://mediaflowswift.com/vs/organizing-footage-in-finder/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://mediaflowswift.com/vs/shotput-pro/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://mediaflowswift.com/vs/silverstack/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://mediaflowswift.com/vs/offload-manager/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mediaflowswift.com/compare/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mediaflowswift.com/vs/kyno/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://mediaflowswift.com/vs/adobe-bridge/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://mediaflowswift.com/vs/davinci-resolve-clone-tool/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://mediaflowswift.com/alternatives/hedge-offshoot/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://mediaflowswift.com/support.html</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://mediaflowswift.com/contact.html</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://mediaflowswift.com/refunds.html</loc><lastmod>2026-09-24</lastmod></url>
   <url><loc>https://mediaflowswift.com/terms.html</loc><lastmod>2026-10-17</lastmod></url>
-  <url><loc>https://mediaflowswift.com/privacy.html</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://mediaflowswift.com/privacy.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://mediaflowswift.com/creators/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://mediaflowswift.com/about/</loc><lastmod>2026-11-03</lastmod></url>
   <!-- blog: written by tools/build-blog.py, do not edit by hand -->
