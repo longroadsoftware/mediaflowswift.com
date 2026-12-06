@@ -112,6 +112,7 @@ Any file no project imported, such as a clip you left out of the import, reads "
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — what's on the camera bodies' own cards, and why Clear Card treats them differently.
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — the same import and folder routine for the venue drone's card.
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-import a second shooter's card without doubling up on clips already in the project.
+- [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — the camera-by-camera import and folder routine for any multi-camera event, not just weddings.
 
 [All guides](/guides/) — the full list.
 

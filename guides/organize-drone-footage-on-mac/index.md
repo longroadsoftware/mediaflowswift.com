@@ -43,7 +43,7 @@ The camera name you pick becomes the camera folder later. If you fly two drones,
 
 Each file is checked as it's copied:
 
-> As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac’s memory, and compares the two.
+> As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two.
 
 Importing never deletes anything from the card. A file already in the project, with the same name and exactly the same size, is marked Duplicate and skipped, so you can import the same card again after another flight without copying the first flight twice. [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) explains exactly what counts as a match.
 
@@ -104,6 +104,7 @@ A file no project imported reads "Not imported" and is kept. [Is It Safe to Eras
 - [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — the same drone-import routine as part of a whole road trip's footage.
 - [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — keeping a venue drone's clips apart from the ceremony and reception cameras.
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — exactly what counts as a match when you re-import a card after another flight.
+- [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping a drone's clips apart from a main camera and a GoPro, then lining them up for an edit.
 
 [All guides](/guides/) — the full list.
 
