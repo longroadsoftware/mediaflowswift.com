@@ -1,12 +1,12 @@
 ---
 layout: guide
-title: "Hedge and OffShoot Alternatives for Mac: Six Apps Compared"
-description: "Looking for an alternative to Hedge's OffShoot on a Mac? Six apps that check a card copy with checksums, who each is for, and what each costs in US dollars."
+title: "6 OffShoot (Hedge) Alternatives for Mac in 2026"
+description: "Six Mac apps that verify a card copy with a checksum like OffShoot (Hedge) does — what each costs, who it's for, and what we don't do compared to it."
 published: "2026-11-05"
 updated: "2026-11-24"
 permalink: /alternatives/hedge-offshoot/
 ---
-# Hedge and OffShoot Alternatives for Mac: Six Ways to Prove a Card Copy
+# 6 OffShoot (Hedge) Alternatives for Mac in 2026
 
 <p class="vs-answer">OffShoot is the copy app from Hedge; many people still call it "Hedge". Every app below proves a card copy with a checksum, not just a finished drag in Finder. They differ in who they are built for: a DIT on a film set, an assistant editor, or someone who shoots and edits their own footage. We make MediaFlowSwift, so it is listed first, but we have tried to be fair to the rest.</p>
 
@@ -37,7 +37,7 @@ Offload Manager copies to several destinations at once with xxHash, MD5 or SHA-1
 
 - **Not for you if:** you'd rather not pay again when the licence ends. Every licence is for a set time.
 - **Price:** $49 for 14 days, $75 for a month or $199 for a year, before tax. There is a free 10-day trial ([pomfort.com](https://pomfort.com/store/offloadmanager/licenses/)).
-- **More:** [MediaFlowSwift vs Silverstack and Offload Manager](/vs/silverstack/)
+- **More:** [MediaFlowSwift vs Offload Manager](/vs/offload-manager/)
 
 ## 4. Pomfort Silverstack XT: the full DIT workstation
 
@@ -87,6 +87,10 @@ A dash means the feature is not offered, or is not listed on that app's own page
 ## Which one should you pick?
 
 For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro. To browse and convert footage on Mac or Windows, look at Kyno. For a free, light offload tool, look at habitat flow. If you shoot and edit your own footage on a Mac and want one app from card to archive, [try MediaFlowSwift free for 14 days](/download.html), with no card.
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 ## Sources
 
