@@ -79,6 +79,7 @@ Keep using Photos if your videos are mostly from your iPhone, fit on one Mac, an
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta quiet" href="/#plans">See the plans</a>
 </div>
 
 ## Sources

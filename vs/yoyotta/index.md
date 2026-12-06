@@ -71,6 +71,7 @@ Pick YoYotta if your workflow includes LTO tape archiving, conforming to an offl
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta quiet" href="/#plans">See the plans</a>
 </div>
 
 ## Sources
