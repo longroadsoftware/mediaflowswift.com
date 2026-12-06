@@ -6,7 +6,7 @@ published: "2026-12-05"
 permalink: /guides/organize-rv-trip-footage-on-mac/
 faq:
   - q: "I shoot with a phone, a GoPro and a drone on the same trip. Do I import them separately?"
-    a: "Yes. Give each one its own camera name in the Camera picker at import, for example Phone, GoPro and Drone. Each clip is filed under its own camera's folder, so the three sources never mix, even though they all land in the same project."
+    a: "Yes. Give each one its own camera name, for example Phone, GoPro and Drone. For a card, set the Camera picker at import. A phone import has no Camera picker, so afterwards right-click its clips and choose Set Camera. Each clip is filed under its own camera's folder, so the three sources never mix, even though they all land in the same project."
   - q: "Can I find the footage from one stop on a month-long trip?"
     a: "Yes, with the toolbar search field. shot:2026-10-01..2026-10-07 finds clips from those days, place:gatlinburg finds clips whose place name holds that word, and a tag you added, such as tag:zion, finds everything you marked for that stop."
   - q: "Does MediaFlowSwift know which campground or stop each clip came from?"
@@ -26,18 +26,20 @@ A single day's shoot usually means one or two cameras and one location. An RV tr
 
 ## How do I import footage from several cameras on one trip?
 
-Each time you import, from a card, a drive or your phone, follow these steps from the manual:
+For a card or drive from the GoPro, the drone or a dedicated camera, follow these steps from the manual:
 
 1. Choose File → Import…
-2. Under Source, pick Cards & drives, or your phone if you're importing from it directly
-3. MediaFlowSwift scans for video, photo and audio files, including subfolders
+2. Under Source, pick Cards & drives
+3. MediaFlowSwift scans the card for video, photo and audio files, including subfolders
 4. Review the file list and untick anything you don't want
-5. Set the Camera picker to the device this import came from. If it isn't listed yet, click New camera… and name it, for example "Phone," "GoPro" or "Drone"
+5. Set the Camera picker to the device this card came from. If it isn't listed yet, click New camera… and name it, for example "GoPro" or "Drone"
 6. Click Import Selected
 
 Each file is checked as it's copied:
 
 > As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two.
+
+For your phone, connect it by USB and unlock it, choose File → Import…, pick iPhone under Source, select your phone in the Device picker, tick the items you want and click Import Selected. A phone import has no Camera picker, so once it's done, select those clips, right-click and choose Set Camera, then pick or add "Phone." Each item is checked the same way as it's copied, and the import ends with a line such as "All 12 clips copied from the phone and checked."
 
 Keep using the same camera name for the same device across the whole trip. That's what keeps the GoPro's footage together with the GoPro's, and the drone's with the drone's, no matter how many times you stop to import along the way. Importing never deletes anything from the card or the phone.
 
@@ -53,7 +55,7 @@ So a sunset clip from the drone ends up in a path like `RV Trip 2026/B-roll/Dron
 
 ## How do I group footage by stop along the route?
 
-Three things tell one stop's footage from another's, and you don't have to pick just one:
+Four things tell one stop's footage from another's, and you don't have to pick just one:
 
 - **Dates.** Every clip already carries the date it was shot, so `shot:2026-10-01..2026-10-07` finds a week's worth without any tagging.
 - **Place names, for clips with GPS data.** Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names. Clips from your phone or drone get a readable place name instead of raw coordinates. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip.
@@ -90,6 +92,7 @@ A file no project imported reads "Not imported" and is kept. [Is It Safe to Eras
 ## Read more
 
 - [Importing from a Card, Drive or Folder](/manual/importing-media/#importing-from-a-card-drive-or-folder) — the Import sheet, the Camera picker and what is left out, in full
+- [Importing from iPhone or Camera](/manual/importing-media/#importing-from-iphone-or-camera) — the iPhone source, the Device picker and how a phone import is checked
 - [Organizing Media to Storage](/manual/organizing-media/#organizing-media-to-storage) — the folder layout and how each copy is checked
 - [GPS Scene Detection](/manual/organizing-media/#gps-scene-detection) — grouping clips into scenes by where and when they were shot
 - [Filtering and Searching](/manual/managing-clips/#filtering-and-searching) — every search chip, including date, place and tag
