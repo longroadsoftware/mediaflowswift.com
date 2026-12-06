@@ -167,6 +167,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs YoYotta](/vs/yoyotta/)**
   Both prove a card copy. YoYotta adds LTO tape archiving, conform and transcode for post; what MediaFlowSwift adds for review and publishing.
 
+- **[MediaFlowSwift vs ChronoSync](/vs/chronosync/)**
+  ChronoSync backs up and syncs your whole Mac and can make a bootable clone; what it covers for whole-disk backup, and what MediaFlowSwift adds for camera footage.
+
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.
 
