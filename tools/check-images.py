@@ -9,6 +9,9 @@ Reads every .html and .md page (layouts included). Flags:
   - an <img> without loading="lazy", unless it is marked as a first-screen image with fetchpriority="high"
     or loading="eager",
   - a Markdown image ![...](...), which cannot carry a width and height; write it as an <img> tag instead.
+Skips the files that only talk about the site (README.md, tools/, images/LICENSES.md), as check-links.py does,
+and ignores code in Markdown (`...` and ``` blocks), so a tag written as an example is not read as a real one.
+A decorative image must carry aria-hidden or role="presentation" on the <img> itself.
 Exits 1 if anything is flagged.
 """
 import os
@@ -18,6 +21,8 @@ from html.parser import HTMLParser
 
 ROOT = os.path.realpath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
 SKIP_DIRS = {".git", "_site", "node_modules", "vendor", ".jekyll-cache"}
+EXCLUDED = {"README.md", "tools", "images/LICENSES.md"}  # same set as check-links.py: about the site, not on it
+MD_CODE = re.compile(r"```.*?```|~~~.*?~~~|`[^`\n]*`", re.S)
 problems = []
 
 
@@ -35,6 +40,8 @@ class ImgFinder(HTMLParser):
 
 def check(path, text):
     rel = os.path.relpath(path, ROOT)
+    if path.endswith(".md"):  # blank out code, keeping line numbers
+        text = MD_CODE.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), text)
     finder = ImgFinder()
     finder.feed(text)
     for line, a in finder.imgs:
@@ -43,7 +50,7 @@ def check(path, text):
             if not re.fullmatch(r"\d+", (a.get(dim) or "").strip()):
                 problems.append(f"{where}: no numeric {dim}")
         alt = a.get("alt")
-        decorative = a.get("aria-hidden") == "true" or a.get("role") == "presentation"
+        decorative = ("aria-hidden" in a and a["aria-hidden"] in (None, "", "true")) or a.get("role") == "presentation"
         if alt is None or (not alt.strip() and not decorative):
             problems.append(f"{where}: no alt text")
         loading = (a.get("loading") or "").lower()
@@ -56,9 +63,11 @@ def check(path, text):
 
 
 for dirpath, dirnames, filenames in os.walk(ROOT):
-    dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+    rel_dir = os.path.relpath(dirpath, ROOT)
+    dirnames[:] = sorted(d for d in dirnames
+                         if d not in SKIP_DIRS and os.path.normpath(os.path.join(rel_dir, d)) not in EXCLUDED)
     for name in sorted(filenames):
-        if name.endswith((".html", ".md")):
+        if name.endswith((".html", ".md")) and os.path.normpath(os.path.join(rel_dir, name)) not in EXCLUDED:
             path = os.path.join(dirpath, name)
             with open(path, encoding="utf-8") as f:
                 check(path, f.read())
