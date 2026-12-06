@@ -66,6 +66,7 @@ Honest, dated comparisons against other ways of getting footage off a card.
 - MediaFlowSwift vs ShotPut Pro: https://mediaflowswift.com/vs/shotput-pro/ — ShotPut Pro is an offload and PDF-report tool for Mac and Windows; MediaFlowSwift adds sorting, review, speech search and archiving after the copy
 - MediaFlowSwift vs Pomfort Silverstack and Offload Manager: https://mediaflowswift.com/vs/silverstack/ — Pomfort's tools serve DITs on set; MediaFlowSwift serves people who shoot and edit their own footage
 - MediaFlowSwift vs Kyno: https://mediaflowswift.com/vs/kyno/ — Kyno browses, logs and converts footage where it sits; MediaFlowSwift runs each card as a project from proved copy to archive
+- MediaFlowSwift vs keeping videos in Apple Photos: https://mediaflowswift.com/vs/apple-photos/ — Photos suits phone videos on one Mac and syncs through iCloud; MediaFlowSwift adds checked copies, camera and category folders, clips tracked on unplugged drives and search by what was said; it does not open a Photos library (export originals first)
 - Hedge and OffShoot alternatives for Mac: https://mediaflowswift.com/alternatives/hedge-offshoot/ — six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site
 
 ## Key pages
