@@ -124,6 +124,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs OffShoot](/vs/offshoot/)**
   Both verify copies with checksums. What each is built for, a 128 GB card in each, and what each costs.
 
+- **[MediaFlowSwift vs Hedge (OffShoot)](/vs/hedge/)**
+  Hedge is the company; OffShoot is its card-copy app. What each verifies, and what MediaFlowSwift adds after the copy.
+
 - **[MediaFlowSwift vs habitat flow](/vs/habitat-flow/)**
   Both check a card copy before you format. How far the free plan goes, and where it stops.
 
@@ -156,6 +159,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 
 - **[MediaFlowSwift vs Organizing in Final Cut Pro Libraries](/vs/final-cut-pro-libraries/)**
   What Final Cut does well for the edit, and where a checked offload and a searchable archive help around it.
+
+- **[MediaFlowSwift vs YoYotta](/vs/yoyotta/)**
+  Both prove a card copy. YoYotta adds LTO tape archiving, conform and transcode for post; what MediaFlowSwift adds for review and publishing.
 
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.
