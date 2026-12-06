@@ -3,8 +3,17 @@ layout: guide
 title: "How to Keep Two Checked Copies of a Memory Card on a Mac"
 description: "Import a card to two places at once with Also copy to, or archive the project to a second drive later. Two checksum-verified copies either way."
 published: "2026-10-13"
-updated: "2026-11-27"
+updated: "2026-12-06"
 permalink: /guides/two-checked-copies-of-a-card-on-a-mac/
+faq:
+  - q: "How do I get two checked copies of a card in one import?"
+    a: "Turn on Also copy to on the Import sheet and pick a second folder or drive. MediaFlowSwift reads the card once, writes each clip to both places, then reads each copy back from its own drive and compares it with the card before counting it. The second place can't be the card itself or the same folder as the first copy."
+  - q: "What happens if the second copy fails partway through an import?"
+    a: "The first copy carries on. Clips that didn't get a second copy are marked, the completion card lists them by name, and Clear Card keeps those files on the card until a second copy is made."
+  - q: "How do I make the second checked copy later, from an existing project?"
+    a: "Use Archive to USB. It copies the whole project folder to a removable drive and checks the copy. Media organized to a destination outside the project folder isn't included, so MediaFlowSwift warns you first if any clips are outside it."
+  - q: "Does MediaFlowSwift still check the card after both copies are made?"
+    a: "Yes. Clear Card reads each organized copy back in full, and the second copy too when there is one, and matches both against the recorded checksum before it deletes anything from the card. If the second drive isn't connected, the card file is kept."
 ---
 # How to Keep Two Checked Copies of a Memory Card on a Mac
 
@@ -12,7 +21,7 @@ To keep two checked copies of a card, turn on Also copy to on MediaFlowSwift's I
 
 Either way, MediaFlowSwift reads each copy back and compares checksums before it counts the copy. The later route, Archive to USB, copies only the project folder, so clips organized outside it need one extra step, covered below. The pattern mirrors the chain-of-custody approach in the production industry's own [ASC Media Hash List specification](https://github.com/ascmitc/mhl-specification). Production and post houses use ASC MHL to prove that nothing changed between successive copies of a shoot's media.
 
-## Both copies at import: Also copy to
+## How do I get two checked copies in one import?
 
 The Import sheet has a line under where imports go: Also copy to, with a Choose… button and a box to turn it on and off. Pick any second folder or drive, such as a USB drive, a NAS share or a second SSD. The project remembers it for its next imports.
 
@@ -42,7 +51,7 @@ A renamed clip isn't checked a second time, but nothing is unproved either:
 
 > The chain stays proved, because the bytes never move and the import's copy was proved.
 
-## Copy two, later: archive to a second drive
+## How do I make the second checked copy later, from an existing project?
 
 If you didn't use Also copy to, the second checked copy can come later, from archiving to a separate USB drive. Archive to USB copies the project folder, specifically:
 
@@ -94,7 +103,7 @@ At organize, a second failure fails that one clip and leaves everything else alo
 
 On the archive side, a file that fails its read-back comparison fails the archive outright, rather than being recorded as if it were fine. You never end up with a "verified" copy on the shelf that actually differs from the original.
 
-## The card itself is a third copy, for a while
+## Does MediaFlowSwift still check the card after both copies are made?
 
 MediaFlowSwift never makes you erase the card the moment you've made these two copies. Clear Card is a separate, deliberate step, and Clear Card runs its own check before it will delete anything:
 
