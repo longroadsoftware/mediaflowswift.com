@@ -12,7 +12,7 @@ permalink: /vs/hailo/
 
 # Hailo Alternative for Mac: MediaFlowSwift vs Hailo
 
-<p class="vs-answer">Hailo, built by Stanton Giles and Kaella Doty for wedding and event filmmakers, bundles a client CRM, a card offload with AI sorting and multicam sync, and a branded delivery gallery into one $69–199-a-month subscription. MediaFlowSwift does one part of that: a checked copy from the card, then sorting, review and archive, for a flat $4.99–9.99 a month with no account and no CRM attached.</p>
+<p class="vs-answer">Hailo, built for wedding and event filmmakers, bundles a client CRM, a card offload with AI sorting and multicam sync, and a branded delivery gallery into one $69–199-a-month subscription. MediaFlowSwift does one part of that: a checked copy from the card, then sorting, review and archive, for a flat $4.99–9.99 a month with no account and no CRM attached.</p>
 
 ## Is Hailo built for a solo shooter, or a studio's whole business?
 
@@ -47,7 +47,7 @@ Hailo's [security page](https://hailo.studio/security) describes a hosted, encry
 - MediaFlowSwift does no AI moment classification, no automatic shaky-footage trimming and no multicam sync builder. It hands an editor an FCPXML file or an EDL CSV, not a built timeline.
 - Hailo's own pages describe the trial as 3 days with 200 tokens (about one wedding sorted), with a card required at sign-up and nothing charged until day four. MediaFlowSwift's 14-day trial is the full app, with no card needed to start it.
 - Hailo's offload copies every connected card at once but to one destination drive in a pass; its own page points to "dedicated DIT software" for several destinations at once. MediaFlowSwift's Also copy to makes two checked copies of a card in one import. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
-- Both need a desktop app; neither is a phone app. Hailo also runs on Windows, where MediaFlowSwift needs an Apple silicon or Intel Mac on macOS 13 or later.
+- Both need a desktop app; neither is a phone app. Hailo also runs on Windows, where MediaFlowSwift needs macOS 13 Ventura or later, on an Apple silicon or Intel Mac (Intel Macs from [version 1.12](/changes/#v1-12); see the [requirements](/download.html)).
 
 ## Side by side
 
@@ -70,7 +70,6 @@ Hailo's [security page](https://hailo.studio/security) describes a hosted, encry
   <tr><td>Archive to numbered drives with a record of what went where</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td colspan="3" class="group">Account and price</td></tr>
   <tr><td>No account required to use the app</td><td>&#10003;</td><td>&mdash;</td></tr>
-  <tr><td>Outside services off until you turn them on</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td>Runs on Windows</td><td>&mdash;</td><td>&#10003;</td></tr>
 </table>
 </div>
@@ -97,6 +96,7 @@ Pick Hailo if you run a wedding or event filmmaking business and want booking, c
   <li><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">Secure Hash Standard (FIPS 180-4), NIST</a></li>
   <li><a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow verifies copies, MediaFlowSwift manual</a></li>
   <li><a href="/manual/importing-media/#also-copy-to">Also copy to, MediaFlowSwift manual</a></li>
+  <li><a href="/download.html">Download and requirements, MediaFlowSwift</a> and <a href="/changes/#v1-12">MediaFlowSwift 1.12 release notes</a> (Intel Mac support)</li>
 </ul>
 
 [All guides](/guides/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/)
