@@ -14,6 +14,7 @@ layout's Liquid filled in from the page's front matter (title, dates, the faq li
 
 Exits 1 if anything is wrong.
 """
+import datetime
 import json
 import os
 import re
@@ -49,9 +50,22 @@ def value(expr, ctx):
 
 
 def truthy(cond, ctx):
+    """Liquid treats only nil and false as false, so an empty faq list still prints an (empty) FAQPage."""
     left, _, right = cond.partition("==")
-    v = value(left, ctx)
-    return v not in ("", "False", "[]") if not right else v == json.loads(right.strip())
+    if right:
+        return value(left, ctx) == json.loads(right.strip())
+    return lookup(left, ctx) not in (None, False)
+
+
+def day(rel, key, v):
+    """A front-matter date as the layout's `date: "%Y-%m-%d"` prints it; anything else is a problem."""
+    if isinstance(v, datetime.date):
+        return v.strftime("%Y-%m-%d")
+    try:
+        return datetime.date.fromisoformat(str(v)).strftime("%Y-%m-%d")
+    except ValueError:
+        problems.append(f"{rel}: front matter {key} {v!r} is not a YYYY-MM-DD date")
+        return str(v)
 
 
 def render(text, ctx):
@@ -104,12 +118,11 @@ for section in SECTIONS:
             if text.startswith("---\n"):
                 end = text.find("\n---\n", 4)
                 fields, body = yaml.safe_load(text[4:end]) or {}, text[end + 5:]
-                fields = {k: str(v) if k in ("published", "updated") else v for k, v in fields.items()}
                 url = fields.get("permalink") or "/" + rel[: -len("index.md")]
                 fields["url"] = url
-                published = fields.get("published") or "2026-10-13"
-                ctx = {"page": fields, "site": {"url": SITE}, "published_date": published,
-                       "updated_date": fields.get("updated") or published}
+                published = day(rel, "published", fields.get("published") or "2026-10-13")
+                updated = day(rel, "updated", fields["updated"]) if fields.get("updated") else published
+                ctx = {"page": fields, "site": {"url": SITE}, "published_date": published, "updated_date": updated}
                 layout = open(os.path.join(ROOT, "_layouts", fields["layout"] + ".html"), encoding="utf-8").read()
                 # The layouts put their JSON-LD in the head; only the head's Liquid is simple enough to fill in here.
                 page = render(layout.split("</head>")[0], ctx) + body
