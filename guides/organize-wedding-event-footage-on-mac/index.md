@@ -20,6 +20,10 @@ To organize wedding or event footage on a Mac, import every card from the day in
 
 Next: what's on a wedding or event shoot's cards, how to import several cameras without mixing them up, how to tell the parts of the day apart, how to line the cameras up for a multicam edit, and how to clear the cards safely once the clips are filed.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What's on a wedding or event shoot's cards?
 
 A wedding or event shoot usually comes home with cards from more than one source: a ceremony camera, a reception camera, a second shooter, a drone for the venue, maybe a GoPro for getting-ready shots. Each camera writes its own small bookkeeping files beside the clips, and MediaFlowSwift's import leaves those out quietly:

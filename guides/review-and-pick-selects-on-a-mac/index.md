@@ -12,6 +12,10 @@ To review footage and pick selects on a Mac with MediaFlowSwift, open Rapid Revi
 
 Rapid Review sets the star rating, the Hero and Reject tags and the circle take. Only a Maybe tag is set from outside Review. Every one of them can be filtered and sorted afterward. Below, every key's job, and how to get your best takes to the top of the pile before you start.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What is Rapid Review for?
 
 > Rapid Review is a focused review sheet for evaluating clips quickly. Use the keyboard to play, rate, mark Hero, reject and move through your footage without touching the mouse.

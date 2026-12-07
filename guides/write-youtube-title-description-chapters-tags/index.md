@@ -12,6 +12,10 @@ To write a YouTube title, description, chapters and tags in MediaFlowSwift, choo
 
 You edit the draft, upload the video yourself in YouTube Studio, then apply the finished words to the uploaded video from MediaFlowSwift. Below: each step, what gets checked before anything goes live, and exactly what's sent where while the draft is being written.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does Prepare for YouTube work on?
 
 > Prepare for YouTube works on the finished video you exported from your editor, not on the project’s clips. MediaFlow reads the file, transcribes what is said in it, and an SEO agent writes the words that go with it. You edit them.
