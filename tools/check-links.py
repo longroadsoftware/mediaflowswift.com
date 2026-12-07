@@ -10,8 +10,8 @@ og:url, og:image) are checked like any other.
 
 Also checks that each manual page has exactly one heading of level 1, that every sitemap.xml entry exists and is
 not marked noindex, that every page a search engine may index is in the sitemap once with a lastmod no older than
-the page's own published/updated date, and that every old-anchor redirect on /manual/ leads to a heading. Exits 1
-if anything is wrong.
+the page's own published/updated date, that every old-anchor redirect on /manual/ leads to a heading, and that every
+guide and /vs/ page links to the free trial download before its first section heading. Exits 1 if anything is wrong.
 """
 import datetime
 import json
@@ -175,6 +175,19 @@ if len(manual) > 1:
         if own:
             problems.append(f"manual/index.md: redirects ids that are on the contents page itself: {sorted(own)}")
 
+# --- Trial download near the top ----------------------------------------------------------------------------------
+# Most visitors arrive on a guide or a /vs/ page, so each one offers the free trial in its first section: the part
+# of the article before its first heading of level 2. The menu's Download link does not count.
+trial_pages = 0
+for url, page in sorted(pages.items()):
+    if not re.match(r"^/(guides|vs)/[^/]+/$", url) or page["noindex"]:
+        continue
+    trial_pages += 1
+    top = page["body"] if "body" in page else page["text"].partition("<main")[2]
+    top = re.split(r"^#{2}[ \t]|<h2[\s>]", top, maxsplit=1, flags=re.M)[0]
+    if not re.search(r'href="/download\.html"|\]\(/download\.html\)', top):
+        problems.append(f"{page['file']}: no free trial download link before the first section heading")
+
 # --- Sitemap ----------------------------------------------------------------------------------------------------
 # Every page a search engine may index is listed once, with a real date no later than today and no earlier than
 # the date the page itself says it was updated (or published).
@@ -207,7 +220,8 @@ for url, page in sorted(pages.items()):
 
 print(f"{len({p['file'] for p in pages.values()})} pages, {checked} links on this site checked "
       f"({external} to other sites not fetched), {len(manual)} manual pages, {redirects} old manual anchors, "
-      f"{len(locs)} sitemap entries")
+      f"{len(locs)} sitemap entries, "
+      f"{trial_pages} guide and /vs/ pages checked for a trial link")
 if problems:
     print("\n".join(problems), file=sys.stderr)
     sys.exit(1)
