@@ -14,6 +14,10 @@ permalink: /vs/catdv/
 
 <p class="vs-answer">CatDV, now sold by Quantum, is a cross-platform media cataloging and workflow platform built for organizations managing large, mixed archives of video, images and documents across a team. MediaFlowSwift is built around the camera card: it checks the copy, then sorts, reviews and archives the footage for one editor or a small shop on a Mac. If you're searching for a CatDV alternative because CatDV is more than a solo editor needs, this is the comparison for you.</p>
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does each app actually verify?
 
 MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder. It then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch.

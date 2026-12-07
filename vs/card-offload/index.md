@@ -14,6 +14,10 @@ permalink: /vs/card-offload/
 
 <p class="vs-answer">Card Offload, made by Remington Drones, is a free-while-in-beta Mac app that copies a drone's SD card, checks every file against the card, and sorts panoramas, FPV footage, 360&deg; media and hyper-lapse sequences by date, camera and drone. MediaFlowSwift does the same kind of checked copy, for a drone card and every other camera a shoot might use, then keeps going: sort, review, archive and help publish the footage, all in one shipped app.</p>
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does Card Offload actually do?
 
 Card Offload's own home page describes copying a drone's media to a Mac (optionally to a DAS or NAS by way of a fast local cache), checking every file's integrity against the card, and telling you when the card is safe to format. It files clips by date, camera and drone, and gives panoramas, FPV footage, 360&deg; media and hyper-lapse sequences their own place. It also reads camera and drone metadata, including GPS and serial numbers, out of each file's EXIF or QuickTime atoms. Card Offload's pages describe drone footage only; GoPro, Insta360, iPhone and mirrorless cards aren't mentioned.
