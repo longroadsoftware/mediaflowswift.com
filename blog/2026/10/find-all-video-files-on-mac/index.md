@@ -6,7 +6,7 @@ updated: "2026-12-07"
 og_image: "/images/blog/find-all-video-files-on-mac.png"
 title: "How to Find All Video Files on Mac (and Verify Them)"
 seo_title: "Find All Video Files on a Mac - Even the Ones Finder Hides"
-description: "Finder's Kind is Movie search misses GoPro, BRAW and R3D footage locked in Photos or Final Cut libraries. Find every video file before you delete anything."
+description: "Finder's Kind is Movie search can miss BRAW, R3D and GoPro .360 files, and it can't see clips inside Photos or Final Cut libraries. Find every video first."
 slug: "find-all-video-files-on-mac"
 category: "organization"
 tags: ["finder", "spotlight", "inventory", "checksums", "folder-structure", "archive"]
