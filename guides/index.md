@@ -183,6 +183,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs Hailo](/vs/hailo/)**
   Hailo bundles a wedding-business CRM, AI-assisted sort and delivery galleries. What that's built for, and what MediaFlowSwift's simpler checked-copy pipeline costs instead.
 
+- **[MediaFlowSwift vs NeoFinder](/vs/neofinder/)**
+  NeoFinder catalogs almost any file type on almost any kind of media, including drives that are unplugged; what MediaFlowSwift checks, sorts and reviews first, before a drive ever goes on the shelf.
+
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.
 
