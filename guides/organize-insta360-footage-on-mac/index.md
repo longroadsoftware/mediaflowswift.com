@@ -18,6 +18,10 @@ To organize Insta360 footage on a Mac, first copy the whole card to a dated fold
 
 Next: what's on an Insta360 card, how to make a checked copy, what MediaFlowSwift does with 360° files, how to name, tag and find the clips, and when the card is safe to erase.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What's on an Insta360 card?
 
 Insta360 keeps its footage in the card's DCIM folder, in a subfolder called Camera01. Its [file format page for the X4](https://onlinemanual.insta360.com/x4/en-us/operating-tutorials/storage/fileformat) lists what each mode writes:

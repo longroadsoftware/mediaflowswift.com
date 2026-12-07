@@ -20,6 +20,10 @@ To organize GoPro footage on a Mac, import the card in MediaFlowSwift with the C
 
 Next: what's on a GoPro card and what MediaFlowSwift takes from it, how chapters are handled, how the folders are laid out, and how to clear the card safely afterwards.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does MediaFlowSwift import from a GoPro card?
 
 A GoPro card holds more than your clips. Beside each .MP4 the camera writes a small low-resolution .LRV and a .THM thumbnail for its own use. MediaFlowSwift's import skips those quietly:
