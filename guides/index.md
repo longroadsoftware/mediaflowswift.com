@@ -173,6 +173,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs Card Offload](/vs/card-offload/)**
   Card Offload is a free-while-in-beta, drone-only app with no stated price; what MediaFlowSwift covers across every camera, and after the copy.
 
+- **[MediaFlowSwift vs CatDV](/vs/catdv/)**
+  CatDV catalogs a large, mixed archive across a team with scene detection and EDL interchange; what MediaFlowSwift adds for a solo editor or small shop working from the card.
+
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.
 
