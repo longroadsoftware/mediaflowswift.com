@@ -180,6 +180,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs CatDV](/vs/catdv/)**
   CatDV catalogs a large, mixed archive across a team with scene detection and EDL interchange; what MediaFlowSwift adds for a solo editor or small shop working from the card.
 
+- **[MediaFlowSwift vs Hailo](/vs/hailo/)**
+  Hailo bundles a wedding-business CRM, AI-assisted sort and delivery galleries. What that's built for, and what MediaFlowSwift's simpler checked-copy pipeline costs instead.
+
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.
 
