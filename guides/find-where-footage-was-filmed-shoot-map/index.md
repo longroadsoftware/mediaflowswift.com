@@ -14,6 +14,10 @@ From here: what the map needs, the privacy setting that turns it on, and where i
 
 <figure class="guide-figure"><img src="/images/guides/find-where-footage-was-filmed-shoot-map.svg" width="720" height="260" style="max-width:100%;height:auto" alt="Flow diagram: a clip with GPS data (phone or drone footage) feeds the Shoot Map, which clusters clips within 50 meters into one numbered pin; clicking a pin shows its clips so you can select them in the media list. A separate branch shows Maps off by default in Settings; once you turn it on, showing the map sends the area you're viewing to Apple." loading="lazy"><figcaption>Clips with GPS data become pins. The map itself is drawn only after you turn on Maps, which sends the area you're viewing to Apple. Place names is a separate switch that also sends clip coordinates, rounded to about 110 m, to Apple.</figcaption></figure>
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does the map show?
 
 > The Shoot Map displays all clips with GPS data on a map. Clips shot at the same place share one numbered pin. Click a pin to see its clips and select them in the media list.
