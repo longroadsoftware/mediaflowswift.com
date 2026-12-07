@@ -29,6 +29,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
 | Import a Sony or Canon card without breaking its folders | [Organize Sony and Canon Footage](/guides/organize-sony-canon-camera-footage-on-mac/) |
 | Copy an Insta360 card safely and file its 360° clips | [Organize Insta360 Footage](/guides/organize-insta360-footage-on-mac/) |
+| Keep one camera's dives apart with tags, since there's no GPS underwater | [Organize Scuba Diving and Underwater Footage](/guides/organize-underwater-scuba-diving-footage-on-mac/) |
 | Keep a wedding or event shoot's cameras and parts of the day apart | [Organize Wedding and Event Footage](/guides/organize-wedding-event-footage-on-mac/) |
 | Keep a main camera, a GoPro and a drone apart at any multi-camera event | [Organize Multi-Camera Event Footage](/guides/multi-camera-event-footage-workflow/) |
 | Keep a listing's rooms, cameras and audio recorder apart | [Organize Real Estate and Airbnb Footage](/guides/organize-real-estate-airbnb-listing-footage-on-mac/) |
@@ -86,6 +87,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize Insta360 and 360° Camera Footage on a Mac](/guides/organize-insta360-footage-on-mac/)**
   Copy an Insta360 card with every file checked, export 360° clips to MP4, then file and find them by date, place or tag.
+
+- **[How to Organize Scuba Diving and Underwater Footage on a Mac](/guides/organize-underwater-scuba-diving-footage-on-mac/)**
+  One housing camera shoots every dive on a trip. Keep each dive apart with a tag, because GPS can't reach the camera underwater to do it for you.
 
 - **[How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/)**
   Import several cameras from a wedding or event with every copy checked, keep ceremony, reception and toasts apart, and get the best clips in front of the couple or a client fast.
