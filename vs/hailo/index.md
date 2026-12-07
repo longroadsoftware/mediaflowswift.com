@@ -14,6 +14,10 @@ permalink: /vs/hailo/
 
 <p class="vs-answer">Hailo, built for wedding and event filmmakers, bundles a client CRM, a card offload with AI sorting and multicam sync, and a branded delivery gallery into one $99–199-a-month subscription (its footage-only Edit plan, without the CRM or galleries, is $69 a month). MediaFlowSwift does one part of that: a checked copy from the card, then sorting, review and archive, for a flat $4.99–9.99 a month with no account and no CRM attached.</p>
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## Is Hailo built for a solo shooter, or a studio's whole business?
 
 Hailo's own homepage describes "three connected wings": Manage, Edit and Deliver, sharing one database so "a booked client becomes an edit" and "a finished edit becomes a delivery" without re-typing anything between tools. Manage is a CRM built for wedding and event work: unlimited clients and projects, embedded inquiry forms, custom proposals and contracts with e-signature, Stripe and Square invoicing, email automations, Google Calendar sync and client questionnaires. Its pricing page frames the pitch directly: it replaces a scheduling tool, a CRM, a delivery gallery and a footage-sorting tool that would otherwise run $205 a month across four separate bills.

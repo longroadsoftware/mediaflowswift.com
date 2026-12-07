@@ -14,6 +14,10 @@ permalink: /vs/kyno/
 
 <p class="vs-answer">These two are closer than most. Kyno is a media browser: you preview, log, tag, rename, convert and back up footage where it sits, on Mac or Windows. MediaFlowSwift turns each card into a project and follows it all the way through: proved copy, sorting and review, freeing the card, archiving and publishing.</p>
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does each app actually verify?
 
 MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder. It then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch.
