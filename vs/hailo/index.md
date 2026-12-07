@@ -12,7 +12,7 @@ permalink: /vs/hailo/
 
 # Hailo Alternative for Mac: MediaFlowSwift vs Hailo
 
-<p class="vs-answer">Hailo, built for wedding and event filmmakers, bundles a client CRM, a card offload with AI sorting and multicam sync, and a branded delivery gallery into one $69–199-a-month subscription. MediaFlowSwift does one part of that: a checked copy from the card, then sorting, review and archive, for a flat $4.99–9.99 a month with no account and no CRM attached.</p>
+<p class="vs-answer">Hailo, built for wedding and event filmmakers, bundles a client CRM, a card offload with AI sorting and multicam sync, and a branded delivery gallery into one $99–199-a-month subscription (its footage-only Edit plan, without the CRM or galleries, is $69 a month). MediaFlowSwift does one part of that: a checked copy from the card, then sorting, review and archive, for a flat $4.99–9.99 a month with no account and no CRM attached.</p>
 
 ## Is Hailo built for a solo shooter, or a studio's whole business?
 

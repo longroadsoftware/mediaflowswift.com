@@ -170,6 +170,12 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs ChronoSync](/vs/chronosync/)**
   ChronoSync backs up and syncs your whole Mac and can make a bootable clone; what it covers for whole-disk backup, and what MediaFlowSwift adds for camera footage.
 
+- **[MediaFlowSwift vs Card Offload](/vs/card-offload/)**
+  Card Offload is a free-while-in-beta, drone-only app with no stated price; what MediaFlowSwift covers across every camera, and after the copy.
+
+- **[MediaFlowSwift vs CatDV](/vs/catdv/)**
+  CatDV catalogs a large, mixed archive across a team with scene detection and EDL interchange; what MediaFlowSwift adds for a solo editor or small shop working from the card.
+
 - **[MediaFlowSwift vs Hailo](/vs/hailo/)**
   Hailo bundles a wedding-business CRM, AI-assisted sort and delivery galleries. What that's built for, and what MediaFlowSwift's simpler checked-copy pipeline costs instead.
 
