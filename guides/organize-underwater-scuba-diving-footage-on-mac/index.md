@@ -6,7 +6,7 @@ published: "2026-12-06"
 permalink: /guides/organize-underwater-scuba-diving-footage-on-mac/
 faq:
   - q: "Does MediaFlowSwift tag underwater clips with the dive site automatically?"
-    a: "No. GPS needs a clear view of the sky, and a camera underwater has none, so a dive clip carries no GPS data. Any fix on the file is from the surface, at the boat or shore, not the dive site. Tag each dive with the site's name yourself after import; the Shoot Map and Place names features have nothing to go on at depth."
+    a: "No. GPS needs a clear view of the sky, and a camera underwater has none, so there is no fix at depth. A dive clip has either no GPS data at all, or only a fix taken at the surface, so the Shoot Map and Place names show it at the boat or shore, not the dive site. Tag each dive with the site's name yourself after import."
   - q: "How do I keep two dives on the same camera apart, if the camera name is the same for both?"
     a: "Select each dive's clips after import and give them a tag, such as dive-1 or the site's name. The camera folder stays one folder for the whole trip; tags, not folders, are what tells one dive from another."
   - q: "Does MediaFlowSwift import a GoPro or Insta360's low-res proxy and thumbnail files from a dive card?"
@@ -26,7 +26,7 @@ Most underwater video comes from an action camera, such as a GoPro, in a waterpr
 
 > Two kinds are left out without being counted: hidden files, and the small files a camera or phone writes for its own use beside the clips, because they are the card’s bookkeeping rather than footage: a GoPro’s LRV and THM, a DJI drone’s LRF and SRT, …
 
-So the list you review on import is just your footage. A long dive the camera split into chapter files, such as GX012324 and GX022324, still shows as one row with a label such as "2 chapters · 24:10", and stays together whatever column you sort by.
+So the list you review on import is just your footage. A long dive the camera split into chapter files, such as GX012324 and GX022324, shows each chapter as its own row to review; sort the list by Filename to keep a recording's chapters together. Once imported, the clip Table shows the recording as one row with a label such as "2 chapters · 24:10", and it stays together whatever column you sort by.
 
 Some divers use a 360° housing instead, such as an Insta360. MediaFlowSwift doesn't import its .insv files; export to MP4 in the maker's own software first, the same as for 360° footage shot above water. [How to Organize Insta360 and 360° Camera Footage on a Mac](/guides/organize-insta360-footage-on-mac/) covers that export step and what MediaFlowSwift does with the MP4 afterwards.
 
@@ -49,7 +49,7 @@ Importing never deletes anything from the card. If you offload the card again af
 
 ## How do I keep each dive separate once it's imported?
 
-One housing camera shoots every dive on a trip, so the Camera folder holds the whole trip, not one dive. After the import, select the clips from one dive and open the Edit tab to add a tag, such as `dive-1` or the site's name, for example `blue-hole`. With several clips selected, Add Tags adds it to all of them at once. Do this for each dive before you move on to the next card, while it's still clear in your head which clips belong to which dive.
+One housing camera shoots every dive on a trip, so the Camera folder holds the whole trip, not one dive. After the import, select the clips from one dive and open the Edit tab to add a tag, such as `dive-1` or the site's name, for example `blue-hole`. With several clips selected, Add Tags adds it to all of them at once. A chaptered recording's row in the Table is its first chapter only, so click the arrow at the left of the row and select the other chapters too. Tag each dive before you organize, while it's still clear in your head which clips belong to which dive.
 
 Then choose Workflow → Organize Media… and confirm. MediaFlowSwift copies each clip into this layout at the project's destination, and checks every copy:
 
@@ -59,9 +59,9 @@ So a reef clip ends up in a path like `Dive Trip/B-roll/GoPro Dive Housing/GX012
 
 ## Why can't the Shoot Map place my dives?
 
-GPS needs a clear view of the sky to get a fix, and a camera inside a housing underwater has none. A dive clip's file carries no GPS data at all, so Place names and the Shoot Map have nothing to tag it with. If the camera happened to get a fix at the surface, right before or after the dive, that fix is the boat's or the shore's position, not the dive site. [How to Find Where Each Clip in Your Project Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) covers what the map needs and what it sends to Apple when you do have clips with GPS, such as the topside footage from the same trip.
+GPS needs a clear view of the sky to get a fix, and a camera inside a housing underwater has none. So a dive clip has either no GPS data at all, or only a fix the camera took at the surface, right before or after the dive. With no GPS data, the Shoot Map and Place names have nothing to place it with. With a surface fix, they place it at the boat or the shore, not the dive site. Either way, tag the dive site yourself. [How to Find Where Each Clip in Your Project Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) covers what the map needs and what it sends to Apple when you do have clips with GPS, such as the topside footage from the same trip.
 
-For the dive site itself, the tag you added when you organized the dive is what finds it again.
+For the dive site itself, the tag you added after import is what finds it again.
 
 ## How do I find one dive's clips again later?
 
@@ -79,7 +79,7 @@ Use Clear Card, not Finder. When the clips came from a card, Clear Card's review
 
 > “Verified at destination” — the clip is organized, a checksum was recorded, the organized copy is present and the same size, and the card file passed the check below. The only state that can be deleted; it is checked for you.
 
-If you haven't organized a dive yet, or you're still partway through tagging it, its clips read as not yet verified and Clear Card leaves them. A GoPro's .LRV and .THM files are deleted together with the .MP4 they belong to. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) explains what each check proves.
+If you haven't organized a dive yet, its clips read as not yet verified and Clear Card leaves them. A GoPro's .LRV and .THM files are deleted together with the .MP4 they belong to. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) explains what each check proves.
 
 ## Read more
 
