@@ -65,7 +65,7 @@ So an aerial clip from a Smoky Mountains trip ends up in a path like `Smokies Tr
 
 Drone footage often carries GPS data in the file. Select a clip and open the Full Metadata tab to see it, with the drone's own data, when the clip has them. With that data, three things help:
 
-- **Place names.** Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names. Each clip gets a readable place name instead of coordinates. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip
+- **Place names.** Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names. Each clip gets a readable place name instead of coordinates. This sends each clip's coordinates, or the middle of a group shot close together, rounded to about 110 m, to Apple, and nothing else about the clip
 - **Scenes by location.** Choose Workflow → Analyze… → GPS Scenes and click Run. Clips shot near the same spot are grouped into suggested scenes. Accept, rename or reject each one, then click Apply. A time gap setting splits a morning flight and an afternoon flight at the same spot into separate scenes
 - **Tags.** Select clips, open the Edit tab and type a tag such as "sunset" or "lake". With several clips selected, Add Tags adds it to all of them
 
