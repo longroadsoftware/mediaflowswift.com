@@ -26,7 +26,7 @@ NeoFinder's own [Video Toolbox](https://www.cdfinder.de/video-toolbox.html) and 
 
 ## What does NeoFinder do better?
 
-NeoFinder catalogs far more than camera footage. Its [homepage](https://www.cdfinder.de/) lists cataloging for internal and external drives, network volumes (AFP, SMB, NAS, FTP, Dropbox, Backblaze B2), Blu-rays, LTO tape, USB sticks, DVDs and audio CDs, holding a full inventory of files, folders and metadata that stays searchable even when a drive is off-line or disconnected. It reads EXIF, IPTC and XMP metadata from photos and documents in [many formats](https://www.cdfinder.de/photo-organizer.html) (not just JPG and RAW, but PDF and others), and its XMP editor adds ratings, keywords, people, copyright and location data to photos, videos and documents alike. It runs a built-in video player and converter, generates movie contact sheets, supports BlackMagic RAW and RED footage, finds photos by GPS location, and can import catalogs from twenty-five competing products. A companion app covers Windows, and another covers iPhone and iPad. NeoFinder's Private License is a one-time $39.99 purchase covering up to three Macs, with no subscription; a Business License for catalog sharing and server sync is $149, per [NeoFinder's store page](https://www.cdfinder.de/store.html), checked 2026-12-07.
+NeoFinder catalogs far more than camera footage. Its [homepage](https://www.cdfinder.de/) lists cataloging for internal and external drives, network volumes (AFP, SMB, NAS, FTP, Dropbox, Backblaze B2), Blu-rays, LTO tape, USB sticks, DVDs and audio CDs, holding a full inventory of files, folders and metadata that stays searchable even when a drive is off-line or disconnected. It reads EXIF, IPTC and XMP metadata from photos and documents in [many formats](https://www.cdfinder.de/photo-organizer.html) (not just JPG and RAW, but PDF and others), and its XMP editor adds ratings, keywords, people, copyright and location data to photos, videos and documents alike. It runs a built-in video player and converter, generates movie contact sheets, supports BlackMagic RAW and RED footage, finds photos by GPS location, and can import catalogs from twenty-five competing products. A companion app covers Windows, and another covers iPhone and iPad. NeoFinder's Private License is a one-time $39.99 purchase covering up to three Macs, with no subscription; a Business License for catalog sharing and server sync is $149.90, per [NeoFinder's store page](https://www.cdfinder.de/store.html), checked 2026-12-07.
 
 ## NeoFinder alternative: what MediaFlowSwift does better
 
@@ -54,7 +54,7 @@ NeoFinder's own pages are written for cataloging a library that already exists, 
   <tr><td>Checksum check of every imported file</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td>Clears a card only after every clip is proved copied</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td colspan="3" class="group">Cataloging what you already have</td></tr>
-  <tr><td>Catalogs documents, music and photos alongside video</td><td>&mdash;</td><td>&#10003;</td></tr>
+  <tr><td>Catalogs documents and other non-camera files (PDFs, FLAC, audio CDs)</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td>Catalogs Blu-ray, LTO tape, DVDs and network/cloud volumes</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td>Keeps drives searchable while off-line or unplugged</td><td>&#10003;</td><td>&#10003;</td></tr>
   <tr><td>Runs on Windows and iOS</td><td>&mdash;</td><td>&#10003;</td></tr>
@@ -73,7 +73,7 @@ A dash means the feature is not offered, or is not described in that app's own p
 
 MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
 
-NeoFinder's Private License is a one-time $39.99 purchase covering up to three Macs, with no server sharing, auto-updater or database sync. A 2-user Business License, which adds catalog sharing on a server, is $149 one time. Both are listed on [NeoFinder's store page](https://www.cdfinder.de/store.html), checked 2026-12-07. A free demo is available, limited to ten catalogs.
+NeoFinder's Private License is a one-time $39.99 purchase covering up to three Macs, with no server sharing, auto-updater or database sync. A 2-user Business License, which adds catalog sharing on a server, is $149.90 one time. Both are listed on [NeoFinder's store page](https://www.cdfinder.de/store.html), checked 2026-12-07. A free demo is available, limited to ten catalogs.
 
 ## Which one should you pick?
 
