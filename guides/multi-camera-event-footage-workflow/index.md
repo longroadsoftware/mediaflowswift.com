@@ -20,6 +20,10 @@ To organize footage from a multi-camera event on a Mac, import every card with t
 
 Next: what a multi-camera event actually is, how to import several cameras without mixing them up, how the folders end up laid out, how to line the cameras up for an edit, and how to find one camera's or one moment's clips again later.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What counts as a multi-camera event shoot?
 
 A wedding is the clearest example, but the same pattern shows up at a concert, a conference, a corporate event or a sports day: a main camera covering the room, a GoPro for a point-of-view or behind-the-scenes angle, and a drone for the venue from above, sometimes with a second shooter's camera as well. Each one goes home with its own card, shot on its own camera, often with its own file-naming scheme. [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) covers keeping the parts of a wedding day apart; this guide is about the cameras themselves, whatever the event.

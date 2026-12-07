@@ -14,6 +14,10 @@ permalink: /vs/hedge/
 
 <p class="vs-answer">Hedge is the company; OffShoot is the app it sells for copying and verifying camera cards, and many people just call it "Hedge". Both OffShoot and MediaFlowSwift prove a copy is good with a checksum before you trust it. OffShoot is built for moving a lot of footage fast, from many sources to many destinations. MediaFlowSwift copies and checks too, then keeps going: it sorts, reviews, archives and helps publish the footage.</p>
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does each app actually verify?
 
 MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder. It then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch.

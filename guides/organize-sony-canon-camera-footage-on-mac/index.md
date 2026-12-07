@@ -20,6 +20,10 @@ To organize Sony or Canon mirrorless footage on a Mac, import straight from the 
 
 Next: what's on each maker's card, why the folders matter, how to import and file the clips, how to tag and find them later, and when the card is safe to format.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What's on a Sony card?
 
 A Sony mirrorless camera, such as an a7 or FX model, splits its card in two. Sony's help guide for the α7R VI says it plainly: still images are saved in folders inside DCIM, movies are saved in the CLIP folder inside M4ROOT, and proxy movies in the SUB folder inside M4ROOT ([Sony Help Guide: Importing still images/movies to a computer](https://helpguide.sony.net/ilc/2620/v1/en/contents/252h_import_pc.html)). M4ROOT sits inside a folder called PRIVATE.

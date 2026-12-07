@@ -65,6 +65,10 @@
   <h1>MediaFlowSwift vs Just Using Finder and a Spreadsheet</h1>
   <p class="vs-answer">Finder and a spreadsheet cost nothing and need no new app. What they don't do is prove a copy is safe. A drag that finishes without an error can still leave a damaged file. Nothing tells you until you try to use it. MediaFlowSwift's checksum checks exist to catch that case.</p>
 
+  <div class="hero-actions">
+    <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  </div>
+
   <h2>Why isn't a successful copy in Finder proof enough?</h2>
   <p>Dragging files in Finder moves the bytes and tells you when it's done. It does not compute a checksum of the original and compare it with one of the copy. So it can't tell a perfect copy from one with a few flipped bits. A damaged file can still have the right name and size. It can even open and play for a few seconds before it stutters or goes black.</p>
   <p>The hash functions that catch this are not something Finder's Copy command runs. One of them is <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">SHA-256, set out in the US government's Secure Hash Standard</a>.</p>

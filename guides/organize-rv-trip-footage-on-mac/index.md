@@ -20,6 +20,10 @@ To organize RV trip footage on a Mac, import each day's clips in MediaFlowSwift 
 
 Next: why a road trip needs a different approach than a single day's shoot, how to import from several cameras at once, how the folders end up laid out, how to group and find footage by stop, and how to keep your Mac's drive from filling up along the way.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What's different about organizing a road trip?
 
 A single day's shoot usually means one or two cameras and one location. An RV trip stretches that across days or weeks, several stops, and often three or four recording devices: a phone for quick clips, a GoPro for outside the rig, a drone for the wide shots, and sometimes a dedicated camera. Folder names for every stop get unwieldy fast, and a long trip means you're importing on the road, not all at once at a desk. The pieces that help are the same ones the app already has: a camera name per device, Category and Camera folders that don't care how many stops you've made, and GPS data, place names and tags to tell the stops apart afterward.

@@ -20,6 +20,10 @@ A dash cam or RV backup camera doesn't wait for you. It keeps recording in short
 
 This guide covers getting clips off that card before the loop reaches them, telling one camera's footage from another's, and knowing when the card is actually safe to put back.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## Why does dash cam or RV backup camera footage disappear so fast?
 
 Most dash cams and RV backup camera systems record continuously onto a small card, in short clips of a minute or two each, and keep going until the card runs out of room. Once it's full, the oldest clip is the first one overwritten. There's usually no warning when that happens — the card just keeps recording.

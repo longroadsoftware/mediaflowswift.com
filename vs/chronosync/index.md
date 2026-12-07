@@ -14,6 +14,10 @@ permalink: /vs/chronosync/
 
 <p class="vs-answer">ChronoSync, from Econ Technologies, is a general Mac backup and file-sync app: it backs up whole drives, keeps two folders in sync, and can make a bootable clone. It is not built around camera cards or clips. MediaFlowSwift is built around the card: it copies and checks footage, then sorts, reviews and archives it. Both apps can check a copy against the original.</p>
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does each app actually verify?
 
 MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder. It then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch.

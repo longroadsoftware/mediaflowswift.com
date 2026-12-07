@@ -20,6 +20,10 @@ To organize DJI drone footage on a Mac, import the card in MediaFlowSwift with t
 
 Next: what's on a drone card and what MediaFlowSwift takes from it, how to import and file the clips, how to tag and find them later, and how to clear the card safely.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What's on a DJI drone card?
 
 A DJI drone keeps its footage in the card's DCIM folder, in a subfolder such as 100MEDIA or DJI_001, with file names that start with DJI_. Beside each video it usually writes two small files for its own use: an .LRF, a low-resolution copy for the app's preview, and an .SRT, a subtitle-style log of the flight. MediaFlowSwift's import skips those quietly:

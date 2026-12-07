@@ -20,6 +20,10 @@ To organize scuba diving or underwater footage on a Mac, import the card in Medi
 
 Next: what's on a dive card, how to import several dives from one trip without mixing them up, why there's no GPS to rely on at depth, and how to clear the card safely between dives.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What's on an underwater camera's card?
 
 Most underwater video comes from an action camera, such as a GoPro, in a waterproof housing. The card holds the same kinds of files a GoPro always writes: your .MP4 clips, and small files the camera keeps for its own use beside them, such as a .LRV proxy and a .THM thumbnail. MediaFlowSwift's import skips those quietly:

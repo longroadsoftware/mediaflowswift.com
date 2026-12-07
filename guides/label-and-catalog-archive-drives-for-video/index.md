@@ -12,6 +12,10 @@ Let MediaFlowSwift number the drives and keep the catalog. Archive to USB gives 
 
 The catalog you need already exists in the app, so no spreadsheet is required. Numbering a drive and keeping a record of what's on it is the same instinct behind the production industry's own [ASC Media Hash List specification](https://github.com/ascmitc/mhl-specification). ASC MHL formalizes how footage is tracked from one checked copy to the next.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## When does a drive get numbered?
 
 Plug in a blank or unused drive and choose Workflow → Archive to USB…. A drive that's never been used shows as not initialized:

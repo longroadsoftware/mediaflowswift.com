@@ -14,6 +14,10 @@ permalink: /vs/silverstack/
 
 <p class="vs-answer">Pomfort makes two tools here. Offload Manager copies camera cards to several drives and checks every copy. Silverstack XT adds a full clip library, playback and quality control for a DIT on a film set. MediaFlowSwift also proves every copy, but it is made for people who shoot and edit their own footage: it sorts, reviews, archives and helps publish it.</p>
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does each app actually verify?
 
 MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder. It then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch.
