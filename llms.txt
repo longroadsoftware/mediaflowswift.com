@@ -90,6 +90,7 @@ Honest, dated comparisons against other ways of getting footage off a card.
 - MediaFlowSwift vs DaVinci Resolve's Clone tool: https://mediaflowswift.com/vs/davinci-resolve-clone-tool/ — both make checked copies of a camera card; when Resolve alone is enough, and what MediaFlowSwift adds after the copy
 - MediaFlowSwift vs YoYotta: https://mediaflowswift.com/vs/yoyotta/ — both prove a copy with a checksum; YoYotta adds LTO tape archiving, conform and transcode for production and post, MediaFlowSwift adds review, speech search and YouTube publishing
 - MediaFlowSwift vs ChronoSync: https://mediaflowswift.com/vs/chronosync/ — ChronoSync is a general Mac backup and sync app with no camera-card features and can make a bootable clone; MediaFlowSwift is built around the card and keeps sorting, reviewing and archiving footage after it
+- MediaFlowSwift vs Hailo: https://mediaflowswift.com/vs/hailo/ — Hailo bundles a wedding-business CRM, AI-assisted card offload and sort, and a branded delivery gallery for $69-199/month; MediaFlowSwift is a simple checked-copy-to-archive pipeline at $4.99-9.99/month, no account and no CRM attached
 - Hedge and OffShoot alternatives for Mac: https://mediaflowswift.com/alternatives/hedge-offshoot/ — six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site
 
 ## Key pages
