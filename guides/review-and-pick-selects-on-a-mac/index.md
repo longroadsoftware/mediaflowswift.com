@@ -1,26 +1,26 @@
 ---
 layout: guide
 title: "How to Review Footage and Pick Your Selects on a Mac"
-description: "Rapid Review plays, rates and rejects clips by keyboard. Smart Selects scores each one first, so you review in quality order, not import order."
+description: "Review plays, rates and rejects clips by keyboard. Smart Selects scores each one first, so you review in quality order, not import order."
 published: "2026-10-13"
-updated: "2026-11-03"
+updated: "2026-12-08"
 permalink: /guides/review-and-pick-selects-on-a-mac/
 ---
 # How to Review Footage and Pick Your Selects on a Mac
 
-To review footage and pick selects on a Mac with MediaFlowSwift, open Rapid Review (Workflow → Review, or Cmd+Opt+R) and work by keyboard. Press J/K/L to shuttle, 1–5 to rate, F to toggle Hero, X to reject and C to mark a circle take. MediaFlowSwift then filters and sorts your clips by those ratings and tags.
+To review footage and pick selects on a Mac with MediaFlowSwift, open Review (Workflow → Review, or Cmd+Opt+R) and work by keyboard. Press J/K/L to shuttle, 1–5 to rate, F to toggle Hero, X to reject and C to mark a circle take. MediaFlowSwift then filters and sorts your clips by those ratings and tags.
 
-Rapid Review sets the star rating, the Hero and Reject tags and the circle take. Only a Maybe tag is set from outside Review. Every one of them can be filtered and sorted afterward. Below, every key's job, and how to get your best takes to the top of the pile before you start.
+Review sets the star rating, the Hero and Reject tags and the circle take. Only a Maybe tag is set from outside Review. Every one of them can be filtered and sorted afterward. Below, every key's job, and how to get your best takes to the top of the pile before you start.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
-## What is Rapid Review for?
+## What is Review for?
 
 > Review is a focused sheet for evaluating clips quickly. Use the keyboard to play, rate, mark Hero, reject and move through your footage without touching the mouse.
 
-Press `?` at any time in Rapid Review for an on-screen list of the keys. The keys you'll use most:
+Press `?` at any time in Review for an on-screen list of the keys. The keys you'll use most:
 
 - **J / K / L** — shuttle reverse / stop / forward, pressing repeatedly to speed up (1×, 2×, 4×, 8×)
 - **1–5** — set a star rating; **0** clears it
@@ -31,7 +31,7 @@ Press `?` at any time in Rapid Review for an on-screen list of the keys. The key
 
 J, K and L as play-reverse, stop and play-forward are a long-standing editing convention. Apple documents the three keys in its [Final Cut Pro keyboard shortcuts guide](https://support.apple.com/guide/final-cut-pro/keyboard-shortcuts-ver90ba5929/mac). Blackmagic Design lists the same three keys in its [DaVinci Resolve 11 keyboard shortcuts](https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_11_Mac_Keyboard_Shortcuts.pdf).
 
-With auto-advance on (the default; press T to toggle it), Rapid Review moves to the next clip after a short delay. Rating a clip, marking it Hero or rejecting it triggers the move, and so does pressing A or R. Taking Hero or a Reject back off, clearing a rating, or pressing C keeps you on the clip instead. A double-tap then never skips you past a clip you're still deciding on.
+With auto-advance on (the default; press T to toggle it), Review moves to the next clip after a short delay. Rating a clip, marking it Hero or rejecting it triggers the move, and so does pressing A or R. Taking Hero or a Reject back off, clearing a rating, or pressing C keeps you on the clip instead. A double-tap then never skips you past a clip you're still deciding on.
 
 ## What do Hero, Maybe and Reject mean?
 
@@ -45,7 +45,7 @@ Set the select status with Cmd+Shift+H / M / K. Maybe has no Review key; inside 
 
 ## Narrow the queue before you open Review
 
-Rapid Review works through whatever the main window's current filter shows. Set that filter first, rather than reviewing everything in import order:
+Review works through whatever the main window's current filter shows. Set that filter first, rather than reviewing everything in import order:
 
 > For the fastest selects workflow: click the Review segment of the pipeline strip to show only unrated clips, open Review, and use 1–5 to rate each clip.
 
@@ -69,17 +69,17 @@ Smart Selects also proposes circle takes on its own:
 
 > A clip that scores above 85% overall is proposed as a Circle Take. Nothing changes until you Accept that clip or click Accept All. Accepting a Circle Take also marks the clip Hero with five stars.
 
-Run Smart Selects, accept what looks right, then open Rapid Review on what's left. Rapid Review is where you make the calls a score can't.
+Run Smart Selects, accept what looks right, then open Review on what's left. Review is where you make the calls a score can't.
 
-<figure class="guide-figure"><img src="/images/guides/review-and-pick-selects-on-a-mac.svg" width="720" height="260" style="max-width:100%;height:auto" alt="Process diagram in four steps: 1, narrow the queue by filtering by category, scene or camera, or by showing unrated clips; 2, optionally run Smart Selects, which scores five measures and suggests ratings you accept; 3, review in Rapid Review with J/K/L to shuttle, 1–5 to rate, F to toggle Hero, X to reject and C for a circle take; 4, sort and filter by star rating and by select status Hero, Maybe or Reject. A note says rating and select-status changes undo with Edit, Undo (Cmd+Z)." loading="lazy"><figcaption>The selects workflow in MediaFlowSwift: narrow the queue, let Smart Selects score it, rate by keyboard in Rapid Review, then sort by what you decided.</figcaption></figure>
+<figure class="guide-figure"><img src="/images/guides/review-and-pick-selects-on-a-mac.svg" width="720" height="260" style="max-width:100%;height:auto" alt="Process diagram in four steps: 1, narrow the queue by filtering by category, scene or camera, or by showing unrated clips; 2, optionally run Smart Selects, which scores five measures and suggests ratings you accept; 3, review in the Review sheet with J/K/L to shuttle, 1–5 to rate, F to toggle Hero, X to reject and C for a circle take; 4, sort and filter by star rating and by select status Hero, Maybe or Reject. A note says rating and select-status changes undo with Edit, Undo (Cmd+Z)." loading="lazy"><figcaption>The selects workflow in MediaFlowSwift: narrow the queue, let Smart Selects score it, rate by keyboard in Review, then sort by what you decided.</figcaption></figure>
 
 ## Can I undo these changes?
 
-Category, rating and select-status changes in MediaFlowSwift go through Edit → Undo (Cmd+Z), including changes made with the Rapid Review shortcuts. Each undo step is named for what it did: "Undo Rate ★4 on 12 Clips", for instance. Clear a rating with Cmd+0 or Edit → Set Rating → Clear Rating. Clear a status with Edit → Select → Clear Status, on as many selected clips as you like.
+Category, rating and select-status changes in MediaFlowSwift go through Edit → Undo (Cmd+Z), including changes made with the Review shortcuts. Each undo step is named for what it did: "Undo Rate ★4 on 12 Clips", for instance. Clear a rating with Cmd+0 or Edit → Set Rating → Clear Rating. Clear a status with Edit → Select → Clear Status, on as many selected clips as you like.
 
 ## Read more
 
-- [Reviewing Clips with the Keyboard](/manual/video-preview-playback/#reviewing-clips-with-the-keyboard) — every Rapid Review key, and how auto-advance decides when to move on
+- [Reviewing Clips with the Keyboard](/manual/video-preview-playback/#reviewing-clips-with-the-keyboard) — every Review key, and how auto-advance decides when to move on
 - [Star Ratings & Selects](/manual/managing-clips/#star-ratings--selects) — ratings, Hero/Maybe/Reject, and where each one shows up in the app
 - [Smart Selects](/manual/organizing-media/#smart-selects) — the five quality measures and how circle takes get proposed
 - [Undo and Redo](/manual/managing-clips/#undo-and-redo) — what can and can't be undone after a review session
@@ -93,4 +93,4 @@ Category, rating and select-status changes in MediaFlowSwift go through Edit →
 
 ## Run your own review pass
 
-Rapid Review and Smart Selects are part of MediaFlowSwift, the app covered here. [Download it](/download.html) for a 14-day trial of the full app, no card needed, on macOS 13 or later on an Apple silicon or Intel Mac.
+Review and Smart Selects are part of MediaFlowSwift, the app covered here. [Download it](/download.html) for a 14-day trial of the full app, no card needed, on macOS 13 or later on an Apple silicon or Intel Mac.
