@@ -48,6 +48,20 @@
     </nav>
   </div>
 </header>
+<script>
+/* Sandbox testing only: a real buyer's URL never has ?sandbox=1. Without this, the
+ * brand/Overview/Plans links below sent a sandbox tester back to the production
+ * site with no Forever choice (Mike hit this between two sandbox test purchases). */
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("sandbox") !== "1") return;
+  document.querySelectorAll('a[href="/"], a[href="/#plans"]').forEach(function (a) {
+    var url = new URL(a.getAttribute("href"), window.location.origin);
+    url.searchParams.set("sandbox", "1");
+    a.setAttribute("href", url.pathname + url.search + url.hash);
+  });
+})();
+</script>
 
 <main class="wrap">
 <article class="doc">
