@@ -20,6 +20,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Stop a re-imported card from doubling up your footage | [Avoid Importing the Same Footage Twice](/guides/avoid-importing-duplicate-footage-twice-mac/) |
 | Have a second copy before the card goes back in the camera | [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) |
 | Clear space on a travel Mac without risking footage | [Back Up RV Trip Footage](/guides/back-up-rv-footage-without-losing-mac-storage/) |
+| Offload and check cards with no signal, or a slow one | [Organize Footage With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) |
 | Get back clips deleted or erased from a card before they were copied | [Recover Deleted Footage from an SD Card](/guides/recover-deleted-video-footage-from-sd-card-mac/) |
 | Get a card that won't show up to mount, without reformatting it | [SD Card Not Showing Up on Your Mac?](/guides/sd-card-not-showing-up-on-mac/) |
 | Fix clips that show as missing after a drive change | [Footage Missing After a Move](/guides/footage-missing-after-moving-to-external-drive/) |
@@ -56,6 +57,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/)**
   See when your drive will fill, keep two checked copies of each day's footage, then clear your Mac once the copies are proven.
+
+- **[How to Organize Footage While Traveling With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/)**
+  Import, checksums, Organize and Free Up Space all run on your Mac, no connection needed. What the few things that do want one are, and what to do about them.
 
 ## When something looks wrong
 
