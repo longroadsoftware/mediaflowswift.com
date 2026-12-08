@@ -80,6 +80,16 @@ Almost every lost clip comes down to one thing: the card was erased before anyon
 
 Clear Card only looks in certain places on a card, and import leaves some file formats out, so a few files on a card are never checked. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) lists exactly what is and isn't covered, so you know what to copy by hand before you format.
 
+## Questions people ask
+
+**Can I still recover a video after formatting the SD card?** Sometimes. A quick format, the usual kind in a camera or in Disk Utility, mostly writes a fresh, empty file list and leaves the old clips where they were until new footage lands on top of them. A full or secure format overwrites the card, and after that there is nothing left to find. Stop using the card either way, and try a recovery app before you shoot on it again.
+
+**Will recovered video files play correctly, or will they be corrupted?** Not always. A recovery app finds the pieces of a file that are still on the card. If part of a clip was written over, or the card had split it into pieces the app can't put back in order, the recovered file may not open, may stop partway, or may lose its sound. Copy whatever comes back to another drive and play each clip all the way through before you trust it.
+
+**Do I need special software to recover deleted footage on a Mac?** First look in the Trash: clips deleted in Finder from a connected card often sit there until you empty it. Past that, yes. macOS has no built-in tool to undelete files from a card, so you need a data recovery app. MediaFlowSwift is not one. It can't recover deleted files.
+
+**How do I stop this from happening again?** Never erase a card until every clip on it has a copy you have proved matches the original. MediaFlowSwift checks each copy against a checksum taken from the card at import, and Clear Card deletes a clip from the card only after reading its organized copy back in full and finding it matches. Keep a second checked copy on another drive too.
+
 ## Read more
 
 - [Clear Card](/manual/organizing-media/#clear-card) — what it deletes from a card, what it keeps, and the list it leaves behind
