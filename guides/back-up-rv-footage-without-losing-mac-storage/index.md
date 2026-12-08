@@ -3,7 +3,7 @@ layout: guide
 title: "How to Back Up RV Trip Footage Without Losing Your Mac's Storage"
 description: "Watch your drive before it fills up on the road, keep two checked copies of every day's footage, then safely clear space on your Mac once an archive proves safe."
 published: "2026-11-27"
-updated: "2026-11-30"
+updated: "2026-12-08"
 permalink: /guides/back-up-rv-footage-without-losing-mac-storage/
 ---
 # How to Back Up RV Trip Footage Without Losing Your Mac's Storage
@@ -60,6 +60,7 @@ Check Storage Forecast before a shoot day you can't offload during. Import each 
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — Also copy to at import, or archiving to a second drive later.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — one sticker per drive, not a spreadsheet, for a shelf of look-alike USB drives.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what has to be true before Clear Card will touch a card.
+- [How to Organize Footage While Traveling With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) — what works with no signal, and the few things that wait for one.
 
 [All guides](/guides/) — the full list.
 
