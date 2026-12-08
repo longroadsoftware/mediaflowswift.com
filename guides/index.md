@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-06"
+updated: "2026-12-08"
 permalink: /guides/
 ---
 # Guides
@@ -20,6 +20,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Stop a re-imported card from doubling up your footage | [Avoid Importing the Same Footage Twice](/guides/avoid-importing-duplicate-footage-twice-mac/) |
 | Have a second copy before the card goes back in the camera | [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) |
 | Clear space on a travel Mac without risking footage | [Back Up RV Trip Footage](/guides/back-up-rv-footage-without-losing-mac-storage/) |
+| Get back clips deleted or erased from a card before they were copied | [Recover Deleted Footage from an SD Card](/guides/recover-deleted-video-footage-from-sd-card-mac/) |
 | Fix clips that show as missing after a drive change | [Footage Missing After a Move](/guides/footage-missing-after-moving-to-external-drive/) |
 | Stop sorting folders by hand | [Automate File Organization](/guides/automate-video-file-organization-on-mac/) |
 | Get iPhone videos off the phone without Photos, dates and places intact | [Organize iPhone Video](/guides/organize-iphone-video-on-mac/) |
@@ -56,6 +57,9 @@ The guides are grouped by the moment you need them. That means before you erase 
   See when your drive will fill, keep two checked copies of each day's footage, then clear your Mac once the copies are proven.
 
 ## When something looks wrong
+
+- **[How to Recover Deleted Video Footage from an SD Card on Mac](/guides/recover-deleted-video-footage-from-sd-card-mac/)**
+  Stop using the card, check the Trash, then try a recovery app. What recovery can and can't do, and how to never need it again.
 
 - **[Footage Missing After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/)**
   Your clips aren't lost. Library Moved repoints every project, and checks each file before it changes anything. Nothing is copied or deleted.
