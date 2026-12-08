@@ -117,7 +117,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 ## Reviewing, finding and handing off footage
 
 - **[How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/)**
-  Rapid Review plays, rates and rejects clips by keyboard. Smart Selects scores each one first, so you review in quality order.
+  Review plays, rates and rejects clips by keyboard. Smart Selects scores each one first, so you review in quality order.
 
 - **[How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/)**
   Transcribe your footage on-device, then search every transcript at once for a word or phrase.
@@ -217,4 +217,4 @@ If a guide gets something wrong, tell us at [support@mediaflowswift.com](mailto:
 
 Looking for how a particular window works? That's the [manual](/manual/). Broader articles on NAS setups, archive storage and choosing software are on the [blog](/blog/). Stuck on something not covered here? [Support](/support.html).
 
-Want to try it first? [Download MediaFlowSwift](/download.html): the full app is free for 14 days, no card required, on an Apple silicon or Intel Mac with macOS 13 or later.
+Want to try it first? [Download MediaFlowSwift](/download.html): the full app is free to try for 14 days, no card required, on an Apple silicon or Intel Mac with macOS 13 or later.
