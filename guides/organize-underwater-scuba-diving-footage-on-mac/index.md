@@ -9,8 +9,8 @@ faq:
     a: "No. GPS needs a clear view of the sky, and a camera underwater has none, so there is no fix at depth. A dive clip has either no GPS data at all, or only a fix taken at the surface, so the Shoot Map and Place names show it at the boat or shore, not the dive site. Tag each dive with the site's name yourself after import."
   - q: "How do I keep two dives on the same camera apart, if the camera name is the same for both?"
     a: "Select each dive's clips after import and give them a tag, such as dive-1 or the site's name. The camera folder stays one folder for the whole trip; tags, not folders, are what tells one dive from another."
-  - q: "Does MediaFlowSwift import a GoPro or Insta360's low-res proxy and thumbnail files from a dive card?"
-    a: "No. Those small files, such as a GoPro's LRV and THM, are left out of the import without being counted, because they are the camera's own bookkeeping, not footage. Clear Card deletes them together with the clip they belong to."
+  - q: "Does MediaFlowSwift import a GoPro's low-res proxy and thumbnail files from a dive card?"
+    a: "No. A GoPro's LRV and THM files are left out of the import without being counted, because they are the camera's own bookkeeping, not footage. Clear Card deletes them together with the .MP4 they share a name with."
   - q: "Can I erase the card between dives on a boat?"
     a: "Use Clear Card. It deletes only clips whose organized copy it has read back in full and found to match. If you haven't organized that dive's import yet, its clips read as not yet verified and are kept."
 ---
@@ -84,6 +84,16 @@ Use Clear Card, not Finder. When the clips came from a card, Clear Card's review
 > “Verified at destination” — the clip is organized, a checksum was recorded, the organized copy is present and the same size, and the card file passed the check below. The only state that can be deleted; it is checked for you.
 
 If you haven't organized a dive yet, its clips read as not yet verified and Clear Card leaves them. A GoPro's .LRV and .THM files are deleted together with the .MP4 they belong to. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) explains what each check proves.
+
+## Questions people ask
+
+**Does MediaFlowSwift tag underwater clips with the dive site automatically?** No. GPS needs a clear view of the sky, and a camera underwater has none, so there is no fix at depth. A dive clip has either no GPS data at all, or only a fix taken at the surface, so the Shoot Map and Place names show it at the boat or shore, not the dive site. Tag each dive with the site's name yourself after import.
+
+**How do I keep two dives on the same camera apart, if the camera name is the same for both?** Select each dive's clips after import and give them a tag, such as dive-1 or the site's name. The camera folder stays one folder for the whole trip; tags, not folders, are what tells one dive from another.
+
+**Does MediaFlowSwift import a GoPro's low-res proxy and thumbnail files from a dive card?** No. A GoPro's LRV and THM files are left out of the import without being counted, because they are the camera's own bookkeeping, not footage. Clear Card deletes them together with the .MP4 they share a name with.
+
+**Can I erase the card between dives on a boat?** Use Clear Card. It deletes only clips whose organized copy it has read back in full and found to match. If you haven't organized that dive's import yet, its clips read as not yet verified and are kept.
 
 ## Read more
 
