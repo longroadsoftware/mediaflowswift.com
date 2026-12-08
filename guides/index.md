@@ -194,6 +194,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs NeoFinder](/vs/neofinder/)**
   NeoFinder catalogs almost any file type on almost any kind of media, including drives that are unplugged; what MediaFlowSwift checks, sorts and reviews first, before a drive ever goes on the shelf.
 
+- **[MediaFlowSwift vs PostLab](/vs/postlab/)**
+  PostLab locks and versions editing projects that a team shares; MediaFlowSwift takes one person's footage from the card to a checked, sorted archive. Where each fits.
+
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.
 
