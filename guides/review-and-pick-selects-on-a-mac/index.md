@@ -18,7 +18,7 @@ Rapid Review sets the star rating, the Hero and Reject tags and the circle take.
 
 ## What is Rapid Review for?
 
-> Rapid Review is a focused review sheet for evaluating clips quickly. Use the keyboard to play, rate, mark Hero, reject and move through your footage without touching the mouse.
+> Review is a focused sheet for evaluating clips quickly. Use the keyboard to play, rate, mark Hero, reject and move through your footage without touching the mouse.
 
 Press `?` at any time in Rapid Review for an on-screen list of the keys. The keys you'll use most:
 
