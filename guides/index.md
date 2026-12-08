@@ -197,6 +197,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.
 
+- **[Silverstack and YoYotta alternatives for Mac](/alternatives/silverstack-yoyotta/)**
+  Six apps for people who don't need a DIT station or a tape library: who each is for, what it costs, and what MediaFlowSwift doesn't do.
+
 ## What the guides assume
 
 - **Your Mac:** MediaFlowSwift runs on macOS 13 or later, on an Apple silicon or Intel Mac.
