@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-06"
+updated: "2026-12-08"
 permalink: /guides/
 ---
 # Guides
@@ -188,6 +188,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.
+
+- **[Silverstack and YoYotta alternatives for Mac](/alternatives/silverstack-yoyotta/)**
+  Six apps for people who don't need a DIT station or a tape library: who each is for, what it costs, and what MediaFlowSwift doesn't do.
 
 ## What the guides assume
 
