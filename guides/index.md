@@ -121,7 +121,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 ## Reviewing, finding and handing off footage
 
 - **[How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/)**
-  Rapid Review plays, rates and rejects clips by keyboard. Smart Selects scores each one first, so you review in quality order.
+  Review plays, rates and rejects clips by keyboard. Smart Selects scores each one first, so you review in quality order.
 
 - **[How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/)**
   Transcribe your footage on-device, then search every transcript at once for a word or phrase.
