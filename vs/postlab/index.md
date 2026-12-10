@@ -71,7 +71,7 @@ A dash means the feature is not offered, or is not listed on that app's own page
 
 ## Which one should you pick?
 
-Pick PostLab if several editors work on the same projects and you need locking and a version history. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want each card to become one checked, sorted, reviewed and archived project. They do different jobs, so a team could use both. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see whether it fits how you work.
+Pick PostLab if several editors work on the same projects and you need locking and a version history. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want each card to become one checked, sorted, reviewed and archived project. They do different jobs, so a team could use both. [Try MediaFlowSwift free for 14 days](/download.html): add a card at checkout, nothing is charged until day 15, and you can cancel any time. See whether it fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

@@ -79,7 +79,7 @@ A dash means the feature is not offered, or is not described in that app's own g
 
 ## Which one should you pick?
 
-You don't have to pick. Final Cut Pro is where you edit, and its library is a good place to organize the footage for that edit. If you shoot a few cards a month and finished projects rarely come back, Final Cut alone may be all you need. Add MediaFlowSwift if you want a checked copy before you erase a card, footage in plain camera and category folders on your drives, and an archive you can search years later without opening old libraries. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see whether it fits around how you edit.
+You don't have to pick. Final Cut Pro is where you edit, and its library is a good place to organize the footage for that edit. If you shoot a few cards a month and finished projects rarely come back, Final Cut alone may be all you need. Add MediaFlowSwift if you want a checked copy before you erase a card, footage in plain camera and category folders on your drives, and an archive you can search years later without opening old libraries. [Try MediaFlowSwift free for 14 days](/download.html): add a card at checkout, nothing is charged until day 15, and you can cancel any time. See whether it fits around how you edit.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
