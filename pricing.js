@@ -54,6 +54,15 @@
     var open = { items: [{ priceId: priceId(tier), quantity: 1 }],
       settings: { displayMode: "overlay", variant: "one-page", theme: theme(), showAddDiscounts: true } };
     var params = new URLSearchParams(window.location.search);
+    // The app's Start Free Trial (MediaFlowSwift 1.14) opens this page with ?claim=<32 hex>, a random one-time token.
+    // Paddle carries it to the licence service, which hands the app the new key for it (LON-6795). With a token, the
+    // checkout is for the same plan with the 14-day card-up-front trial; without one, nothing changes.
+    var claim = params.get("claim");
+    var trial = cfg.environment().trialPrices;
+    if (claim && /^[0-9a-f]{32}$/.test(claim) && trial) {
+      open.items = [{ priceId: trial[tier][period], quantity: 1 }];
+      open.customData = { claim_token: claim };
+    }
     var email = params.get("email");
     if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) open.customer = { email: email };
     // A code in the link (?discount=CODE) is applied before the checkout opens; the field stays for typing one.
@@ -103,7 +112,7 @@
     eventCallback: function (event) {
       if (event.name === "checkout.completed") {
         var txn = event.data && (event.data.transaction_id || event.data.id);
-        say("Payment complete. Fetching your licence key\u2026");
+        say("Payment complete. Fetching your licence key…");
         setTimeout(function () { window.location.href = thanksUrl(txn); }, 1500);
       }
       if (event.name === "checkout.error" || event.name === "checkout.payment-error") console.warn(event.name, event);
