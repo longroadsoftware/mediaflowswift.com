@@ -36,7 +36,7 @@ NeoFinder's own pages are written for cataloging a library that already exists, 
 - **Categorize and review.** It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects. NeoFinder's rating and keyword tools apply to a whole file through its XMP editor; its own pages don't describe frame-level marking within a clip. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
 - **Search by what was said.** It transcribes speech on your Mac, so you can find a clip by a word someone said in it. See [how to find a clip by what was said](/guides/search-video-by-what-was-said/).
 - **Archive to numbered drives, then catalog them too.** It records which clip went to which numbered drive, and an existing shelf of drives can be brought in the same way. See [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/) and [how to bring existing archive drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/).
-- **A clear self-serve price with a free trial.** No card needed for the 14-day trial.
+- **A clear self-serve price with a free trial.** 14 days free, card required, cancel anytime.
 
 ## What are the limits on each side?
 
@@ -71,13 +71,13 @@ NeoFinder's own pages are written for cataloging a library that already exists, 
 
 A dash means the feature is not offered, or is not described in that app's own pages.
 
-MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
+MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. The full app runs free for 14 days: add a card at checkout, and nothing is charged until day 15. One key covers up to three Macs.
 
 NeoFinder's Private License is a one-time $39.99 purchase covering up to three Macs, with no server sharing, auto-updater or database sync. A 2-user Business License, which adds catalog sharing on a server, is $149.90 one time. Both are listed on [NeoFinder's store page](https://www.cdfinder.de/store.html), checked 2026-12-07. A free demo is available, limited to ten catalogs.
 
 ## Which one should you pick?
 
-Pick NeoFinder if the job is cataloging a mixed library across many kinds of media, including drives, tape and discs you keep unplugged on a shelf, and you'd rather pay once than subscribe. Pick MediaFlowSwift if the job starts at the camera card: a checked copy, sorted and reviewed footage, and an archive you can still search once the drive comes off the shelf. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick NeoFinder if the job is cataloging a mixed library across many kinds of media, including drives, tape and discs you keep unplugged on a shelf, and you'd rather pay once than subscribe. Pick MediaFlowSwift if the job starts at the camera card: a checked copy, sorted and reviewed footage, and an archive you can still search once the drive comes off the shelf. [Try MediaFlowSwift free for 14 days](/download.html): add a card at checkout, nothing is charged until day 15, and you can cancel any time. See which one fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
