@@ -75,6 +75,7 @@
     <p class="key"><strong id="version">Being prepared</strong> <span class="note" id="meta"></span></p>
     <a class="cta" id="get" href="/#plans" aria-disabled="true">Download for Mac</a>
     <p class="paddle-notice" id="status" hidden></p>
+    <p class="note" id="check" hidden>Want to check it yourself before you open it? Upload the zip to <a href="https://www.virustotal.com/" rel="noopener">VirusTotal</a>, a free service that scans a file with dozens of antivirus engines. The SHA-256 fingerprint it shows should match ours exactly, which proves you have our file, unchanged: <code id="sha" style="word-break:break-all"></code></p>
   </div>
 
   <h2>Requirements</h2>
@@ -137,6 +138,8 @@
       get.rel = "nofollow";
       get.removeAttribute("aria-disabled");
       get.textContent = "Download MediaFlowSwift " + m.version;
+      // Lets a careful visitor check the zip on their own: their VirusTotal upload, our published hash (no report of ours is linked).
+      if (m.sha256) { document.getElementById("sha").textContent = m.sha256; document.getElementById("check").hidden = false; }
     })
     .catch(function () {
       version.textContent = "Being prepared";
