@@ -70,7 +70,7 @@ A dash means the feature is not offered, or is not listed on that app's own page
 
 ## Which one should you pick?
 
-Pick ChronoSync if you want to back up your whole Mac, keep two folders in sync, or make a bootable clone. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick ChronoSync if you want to back up your whole Mac, keep two folders in sync, or make a bootable clone. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project. [Try MediaFlowSwift free for 14 days](/download.html): add a card at checkout, nothing is charged until day 15, and you can cancel any time. See which one fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
