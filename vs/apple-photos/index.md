@@ -79,7 +79,7 @@ A dash means the feature is not offered, or is not described in that app's own g
 
 ## Which one should you pick?
 
-Keep using Photos if your videos are mostly from your iPhone, fit on one Mac, and you want them on all your Apple devices. Pick MediaFlowSwift if you shoot on cameras, keep footage on external drives and want checked copies, camera and category folders, and a search by what was said. Many people use both: Photos for family phone videos, MediaFlowSwift for the footage they shoot and edit. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Keep using Photos if your videos are mostly from your iPhone, fit on one Mac, and you want them on all your Apple devices. Pick MediaFlowSwift if you shoot on cameras, keep footage on external drives and want checked copies, camera and category folders, and a search by what was said. Many people use both: Photos for family phone videos, MediaFlowSwift for the footage they shoot and edit. [Try MediaFlowSwift free for 14 days](/download.html): add a card at checkout, nothing is charged until day 15, and you can cancel any time. See which one fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
