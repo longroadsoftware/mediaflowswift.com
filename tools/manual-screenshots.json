@@ -6,7 +6,7 @@
       "heading": "understanding-the-interface",
       "image": "/images/manual/main-window.png",
       "shot": "Whole main window, demo project open in Table view, one video clip selected so the preview and metadata panel are filled, sidebar showing Library and Smart Groups.",
-      "alt": "The MediaFlowSwift main window with a project open: the pipeline strip across the top, the sidebar on the left, the clip table in the middle, and the video preview and metadata panel on the right.",
+      "alt": "The MediaFlowSwift main window with a project open: the pipeline strip across the top, the sidebar on the left, the clip table in the middle, and below it the metadata panel and the video preview.",
       "caption": "The main window: pipeline strip, sidebar, media list, preview panel and metadata panel."
     },
     {
@@ -14,7 +14,7 @@
       "heading": "understanding-the-pipeline-strip",
       "image": "/images/manual/pipeline-strip.png",
       "shot": "Crop to the pipeline strip only, mid-project: some clips uncategorized, some unrated, some not yet organized, so the segments show real counts and buttons.",
-      "alt": "The pipeline strip: seven segments, Import, Categorize, Review, Organize, Free up space, Archive and Eject, each with a count of the work left and a button.",
+      "alt": "The pipeline strip: seven segments, Import, Categorize, Review, Organize, Free up space, Archive and Eject, each with a count of the work left or its status, and the button for the next action at the right.",
       "caption": "The pipeline strip shows how far the project has come and offers the next action."
     },
     {
