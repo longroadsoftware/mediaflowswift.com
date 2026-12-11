@@ -95,22 +95,31 @@
 <script src="paddle-config.js"></script>
 <script>
 /* Paddle sends the buyer here with ?_ptxn=<transaction id>. The licence service turns that into a key.
- * The webhook usually gets there first; if not, the service reads the transaction from Paddle itself. */
+ * The webhook usually gets there first; if not, the service reads the transaction from Paddle itself.
+ * The app's checkout (MediaFlowSwift 1.14, LON-6795) adds ?trial=1 for a 14-day card-up-front trial, where
+ * nothing is charged yet; the wording below says that instead of claiming a payment went through. */
 (function () {
   var cfg = window.MediaFlowPaddle;
   var params = new URLSearchParams(window.location.search);
   var txn = params.get("_ptxn") || params.get("transaction_id") || "";
+  var trial = params.get("trial") === "1";
   var status = document.getElementById("status");
   var lead = document.getElementById("lead");
   var keybox = document.getElementById("keybox");
   var keyEl = document.getElementById("key");
+
+  if (trial) {
+    lead.textContent = "Your free trial has started. Nothing is charged until it ends, unless you cancel first. Your licence key is on its way.";
+  }
 
   function say(text) { status.textContent = text; status.hidden = !text; }
 
   function show(key) {
     keyEl.textContent = key;
     keybox.hidden = false;
-    lead.textContent = "Your payment went through. Here is your licence key; keep it somewhere safe.";
+    lead.textContent = trial
+      ? "Your 14-day free trial has started. Nothing is charged until it ends, unless you cancel first. Here is your licence key; keep it somewhere safe."
+      : "Your payment went through. Here is your licence key; keep it somewhere safe.";
     say("");
   }
 

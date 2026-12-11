@@ -11,6 +11,7 @@
   var period = "month"; // monthly first (Mike, 2026-12-06)
   var prices = {}; // price id -> Paddle's formatted price before tax
   var ready = false;
+  var trialCheckout = false; // the last opened checkout used the app's claim token (14-day trial, LON-6795)
 
   function say(text) {
     notice.textContent = text;
@@ -41,10 +42,11 @@
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
-  function thanksUrl(transactionId) {
+  function thanksUrl(transactionId, trial) {
     var url = new URL("/thanks.html", window.location.origin);
     if (cfg.isSandbox()) url.searchParams.set("sandbox", "1");
     if (transactionId) url.searchParams.set("_ptxn", transactionId);
+    if (trial) url.searchParams.set("trial", "1");
     return url.toString();
   }
 
@@ -54,6 +56,16 @@
     var open = { items: [{ priceId: priceId(tier), quantity: 1 }],
       settings: { displayMode: "overlay", variant: "one-page", theme: theme(), showAddDiscounts: true } };
     var params = new URLSearchParams(window.location.search);
+    // The app's Start Free Trial (MediaFlowSwift 1.14) opens this page with ?claim=<32 hex>, a random one-time token.
+    // Paddle carries it to the licence service, which hands the app the new key for it (LON-6795). With a token, the
+    // checkout is for the same plan with the 14-day card-up-front trial; without one, nothing changes.
+    var claim = params.get("claim");
+    var trial = cfg.environment().trialPrices;
+    trialCheckout = !!(claim && /^[0-9a-f]{32}$/.test(claim) && trial);
+    if (trialCheckout) {
+      open.items = [{ priceId: trial[tier][period], quantity: 1 }];
+      open.customData = { claim_token: claim };
+    }
     var email = params.get("email");
     if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) open.customer = { email: email };
     // A code in the link (?discount=CODE) is applied before the checkout opens; the field stays for typing one.
@@ -103,8 +115,8 @@
     eventCallback: function (event) {
       if (event.name === "checkout.completed") {
         var txn = event.data && (event.data.transaction_id || event.data.id);
-        say("Payment complete. Fetching your licence key\u2026");
-        setTimeout(function () { window.location.href = thanksUrl(txn); }, 1500);
+        say(trialCheckout ? "Your free trial has started. Fetching your licence key…" : "Payment complete. Fetching your licence key…");
+        setTimeout(function () { window.location.href = thanksUrl(txn, trialCheckout); }, 1500);
       }
       if (event.name === "checkout.error" || event.name === "checkout.payment-error") console.warn(event.name, event);
     }
