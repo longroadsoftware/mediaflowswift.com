@@ -90,4 +90,4 @@ Pick Lightroom if your main work is RAW photo editing and you want one subscript
   <li><a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow verifies copies, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs ChronoSync](/vs/chronosync/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs Hedge (OffShoot)](/vs/hedge/) &middot; [MediaFlowSwift vs Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing in Final Cut Pro libraries](/vs/final-cut-pro-libraries/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs ChronoSync](/vs/chronosync/) &middot; [MediaFlowSwift vs Hedge (OffShoot)](/vs/hedge/) &middot; [MediaFlowSwift vs Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing in Final Cut Pro libraries](/vs/final-cut-pro-libraries/)
