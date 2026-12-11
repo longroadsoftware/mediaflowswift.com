@@ -91,4 +91,4 @@ Pick Bridge if your footage is already safely on your drives and you want a free
   <li><a href="/manual/importing-media/#also-copy-to">Also copy to, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs organizing footage yourself in Finder](/vs/organizing-footage-in-finder/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs organizing footage yourself in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs Adobe Lightroom](/vs/lightroom/)
