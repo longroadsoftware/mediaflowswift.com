@@ -8,8 +8,9 @@
    "0" = elsewhere. No data-ask (a copy served some other way) = ask first.
 
    Where we ask: nothing loads until the visitor presses Yes on the notice; no
-   answer counts as no. Elsewhere: Google Analytics, HeyCatch and Reddit's pixel
-   load without a notice, unless the browser sends Global Privacy Control or Do Not Track, or
+   answer counts as no. Elsewhere: Google Analytics, HeyCatch and the Reddit
+   pixel load without a
+   notice, unless the browser sends Global Privacy Control or Do Not Track, or
    the visitor has turned it off ("Don't count my visits" in the footer, or the
    privacy page). Answers are kept in localStorage, which sets no cookie.
 
@@ -79,15 +80,20 @@
   /* Reddit's ad pixel (Mike, 2026-12-11): tells Reddit which visits came from
      our Reddit ads and what they did next (a page view, a download, opening
      checkout), so those ads can be measured. Same yes as Google Analytics:
-     it loads only when they load and stops when they stop. This file is
-     mediaflowswift.com's copy only; longroadsoftware.com has its own, with
-     Google Analytics only. Never copy this file there: its privacy page does
-     not name HeyCatch or Reddit. */
+     it loads only when they load and stops when they stop.
+     MEDIAFLOWSWIFT.COM ONLY. longroadsoftware.com has its own copy of this
+     file and its privacy page does not name Reddit, so the pixel refuses to
+     load on any other host even if this block is copied there.
+     Keep Reddit's Event Setup Tool and automatic events OFF for this pixel in
+     Ads Manager: after a no, pixel.js stays on the page until a reload, and
+     only our own calls are cut off. */
   var rdtId = "a2_k5t64qq8523y";
   var rdtLoaded = false;
   var rdtOn = false;
 
   function loadReddit() {
+    var host = location.hostname;
+    if (host !== "mediaflowswift.com" && !/\.mediaflowswift\.com$/.test(host)) return;
     rdtOn = true;
     if (rdtLoaded) {
       /* Yes, no, yes without a reload: count this page again. */
@@ -208,10 +214,11 @@
     box.innerHTML =
       '<div class="consent-inner">' +
       "<h2>Count this visit?</h2>" +
-      "<p>Google Analytics, HeyCatch and Reddit’s ad pixel would keep a random visitor id in your browser and be told " +
+      "<p>Google Analytics and HeyCatch would keep a random visitor id in your browser and be told " +
       "the pages, the buttons and links you click, where you came from, your browser and device, " +
-      "and roughly where you are; Reddit uses it to measure our ads on Reddit. All three stay off " +
-      "unless you say yes. Saying no changes nothing on the site.</p>" +
+      "and roughly where you are. Reddit’s ad pixel would keep its own visitor id and be told " +
+      "the pages you visit and whether you download or open checkout, to measure our ads on Reddit. " +
+      "All three stay off unless you say yes. Saying no changes nothing on the site.</p>" +
       '<p class="consent-buttons">' +
       '<button type="button" data-said="yes">Yes, count my visit</button>' +
       '<button type="button" data-said="no">No</button>' +

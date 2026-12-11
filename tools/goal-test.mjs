@@ -139,16 +139,20 @@ ev = t.click(link("/get"));
 ok("no: nothing sent", t.sent.length === 0);
 ok("no: not held", ev.prevented === false);
 
-// 10 Reddit's pixel hears of a page visit, a trial download (Lead) and checkout (AddToCart) only
-const rdt = (t) => ((t.win.rdt && t.win.rdt.callQueue) || []).filter(a => a[0] === "track").map(a => a[1]).join(",");
+// Reddit pixel: a download is a Lead, opening checkout is AddToCart, nothing else goes to Reddit
+const rdt = (t) => ((t.win.rdt && t.win.rdt.callQueue) || []).map(a => a[0] + ":" + a[1]).join(",");
 t = run(); await tick();
 t.click(link("/get"));
 t.click(link("/download.html"));
 t.click(link("/#plans", { "data-buy": "pro" }));
-ok("reddit: page visit, download and checkout only", rdt(t) === "PageVisit,Lead,AddToCart");
+ok("reddit: PageVisit, then Lead for the download, AddToCart for checkout, nothing for the download page",
+  rdt(t) === "init:a2_k5t64qq8523y,track:PageVisit,track:Lead,track:AddToCart");
+t = run({ slow: true });
+t.click(link("/get"));
+ok("reddit: a held download still sends Lead at once", rdt(t).endsWith("track:Lead"));
 t = run({ stored: "no" }); await tick();
 t.click(link("/get"));
-ok("reddit, no: not loaded, nothing sent", !t.win.rdt);
+ok("reddit: nothing at all after a no", !t.win.rdt);
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

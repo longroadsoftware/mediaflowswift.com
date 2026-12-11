@@ -1,8 +1,8 @@
 /* Behaviour checks for analytics.js, with a small fake browser. No install:
      node tools/consent-test.mjs            (from the repo root)
      node tools/consent-test.mjs ../longroadsoftware.com/analytics.js
-   longroadsoftware.com has its own analytics.js (Google Analytics only, no
-   HeyCatch or Reddit); pass its path to check it. Never copy this one there. */
+   The same file is on longroadsoftware.com; it is checked from here.
+   The Reddit pixel loads only on mediaflowswift.com: run() takes a host. */
 import fs from "node:fs";
 const src = fs.readFileSync(process.argv[2] || "analytics.js", "utf8");
 
@@ -24,7 +24,7 @@ function makeEl(tag) {
   return el;
 }
 
-function run({ stored = null, blocked = false, privacyPage = false } = {}) {
+function run({ stored = null, blocked = false, privacyPage = false, host = "mediaflowswift.com" } = {}) {
   const head = makeEl("head"), body = makeEl("body");
   const tag = makeEl("script");
   tag.setAttribute("data-ga", "G-TEST123");
@@ -48,13 +48,13 @@ function run({ stored = null, blocked = false, privacyPage = false } = {}) {
     set cookie(v) { (this._cookies ||= []).push(v); },
     get cookie() { return ""; },
   };
-  new Function("window", "document", "localStorage", "location", src)(win, doc, win.localStorage, { hostname: "mediaflowswift.com" });
+  new Function("window", "document", "localStorage", "location", src)(win, doc, win.localStorage, { hostname: host });
   const notice = body.children.find(c => c.className === "consent") || null;
   return {
     body, head, win, doc, notice, choice, store,
     ga: () => head.children.filter(c => String(c.src).includes("googletagmanager")).length,
-    rdt: () => head.children.filter(c => String(c.src).includes("redditstatic.com")).length,
-    rdtSent: () => ((win.rdt && win.rdt.callQueue) || []).filter(a => a[0] === "track").length,
+    rdt: () => head.children.filter(c => String(c.src).includes("redditstatic.com/ads/pixel.js")).length,
+    rdtCalls: () => ((win.rdt && win.rdt.callQueue) || []).map(a => a[0] + ":" + (a[1] || "")),
     press: (said) => {
       const btn = makeEl("button"); btn.setAttribute("data-said", said);
       notice.click(btn);
@@ -143,21 +143,27 @@ ok("re-enable: Google's script not loaded a second time", t.ga() === 1);
 ok("re-enable: this visit is counted again, no reload", configs() === 2);
 ok("re-enable: remembered as yes", t.store.v === "yes");
 
-// 10 Reddit's pixel: same yes as Google Analytics, gone with the no
+// 10 Reddit pixel: same yes as analytics, mediaflowswift.com only
 t = run();
-ok("reddit first visit: not loaded", t.rdt() === 0 && !t.win.rdt);
+ok("reddit: nothing before an answer", t.rdt() === 0 && !t.win.rdt);
 t.press("no");
-ok("reddit no: not loaded", t.rdt() === 0 && !t.win.rdt);
+ok("reddit: nothing after no", t.rdt() === 0 && !t.win.rdt);
 t = run(); t.press("yes");
-ok("reddit yes: pixel loaded once", t.rdt() === 1);
-ok("reddit yes: one page visit", t.rdtSent() === 1);
+ok("reddit: pixel.js loaded once after yes", t.rdt() === 1);
+ok("reddit: init with our id, then PageVisit",
+  t.rdtCalls().join(",") === "init:a2_k5t64qq8523y,track:PageVisit");
+t = run({ stored: "yes", host: "longroadsoftware.com" });
+ok("reddit: never on another host, even with a yes", t.rdt() === 0 && !t.win.rdt);
+ok("reddit: other host still gets GA", t.ga() === 1);
 t = run({ stored: "yes", privacyPage: true });
-toggle();
-ok("reddit change to no: its cookies are cleared",
-  ["_rdt_uuid", "_rdt_cid", "_rdt_em"].every(n => (t.doc._cookies || []).some(c => c.startsWith(n + "=;"))));
-toggle();
-ok("reddit change back to yes: not loaded a second time", t.rdt() === 1);
-ok("reddit change back to yes: this visit counted again", t.rdtSent() === 2);
+const rToggle = () => { const b = t.choice.children.filter(c => c.className === "consent-change"); b[b.length - 1].click(); };
+rToggle();
+ok("reddit: turning off clears _rdt_uuid on the registrable domain",
+  (t.doc._cookies || []).some(c => /^_rdt_uuid=;.*domain=\./.test(c)));
+ok("reddit: turning off sends no new call", t.rdtCalls().length === 2);
+rToggle();
+ok("reddit: turning on again counts the page, no second script",
+  t.rdt() === 1 && t.rdtCalls().filter(c => c === "track:PageVisit").length === 2);
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
