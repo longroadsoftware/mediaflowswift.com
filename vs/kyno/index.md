@@ -74,7 +74,7 @@ In US dollars, as listed on [Kyno's pricing page](https://lesspain.software/kyno
 
 ## Which one should you pick?
 
-Pick Kyno if you want to browse, log and convert footage where it sits, need MHL or transcoding, or work on Windows. Pick MediaFlowSwift if you want each card to become a project that is proved copied, sorted, reviewed, archived and ready to publish on a Mac. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick Kyno if you want to browse, log and convert footage where it sits, need MHL or transcoding, or work on Windows. Pick MediaFlowSwift if you want each card to become a project that is proved copied, sorted, reviewed, archived and ready to publish on a Mac. For more ways to browse footage you already have, see [the best Mac video library app](/blog/2026/11/best-mac-video-library-app/). [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
 
 ## Sources
 

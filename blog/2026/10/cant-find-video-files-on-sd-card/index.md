@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/10/cant-find-video-files-on-sd-card/
 published: "2026-10-25"
-updated: "2026-10-25"
+updated: "2026-12-11"
 og_image: "/images/blog/cant-find-video-files-on-sd-card.png"
 title: "Can't Find Video Files on SD Card? Why Footage Hides and Where to Look"
-seo_title: "Can't Find Video Files on SD Card? Where Footage Hides"
-description: "Can't find video files on an SD card? See where Sony, Canon, Nikon, GoPro and DJI cameras save clips, how to search a card, and what to do if it's damaged."
+seo_title: "Can't Find Videos on SD Card? Sony, Canon, GoPro Folders"
+description: "Sony hides video in PRIVATE/M4ROOT/CLIP, not DCIM. See the exact folder for Sony, Canon, Nikon, GoPro and DJI, and what to do if a card shows no files."
 slug: "cant-find-video-files-on-sd-card"
 category: "workflow"
 tags: ["card-offload", "folder-structure", "checksums", "data-recovery", "backup"]
