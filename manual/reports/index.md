@@ -11,6 +11,8 @@ generated: tools/import-guide.sh
 
 *Write a summary of the open project as a PDF, web page or spreadsheet, or as a hand-off file for an editor.*
 
+<figure class="guide-figure"><img src="/images/manual/report-dialog.png" width="740" height="652" style="max-width:100%;height:auto" alt="The Export / Generate Report dialog with its list of formats, including PDF, HTML and spreadsheet, and the Generate button." loading="lazy"><figcaption>Pick a format and click Generate.</figcaption></figure>
+
 A report lists what is in the open project: totals, a breakdown, and a line for every clip. The project must contain at least one clip.
 
 1. Choose Workflow → Plan & Deliver → Report

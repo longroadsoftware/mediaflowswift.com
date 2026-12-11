@@ -18,6 +18,8 @@ faq:
 
 *Browse your media as a table with sortable columns or as a grid of thumbnail cards, and switch between them.*
 
+<figure class="guide-figure"><img src="/images/manual/grid-view.png" width="1646" height="926" style="max-width:100%;height:auto" alt="The media list in Grid view: a thumbnail card for each clip, some showing star ratings and Hero, Maybe or Reject badges." loading="lazy"><figcaption>Grid view; the Table / Grid control in the toolbar switches between the two.</figcaption></figure>
+
 The media list shows the clips in the project that match the current filter. Use the Table / Grid control in the toolbar to switch between the two views.
 
 ### Table View

@@ -282,6 +282,8 @@ See also: [Saving Projects](#saving-projects), [Moving a Project](#moving-a-proj
 
 *Copy a finished project folder to a numbered USB drive for long-term storage, with every file checked before the original may go.*
 
+<figure class="guide-figure"><img src="/images/manual/archive-to-usb.png" width="1136" height="976" style="max-width:100%;height:auto" alt="The Archive to USB sheet listing a numbered archive drive marked Recommended, with its free space and the Archive button." loading="lazy"><figcaption>Archive to USB copies the finished project to a numbered drive and checks every file.</figcaption></figure>
+
 Archive to USB frees your working storage by copying a finished project to a drive you can put on a shelf. It copies the whole project folder to a removable drive, checks the copy, and records where it went in the shared database. Archive volumes are numbered (USB #0001, USB #0002, …) so a project can always be found again. Only the project folder is copied; media organized to a destination outside the project folder is not included.
 
 If any of the project’s clips are outside its folder (organized to a destination outside it, imported but not yet organized, or Missing from a place outside it), the Archive sheet says so before you archive: “3 clips (12.4 GB) are organized outside this project’s folder and will not be on the archive drive.” The archive still goes ahead, and those clips stay where they are. To put them on the drive too, bring them into the project folder first (organize into a destination inside it, or move them there and relink), then archive. A project with nothing outside its folder shows no such line.
