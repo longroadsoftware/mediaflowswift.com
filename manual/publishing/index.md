@@ -11,6 +11,8 @@ generated: tools/import-guide.sh
 
 *Choose your finished video, transcribe it, and get a title, description, chapters and tags. Upload the video in YouTube Studio, and MediaFlow applies them to it, with the thumbnail and captions.*
 
+<figure class="guide-figure"><img src="/images/manual/prepare-for-youtube.png" width="1801" height="1271" style="max-width:100%;height:auto" alt="The Prepare for YouTube window on the demo project after Write with the SEO Agent: the transcript on the left, the brief below it, and on the right the main phrase, the chosen title with four other title ideas, and the description, with Apply to the Video I Uploaded and the Copy buttons at the top." loading="lazy"><figcaption>Prepare for YouTube: the words drafted for the finished video, ready to edit.</figcaption></figure>
+
 Prepare for YouTube works on the finished video you exported from your editor, not on the project’s clips. MediaFlow reads the file, transcribes what is said in it, and an SEO agent writes the words that go with it. You edit them. Then the video goes up in YouTube Studio, and MediaFlow applies what it prepared to it: the Into YouTube Studio strip above the tabs has Open YouTube Studio…, which opens YouTube’s upload page in your browser, and Apply to the Video I Uploaded…, which finds that video on your channel and sets the title, description with chapters, tags, thumbnail and captions on it. Copy Title, Copy Description and Copy Tags are there too, for pasting the words in by hand. That is how the video goes public: uploaded by you, in YouTube Studio, with the visibility you choose there. See Applying Your Details to the Video You Uploaded.
 
 1. Choose Workflow → Prepare for YouTube…

@@ -11,6 +11,8 @@ generated: tools/import-guide.sh
 
 *Copy clips into Category and Camera folders at the project destination, with every copy checksummed and verified.*
 
+<figure class="guide-figure"><img src="/images/manual/organize-media.png" width="1048" height="560" style="max-width:100%;height:auto" alt="The Organize Media confirmation, showing the number of clips, their total size, the destination with its free space, and the Organize Media button." loading="lazy"><figcaption>Organize Media copies clips into Category and Camera folders and verifies every copy.</figcaption></figure>
+
 Organize Media copies your clips into a tidy folder layout at the project destination. The destination can be any folder: a network share, an external drive, a RAID, or a folder on this Mac. The layout is Destination / Category / Camera / Filename. Each category and camera name makes one folder: a slash, colon, backslash, question mark, asterisk, quotation mark, angle bracket or vertical bar in it becomes an underscore, spaces and dots at either end are left off, and a long name is cut to 120 characters, or fewer in a script such as Japanese whose letters take more room. So Trip: Maui goes in a folder called Trip_ Maui.
 
 ### Organizing

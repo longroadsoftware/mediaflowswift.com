@@ -18,6 +18,8 @@ faq:
 
 *Give each clip one category; the category groups your clips and names the folder Organize Media files them into.*
 
+<figure class="guide-figure"><img src="/images/manual/category-picker.png" width="700" height="1250" style="max-width:100%;height:auto" alt="The Category picker open in the Edit tab for five selected clips, with B-roll ticked among categories such as A-roll, Establishing Shot, Close-Up and Interview." loading="lazy"><figcaption>Choosing a category for the selected clips.</figcaption></figure>
+
 A category says what kind of clip this is. Each clip has one. When you organize media, the category name becomes a folder at the destination.
 
 ### Default Categories

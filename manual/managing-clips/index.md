@@ -18,6 +18,8 @@ faq:
 
 *Browse your media as a table with sortable columns or as a grid of thumbnail cards, and switch between them.*
 
+<figure class="guide-figure"><img src="/images/manual/grid-view.png" width="1646" height="926" style="max-width:100%;height:auto" alt="The media list in Grid view: a thumbnail card for each clip, some showing star ratings and Hero, Maybe or Reject badges." loading="lazy"><figcaption>Grid view; the Table / Grid control in the toolbar switches between the two.</figcaption></figure>
+
 The media list shows the clips in the project that match the current filter. Use the Table / Grid control in the toolbar to switch between the two views.
 
 ### Table View
@@ -88,6 +90,8 @@ See also: [Selecting Clips](#selecting-clips), [Filtering and Searching](#filter
 ## Filtering and Searching
 
 *Narrow the media list with a filter, and search it, or every project, by name, notes, tags, category, camera or scene, with chips for exact values: category, camera, media type, dates, rating, length, picture, tags, status, audio and spoken words.*
+
+<figure class="guide-figure"><img src="/images/manual/search-and-filter.png" width="2960" height="1880" style="max-width:100%;height:auto" alt="The media list narrowed by a filter and a search: the filter shows as a chip in the sidebar, the search word is in the toolbar field, and a line above the list counts the matching clips." loading="lazy"><figcaption>A search works inside the current filter.</figcaption></figure>
 
 A filter limits the media list to the clips you want to work on. One filter from the sidebar or the toolbar filter menu is active at a time; choosing another replaces it. A search, and the chips in the search field, narrow the list further inside that filter.
 
@@ -267,6 +271,8 @@ See also: [Understanding the Where Column](/manual/troubleshooting/#understandin
 ## Star Ratings & Selects
 
 *Rate clips 1-5 stars and mark them Hero, Maybe or Reject for fast editorial triage.*
+
+<figure class="guide-figure"><img src="/images/manual/ratings-and-selects.png" width="2784" height="522" style="max-width:100%;height:auto" alt="Clips in Table view sorted by rating, best first, with star ratings in the Rating column and Hero, Maybe or Reject in the Select column." loading="lazy"><figcaption>Sorted by rating: five stars and Hero at the top, Reject last.</figcaption></figure>
 
 ### Star Ratings
 

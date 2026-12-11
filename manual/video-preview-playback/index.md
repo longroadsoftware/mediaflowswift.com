@@ -11,6 +11,8 @@ generated: tools/import-guide.sh
 
 *Play, pause, scrub and step frame by frame through the selected video in the preview panel.*
 
+<figure class="guide-figure"><img src="/images/manual/preview-panel.png" width="948" height="874" style="max-width:100%;height:auto" alt="The preview panel with a video paused mid-clip, and under it the seek slider with a marked range, step back, play, step forward, the time display and the pop-out button." loading="lazy"><figcaption>The preview panel's controls.</figcaption></figure>
+
 Select a video clip to load it in the preview panel. The controls appear below the picture:
 
 - Seek slider — Drag to scrub through the clip. A marked in/out range is highlighted on it
