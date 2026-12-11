@@ -75,7 +75,7 @@ In US dollars, as listed in Pomfort's store on 5 November 2026, before any tax:
 
 ## Which one should you pick?
 
-Pick Offload Manager or Silverstack XT if you are a DIT, or you hand media to a production that wants ASC MHL, offload reports and a full clip library on set. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick Offload Manager or Silverstack XT if you are a DIT, or you hand media to a production that wants ASC MHL, offload reports and a full clip library on set. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project. For how Silverstack XT compares with Photos, Final Cut Pro and disk catalogers as a library, see [the best Mac video library app](/blog/2026/11/best-mac-video-library-app/). [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
 
 ## Sources
 
