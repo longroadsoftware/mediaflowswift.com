@@ -20,6 +20,10 @@ To organize DJI drone footage on a Mac, import the card in MediaFlowSwift with t
 
 Next: what's on a drone card and what MediaFlowSwift takes from it, how to import and file the clips, how to tag and find them later, and how to clear the card safely.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What's on a DJI drone card?
 
 A DJI drone keeps its footage in the card's DCIM folder, in a subfolder such as 100MEDIA or DJI_001, with file names that start with DJI_. Beside each video it usually writes two small files for its own use: an .LRF, a low-resolution copy for the app's preview, and an .SRT, a subtitle-style log of the flight. MediaFlowSwift's import skips those quietly:
@@ -61,7 +65,7 @@ So an aerial clip from a Smoky Mountains trip ends up in a path like `Smokies Tr
 
 Drone footage often carries GPS data in the file. Select a clip and open the Full Metadata tab to see it, with the drone's own data, when the clip has them. With that data, three things help:
 
-- **Place names.** Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names. Each clip gets a readable place name instead of coordinates. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip
+- **Place names.** Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names. Each clip gets a readable place name instead of coordinates. This sends each clip's coordinates, or the middle of a group shot close together, rounded to about 110 m, to Apple, and nothing else about the clip
 - **Scenes by location.** Choose Workflow → Analyze… → GPS Scenes and click Run. Clips shot near the same spot are grouped into suggested scenes. Accept, rename or reject each one, then click Apply. A time gap setting splits a morning flight and an afternoon flight at the same spot into separate scenes
 - **Tags.** Select clips, open the Edit tab and type a tag such as "sunset" or "lake". With several clips selected, Add Tags adds it to all of them
 
@@ -104,6 +108,7 @@ A file no project imported reads "Not imported" and is kept. [Is It Safe to Eras
 - [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — the same drone-import routine as part of a whole road trip's footage.
 - [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — keeping a venue drone's clips apart from the ceremony and reception cameras.
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — exactly what counts as a match when you re-import a card after another flight.
+- [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping a drone's clips apart from a main camera and a GoPro, then lining them up for an edit.
 
 [All guides](/guides/) — the full list.
 

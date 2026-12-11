@@ -3,7 +3,7 @@ layout: guide
 title: "How to Keep Two Checked Copies of a Memory Card on a Mac"
 description: "Import a card to two places at once with Also copy to, or archive the project to a second drive later. Two checksum-verified copies either way."
 published: "2026-10-13"
-updated: "2026-12-06"
+updated: "2026-12-08"
 permalink: /guides/two-checked-copies-of-a-card-on-a-mac/
 faq:
   - q: "How do I get two checked copies of a card in one import?"
@@ -20,6 +20,10 @@ faq:
 To keep two checked copies of a card, turn on Also copy to on MediaFlowSwift's Import sheet and pick a second folder or drive. The import then copies each clip to both places at once, and reads each copy back from its own drive to check it against the card. You can also make the second copy later, by archiving the project to another drive with Archive to USB.
 
 Either way, MediaFlowSwift reads each copy back and compares checksums before it counts the copy. The later route, Archive to USB, copies only the project folder, so clips organized outside it need one extra step, covered below. The pattern mirrors the chain-of-custody approach in the production industry's own [ASC Media Hash List specification](https://github.com/ascmitc/mhl-specification). Production and post houses use ASC MHL to prove that nothing changed between successive copies of a shoot's media.
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 ## How do I get two checked copies in one import?
 
@@ -137,9 +141,15 @@ Once Image Capture has handed a file over, MediaFlowSwift copies it to your impo
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what the checksum check proves before you format.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — numbered drives, and a record of what went where.
 - [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — two checked copies on the road, then space cleared on your Mac.
+- [How to Organize Footage While Traveling With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) — what works with no signal, and the few things that wait for one.
 
 [All guides](/guides/) — the full list.
 
 ## Get your own second copy made
 
-Import with Also copy to makes both copies in one go; Organize and Archive to USB are the other route. [Download it](/download.html); try the full app for 14 days with no card asked for, on an Apple silicon or Intel Mac with macOS 13 or later.
+Import with Also copy to makes both copies in one go; Organize and Archive to USB are the other route. Try the full app for 14 days with no card asked for, on an Apple silicon or Intel Mac with macOS 13 or later.
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta quiet" href="/#plans">See the plans</a>
+</div>

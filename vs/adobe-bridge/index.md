@@ -14,6 +14,10 @@ permalink: /vs/adobe-bridge/
 
 <p class="vs-answer">These two do different jobs. Adobe Bridge is a free browser and metadata tool: you preview, rate, keyword and rename files that are already on your drives. MediaFlowSwift starts at the camera card: it proves the copy, then sorts, reviews, archives and helps publish the footage as one project.</p>
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does each app actually verify?
 
 MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder. It then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch.
@@ -87,4 +91,4 @@ Pick Bridge if your footage is already safely on your drives and you want a free
   <li><a href="/manual/importing-media/#also-copy-to">Also copy to, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs organizing footage yourself in Finder](/vs/organizing-footage-in-finder/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs organizing footage yourself in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs Adobe Lightroom](/vs/lightroom/)

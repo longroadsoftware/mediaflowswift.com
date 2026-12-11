@@ -11,6 +11,8 @@ generated: tools/import-guide.sh
 
 *The welcome tour explains the app; the Setup Wizard then asks where your footage goes and only what follows from that, and you can skip any of it.*
 
+<figure class="guide-figure"><img src="/images/manual/setup-wizard.png" width="1256" height="936" style="max-width:100%;height:auto" alt="The Setup Wizard's first step, asking where your footage goes: This Mac, An external drive, or A network share." loading="lazy"><figcaption>The Setup Wizard's first answer decides which steps follow.</figcaption></figure>
+
 A new copy of MediaFlow knows nothing about your equipment: no network share, no shared database, no destination. Four things greet you on first launch. First come the terms of use, which you agree to once (see Terms of Use). The welcome tour then explains the app, and the Setup Wizard asks where your storage is. Last, MediaFlow asks whether to check mediaflowswift.com for new versions (see Updating MediaFlow).
 
 You do not have to answer anything. MediaFlow works on a single Mac, with or without an external drive, and needs no network share; every answer can be changed later in Settings. Archive to USB, Restore and Search All Projects do need a database, so on a single Mac the wizard makes a small one for you unless you say no (see below).

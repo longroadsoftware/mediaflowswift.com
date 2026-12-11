@@ -23,9 +23,16 @@
   --max: 72rem;
   --measure: 40rem;
   --header-h: 4.25rem;
-  --display: "Bricolage Grotesque", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
-  --body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --display: "Bricolage Grotesque", "Bricolage Fallback", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Sans 3", "Source Sans Fallback", "Helvetica Neue", Arial, sans-serif;
 }
+
+/* Arial sized to match the web fonts, so text keeps its place when they arrive (no layout shift).
+   Sizes measured from the Google Fonts files against Arial; regenerate if the fonts change. */
+@font-face { font-family: "Bricolage Fallback"; font-weight: 400 600; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 106.17%; ascent-override: 87.59%; descent-override: 25.43%; line-gap-override: 0%; }
+@font-face { font-family: "Bricolage Fallback"; font-weight: 700 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 101.36%; ascent-override: 91.75%; descent-override: 26.64%; line-gap-override: 0%; }
+@font-face { font-family: "Source Sans Fallback"; font-weight: 400 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 92.9%; ascent-override: 110.22%; descent-override: 43.06%; line-gap-override: 0%; }
+@font-face { font-family: "Source Sans Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 89.15%; ascent-override: 114.87%; descent-override: 44.87%; line-gap-override: 0%; }
 
 * { box-sizing: border-box; }
 html {
@@ -472,6 +479,8 @@ ol.steps li { margin: 0.4rem 0; }
 .keyform input { flex: 1 1 18rem; font: inherit; font-family: ui-monospace, Menlo, monospace; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
 .keyform .cta { margin-top: 0; font: inherit; font-weight: 600; border: 0; cursor: pointer; }
 #release .key strong { font-family: var(--display); font-size: 1.5rem; }
+/* On a phone the version and its size wrap to two lines once they load; keep that room so the page below doesn't jump. */
+@media (max-width: 40rem) { #release .key { min-height: 4.1rem; } }
 
 /* Analytics notice — asked once, before anything is loaded from Google.
    Both buttons are the same size and the same colour: saying no is one

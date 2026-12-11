@@ -155,6 +155,8 @@ See also: [Opening an Existing Project](#opening-an-existing-project), [Understa
 
 *A tour of the main window: pipeline strip, sidebar, media list, preview panel and metadata panel.*
 
+<figure class="guide-figure"><img src="/images/manual/main-window.png" width="2048" height="1370" style="max-width:100%;height:auto" alt="The MediaFlowSwift main window with a project open: the pipeline strip across the top, the sidebar on the left, the clip table in the middle, and below it the metadata panel and the video preview." loading="lazy"><figcaption>The main window: pipeline strip, sidebar, media list, preview panel and metadata panel.</figcaption></figure>
+
 The main window is divided into five areas:
 
 ### Pipeline Strip (Top)
@@ -210,6 +212,8 @@ See also: [What Is MediaFlow?](#what-is-mediaflow), [Understanding the Pipeline 
 ## Understanding the Pipeline Strip
 
 *The row under the toolbar that shows how far the project has come and offers the one next action.*
+
+<figure class="guide-figure"><img src="/images/manual/pipeline-strip.png" width="1640" height="76" style="max-width:100%;height:auto" alt="The pipeline strip: seven segments, Import, Categorize, Review, Organize, Free up space, Archive and Eject, each with a count of the work left or its status, and the button for the next action at the right." loading="lazy"><figcaption>The pipeline strip shows how far the project has come and offers the next action.</figcaption></figure>
 
 The pipeline strip shows the seven steps of a shoot and how much work each one still has. It runs across the top of the clips, beside the sidebar, whenever a project is open. A notice, such as Storage Warning, shows above it and moves it and the clips down while it shows; the sidebar stays where it is. Every segment is a button.
 

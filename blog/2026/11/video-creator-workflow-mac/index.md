@@ -2,7 +2,7 @@
 layout: post
 permalink: /blog/2026/11/video-creator-workflow-mac/
 published: "2026-11-24"
-updated: "2026-11-25"
+updated: "2026-12-09"
 og_image: "/images/blog/video-creator-workflow-mac.png"
 title: "Video Creator Workflow on a Mac: From Memory Card to YouTube to Archive"
 seo_title: "Video Creator Workflow on a Mac: Card to YouTube to Archive"
@@ -23,7 +23,7 @@ faq:
   - q: "Do the seven steps have to be done in order?"
     a: "No. Every segment of the pipeline strip is a button, so you can click any step at any time. Until you click one, the strip follows the first step that still has work to do, and a finished step shows a green check. The order is a guide to what comes next, and the app does not lock you into it."
   - q: "Does MediaFlowSwift upload my video to YouTube?"
-    a: "Yes, in a limited way today. The Upload tab can send your finished video to your channel, but version 1.12 treats that upload as a private copy for review, and it needs a Google Cloud project of your own and Sending to YouTube turned on in Settings › Privacy. The usual way is to upload in YouTube Studio, then let MediaFlowSwift apply the title, description, chapters, tags and thumbnail, or paste them in. A later version will upload the public video directly from the app."
+    a: "It can. Since version 1.12.1 the Upload tab sends your finished video to your channel with the visibility and publish time you choose. It is part of Studio Pro and needs Sending to YouTube turned on in Settings › Privacy; MediaFlowSwift's own Google sign-in needs no setup. The usual way is still to upload in YouTube Studio, then let MediaFlowSwift apply the title, description, chapters, tags and thumbnail, or paste them in."
   - q: "Does my footage leave my Mac?"
     a: "No. MediaFlowSwift has no account and collects no usage data. Your media and projects stay on your Mac and your own network, in ordinary folders. A few optional features use a service run by another company, such as a paid model that writes YouTube text. Each one is off until you turn it on in Settings, under Privacy."
   - q: "Can I try the workflow without my own footage?"
@@ -119,16 +119,16 @@ Prepare for YouTube works on the finished video you exported from your editor. M
 
 A checklist beside the editor checks the draft against YouTube's rules as you type. YouTube's help pages give the rules: a [description](https://support.google.com/youtube/answer/12948449?hl=en) holds at most 5,000 characters. [Chapters](https://support.google.com/youtube/answer/9884579?hl=en) need a first timestamp at 00:00, at least three timestamps, and at least 10 seconds each. A Thumbnail tab picks a frame from the video and puts a few words over it.
 
-In version 1.12 the public video goes up in YouTube Studio, uploaded by you. After that there are two ways to add the details:
+The usual way to publish is to upload the video in YouTube Studio yourself, with the visibility you choose there. After that there are two ways to add the details:
 
-1. **Apply to the Video I Uploaded** sets the title, description, chapters, tags, thumbnail and captions for you. Apply needs a Google Cloud project of your own, and Sending to YouTube turned on in Settings › Privacy. The [setup](/manual/publishing/#setting-up-your-google-client) is free and takes about ten minutes, once.
+1. **Apply to the Video I Uploaded** sets the title, description, chapters, tags, thumbnail and captions for you. Apply needs Sending to YouTube turned on in Settings › Privacy and a YouTube sign-in. Since version 1.12.1, MediaFlowSwift's own Google sign-in needs no setup. A [Google Cloud project of your own](/manual/publishing/#setting-up-your-google-client) is optional.
 2. **Copy Title, Copy Description and Copy Tags** let you paste each field into the upload page. Copying needs no setup.
 
 ### Uploading from inside the app
 
-MediaFlowSwift also has an Upload tab, which sends the finished video to your channel from the app. Uploading is part of Studio Pro, and it needs a Google Cloud project of your own. Version 1.12 calls that upload a private copy for review. The reason is an old Google rule. For years, a video uploaded through a Google Cloud project that had not passed Google's audit was locked to private. Google's [revision history](https://developers.google.com/youtube/data/revision_history) says that rule ended on November 2, 2026. Version 1.12 was written under the old rule, so it still points you to YouTube Studio for the public video.
+MediaFlowSwift also has an Upload tab, an advanced and optional path that sends the finished video to your channel from the app. Uploading is part of Studio Pro. It uses the same sign-in as Apply, so it needs no setup since version 1.12.1. You choose Private, Unlisted or Public, or a time for the video to go public.
 
-A later version of MediaFlowSwift will upload the public video directly from the app. There is no date for it yet.
+For years, Google locked to private any video uploaded through a Google Cloud project that had not passed its audit. Google's [revision history](https://developers.google.com/youtube/data/revision_history) says that rule ended on November 2, 2026. Since version 1.12.1 an upload from the Upload tab keeps the visibility you choose. Google says your account's own settings can still make an upload start private. [Uploading to YouTube](/manual/publishing/#uploading-to-youtube) has the steps.
 
 ### What the writing agent needs
 
@@ -159,7 +159,7 @@ All Projects widens the search to every project. That needs the optional [shared
 MediaFlowSwift covers the jobs around the edit, not the edit. The limits are worth knowing before you try it:
 
 - MediaFlowSwift is not an editor. It hands footage and notes to one.
-- Version 1.12 does not put the public video on YouTube for you. A later version will.
+- Uploading from the app is an optional extra. The usual way is still to upload in YouTube Studio and let MediaFlowSwift add the details.
 - The richest hand-off file is for Final Cut Pro. Premiere Pro has no export target yet.
 - Import leaves out some formats, including BRAW, R3D, MXF and most camera raw stills.
 - No ASC MHL file is written, the format some clients and post houses ask for.

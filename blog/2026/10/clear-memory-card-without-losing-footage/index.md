@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/10/clear-memory-card-without-losing-footage/
 published: "2026-10-27"
-updated: "2026-10-27"
+updated: "2026-12-10"
 og_image: "/images/blog/clear-memory-card-without-losing-footage.png"
 title: "How to Clear a Memory Card Without Losing Footage"
-seo_title: "Clear a Memory Card Without Losing Footage: The Safe Order"
-description: "Copy, verify, then format — the safe order to clear a memory card. In-camera steps for Sony, GoPro and DJI, plus recovery if you format too soon."
+seo_title: "How to Clear a Memory Card the Safe Way (Sony, GoPro, DJI)"
+description: "Delete and quick format just hide footage, still recoverable. Copy, verify, then format in-camera with exact steps for Sony, GoPro and DJI drones."
 slug: "clear-memory-card-without-losing-footage"
 category: "workflow"
 tags: ["card-offload", "formatting", "exfat", "data-recovery", "workflow"]

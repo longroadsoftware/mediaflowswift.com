@@ -26,7 +26,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<!-- The fonts load without holding up the first paint (display=swap already shows the fallback first). -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap"></noscript>
 <link rel="stylesheet" href="site.css">
 <script src="/site.js" defer></script>
 <!-- Analytics: asks first in the EU, EEA, UK and Switzerland; elsewhere on unless turned off. See /privacy.html -->
@@ -72,6 +75,7 @@
     <p class="key"><strong id="version">Being prepared</strong> <span class="note" id="meta"></span></p>
     <a class="cta" id="get" href="/#plans" aria-disabled="true">Download for Mac</a>
     <p class="paddle-notice" id="status" hidden></p>
+    <p class="note" id="check" hidden>Want to check it yourself before you open it? Upload the zip to <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a>, a free service that scans a file with dozens of antivirus engines. Or, without uploading anything, type <kbd>shasum -a 256</kbd> and a space in Terminal, drag the zip onto the window and press Return. Either way, the SHA-256 fingerprint you get should match ours exactly, which shows your copy is the same file we published: <code id="sha"></code> If Safari unzipped the download and the zip is gone, turn off &ldquo;Open &lsquo;safe&rsquo; files after downloading&rdquo; in Safari&rsquo;s General settings and download it again.</p>
   </div>
 
   <h2>Requirements</h2>
@@ -134,6 +138,8 @@
       get.rel = "nofollow";
       get.removeAttribute("aria-disabled");
       get.textContent = "Download MediaFlowSwift " + m.version;
+      // Lets a careful visitor check the zip on their own: their VirusTotal upload, our published hash (no report of ours is linked).
+      if (m.sha256) { document.getElementById("sha").textContent = m.sha256; document.getElementById("check").hidden = false; }
     })
     .catch(function () {
       version.textContent = "Being prepared";

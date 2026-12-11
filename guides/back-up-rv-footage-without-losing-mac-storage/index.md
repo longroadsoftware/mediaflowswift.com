@@ -3,7 +3,7 @@ layout: guide
 title: "How to Back Up RV Trip Footage Without Losing Your Mac's Storage"
 description: "Watch your drive before it fills up on the road, keep two checked copies of every day's footage, then safely clear space on your Mac once an archive proves safe."
 published: "2026-11-27"
-updated: "2026-11-30"
+updated: "2026-12-08"
 permalink: /guides/back-up-rv-footage-without-losing-mac-storage/
 ---
 # How to Back Up RV Trip Footage Without Losing Your Mac's Storage
@@ -11,6 +11,10 @@ permalink: /guides/back-up-rv-footage-without-losing-mac-storage/
 Watch how fast your drive is filling, keep a second checked copy of each day's footage, and only clear space on your Mac once that copy is proven safe. MediaFlowSwift's Storage Forecast tells you when a drive will be full before it happens, Also copy to and Archive to USB make the second copy, and Free Up Space clears the first copy off your Mac only after checksums prove the files are safe elsewhere. None of it needs a signal, a cloud account or a trip to a shipping store.
 
 An RV trip doesn't give you the comforts of a studio. The Mac you're editing on is probably the only Mac you have with you, its internal drive is probably smaller than the one at home, and you're shooting for days or weeks before you're anywhere near fast, reliable internet. A laptop with 256 GB or 512 GB of storage fills up fast once a few cameras are feeding it 4K footage every day. The real question on the road isn't just "did I back this up," it's "can I safely delete it off my Mac before my drive runs out, days before I'm home."
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 ## Know the problem before it stops you
 
@@ -56,6 +60,7 @@ Check Storage Forecast before a shoot day you can't offload during. Import each 
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — Also copy to at import, or archiving to a second drive later.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — one sticker per drive, not a spreadsheet, for a shelf of look-alike USB drives.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what has to be true before Clear Card will touch a card.
+- [How to Organize Footage While Traveling With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) — what works with no signal, and the few things that wait for one.
 
 [All guides](/guides/) — the full list.
 

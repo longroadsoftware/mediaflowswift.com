@@ -23,6 +23,10 @@ This only applies to files you bring in with File → Import…. It doesn't scan
 
 This comes up most on a trip or a shoot with more than one import session: a multi-stop [RV trip](/guides/organize-rv-trip-footage-on-mac/) where you import along the way, a [DJI drone card](/guides/organize-drone-footage-on-mac/) you bring back in after another flight, or a [wedding or event](/guides/organize-wedding-event-footage-on-mac/) where a second shooter's card gets handed over more than once.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What makes MediaFlowSwift call a file a duplicate?
 
 A clip already in the project with the same name as the card file and exactly the same size is what gets a card file marked Duplicate. Here's the exact rule, from the manual:

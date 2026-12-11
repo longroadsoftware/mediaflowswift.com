@@ -14,6 +14,10 @@ Clear Card's reach depends on the card. On an ordinary card, Clear Card only sca
 
 You just finished a shoot and want the card back for tomorrow. Here's exactly what has to be true before erasing the card is safe, and how MediaFlowSwift gets you there.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## The real risk: a copy that looks right but isn't
 
 A copy can land with the right file name and the right file size and still have different data inside. A few bits can get dropped somewhere along the way. The file will often still open and play for a few seconds. You might not notice anything wrong until you're editing weeks later and a clip stutters, won't open, or goes black partway through.

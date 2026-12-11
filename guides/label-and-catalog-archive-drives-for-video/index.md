@@ -12,6 +12,10 @@ Let MediaFlowSwift number the drives and keep the catalog. Archive to USB gives 
 
 The catalog you need already exists in the app, so no spreadsheet is required. Numbering a drive and keeping a record of what's on it is the same instinct behind the production industry's own [ASC Media Hash List specification](https://github.com/ascmitc/mhl-specification). ASC MHL formalizes how footage is tracked from one checked copy to the next.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## When does a drive get numbered?
 
 Plug in a blank or unused drive and choose Workflow → Archive to USB…. A drive that's never been used shows as not initialized:
@@ -95,6 +99,7 @@ If you don't have a database set up yet, Archive to USB offers to make a plain d
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders, sorted the same way every time.
 - [Footage Missing After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — why clips show as missing, and the command that repoints them.
 - [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — two checked copies on the road, then space cleared on your Mac.
+- [MediaFlowSwift vs NeoFinder](/vs/neofinder/) — NeoFinder catalogs an unplugged drive too, across any file type; what checking, sorting and review add before a drive goes on the shelf.
 
 [All guides](/guides/) — the full list.
 

@@ -3,7 +3,7 @@ layout: guide
 title: "How to Create a Dailies Report and a Hand-Off File"
 description: "Generate Dailies builds a by-day report for a director to read. A separate export hands your organization to an editor's software."
 published: "2026-10-13"
-updated: "2026-11-03"
+updated: "2026-12-08"
 permalink: /guides/dailies-report-and-hand-off-file-for-editor/
 ---
 # How to Create a Dailies Report and a Hand-Off File
@@ -11,6 +11,10 @@ permalink: /guides/dailies-report-and-hand-off-file-for-editor/
 To create a dailies report in MediaFlowSwift, choose Workflow → Plan & Deliver → Generate Dailies. The report is for a director or producer to read, organized by shooting day, with circle takes, ratings and notes. For a hand-off file your editor's software imports, use Workflow → Plan & Deliver → NLE Template Export or Report instead.
 
 Which hand-off command to use depends on which editing application your editor uses. A report and a hand-off file are two different jobs, and MediaFlowSwift keeps them as two different commands. What follows is which command to run, and exactly what each one produces.
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 ## How do I create the dailies report?
 
@@ -26,7 +30,7 @@ The manual's own advice on getting a report worth sending:
 
 > For the most useful dailies report, make sure clips have scene assignments, camera labels, and ratings before generating.
 
-Rate and tag the day's footage, or run it through [Rapid Review](/guides/review-and-pick-selects-on-a-mac/), before you generate the report, not after.
+Rate and tag the day's footage, or run it through [Review](/guides/review-and-pick-selects-on-a-mac/), before you generate the report, not after.
 
 ### Need a shorter version for a quick message?
 

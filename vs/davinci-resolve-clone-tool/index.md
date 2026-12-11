@@ -14,6 +14,10 @@ permalink: /vs/davinci-resolve-clone-tool/
 
 <p class="vs-answer">Both make a checked copy of a camera card. DaVinci Resolve's Clone tool lives on Resolve's Media page: it copies a card to one or more drives, checks every file with a checksum and writes a report. MediaFlowSwift copies and checks too, then keeps going: it clears the card safely, sorts, reviews and archives the footage, and keeps a record of where it went.</p>
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does each one actually verify?
 
 MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder. It then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch.
