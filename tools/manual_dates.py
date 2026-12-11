@@ -7,9 +7,12 @@ tools/import-guide.py calls dates() on every import: a page keeps its dates unle
 updated today; a new page is published today. _layouts/manual.html reads the file for the page's visible date line
 and its TechArticle datePublished/dateModified, and the manual's sitemap <lastmod> is the page's updated date.
 
-Run on its own, it (re)writes the file for the manual pages already in the site without importing anything: a page
-keeps the dates the file has, a page missing from it is published on the day git first saw its file and updated on
-its sitemap <lastmod>.
+A page's updated date is never older than the last git commit to its file, so a chapter edited by hand (not through
+the import) still shows when it last changed; the tool warns when the sitemap <lastmod> it was given is older.
+
+Run on its own, it (re)writes the file and the manual's sitemap <lastmod> dates for the manual pages already in the
+site without importing anything: a page keeps the dates the file has, a page missing from it is published on the day
+git first saw its file, and its updated date is the latest of the file's, the sitemap's and git's.
 """
 import datetime
 import json
@@ -23,14 +26,23 @@ SITE = "https://mediaflowswift.com"
 MARK = "generated: tools/import-guide.sh"
 
 
-def first_commit(root, path):
-    """The day git first saw the file, or None (a new page, or no git)."""
+def git_days(root, path, *args):
+    """The days (newest first) of the git commits to the file that match args, or [] (a new page, or no git)."""
     try:
-        out = subprocess.run(["git", "-C", root, "log", "--follow", "--diff-filter=A", "--format=%as", "--", path],
-                             capture_output=True, text=True, check=True).stdout.split()
+        return subprocess.run(["git", "-C", root, "log", *args, "--format=%as", "--", path],
+                              capture_output=True, text=True, check=True).stdout.split()
     except (OSError, subprocess.CalledProcessError):
-        return None
-    return out[-1] if out else None
+        return []
+
+
+def first_commit(root, path):
+    """The day git first saw the file, or None."""
+    return (git_days(root, path, "--follow", "--diff-filter=A") or [None])[-1]
+
+
+def last_commit(root, path):
+    """The day of the last git commit to the file, or None."""
+    return (git_days(root, path, "-1") or [None])[0]
 
 
 def is_day(value):
@@ -60,7 +72,11 @@ def dates(root, paths, changed, lastmods, today):
         if changed(path):
             updated = today
         else:
-            updated = next((d for d in (prev.get("updated"), lastmods.get(SITE + url)) if is_day(d)), today)
+            lastmod, edited = lastmods.get(SITE + url), last_commit(root, path)
+            if is_day(lastmod) and is_day(edited) and lastmod < edited:
+                print(f"warning: sitemap.xml lastmod {lastmod} for {url} is older than its last edit {edited}",
+                      file=sys.stderr)
+            updated = max((d for d in (prev.get("updated"), lastmod, edited) if is_day(d)), default=today)
         out[url] = {"published": published, "updated": max(published, updated)}
     return out
 
@@ -83,7 +99,12 @@ def main():
     lastmods = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", sitemap))
     data = dates(root, paths, lambda path: False, lastmods, datetime.date.today().isoformat())
     write(root, data)
-    print(f"{DATES}: dates for {len(data)} manual pages")
+    for url, day in data.items():
+        sitemap = sitemap.replace(f"<loc>{SITE}{url}</loc><lastmod>{lastmods.get(SITE + url)}</lastmod>",
+                                  f"<loc>{SITE}{url}</loc><lastmod>{day['updated']}</lastmod>")
+    with open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(sitemap)
+    print(f"{DATES} and sitemap.xml: dates for {len(data)} manual pages")
 
 
 if __name__ == "__main__":
