@@ -77,6 +77,21 @@
     } catch (e) { /* storage blocked: nothing was kept */ }
   }
 
+  /* Delete cookies on the host and on the registrable domain. Google and
+     Reddit set theirs on the registrable domain, not on the host, so clearing
+     location.hostname alone would miss them if this site were ever served from
+     www. The two-label guess is right for mediaflowswift.com; it would be
+     wrong for a suffix like co.uk. */
+  function clearCookies(names) {
+    var labels = location.hostname.split(".");
+    var registrable = labels.length > 2 ? labels.slice(-2).join(".") : location.hostname;
+    for (var i = 0; i < names.length; i++) {
+      document.cookie = names[i] + "=; Max-Age=0; path=/";
+      document.cookie = names[i] + "=; Max-Age=0; path=/; domain=" + location.hostname;
+      document.cookie = names[i] + "=; Max-Age=0; path=/; domain=." + registrable;
+    }
+  }
+
   /* Reddit's ad pixel (Mike, 2026-12-11): tells Reddit which visits came from
      our Reddit ads and what they did next (a page view, a download, opening
      checkout), so those ads can be measured. Same yes as Google Analytics:
@@ -90,41 +105,43 @@
   var rdtId = "a2_k5t64qq8523y";
   var rdtLoaded = false;
   var rdtOn = false;
+  var rdtInitSent = false;
 
   function loadReddit() {
     var host = location.hostname;
     if (host !== "mediaflowswift.com" && !/\.mediaflowswift\.com$/.test(host)) return;
     rdtOn = true;
-    if (rdtLoaded) {
-      /* Yes, no, yes without a reload: count this page again. */
-      if (window.rdt) window.rdt("track", "PageVisit");
-      return;
+    if (!rdtLoaded) {
+      rdtLoaded = true;
+      var p = window.rdt = function () {
+        if (p.sendEvent) p.sendEvent.apply(p, arguments);
+        else p.callQueue.push(arguments);
+      };
+      p.callQueue = [];
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.redditstatic.com/ads/pixel.js";
+      document.head.appendChild(s);
     }
-    rdtLoaded = true;
-    var p = window.rdt = function () {
-      if (p.sendEvent) p.sendEvent.apply(p, arguments);
-      else p.callQueue.push(arguments);
-    };
-    p.callQueue = [];
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.redditstatic.com/ads/pixel.js";
-    document.head.appendChild(s);
-    window.rdt("init", rdtId, { optOut: false, useDecimalCurrencyValues: true });
+    /* First yes, or yes again after a no that emptied the queue before
+       pixel.js arrived: init has to go (again) before the page visit. */
+    if (!rdtInitSent) {
+      rdtInitSent = true;
+      window.rdt("init", rdtId, { optOut: false, useDecimalCurrencyValues: true });
+    }
     window.rdt("track", "PageVisit");
   }
 
-  /* A no after a yes: send Reddit nothing more and delete its visitor cookies. */
+  /* A no after a yes: send Reddit nothing more and delete its visitor cookies.
+     If pixel.js has not arrived yet, our init and page visit are still waiting
+     in its queue and it would send them when it lands, so throw them away. */
   function stopReddit() {
     rdtOn = false;
-    var names = ["_rdt_uuid", "_rdt_cid", "_rdt_em"];
-    var labels = location.hostname.split(".");
-    var registrable = labels.length > 2 ? labels.slice(-2).join(".") : location.hostname;
-    for (var i = 0; i < names.length; i++) {
-      document.cookie = names[i] + "=; Max-Age=0; path=/";
-      document.cookie = names[i] + "=; Max-Age=0; path=/; domain=" + location.hostname;
-      document.cookie = names[i] + "=; Max-Age=0; path=/; domain=." + registrable;
+    if (window.rdt && !window.rdt.sendEvent && window.rdt.callQueue) {
+      window.rdt.callQueue.length = 0;
+      rdtInitSent = false;
     }
+    clearCookies(["_rdt_uuid", "_rdt_cid", "_rdt_em"]);
   }
 
   /* Our goal names in Reddit's standard events: a trial download is a Lead,
@@ -177,18 +194,7 @@
     stopHeyCatch();
     stopReddit();
     window["ga-disable-" + id] = true;
-    var names = ["_ga", "_ga_" + id.replace(/^G-/, ""), "_gid"];
-    /* Google sets _ga on the registrable domain, not on the host, so clearing
-       location.hostname alone would miss it if this site were ever served from
-       www. The two-label guess is right for mediaflowswift.com; it would be
-       wrong for a suffix like co.uk. */
-    var labels = location.hostname.split(".");
-    var registrable = labels.length > 2 ? labels.slice(-2).join(".") : location.hostname;
-    for (var i = 0; i < names.length; i++) {
-      document.cookie = names[i] + "=; Max-Age=0; path=/";
-      document.cookie = names[i] + "=; Max-Age=0; path=/; domain=" + location.hostname;
-      document.cookie = names[i] + "=; Max-Age=0; path=/; domain=." + registrable;
-    }
+    clearCookies(["_ga", "_ga_" + id.replace(/^G-/, ""), "_gid"]);
   }
 
   /* The notice is fixed to the bottom of the window, so without this it sits

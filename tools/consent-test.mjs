@@ -160,10 +160,19 @@ const rToggle = () => { const b = t.choice.children.filter(c => c.className === 
 rToggle();
 ok("reddit: turning off clears _rdt_uuid on the registrable domain",
   (t.doc._cookies || []).some(c => /^_rdt_uuid=;.*domain=\./.test(c)));
-ok("reddit: turning off sends no new call", t.rdtCalls().length === 2);
+// pixel.js has not arrived yet: a no must leave nothing queued for it to send.
+ok("reddit: a no before pixel.js loads leaves nothing to send", t.rdtCalls().length === 0);
 rToggle();
-ok("reddit: turning on again counts the page, no second script",
-  t.rdt() === 1 && t.rdtCalls().filter(c => c === "track:PageVisit").length === 2);
+ok("reddit: on again sends init again, then PageVisit, no second script",
+  t.rdt() === 1 && t.rdtCalls().join(",") === "init:a2_k5t64qq8523y,track:PageVisit");
+// pixel.js has arrived: a no sends nothing more, and a yes counts the page without a second init.
+t = run({ stored: "yes", privacyPage: true });
+const sent = [];
+t.win.rdt.sendEvent = (...a) => sent.push(a[0] + ":" + (a[1] || ""));
+rToggle();
+ok("reddit: after pixel.js loaded, a no sends nothing", sent.length === 0);
+rToggle();
+ok("reddit: after pixel.js loaded, on again sends PageVisit only", sent.join(",") === "track:PageVisit");
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
