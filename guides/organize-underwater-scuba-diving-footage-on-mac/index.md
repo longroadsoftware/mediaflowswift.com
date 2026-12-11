@@ -116,7 +116,7 @@ If you haven't organized a dive yet, its clips read as not yet verified and Clea
 
 ## Organize your own dive footage
 
-Checked imports, tags and Category and Camera folders are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+Checked imports, tags and Category and Camera folders are built into MediaFlowSwift. The full app runs free for 14 days, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

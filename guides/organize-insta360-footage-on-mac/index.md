@@ -112,7 +112,7 @@ Single-lens MP4 clips you imported from the card can reach that state. The .insv
 
 ## Organize your own Insta360 footage
 
-Checked imports, Category and Camera folders, and search by date, place and tag are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+Checked imports, Category and Camera folders, and search by date, place and tag are built into MediaFlowSwift. The full app runs free for 14 days, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

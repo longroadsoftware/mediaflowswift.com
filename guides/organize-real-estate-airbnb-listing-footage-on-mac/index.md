@@ -122,7 +122,7 @@ Any file no project imported, such as a clip you left out of the import, reads "
 
 ## Organize your own listing footage
 
-Checked imports, per-room and per-camera folders, and project categories you can reuse from one listing to the next are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+Checked imports, per-room and per-camera folders, and project categories you can reuse from one listing to the next are built into MediaFlowSwift. The full app runs free for 14 days, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

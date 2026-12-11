@@ -32,7 +32,7 @@ MediaFlowSwift needs no account at any point, and collects no usage data, so the
 
 Not yet, and its own pages say so. Its home page and download page both carry a running banner: "Card Offload is in beta and free to use" (checked 6 December 2026). No price is published anywhere on the site for after the beta ends, though the Card Offload user guide already refers to Lite and Pro versions to come. The app runs only on Apple silicon Macs on macOS 14 or later; its own download page lists no Windows build and, for now, no Intel Mac build either.
 
-MediaFlowSwift ships today, with prices on its own site and a 14-day free trial that needs no card. It runs on both Apple silicon and Intel Macs on macOS 13 or later.
+MediaFlowSwift ships today, with prices on its own site and a 14-day free trial. It runs on both Apple silicon and Intel Macs on macOS 13 or later.
 
 ## What does MediaFlowSwift do that Card Offload doesn't?
 
@@ -81,7 +81,7 @@ A dash means the feature is not offered, or is not described on that app's own p
 
 ## Which one should you pick?
 
-Pick Card Offload if you only fly a drone and want to try a free beta tool built around panorama, FPV, 360&deg; and hyper-lapse sorting, and you're comfortable with a beta that needs an account and shares run logs by default. Pick MediaFlowSwift if your shoot includes more than a drone, or you want a finished, priced product with no account and no usage data collected. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick Card Offload if you only fly a drone and want to try a free beta tool built around panorama, FPV, 360&deg; and hyper-lapse sorting, and you're comfortable with a beta that needs an account and shares run logs by default. Pick MediaFlowSwift if your shoot includes more than a drone, or you want a finished, priced product with no account and no usage data collected. [Try MediaFlowSwift free for 14 days](/download.html), and see which one fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

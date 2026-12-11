@@ -147,7 +147,7 @@ Once Image Capture has handed a file over, MediaFlowSwift copies it to your impo
 
 ## Get your own second copy made
 
-Import with Also copy to makes both copies in one go; Organize and Archive to USB are the other route. Try the full app for 14 days with no card asked for, on an Apple silicon or Intel Mac with macOS 13 or later.
+Import with Also copy to makes both copies in one go; Organize and Archive to USB are the other route. Try the full app for 14 days, on an Apple silicon or Intel Mac with macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

@@ -66,4 +66,4 @@ For more than one drive, File → Catalog a Stack of Drives… walks you through
 
 ## Bring your own shelf in
 
-Catalog Archive Drive is built into MediaFlowSwift. [Download it](/download.html) to try the complete app for 14 days — no card up front, on an Apple silicon or Intel Mac running macOS 13 or later.
+Catalog Archive Drive is built into MediaFlowSwift. [Download it](/download.html) to try the complete app for 14 days, on an Apple silicon or Intel Mac running macOS 13 or later.
