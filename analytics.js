@@ -1,18 +1,18 @@
-/* Analytics (Google Analytics, HeyCatch, and Reddit's ad pixel). In the EU, the rest of the EEA, the UK and Switzerland it is off
-   until the visitor says yes (Mike, 2026-11-13: ask only where the law asks).
+/* Analytics (Google Analytics and Reddit's ad pixel). In the EU, the rest
+   of the EEA, the UK and Switzerland it is off until the visitor says yes
+   (Mike, 2026-11-13: ask only where the law asks).
 
-   No Google, HeyCatch or Reddit code is in any page of this site; this file
-   loads them.
+   No Google or Reddit code is in any page of this site; this file loads them.
    The site's Cloudflare Worker sets data-ask on this script tag from the
    visitor's country: "1" = ask first (EU/EEA/UK/CH, or country unknown),
    "0" = elsewhere. No data-ask (a copy served some other way) = ask first.
 
    Where we ask: nothing loads until the visitor presses Yes on the notice; no
-   answer counts as no. Elsewhere: Google Analytics, HeyCatch and the Reddit
-   pixel load without a
-   notice, unless the browser sends Global Privacy Control or Do Not Track, or
-   the visitor has turned it off ("Don't count my visits" in the footer, or the
-   privacy page). Answers are kept in localStorage, which sets no cookie.
+   answer counts as no. Elsewhere: Google Analytics and the Reddit pixel load
+   without a notice, unless the browser sends Global Privacy Control or Do Not
+   Track, or the visitor has turned it off ("Don't count my visits" in the
+   footer, or the privacy page). Answers are kept in localStorage, which sets
+   no cookie.
 
    Pages load it with the measurement id on the tag:
      <script src="/analytics.js" data-ga="G-XXXXXXX" defer></script>
@@ -31,51 +31,6 @@
   /* The browser's own "don't track me" settings (Global Privacy Control, Do Not Track). */
   var browserSaysNo = navigator.globalPrivacyControl === true ||
     navigator.doNotTrack === "1" || window.doNotTrack === "1";
-
-  /* HeyCatch (heycatch.ai): visits, clicks and where visitors came from,
-     for our marketing. Same yes as Google Analytics. The key is a public
-     project key, made to sit in pages. The version is pinned to the npm
-     "latest" release; never a -dev or -beta build. */
-  var hcKey = "hck_pk_Gmk9VtzfQcURl2mN-gu8HUT-wZgRafmM";
-  var hcUrl = "https://esm.sh/@heycatch/sdk@0.8.3";
-  var hc = null;
-  /* The resolved HeyCatch object. A .then() on an already-settled promise
-     still runs later, and a download click leaves the page in that gap. */
-  var hcApi = null;
-
-  function loadHeyCatch() {
-    if (hc) {
-      hc.then(function (a) { if (a) a.optInCapturing(); });
-      return;
-    }
-    var importer;
-    try { importer = new Function("u", "return import(u)"); } catch (e) { return; }
-    hc = importer(hcUrl).then(function (m) {
-      m.analytics.init({
-        projectKey: hcKey,
-        install: { framework: "web", agent: "other" },
-        requestBatching: false,
-        persistence: "localStorage",
-        respectDnt: true
-      });
-      hcApi = m.analytics;
-      return m.analytics;
-    }).catch(function () { return null; });
-  }
-
-  /* A no after a yes: stop HeyCatch on this page and forget its visitor id. */
-  function stopHeyCatch() {
-    if (hc) hc.then(function (a) { if (a) a.optOutCapturing(); });
-    try {
-      var stores = [window.localStorage, window.sessionStorage];
-      for (var s = 0; s < stores.length; s++) {
-        for (var k = stores[s].length - 1; k >= 0; k--) {
-          var key = stores[s].key(k);
-          if (key && key.indexOf("ph_") === 0) stores[s].removeItem(key);
-        }
-      }
-    } catch (e) { /* storage blocked: nothing was kept */ }
-  }
 
   /* Delete cookies on the host and on the registrable domain. Google and
      Reddit set theirs on the registrable domain, not on the host, so clearing
@@ -165,7 +120,6 @@
   }
 
   function load() {
-    loadHeyCatch();
     loadReddit();
     window["ga-disable-" + id] = false;
     if (loaded) {
@@ -191,7 +145,6 @@
      what was set. Google reads this flag, so nothing more is sent without
      a reload. */
   function stop() {
-    stopHeyCatch();
     stopReddit();
     window["ga-disable-" + id] = true;
     clearCookies(["_ga", "_ga_" + id.replace(/^G-/, ""), "_gid"]);
@@ -216,15 +169,15 @@
     var box = document.createElement("div");
     box.className = "consent";
     box.setAttribute("role", "region");
-    box.setAttribute("aria-label", "Count this visit?");
+    box.setAttribute("aria-label", "Count this visit and measure our ads?");
     box.innerHTML =
       '<div class="consent-inner">' +
-      "<h2>Count this visit?</h2>" +
-      "<p>Google Analytics and HeyCatch would keep a random visitor id in your browser and be told " +
+      "<h2>Count this visit and measure our ads?</h2>" +
+      "<p>Google Analytics would keep a random visitor id in your browser and be told " +
       "the pages, the buttons and links you click, where you came from, your browser and device, " +
       "and roughly where you are. Reddit’s ad pixel would keep its own visitor id and be told " +
       "the pages you visit and whether you download or open checkout, to measure our ads on Reddit. " +
-      "All three stay off unless you say yes. Saying no changes nothing on the site.</p>" +
+      "Both stay off unless you say yes. Saying no changes nothing on the site.</p>" +
       '<p class="consent-buttons">' +
       '<button type="button" data-said="yes">Yes, count my visit</button>' +
       '<button type="button" data-said="no">No</button>' +
@@ -292,34 +245,20 @@
     return loaded && !window["ga-disable-" + id];
   }
 
-  /* Send a named event. HeyCatch first, and only if it is already loaded:
-     calling it through .then() lets a download navigation cancel the send. */
+  /* Send a named event. Both calls return at once, so a click that leaves
+     the page (the download) is never held up. */
   function track(name, props) {
-    if (hcApi && hcApi.trackEvent) hcApi.trackEvent(name, props);
-    else if (hc) hc.then(function (a) { if (a && a.trackEvent) a.trackEvent(name, props); });
     if (window.gtag) window.gtag("event", name, props);
     trackReddit(name);
   }
 
-  /* A click that stays on this page (new tab, modified click) must not be
-     held. Only a plain left click in this tab leaves immediately. */
-  function leavesThisTab(event, el) {
-    if (event.button !== 0) return false;
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
-    var target = el.getAttribute("target");
-    if (target && target !== "_self") return false;
-    return true;
-  }
-
   /* Name the moments that matter, so the analytics can count them as goals:
      someone pressing the real download, and someone opening checkout.
-     HeyCatch's download funnel looks for the event name download_clicked.
      A link to the download page is a different, earlier step.
      Only while counting is on; otherwise nothing is loaded to send them to.
      The button is not a download until its address is the download counter
      (/get on our own domain): before the version loads it still points at
      the plans. */
-  var held = null;   /* the download link whose click is being held, if any */
   function goal(event) {
     if (!counting()) return;
     var el = event.target && event.target.closest && event.target.closest("a, button");
@@ -337,32 +276,6 @@
     }
     if (!name) return;
     props.page = location.pathname;
-    /* A same-tab download leaves this page at once. If HeyCatch is not
-       ready yet, hold the navigation a moment so the event can leave,
-       then go anyway so a stuck script never blocks the download. */
-    if (downloading && !hcApi && hc && leavesThisTab(event, el) && event.cancelable) {
-      event.preventDefault();
-      /* A second press while the first is still held is the same download:
-         count it once. The first press is already on its way. */
-      if (held === el) return;
-      held = el;
-      var url = el.href;
-      var left = false;
-      function go() {
-        if (left) return;
-        left = true;
-        held = null;
-        window.location.href = url;
-      }
-      hc.then(function (a) {
-        if (a && a.trackEvent) a.trackEvent(name, props);
-        go();
-      });
-      window.setTimeout(go, 400);
-      if (window.gtag) window.gtag("event", name, props);
-      trackReddit(name);
-      return;
-    }
     track(name, props);
   }
   document.addEventListener("click", goal, true);

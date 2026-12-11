@@ -143,6 +143,16 @@ ok("re-enable: Google's script not loaded a second time", t.ga() === 1);
 ok("re-enable: this visit is counted again, no reload", configs() === 2);
 ok("re-enable: remembered as yes", t.store.v === "yes");
 
+// HeyCatch is gone (subscription ended 2026-11-16): the notice names only Google Analytics
+// and Reddit, and a yes adds only their two scripts.
+t = run();
+ok("notice: no HeyCatch", !/heycatch/i.test(t.notice.innerHTML));
+ok("notice: names Google Analytics and Reddit, and says both stay off",
+  /Google Analytics/.test(t.notice.innerHTML) && /Reddit/.test(t.notice.innerHTML) && /Both stay off unless you say yes/.test(t.notice.innerHTML));
+t.press("yes");
+ok("yes: only Google's and Reddit's scripts load",
+  t.head.children.length === 2 && t.ga() === 1 && t.rdt() === 1);
+
 // 10 Reddit pixel: same yes as analytics, mediaflowswift.com only
 t = run();
 ok("reddit: nothing before an answer", t.rdt() === 0 && !t.win.rdt);

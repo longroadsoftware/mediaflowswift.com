@@ -26,14 +26,12 @@ function link(href, extra = {}) {
   return a;
 }
 
-/* stored: the visitor's earlier answer. slow: HeyCatch has not finished loading yet. */
-function run({ stored = "yes", slow = false } = {}) {
+/* stored: the visitor's earlier answer. */
+function run({ stored = "yes" } = {}) {
   const tag = makeEl("script"); tag.setAttribute("data-ga", "G-TEST123");
-  const sent = [], clicks = [];
-  let release;
-  const gate = new Promise(r => { release = r; });
-  const heycatch = { init() {}, optInCapturing() {}, optOutCapturing() {}, trackEvent(n, p) { sent.push(["hc", n, p]); } };
-  const fakeFunction = function () { return () => (slow ? gate : Promise.resolve()).then(() => ({ analytics: heycatch })); };
+  const sent = [], clicks = [], made = [];
+  /* analytics.js must not build code from strings (that is how a module import was done). */
+  const fakeFunction = function (...a) { made.push(a); return () => Promise.resolve(); };
   const win = {
     localStorage: { getItem: () => stored, setItem() {} },
     location: { hostname: "mediaflowswift.com", pathname: "/download.html", href: "" },
@@ -49,7 +47,7 @@ function run({ stored = "yes", slow = false } = {}) {
   const realGtag = win.gtag;
   if (realGtag) win.gtag = function (kind, name, props) { if (kind === "event") sent.push(["ga", name, props]); };
   return {
-    win, sent, release,
+    win, doc, sent, made,
     click(el, more = {}) {
       const ev = Object.assign({ target: el, button: 0, cancelable: true, prevented: false,
         preventDefault() { this.prevented = true; } }, more);
@@ -60,80 +58,57 @@ function run({ stored = "yes", slow = false } = {}) {
 }
 const names = (t, via) => t.sent.filter(s => s[0] === via).map(s => s[1]).join(",");
 
-// 1 HeyCatch ready: the event leaves inside the click, the link is not held
+// 1 a download: the event leaves inside the click, the link is never held
 let t = run(); await tick();
 let ev = t.click(link("/get"));
-ok("ready: HeyCatch gets download_clicked in the click", names(t, "hc") === "download_clicked");
-ok("ready: Google Analytics gets it too", names(t, "ga") === "download_clicked");
-ok("ready: the link is not held", ev.prevented === false);
-ok("ready: the page is on the event", t.sent[0][2].page === "/download.html");
-ok("ready: the old name is gone", !src.includes("trial_download_clicked"));
+ok("download: Google Analytics gets download_clicked in the click", names(t, "ga") === "download_clicked");
+ok("download: the link is not held", ev.prevented === false);
+ok("download: the page is on the event", t.sent[0][2].page === "/download.html");
+ok("download: the old name is gone", !src.includes("trial_download_clicked"));
 
-// 2 HeyCatch still loading: hold the link, send, then go
-t = run({ slow: true });
-ev = t.click(link("/get"));
-ok("loading: the link is held", ev.prevented === true);
-ok("loading: nothing sent to HeyCatch yet", names(t, "hc") === "");
-ok("loading: Google Analytics gets it at once", names(t, "ga") === "download_clicked");
-t.release(); await tick(); await tick();
-ok("loading: sent once HeyCatch is ready", names(t, "hc") === "download_clicked");
-ok("loading: then the download starts", t.win.location.href === "https://mediaflowswift.com/get");
+// 2 HeyCatch is gone: no module import, no HeyCatch code or key left in the file
+ok("no HeyCatch: nothing is imported", t.made.length === 0);
+ok("no HeyCatch: no HeyCatch code, address or key in analytics.js",
+  !/heycatch|esm\.sh|hck_pk|optInCapturing/i.test(src));
+ok("no HeyCatch: only Google's and Reddit's scripts are added",
+  t.doc.head.children.map(c => c.src).every(u => /googletagmanager\.com|redditstatic\.com/.test(u)));
 
-// 3 HeyCatch never loads: the download still starts
-t = run({ slow: true });
-t.click(link("/get"));
-await new Promise(r => setTimeout(r, 450));
-ok("stuck: the download starts anyway", t.win.location.href === "https://mediaflowswift.com/get");
-
-// 4 a click that opens a new tab is never held
-t = run({ slow: true });
+// 3 a click that opens a new tab is not held either, and still counts
+t = run(); await tick();
 ev = t.click(link("/get"), { metaKey: true });
 ok("new tab: not held", ev.prevented === false);
-t.release(); await tick(); await tick();
-ok("new tab: still sent", names(t, "hc") === "download_clicked");
+ok("new tab: still sent", names(t, "ga") === "download_clicked");
 
-// 5 before the version loads the button points at the plans: not a download
+// 4 before the version loads the button points at the plans: not a download
 t = run(); await tick();
 t.click(link("/#plans", { id: "get" }));
 ok("button not ready: nothing sent", t.sent.length === 0);
 
-// 6 the older counter address still counts; the download page and checkout keep their names
+// 5 the older counter address still counts; the download page and checkout keep their names
 t = run(); await tick();
 t.click(link("https://lrs-downloads.example.workers.dev/mac"));
 t.click(link("/download.html"));
 t.click(link("/#plans", { "data-buy": "pro" }));
-ok("other links: names", names(t, "hc") === "download_clicked,download_page_clicked,checkout_opened");
+ok("other links: names", names(t, "ga") === "download_clicked,download_page_clicked,checkout_opened");
 ok("checkout: plan is on the event", t.sent.filter(s => s[1] === "checkout_opened")[0][2].plan === "pro");
 
-// 7 the download page adds the visitor's source to the link: still the download, and the held click keeps it
+// 6 the download page adds the visitor's source to the link: still the download, not held
 t = run(); await tick();
-ev = t.click(link("/get?src=youtube&med=video"));
-ok("with a source: sent", names(t, "hc") === "download_clicked" && names(t, "ga") === "download_clicked");
-ok("with a source: not held when ready", ev.prevented === false);
-t = run({ slow: true });
 ev = t.click(link("/get?src=youtube&med=video&cmp=launch"));
-ok("with a source, loading: held", ev.prevented === true);
-t.release(); await tick(); await tick();
-ok("with a source, loading: sent", names(t, "hc") === "download_clicked");
-ok("with a source, loading: goes to the full address", t.win.location.href === "https://mediaflowswift.com/get?src=youtube&med=video&cmp=launch");
+ok("with a source: sent", names(t, "ga") === "download_clicked");
+ok("with a source: not held", ev.prevented === false);
 t = run(); await tick();
 t.click(link("/getting-started.html"));
 ok("a page whose name starts with get: nothing sent", t.sent.length === 0);
 
-// 8 an impatient second press while the first is held: one download, counted once
-t = run({ slow: true });
+// 7 two presses are two downloads, each counted, neither held
+t = run(); await tick();
 const once = link("/get");
-ev = t.click(once);
-const again = t.click(once);
-ok("pressed twice: the second press does not leave either", again.prevented === true);
-ok("pressed twice: Google Analytics hears of one", names(t, "ga") === "download_clicked");
-t.release(); await tick(); await tick();
-ok("pressed twice: HeyCatch hears of one", names(t, "hc") === "download_clicked");
-ok("pressed twice: the download starts", t.win.location.href === "https://mediaflowswift.com/get");
-ev = t.click(once);
-ok("pressed again later (the tab stayed): counted as a new press", names(t, "hc") === "download_clicked,download_clicked" && ev.prevented === false);
+const first = t.click(once), again = t.click(once);
+ok("pressed twice: neither press is held", first.prevented === false && again.prevented === false);
+ok("pressed twice: counted twice", names(t, "ga") === "download_clicked,download_clicked");
 
-// 9 a no: nothing is sent and nothing is held
+// 8 a no: nothing is sent and nothing is held
 t = run({ stored: "no" }); await tick();
 ev = t.click(link("/get"));
 ok("no: nothing sent", t.sent.length === 0);
@@ -147,9 +122,9 @@ t.click(link("/download.html"));
 t.click(link("/#plans", { "data-buy": "pro" }));
 ok("reddit: PageVisit, then Lead for the download, AddToCart for checkout, nothing for the download page",
   rdt(t) === "init:a2_k5t64qq8523y,track:PageVisit,track:Lead,track:AddToCart");
-t = run({ slow: true });
-t.click(link("/get"));
-ok("reddit: a held download still sends Lead at once", rdt(t).endsWith("track:Lead"));
+t = run(); await tick();
+t.click(link("/get?src=youtube"));
+ok("reddit: a download with a source is a Lead too", rdt(t).endsWith("track:Lead"));
 t = run({ stored: "no" }); await tick();
 t.click(link("/get"));
 ok("reddit: nothing at all after a no", !t.win.rdt);
