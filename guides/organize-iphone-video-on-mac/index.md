@@ -109,7 +109,7 @@ If you use iCloud Photos, deleting a video on the iPhone deletes it from iCloud 
 
 ## Organize your own iPhone video
 
-Checked imports straight from the phone and Category and Camera folders are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+Checked imports straight from the phone and Category and Camera folders are built into MediaFlowSwift. The full app runs free for 14 days, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

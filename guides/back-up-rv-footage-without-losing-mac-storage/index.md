@@ -66,4 +66,4 @@ Check Storage Forecast before a shoot day you can't offload during. Import each 
 
 ## Keep your Mac's storage ahead of your trip
 
-Storage Forecast, Free Up Space and checksum-verified copies are all built into MediaFlowSwift. [Download it](/download.html) to try the complete app for 14 days — no card required, on an Apple silicon or Intel Mac running macOS 13 or later.
+Storage Forecast, Free Up Space and checksum-verified copies are all built into MediaFlowSwift. [Download it](/download.html) to try the complete app for 14 days, on an Apple silicon or Intel Mac running macOS 13 or later.

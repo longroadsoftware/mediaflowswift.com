@@ -77,4 +77,4 @@ Import the card again. The duplicate count at the bottom of the Import sheet is 
 
 ## Check your own cards for duplicates
 
-Duplicate detection on import ships in MediaFlowSwift, the app this guide is about. [Download it](/download.html); the full app runs 14 days with no card asked for, on an Apple silicon or Intel Mac with macOS 13 or later. [See plans and pricing](/#plans).
+Duplicate detection on import ships in MediaFlowSwift, the app this guide is about. [Download it](/download.html); the full app runs 14 days, on an Apple silicon or Intel Mac with macOS 13 or later. [See plans and pricing](/#plans).

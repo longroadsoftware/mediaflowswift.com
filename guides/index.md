@@ -224,4 +224,4 @@ If a guide gets something wrong, tell us at [support@mediaflowswift.com](mailto:
 
 Looking for how a particular window works? That's the [manual](/manual/). Broader articles on NAS setups, archive storage and choosing software are on the [blog](/blog/). Stuck on something not covered here? [Support](/support.html).
 
-Want to try it first? [Download MediaFlowSwift](/download.html): the full app is free for 14 days, no card required, on an Apple silicon or Intel Mac with macOS 13 or later.
+Want to try it first? [Download MediaFlowSwift](/download.html): the full app is free for 14 days (cancel before they end and you pay nothing), on an Apple silicon or Intel Mac with macOS 13 or later.

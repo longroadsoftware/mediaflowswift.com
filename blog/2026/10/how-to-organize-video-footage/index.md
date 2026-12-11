@@ -203,4 +203,4 @@ A fuller comparison, with a pass/fail trial checklist, is in [evaluating video f
 
 Wrapped projects eventually move to numbered archive drives. The [guide to labeling and cataloging archive drives](/guides/label-and-catalog-archive-drives-for-video/) covers that step, and the sibling posts compare [NAS storage](/blog/2026/10/nas-video-storage-how-to-choose/) and [LTO, NAS and cloud archives](/blog/2026/10/video-archive-storage-lto-vs-nas-vs-cloud/).
 
-If a Category and Camera layout on top of your own dated shoot folders suits you, [MediaFlowSwift's trial](/download.html) runs 14 days and needs no card. The plans are on the [pricing section](/#plans).
+If a Category and Camera layout on top of your own dated shoot folders suits you, [MediaFlowSwift's trial](/download.html) runs 14 days. The plans are on the [pricing section](/#plans).

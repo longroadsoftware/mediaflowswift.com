@@ -172,6 +172,6 @@ Crews that move many cards to many drives, or that owe a client an MHL file, are
 
 The demo project lets you try the review, search and YouTube steps with no footage of your own. It is a made-up shoot called Demo: Bakery Opening Day, with six clips, what was said in them, and a YouTube draft. Its clips are words only, so nothing plays. It is kept apart from your own projects.
 
-Your own cards are the better test. The [download page](/download.html) has a 14-day trial with no card needed, and [plans](/#plans) lists what each plan includes. MediaFlowSwift has no account and collects no usage data. Your footage stays in ordinary folders on your own drives.
+Your own cards are the better test. The [download page](/download.html) has a 14-day trial, and [plans](/#plans) lists what each plan includes. MediaFlowSwift has no account and collects no usage data. Your footage stays in ordinary folders on your own drives.
 
 Whatever tools you use, the order is the part worth keeping: copy and check, sort, review, file, hand off, publish, then clear and archive.

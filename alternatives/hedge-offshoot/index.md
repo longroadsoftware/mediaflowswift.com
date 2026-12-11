@@ -21,7 +21,7 @@ OffShoot is a fast, well-made offload tool. It copies many sources to many desti
 MediaFlowSwift proves every copy with SHA-256, then keeps going. It gives each clip a category, files it into Category and Camera folders, and lets you review clips with star ratings and tags. It frees up space only after every clip is proved copied. You can search clips by what was said in them, and it archives to numbered drives with a record of what went where. Studio Pro drafts YouTube titles, descriptions, chapters and tags.
 
 - **Not for you if:** you need an MHL file or a DIT-style transfer report, or you work on Windows. That version is not out yet. It also copies a card to at most two places per import, with Also copy to, not many sources to many drives in one job. A second copy can also come later, when you archive.
-- **Price:** Studio is $49.99 a year and Studio Pro is $99.99 a year, or $4.99 and $9.99 a month. There is a 14-day free trial with no card, and one key covers up to three Macs.
+- **Price:** Studio is $49.99 a year and Studio Pro is $99.99 a year, or $4.99 and $9.99 a month. There is a 14-day free trial, and one key covers up to three Macs.
 
 ## 2. ShotPut Pro: a long-standing offload tool for Mac and Windows
 
@@ -86,7 +86,7 @@ A dash means the feature is not offered, or is not listed on that app's own page
 
 ## Which one should you pick?
 
-For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro. To browse and convert footage on Mac or Windows, look at Kyno. For a free, light offload tool, look at habitat flow. If you shoot and edit your own footage on a Mac and want one app from card to archive, [try MediaFlowSwift free for 14 days](/download.html), with no card.
+For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro. To browse and convert footage on Mac or Windows, look at Kyno. For a free, light offload tool, look at habitat flow. If you shoot and edit your own footage on a Mac and want one app from card to archive, [try MediaFlowSwift free for 14 days](/download.html).
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

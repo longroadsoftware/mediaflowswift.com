@@ -93,7 +93,7 @@ Open it with Cmd+Shift+R, or Workflow → Run Workflow Template.
 
 ## Organize your own dash cam or RV camera footage
 
-Checked imports, Category and Camera folders per device, and Clear Card are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+Checked imports, Category and Camera folders per device, and Clear Card are built into MediaFlowSwift. The full app runs free for 14 days, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

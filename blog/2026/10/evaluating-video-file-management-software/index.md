@@ -140,7 +140,7 @@ Score each tool yourself during a trial. The table below comes from each vendor'
 | Silverstack XT (Pomfort) | Yes, with checksum manifests | Yes | Searchable clip library, tags, smart folders, proxies, relink | 10-day free trial | Mac (native on Apple silicon) |
 | habitat flow | Yes, xxHash64 with an ASC MHL report | Pro: mirror to two drives | Projects and shooting days at offload | Free plan, up to 150 GB a week | macOS, plus a free iPhone companion |
 | MediaTools Pro | Yes, SHA-256 | Not stated | Search across drives; DaVinci Resolve import in Pro | Lite is free | macOS 12+, Windows 10+ |
-| MediaFlowSwift | Yes, SHA-256 with full read-back | Yes, two places with Also copy to | Category and camera folders, ratings, transcripts, proxies, numbered archive drives, reports | 14-day trial, no card; no free plan | Apple silicon and Intel Macs, macOS 13+ |
+| MediaFlowSwift | Yes, SHA-256 with full read-back | Yes, two places with Also copy to | Category and camera folders, ratings, transcripts, proxies, numbered archive drives, reports | 14-day trial; no free plan | Apple silicon and Intel Macs, macOS 13+ |
 
 A few details from the vendors' pages help with the price model. [OffShoot](https://hedge.co/products/offshoot) is $169 per activation, or $249 for OffShoot Pro, each perpetual with a year of updates. A 30-day Pro rental costs $49. [ShotPut Pro for Mac](https://www.imagineproducts.com/product/shotput-pro/mac) is $169 perpetual, or $60 for a 30-day rental. [ShotPut Studio](https://www.imagineproducts.com/product/shotput-studio/mac) is $299 perpetual, or $99 for 30 days.
 
@@ -166,7 +166,7 @@ MediaFlowSwift fits a creator who wants each card to become an organized, review
 
 Ask four questions before you pay.
 
-**Is the trial long enough for one full cycle?** You should be able to offload, organize, archive and clear a real card. OffShoot and Silverstack XT offer 10-day trials. MediaFlowSwift's trial runs 14 days with no card.
+**Is the trial long enough for one full cycle?** You should be able to offload, organize, archive and clear a real card. OffShoot and Silverstack XT offer 10-day trials. MediaFlowSwift's trial runs 14 days.
 
 **Do you prefer a subscription or a one-time licence?** OffShoot, ShotPut and MediaTools Pro sell one-time licences. Silverstack XT and MediaFlowSwift are subscriptions. habitat flow offers both.
 
