@@ -3,12 +3,20 @@ layout: guide
 title: "ShotPut Pro Alternative for Mac: MediaFlowSwift vs ShotPut Pro"
 description: "Looking for a ShotPut Pro alternative for Mac? See how MediaFlowSwift compares to ShotPut Pro, what each app does better, what each costs, and which fits how you work."
 published: "2026-11-05"
-updated: "2026-11-24"
+updated: "2026-12-06"
 permalink: /vs/shotput-pro/
 ---
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","@id":"https://mediaflowswift.com/vs/shotput-pro/#faq","mainEntity":[{"@type":"Question","name":"What does each app actually verify?","acceptedAnswer":{"@type":"Answer","text":"MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder. It then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's Secure Hash Standard. Right before Clear Card deletes anything from the card, it checks again from scratch. ShotPut Pro offers several checksum choices, including xxHash64 as the default, writes ASC MHL hash list files, and produces a PDF offload report with thumbnails."}},{"@type":"Question","name":"What does ShotPut Pro do better?","acceptedAnswer":{"@type":"Answer","text":"ShotPut Pro is built for the person on set whose job is the offload. It writes PDF offload reports with thumbnails, writes ASC MHL files, lets you pick the checksum, and saves destinations as presets. It runs on Windows as well as on Mac, and on Intel Macs as well as Apple silicon. Imagine Products has sold it for years, and many DITs and assistant editors already know it."}},{"@type":"Question","name":"What does MediaFlowSwift do better?","acceptedAnswer":{"@type":"Answer","text":"ShotPut Pro's own page centres on offloading, checking and reporting. It does not describe reviewing or sorting clips. MediaFlowSwift gives each clip a category, files it into Category and Camera folders, offers frame-accurate review with star ratings and tags, deletes nothing until every clip is proved copied, transcribes speech so clips can be found by what was said, archives to numbered drives with a record of what went where, and Studio Pro drafts YouTube titles, descriptions, chapters and tags."}},{"@type":"Question","name":"Which one should you pick?","acceptedAnswer":{"@type":"Answer","text":"Pick ShotPut Pro if your job ends at the offload and you need ASC MHL, PDF transfer reports or Windows. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project. Try MediaFlowSwift free for 14 days, with no card, and see which one fits how you work."}}]}
+</script>
+
 # ShotPut Pro Alternative for Mac: MediaFlowSwift vs ShotPut Pro
 
 <p class="vs-answer">Both prove a copy is good with a checksum before you trust it. ShotPut Pro, from Imagine Products, is an offload tool: it copies cards, checks the copies and writes a PDF report, on Mac or Windows. MediaFlowSwift copies and checks too, then keeps going: it sorts, reviews, archives and helps publish the footage.</p>
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 ## What does each app actually verify?
 
@@ -77,4 +85,4 @@ Pick ShotPut Pro if your job ends at the offload and you need ASC MHL, PDF trans
   <li><a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow verifies copies, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs Hedge](/vs/hedge/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs Hedge](/vs/hedge/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs Hailo](/vs/hailo/)

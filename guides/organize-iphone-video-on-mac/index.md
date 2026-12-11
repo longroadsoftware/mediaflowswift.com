@@ -22,6 +22,10 @@ To organize iPhone video on a Mac, connect the phone by USB and import it in Med
 
 Next: getting the files off the phone as the phone recorded them, why HEVC and ProRes clips differ so much in size, keeping each clip's date and place, Cinematic videos, and what to check before you delete anything from the phone.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## How do I get videos off my iPhone without Apple Photos?
 
 Connect the iPhone to the Mac by USB and follow these steps from the manual:
@@ -109,4 +113,5 @@ Checked imports straight from the phone and Category and Camera folders are buil
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

@@ -20,6 +20,10 @@ To organize wedding or event footage on a Mac, import every card from the day in
 
 Next: what's on a wedding or event shoot's cards, how to import several cameras without mixing them up, how to tell the parts of the day apart, how to line the cameras up for a multicam edit, and how to clear the cards safely once the clips are filed.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What's on a wedding or event shoot's cards?
 
 A wedding or event shoot usually comes home with cards from more than one source: a ceremony camera, a reception camera, a second shooter, a drone for the venue, maybe a GoPro for getting-ready shots. Each camera writes its own small bookkeeping files beside the clips, and MediaFlowSwift's import leaves those out quietly:
@@ -112,6 +116,7 @@ Any file no project imported, such as a clip you left out of the import, reads "
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — what's on the camera bodies' own cards, and why Clear Card treats them differently.
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — the same import and folder routine for the venue drone's card.
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-import a second shooter's card without doubling up on clips already in the project.
+- [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — the camera-by-camera import and folder routine for any multi-camera event, not just weddings.
 
 [All guides](/guides/) — the full list.
 

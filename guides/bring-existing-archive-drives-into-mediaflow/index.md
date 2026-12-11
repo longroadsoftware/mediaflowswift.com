@@ -10,6 +10,10 @@ permalink: /guides/bring-existing-archive-drives-into-mediaflow/
 
 Most people who shoot video already have a shelf of drives: a backup made in Finder, an old project copied off a dying laptop, a card dumped onto a drive years ago and never looked at again. Catalog Archive Drive brings one of those drives into MediaFlow without touching a single file on it.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does Catalog Archive Drive actually do?
 
 Connect the drive and choose File → Catalog Archive Drive…. Cataloging needs the shared database, the one that records which drive holds each project. MediaFlow looks at what's on the drive — names, sizes and dates only — and works out which folders should become projects. Nothing is written until you confirm, and even then nothing already on the drive is moved, renamed, changed or deleted. MediaFlow only writes a record of what it found, so Search can find those clips afterward and the app can tell you which drive to go pull off the shelf.
@@ -56,6 +60,7 @@ For more than one drive, File → Catalog a Stack of Drives… walks you through
 
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders, sorted the same way every time.
 - [Footage Missing After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — why clips show as missing, and the command that repoints them.
+- [MediaFlowSwift vs NeoFinder](/vs/neofinder/) — NeoFinder catalogs an unplugged drive too, across any file type; what checking, sorting and review add before a drive goes on the shelf.
 
 [All guides](/guides/) — the full list.
 

@@ -14,6 +14,10 @@ permalink: /vs/yoyotta/
 
 <p class="vs-answer">Both prove a copy is good with a checksum before you trust it. YoYotta, made by YoYotta Ltd in Greenwich, London, is built for production and post: it offloads camera cards, archives to LTO tape, and can transcode and conform footage to an edit. MediaFlowSwift copies and checks too, then keeps going: it sorts, reviews, archives and helps publish the footage, all in one app.</p>
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does each app actually verify?
 
 MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder. It then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch.
@@ -71,6 +75,7 @@ Pick YoYotta if your workflow includes LTO tape archiving, conforming to an offl
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta quiet" href="/#plans">See the plans</a>
 </div>
 
 ## Sources
@@ -84,4 +89,4 @@ Pick YoYotta if your workflow includes LTO tape archiving, conforming to an offl
   <li><a href="/manual/importing-media/#also-copy-to">Also copy to, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs Hedge](/vs/hedge/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/)
+[All guides](/guides/) &middot; [Silverstack and YoYotta alternatives for Mac](/alternatives/silverstack-yoyotta/) &middot; [MediaFlowSwift vs Hedge](/vs/hedge/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs Card Offload](/vs/card-offload/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/)

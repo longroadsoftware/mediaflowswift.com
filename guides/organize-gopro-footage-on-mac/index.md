@@ -20,6 +20,10 @@ To organize GoPro footage on a Mac, import the card in MediaFlowSwift with the C
 
 Next: what's on a GoPro card and what MediaFlowSwift takes from it, how chapters are handled, how the folders are laid out, and how to clear the card safely afterwards.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does MediaFlowSwift import from a GoPro card?
 
 A GoPro card holds more than your clips. Beside each .MP4 the camera writes a small low-resolution .LRV and a .THM thumbnail for its own use. MediaFlowSwift's import skips those quietly:
@@ -90,6 +94,7 @@ Clear Card only looks in the card's DCIM folder, and a file no project imported,
 
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders for every camera, and templates that chain the routine.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in.
+- [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping a GoPro's clips apart from a main camera and a drone at one event.
 
 [All guides](/guides/) — the full list.
 

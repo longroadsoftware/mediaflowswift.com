@@ -14,6 +14,10 @@ permalink: /vs/final-cut-pro-libraries/
 
 <p class="vs-answer">Final Cut Pro is a good place to organize the footage you are editing: events, keywords, favorites and rejects, and a search that can find what was said. It doesn't describe checking that a card copied correctly, and its search covers the libraries you have open. MediaFlowSwift handles the steps around the edit: a checked copy off the card, plain camera and category folders on your drives, a hand-off file for Final Cut Pro, and an archive you can still search after the drives are on a shelf.</p>
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## What does Final Cut Pro do well?
 
 - **Events and keywords.** You can [add keywords to clips](https://support.apple.com/guide/final-cut-pro/add-keywords-ver68416335/mac), and each keyword gets a Keyword Collection in the sidebar, so one clip can sit under several headings without being copied.
@@ -79,6 +83,7 @@ You don't have to pick. Final Cut Pro is where you edit, and its library is a go
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta quiet" href="/#plans">See the plans</a>
 </div>
 
 ## Sources

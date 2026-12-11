@@ -12,6 +12,10 @@ To find a clip by the words spoken in it, transcribe your clips in MediaFlowSwif
 
 In the Transcript tab's Read view, clicking a line's time jumps the preview to that line. Next: how MediaFlowSwift's transcription works, what it costs you in privacy, and one limit worth knowing — the toolbar search field does not search speech.
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## How do I transcribe a clip?
 
 > Transcribe turns the speech in your video clips into text using Apple’s speech recognition. The text is saved with each clip in the project file, and import analysis uses it as one of its signals when it proposes a category. Audio-only files are not transcribed.

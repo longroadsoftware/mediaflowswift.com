@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-06"
+updated: "2026-12-08"
 permalink: /guides/
 ---
 # Guides
@@ -20,6 +20,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Stop a re-imported card from doubling up your footage | [Avoid Importing the Same Footage Twice](/guides/avoid-importing-duplicate-footage-twice-mac/) |
 | Have a second copy before the card goes back in the camera | [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) |
 | Clear space on a travel Mac without risking footage | [Back Up RV Trip Footage](/guides/back-up-rv-footage-without-losing-mac-storage/) |
+| Offload and check cards with no signal, or a slow one | [Organize Footage With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) |
+| Get back clips deleted or erased from a card before they were copied | [Recover Deleted Footage from an SD Card](/guides/recover-deleted-video-footage-from-sd-card-mac/) |
+| Get a card that won't show up to mount, without reformatting it | [SD Card Not Showing Up on Your Mac?](/guides/sd-card-not-showing-up-on-mac/) |
 | Fix clips that show as missing after a drive change | [Footage Missing After a Move](/guides/footage-missing-after-moving-to-external-drive/) |
 | Stop sorting folders by hand | [Automate File Organization](/guides/automate-video-file-organization-on-mac/) |
 | Get iPhone videos off the phone without Photos, dates and places intact | [Organize iPhone Video](/guides/organize-iphone-video-on-mac/) |
@@ -29,7 +32,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
 | Import a Sony or Canon card without breaking its folders | [Organize Sony and Canon Footage](/guides/organize-sony-canon-camera-footage-on-mac/) |
 | Copy an Insta360 card safely and file its 360° clips | [Organize Insta360 Footage](/guides/organize-insta360-footage-on-mac/) |
+| Keep one camera's dives apart with tags, since there's no GPS underwater | [Organize Scuba Diving and Underwater Footage](/guides/organize-underwater-scuba-diving-footage-on-mac/) |
 | Keep a wedding or event shoot's cameras and parts of the day apart | [Organize Wedding and Event Footage](/guides/organize-wedding-event-footage-on-mac/) |
+| Keep a main camera, a GoPro and a drone apart at any multi-camera event | [Organize Multi-Camera Event Footage](/guides/multi-camera-event-footage-workflow/) |
 | Keep a listing's rooms, cameras and audio recorder apart | [Organize Real Estate and Airbnb Footage](/guides/organize-real-estate-airbnb-listing-footage-on-mac/) |
 | Know which shelf drive holds an old project | [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/) |
 | Bring a drive you filled by hand into MediaFlow | [Bring Your Existing Archive Drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/) |
@@ -53,7 +58,16 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/)**
   See when your drive will fill, keep two checked copies of each day's footage, then clear your Mac once the copies are proven.
 
+- **[How to Organize Footage While Traveling With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/)**
+  Import, checksums, Organize and Free Up Space all run on your Mac, no connection needed. What the few things that do want one are, and what to do about them.
+
 ## When something looks wrong
+
+- **[How to Recover Deleted Video Footage from an SD Card on Mac](/guides/recover-deleted-video-footage-from-sd-card-mac/)**
+  Stop using the card, check the Trash, then try a recovery app. What recovery can and can't do, and how to never need it again.
+
+- **[SD Card Not Showing Up on Your Mac? Here's How to Fix It](/guides/sd-card-not-showing-up-on-mac/)**
+  Tell a reader problem from a card problem, copy the footage off the moment it mounts, and know when to stop before reformatting costs you footage.
 
 - **[Footage Missing After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/)**
   Your clips aren't lost. Library Moved repoints every project, and checks each file before it changes anything. Nothing is copied or deleted.
@@ -86,8 +100,14 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[How to Organize Insta360 and 360° Camera Footage on a Mac](/guides/organize-insta360-footage-on-mac/)**
   Copy an Insta360 card with every file checked, export 360° clips to MP4, then file and find them by date, place or tag.
 
+- **[How to Organize Scuba Diving and Underwater Footage on a Mac](/guides/organize-underwater-scuba-diving-footage-on-mac/)**
+  One housing camera shoots every dive on a trip. Keep each dive apart with a tag, because GPS can't reach the camera underwater to do it for you.
+
 - **[How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/)**
   Import several cameras from a wedding or event with every copy checked, keep ceremony, reception and toasts apart, and get the best clips in front of the couple or a client fast.
+
+- **[How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/)**
+  Import a main camera, a GoPro and a drone from one event with every copy checked, keep each camera in its own folder, then line them up with Audio Sync for a multicam edit.
 
 - **[How to Organize Real Estate and Airbnb Listing Video Footage on a Mac](/guides/organize-real-estate-airbnb-listing-footage-on-mac/)**
   Import drone, gimbal and phone footage from a listing shoot with every copy checked, keep each room and each property apart, and get a walkthrough ready for MLS or Airbnb fast.
@@ -101,7 +121,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 ## Reviewing, finding and handing off footage
 
 - **[How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/)**
-  Rapid Review plays, rates and rejects clips by keyboard. Smart Selects scores each one first, so you review in quality order.
+  Review plays, rates and rejects clips by keyboard. Smart Selects scores each one first, so you review in quality order.
 
 - **[How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/)**
   Transcribe your footage on-device, then search every transcript at once for a word or phrase.
@@ -123,6 +143,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 
 - **[MediaFlowSwift vs OffShoot](/vs/offshoot/)**
   Both verify copies with checksums. What each is built for, a 128 GB card in each, and what each costs.
+
+- **[MediaFlowSwift vs Hedge (OffShoot)](/vs/hedge/)**
+  Hedge is the company; OffShoot is its card-copy app. What each verifies, and what MediaFlowSwift adds after the copy.
 
 - **[MediaFlowSwift vs habitat flow](/vs/habitat-flow/)**
   Both check a card copy before you format. How far the free plan goes, and where it stops.
@@ -157,8 +180,35 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs Organizing in Final Cut Pro Libraries](/vs/final-cut-pro-libraries/)**
   What Final Cut does well for the edit, and where a checked offload and a searchable archive help around it.
 
+- **[MediaFlowSwift vs YoYotta](/vs/yoyotta/)**
+  Both prove a card copy. YoYotta adds LTO tape archiving, conform and transcode for post; what MediaFlowSwift adds for review and publishing.
+
+- **[MediaFlowSwift vs ChronoSync](/vs/chronosync/)**
+  ChronoSync backs up and syncs your whole Mac and can make a bootable clone; what it covers for whole-disk backup, and what MediaFlowSwift adds for camera footage.
+
+- **[MediaFlowSwift vs Card Offload](/vs/card-offload/)**
+  Card Offload is a free-while-in-beta, drone-only app with no stated price; what MediaFlowSwift covers across every camera, and after the copy.
+
+- **[MediaFlowSwift vs CatDV](/vs/catdv/)**
+  CatDV catalogs a large, mixed archive across a team with scene detection and EDL interchange; what MediaFlowSwift adds for a solo editor or small shop working from the card.
+
+- **[MediaFlowSwift vs Hailo](/vs/hailo/)**
+  Hailo bundles a wedding-business CRM, AI-assisted sort and delivery galleries. What that's built for, and what MediaFlowSwift's simpler checked-copy pipeline costs instead.
+
+- **[MediaFlowSwift vs NeoFinder](/vs/neofinder/)**
+  NeoFinder catalogs almost any file type on almost any kind of media, including drives that are unplugged; what MediaFlowSwift checks, sorts and reviews first, before a drive ever goes on the shelf.
+
+- **[MediaFlowSwift vs PostLab](/vs/postlab/)**
+  PostLab locks and versions editing projects that a team shares; MediaFlowSwift takes one person's footage from the card to a checked, sorted archive. Where each fits.
+
+- **[MediaFlowSwift vs Adobe Lightroom](/vs/lightroom/)**
+  Lightroom is a subscription RAW photo catalog with basic video import and no checksum verification; what MediaFlowSwift proves and adds after the card, and how the two fit together.
+
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.
+
+- **[Silverstack and YoYotta alternatives for Mac](/alternatives/silverstack-yoyotta/)**
+  Six apps for people who don't need a DIT station or a tape library: who each is for, what it costs, and what MediaFlowSwift doesn't do.
 
 ## What the guides assume
 

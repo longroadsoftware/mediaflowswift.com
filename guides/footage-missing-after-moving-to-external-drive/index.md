@@ -12,6 +12,10 @@ Your clips aren't lost: your MediaFlowSwift projects still point at the old loca
 
 Library Moved is built for one case. You copied your whole projects folder to a new drive or network share yourself, by hand in the Finder, and every project still points at the old location. Moving a project through MediaFlowSwift itself is a different command (Move Project).
 
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
+
 ## Why do clips read Missing, not Not at destination?
 
 Before you've run Library Moved, a clip whose file has moved reads a plain red X — Missing:

@@ -3,7 +3,7 @@ layout: guide
 title: "How to Write Your YouTube Title, Chapters and Tags"
 description: "MediaFlowSwift transcribes your finished video and drafts a title, description, chapters and tags from it. You edit the draft before anything goes live."
 published: "2026-10-13"
-updated: "2026-11-03"
+updated: "2026-12-08"
 permalink: /guides/write-youtube-title-description-chapters-tags/
 ---
 # How to Write Your YouTube Title, Chapters and Tags
@@ -11,6 +11,10 @@ permalink: /guides/write-youtube-title-description-chapters-tags/
 To write a YouTube title, description, chapters and tags in MediaFlowSwift, choose Workflow → Prepare for YouTube…, pick your exported video, and click Transcribe. Then click Write with the SEO Agent. The agent drafts five titles, a description, chapters and tags from the transcript and a short brief you fill in.
 
 You edit the draft, upload the video yourself in YouTube Studio, then apply the finished words to the uploaded video from MediaFlowSwift. Below: each step, what gets checked before anything goes live, and exactly what's sent where while the draft is being written.
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 ## What does Prepare for YouTube work on?
 
@@ -57,7 +61,7 @@ A paid provider (Claude, ChatGPT or Gemini, with your own API key) receives more
 The checklist beside the editor runs on whatever's in the fields, whether you wrote the words or the agent did. The red items are things YouTube enforces or that break a feature. The red items match what [YouTube's own help center documents for video titles and descriptions](https://support.google.com/youtube/answer/57404) and for [chapters](https://support.google.com/youtube/answer/9884579):
 
 > - Title — not empty, and no more than 100 characters
-> - Description — not empty, and no more than 5,000 characters, chapters included
+> - Description — not empty, and no more than 5,000 characters, links and chapters included
 > - The characters &lt; and > — YouTube does not accept them in a title or a description
 > - Your brief — every line under Must include appears in the description, word for word
 > - Chapters — the first starts at 0:00, there are at least three, none is shorter than 10 seconds, and none starts after the video ends. If any of these fails, YouTube shows no chapters at all
@@ -69,13 +73,15 @@ Past the red items, the rest of the checklist is advice, not a YouTube rule. The
 
 ## How do I get the words onto the video?
 
-MediaFlowSwift never uploads the public video. You upload the video yourself, in YouTube Studio:
+The main way to publish is to upload the video yourself, in YouTube Studio:
 
-> That is how the video goes public: uploaded by you, in YouTube Studio, with no Google Cloud audit standing between you and the visibility you choose there.
+> That is how the video goes public: uploaded by you, in YouTube Studio, with the visibility you choose there.
 
-Once the video is up, Apply to the Video I Uploaded… finds it on your channel, and you confirm which one. Apply sets the title, the description with chapters at its end, and the tags. Apply reads the video first, so nothing else on the video changes. Copy Title, Copy Description and Copy Tags are there too, if you'd rather paste the words in by hand.
+Once the video is up, Apply to the Video I Uploaded… finds it on your channel, and you confirm which one. Apply sets the title, the description with chapters at its end, and the tags, and you can choose to set the thumbnail and the transcript as captions too. Apply reads the video first, so nothing else on the video changes. Copy Title, Copy Description and Copy Tags are there too, if you'd rather paste the words in by hand.
 
-Applying is off until you turn on Sending to YouTube in Settings › Privacy. Applying also needs a [Google client of your own](/manual/publishing/#setting-up-your-google-client), which takes about ten minutes to set up once.
+Applying is off until you turn on Sending to YouTube in Settings › Privacy. Then click Sign in with Google on the Upload tab: there is nothing to set up. A [Google client of your own](/manual/publishing/#setting-up-your-google-client) is optional.
+
+The Upload tab, last of the tabs and marked advanced, is a separate, optional path: it sends the video from MediaFlowSwift, with the visibility and publish time you choose.
 
 ## Read what it wrote before it goes out
 

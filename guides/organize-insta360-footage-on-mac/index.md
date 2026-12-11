@@ -10,13 +10,17 @@ faq:
   - q: "Can MediaFlowSwift play or reframe 360° video?"
     a: "No. It has no 360° viewer and no reframing. An exported MP4 is filed, checked and searched like any other MP4. Use Insta360 Studio to look around inside a shot or reframe it."
   - q: "Can Clear Card erase an Insta360 card?"
-    a: "Only partly. It deletes only clips whose organized copy it has read back in full and found to match. INSV and LRV files are never imported, so they are never deleted. Check your own copy of them, then format the card in the camera."
+    a: "Only partly. It deletes only clips whose organized copy it has read back in full and found to match. INSV files are never imported, so they are never deleted. It deletes an LRV proxy only with a verified MP4 of the same name, and on an Insta360 card the names differ (LRV_ and VID_), so the LRV files stay too. Check your own copy of them, then format the card in the camera."
 ---
 # How to Organize Insta360 and 360° Camera Footage on a Mac
 
 To organize Insta360 footage on a Mac, first copy the whole card to a dated folder and check the copy with a checksum, because MediaFlowSwift doesn't import Insta360's own .insv files. Then export the clips you want to MP4 in Insta360 Studio, and import those MP4 files into MediaFlowSwift. Each one is copied, checked, filed in a folder for its category and its camera, and found later by date, place or tag. Single-lens clips that the camera already saved as MP4 can be imported straight from the card.
 
 Next: what's on an Insta360 card, how to make a checked copy, what MediaFlowSwift does with 360° files, how to name, tag and find the clips, and when the card is safe to erase.
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 ## What's on an Insta360 card?
 
@@ -87,7 +91,7 @@ Not with Clear Card alone. Clear Card looks only in the card's DCIM folder, and 
 
 > “Verified at destination” — the clip is organized, a checksum was recorded, the organized copy is present and the same size, and the card file passed the check below. The only state that can be deleted; it is checked for you.
 
-Single-lens MP4 clips you imported from the card can reach that state. The .insv and .lrv files never do, because they were never imported, so Clear Card keeps them. Erase the card only once your own checksum check of the Camera01 folder ended in OK for every file, then format it in the camera. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) explains what each check proves.
+Single-lens MP4 clips you imported from the card can reach that state. The .insv files never do, because they were never imported, so Clear Card keeps them. It deletes an .lrv proxy only together with a verified .mp4 of the same name, and Insta360's proxies start with LRV_ while its clips start with VID_, so the names never match and Clear Card keeps the .lrv files too. Erase the card only once your own checksum check of the Camera01 folder ended in OK for every file, then format it in the camera. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) explains what each check proves.
 
 ## Read more
 

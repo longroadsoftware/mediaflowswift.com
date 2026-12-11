@@ -42,6 +42,8 @@ See also: [Processing the Proxy Queue](#processing-the-proxy-queue)
 
 *Generate thumbnails and low-resolution proxy videos for every clip in the Proxy queue, and where they are stored.*
 
+<figure class="guide-figure"><img src="/images/manual/proxy-queue.png" width="2048" height="1370" style="max-width:100%;height:auto" alt="The Proxy queue with several clips in it, and the Workflow Tools tab with the Process Queue (Thumbnails), Process Queue (Proxies) and Process Queue (All) buttons." loading="lazy"><figcaption>Clips in the Proxy queue, ready to process.</figcaption></figure>
+
 With clips in the Proxy queue, use the buttons in the Workflow Tools tab of the metadata panel to process them:
 
 - Process Queue (Thumbnails) — Generate a thumbnail image for each queued clip
