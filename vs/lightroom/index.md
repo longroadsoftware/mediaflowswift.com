@@ -28,21 +28,20 @@ permalink: /vs/lightroom/
 
 ## What does MediaFlowSwift do better?
 
-Lightroom's video features stop at import, preview and poster frames. MediaFlowSwift covers everything a shoot needs once the card comes off the camera:
+Lightroom Classic's video features center on import, preview, trimming and poster frames inside a photo catalog. MediaFlowSwift covers everything a shoot needs once the card comes off the camera:
 
 - **Prove the copy first.** Every file is checked with a SHA-256 checksum before you trust it, and checked again right before Clear Card deletes anything. See [how MediaFlow verifies copies](/manual/organizing-media/#how-mediaflow-verifies-copies).
-- **Categorize and review.** It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects — well past Lightroom's poster-frame pull. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
+- **Categorize and review.** It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects, and saves any frame as a PNG. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
 - **Search by what was said.** It transcribes speech on your Mac, so you can find a clip by a word someone said in it. See [how to find a clip by what was said](/guides/search-video-by-what-was-said/).
 - **Archive to numbered drives.** It records which clip went to which numbered drive. See [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/).
 - **YouTube drafting.** Studio Pro drafts the title, description, chapters and tags from the finished video. See [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/).
-- **No subscription required.** MediaFlowSwift is a one-time purchase; Adobe's Lightroom and Photography plans are subscription only, with no one-time-purchase tier.
 
 ## What are the limits on each side?
 
 - MediaFlowSwift does no RAW photo editing and has no photo catalog. If stills are most of your work, Lightroom covers that job.
 - MediaFlowSwift has no cloud storage or cross-device sync; your projects and archives stay on your own drives.
-- Adobe's Lightroom Classic help pages describe no checksum check on import, no safe card-clearing step, no clip review past a poster frame, and no speech search.
-- Lightroom's plans are subscription only, with a 7-day free trial; MediaFlowSwift is a one-time purchase with a 14-day free trial.
+- Adobe's Lightroom Classic help pages describe no checksum check on import, no safe card-clearing step, and no speech search.
+- Both are sold by subscription only, with no one-time-purchase option. Lightroom's plans come with a 7-day free trial; MediaFlowSwift's Studio and Studio Pro plans are monthly or yearly, and the full app runs free for 14 days with no card needed.
 
 ## Side by side
 
@@ -56,7 +55,7 @@ Lightroom's video features stop at import, preview and poster frames. MediaFlowS
   <tr><td colspan="3" class="group">Working with the footage</td></tr>
   <tr><td>Frame-accurate review, star ratings, tags</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td>Search clips by what was said</td><td>&#10003;</td><td>&mdash;</td></tr>
-  <tr><td>Preview, scrub and pull a poster frame</td><td>&mdash;</td><td>&#10003;</td></tr>
+  <tr><td>Preview, scrub and save a still frame</td><td>&#10003;</td><td>&#10003;</td></tr>
   <tr><td colspan="3" class="group">Photos</td></tr>
   <tr><td>RAW photo editing and catalog</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td>Cloud storage and cross-device sync</td><td>&mdash;</td><td>&#10003;</td></tr>
@@ -65,7 +64,8 @@ Lightroom's video features stop at import, preview and poster frames. MediaFlowS
   <tr><td>Archive to numbered drives with a record of what went where</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td>Drafts YouTube titles, descriptions, chapters and tags (Studio Pro)</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td colspan="3" class="group">Price</td></tr>
-  <tr><td>One-time purchase, no subscription</td><td>&#10003;</td><td>&mdash;</td></tr>
+  <tr><td>One-time purchase, no subscription</td><td>&mdash;</td><td>&mdash;</td></tr>
+  <tr><td>Free trial</td><td>&#10003;</td><td>&#10003;</td></tr>
 </table>
 </div>
 
@@ -90,4 +90,4 @@ Pick Lightroom if your main work is RAW photo editing and you want one subscript
   <li><a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow verifies copies, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs ChronoSync](/vs/chronosync/) &middot; [MediaFlowSwift vs Hedge (OffShoot)](/vs/hedge/) &middot; [MediaFlowSwift vs Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing in Final Cut Pro libraries](/vs/final-cut-pro-libraries/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs ChronoSync](/vs/chronosync/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs Hedge (OffShoot)](/vs/hedge/) &middot; [MediaFlowSwift vs Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing in Final Cut Pro libraries](/vs/final-cut-pro-libraries/)
