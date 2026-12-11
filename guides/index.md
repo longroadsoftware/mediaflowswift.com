@@ -201,6 +201,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs PostLab](/vs/postlab/)**
   PostLab locks and versions editing projects that a team shares; MediaFlowSwift takes one person's footage from the card to a checked, sorted archive. Where each fits.
 
+- **[MediaFlowSwift vs Adobe Lightroom](/vs/lightroom/)**
+  Lightroom is a subscription RAW photo catalog with basic video import and no checksum verification; what MediaFlowSwift proves and adds after the card, and why a lot of people use both.
+
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.
 
