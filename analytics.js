@@ -1,4 +1,4 @@
-/* Analytics. In the EU, the rest of the EEA, the UK and Switzerland it is off
+/* Analytics (Google Analytics, HeyCatch, and Reddit's ad pixel). In the EU, the rest of the EEA, the UK and Switzerland it is off
    until the visitor says yes (Mike, 2026-11-13: ask only where the law asks).
 
    No Google or HeyCatch code is in any page of this site; this file loads them.
@@ -75,6 +75,57 @@
     } catch (e) { /* storage blocked: nothing was kept */ }
   }
 
+  /* Reddit's ad pixel (Mike, 2026-12-11): tells Reddit which visits came from
+     our Reddit ads and what they did next (a page view, a download, opening
+     checkout), so those ads can be measured. Same yes as Google Analytics:
+     it loads only when they load and stops when they stop. This file is
+     mediaflowswift.com's copy only; longroadsoftware.com has its own. */
+  var rdtId = "a2_k5t64qq8523y";
+  var rdtLoaded = false;
+  var rdtOn = false;
+
+  function loadReddit() {
+    rdtOn = true;
+    if (rdtLoaded) {
+      /* Yes, no, yes without a reload: count this page again. */
+      if (window.rdt) window.rdt("track", "PageVisit");
+      return;
+    }
+    rdtLoaded = true;
+    var p = window.rdt = function () {
+      if (p.sendEvent) p.sendEvent.apply(p, arguments);
+      else p.callQueue.push(arguments);
+    };
+    p.callQueue = [];
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.redditstatic.com/ads/pixel.js";
+    document.head.appendChild(s);
+    window.rdt("init", rdtId, { optOut: false, useDecimalCurrencyValues: true });
+    window.rdt("track", "PageVisit");
+  }
+
+  /* A no after a yes: send Reddit nothing more and delete its visitor cookies. */
+  function stopReddit() {
+    rdtOn = false;
+    var names = ["_rdt_uuid", "_rdt_cid", "_rdt_em"];
+    var labels = location.hostname.split(".");
+    var registrable = labels.length > 2 ? labels.slice(-2).join(".") : location.hostname;
+    for (var i = 0; i < names.length; i++) {
+      document.cookie = names[i] + "=; Max-Age=0; path=/";
+      document.cookie = names[i] + "=; Max-Age=0; path=/; domain=" + location.hostname;
+      document.cookie = names[i] + "=; Max-Age=0; path=/; domain=." + registrable;
+    }
+  }
+
+  /* Our goal names in Reddit's standard events: a trial download is a Lead,
+     opening checkout is AddToCart. Other events are not sent to Reddit. */
+  function trackReddit(name) {
+    if (!rdtOn || !window.rdt) return;
+    if (name === "download_clicked") window.rdt("track", "Lead");
+    else if (name === "checkout_opened") window.rdt("track", "AddToCart");
+  }
+
   /* What the visitor said on this page, when the browser will not keep it. */
   var saidHere = null;
 
@@ -89,6 +140,7 @@
 
   function load() {
     loadHeyCatch();
+    loadReddit();
     window["ga-disable-" + id] = false;
     if (loaded) {
       /* Said yes, then no, then yes again without reloading. Google's script
@@ -114,6 +166,7 @@
      a reload. */
   function stop() {
     stopHeyCatch();
+    stopReddit();
     window["ga-disable-" + id] = true;
     var names = ["_ga", "_ga_" + id.replace(/^G-/, ""), "_gid"];
     /* Google sets _ga on the registrable domain, not on the host, so clearing
@@ -152,10 +205,10 @@
     box.innerHTML =
       '<div class="consent-inner">' +
       "<h2>Count this visit?</h2>" +
-      "<p>Google Analytics and HeyCatch would keep a random visitor id in your browser and be told " +
+      "<p>Google Analytics, HeyCatch and Reddit\u2019s ad pixel would keep a random visitor id in your browser and be told " +
       "the pages, the buttons and links you click, where you came from, your browser and device, " +
-      "and roughly where you are. Both stay off unless you say yes. Saying no changes nothing " +
-      "on the site.</p>" +
+      "and roughly where you are; Reddit uses it to measure our ads on Reddit. All three stay off " +
+      "unless you say yes. Saying no changes nothing on the site.</p>" +
       '<p class="consent-buttons">' +
       '<button type="button" data-said="yes">Yes, count my visit</button>' +
       '<button type="button" data-said="no">No</button>' +
@@ -229,6 +282,7 @@
     if (hcApi && hcApi.trackEvent) hcApi.trackEvent(name, props);
     else if (hc) hc.then(function (a) { if (a && a.trackEvent) a.trackEvent(name, props); });
     if (window.gtag) window.gtag("event", name, props);
+    trackReddit(name);
   }
 
   /* A click that stays on this page (new tab, modified click) must not be
@@ -290,6 +344,7 @@
       });
       window.setTimeout(go, 400);
       if (window.gtag) window.gtag("event", name, props);
+      trackReddit(name);
       return;
     }
     track(name, props);
