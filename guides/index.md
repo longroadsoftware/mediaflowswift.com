@@ -186,6 +186,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs ChronoSync](/vs/chronosync/)**
   ChronoSync backs up and syncs your whole Mac and can make a bootable clone; what it covers for whole-disk backup, and what MediaFlowSwift adds for camera footage.
 
+- **[MediaFlowSwift vs Carbon Copy Cloner](/vs/carbon-copy-cloner/)**
+  Carbon Copy Cloner clones and backs up a whole Mac with opt-in checksum verification; what MediaFlowSwift checksums by default on every card import, and adds after it.
+
 - **[MediaFlowSwift vs Card Offload](/vs/card-offload/)**
   Card Offload is a free-while-in-beta, drone-only app with no stated price; what MediaFlowSwift covers across every camera, and after the copy.
 
