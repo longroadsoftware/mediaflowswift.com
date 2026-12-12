@@ -4,7 +4,9 @@
 // every existing address keeps working exactly as before:
 //   /folder/      -> folder/index.html
 //   /page         -> page.html (200), or 301 to /page/ when page/index.html exists
-//   /a .. /z, /0 .. /9  -> 302 to /?utm_source=heycatch&utm_campaign=<x> (old campaign short links)
+//   /a .. /z, /0 .. /9  -> 302 to /?utm_source=heycatch&utm_campaign=<x> (old campaign short links,
+//                          still in printed and social posts; "heycatch" is only their source tag,
+//                          the site no longer uses HeyCatch and nothing is sent to it)
 //   anything else -> 404.html with status 404
 // It also runs first for files (run_worker_first), so it can count where each visit came from
 // (cloudflare/traffic.js, D1 `lrs-traffic`, daily totals only; LON-3645) and serve those totals at

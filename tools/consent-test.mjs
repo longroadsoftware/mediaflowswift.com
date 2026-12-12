@@ -1,7 +1,8 @@
 /* Behaviour checks for analytics.js, with a small fake browser. No install:
      node tools/consent-test.mjs            (from the repo root)
      node tools/consent-test.mjs ../longroadsoftware.com/analytics.js
-   The same file is on longroadsoftware.com; it is checked from here. */
+   The same file is on longroadsoftware.com; it is checked from here.
+   The Reddit pixel loads only on mediaflowswift.com: run() takes a host. */
 import fs from "node:fs";
 const src = fs.readFileSync(process.argv[2] || "analytics.js", "utf8");
 
@@ -23,7 +24,7 @@ function makeEl(tag) {
   return el;
 }
 
-function run({ stored = null, blocked = false, privacyPage = false } = {}) {
+function run({ stored = null, blocked = false, privacyPage = false, host = "mediaflowswift.com" } = {}) {
   const head = makeEl("head"), body = makeEl("body");
   const tag = makeEl("script");
   tag.setAttribute("data-ga", "G-TEST123");
@@ -47,11 +48,13 @@ function run({ stored = null, blocked = false, privacyPage = false } = {}) {
     set cookie(v) { (this._cookies ||= []).push(v); },
     get cookie() { return ""; },
   };
-  new Function("window", "document", "localStorage", "location", src)(win, doc, win.localStorage, { hostname: "mediaflowswift.com" });
+  new Function("window", "document", "localStorage", "location", src)(win, doc, win.localStorage, { hostname: host });
   const notice = body.children.find(c => c.className === "consent") || null;
   return {
     body, head, win, doc, notice, choice, store,
     ga: () => head.children.filter(c => String(c.src).includes("googletagmanager")).length,
+    rdt: () => head.children.filter(c => String(c.src).includes("redditstatic.com/ads/pixel.js")).length,
+    rdtCalls: () => ((win.rdt && win.rdt.callQueue) || []).map(a => a[0] + ":" + (a[1] || "")),
     press: (said) => {
       const btn = makeEl("button"); btn.setAttribute("data-said", said);
       notice.click(btn);
@@ -139,6 +142,47 @@ ok("re-enable: off switch cleared by the yes", t.win["ga-disable-G-TEST123"] ===
 ok("re-enable: Google's script not loaded a second time", t.ga() === 1);
 ok("re-enable: this visit is counted again, no reload", configs() === 2);
 ok("re-enable: remembered as yes", t.store.v === "yes");
+
+// HeyCatch is gone (subscription ended 2026-11-16): the notice names only Google Analytics
+// and Reddit, and a yes adds only their two scripts.
+t = run();
+ok("notice: no HeyCatch", !/heycatch/i.test(t.notice.innerHTML));
+ok("notice: names Google Analytics and Reddit, and says both stay off",
+  /Google Analytics/.test(t.notice.innerHTML) && /Reddit/.test(t.notice.innerHTML) && /Both stay off unless you say yes/.test(t.notice.innerHTML));
+t.press("yes");
+ok("yes: only Google's and Reddit's scripts load",
+  t.head.children.length === 2 && t.ga() === 1 && t.rdt() === 1);
+
+// 10 Reddit pixel: same yes as analytics, mediaflowswift.com only
+t = run();
+ok("reddit: nothing before an answer", t.rdt() === 0 && !t.win.rdt);
+t.press("no");
+ok("reddit: nothing after no", t.rdt() === 0 && !t.win.rdt);
+t = run(); t.press("yes");
+ok("reddit: pixel.js loaded once after yes", t.rdt() === 1);
+ok("reddit: init with our id, then PageVisit",
+  t.rdtCalls().join(",") === "init:a2_k5t64qq8523y,track:PageVisit");
+t = run({ stored: "yes", host: "longroadsoftware.com" });
+ok("reddit: never on another host, even with a yes", t.rdt() === 0 && !t.win.rdt);
+ok("reddit: other host still gets GA", t.ga() === 1);
+t = run({ stored: "yes", privacyPage: true });
+const rToggle = () => { const b = t.choice.children.filter(c => c.className === "consent-change"); b[b.length - 1].click(); };
+rToggle();
+ok("reddit: turning off clears _rdt_uuid on the registrable domain",
+  (t.doc._cookies || []).some(c => /^_rdt_uuid=;.*domain=\./.test(c)));
+// pixel.js has not arrived yet: a no must leave nothing queued for it to send.
+ok("reddit: a no before pixel.js loads leaves nothing to send", t.rdtCalls().length === 0);
+rToggle();
+ok("reddit: on again sends init again, then PageVisit, no second script",
+  t.rdt() === 1 && t.rdtCalls().join(",") === "init:a2_k5t64qq8523y,track:PageVisit");
+// pixel.js has arrived: a no sends nothing more, and a yes counts the page without a second init.
+t = run({ stored: "yes", privacyPage: true });
+const sent = [];
+t.win.rdt.sendEvent = (...a) => sent.push(a[0] + ":" + (a[1] || ""));
+rToggle();
+ok("reddit: after pixel.js loaded, a no sends nothing", sent.length === 0);
+rToggle();
+ok("reddit: after pixel.js loaded, on again sends PageVisit only", sent.join(",") === "track:PageVisit");
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
