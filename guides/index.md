@@ -46,6 +46,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 ## Before you erase a card
 
+- **[How MediaFlowSwift Proves Every Copy](/proof/)**
+  What gets checksummed, read back and recorded at import, at organize, and right before a delete — in the version you can download today.
+
 - **[Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/)**
   Checksums, not playback, prove a copy is safe. What gets checked at import, at organize and before Clear Card, and what never does.
 
