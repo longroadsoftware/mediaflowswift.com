@@ -3,14 +3,18 @@ layout: guide
 title: "How to Find a Clip by What Was Said in It on a Mac"
 description: "Transcribe your clips on-device, then search every transcript at once for a word or phrase and select the clip it's in."
 published: "2026-10-13"
-updated: "2026-10-20"
+updated: "2026-12-12"
 permalink: /guides/search-video-by-what-was-said/
 ---
 # How to Find a Clip by What Was Said in It on a Mac
 
 To find a clip by the words spoken in it, transcribe your clips in MediaFlowSwift, then open any clip's Transcript tab. Type a word or phrase into Search and tick All clips. MediaFlowSwift searches every transcript in the project at once and lists the matching lines. Clicking a result selects that clip.
 
-In the Transcript tab's Read view, clicking a line's time jumps the preview to that line. The rest of this page covers how MediaFlowSwift transcription works and what it costs you in privacy. It also covers one limit: the main toolbar search field does not search speech.
+In the Transcript tab's Read view, clicking a line's time jumps the preview to that line. Next: how MediaFlowSwift's transcription works, what it costs you in privacy, and one limit worth knowing — the toolbar search field does not search speech.
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 ## How do I transcribe a clip?
 
@@ -69,15 +73,18 @@ MediaFlowSwift's .vtt option follows the W3C's [WebVTT specification](https://ww
 ## Read more
 
 - [Speech Transcription](/manual/organizing-media/#speech-transcription) — transcribing, correcting and exporting a transcript, in full
-- [Filtering and Searching](/manual/managing-assets/#filtering-and-searching) — what the toolbar search field looks at, and the sidebar and filter menu beside it
+- [Filtering and Searching](/manual/managing-clips/#filtering-and-searching) — what the toolbar search field looks at, and the sidebar and filter menu beside it
 
 ## Other guides
 
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging clips with the keyboard.
 - [How to Write Your YouTube Title, Chapters and Tags](/guides/write-youtube-title-description-chapters-tags/) — a transcript is also where that draft starts.
+- [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto's own README has no feature for searching speech; see what MediaFlowSwift adds after the copy.
+- [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO's pages don't describe searching by speech; MediaFlowSwift's Transcript tab does.
+- [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/) — Ingest copies a card into your project; speech search like this happens afterward, in MediaFlowSwift.
 
 [All guides](/guides/) — the full list.
 
-## Try it on your own footage
+## Search your own footage by what's said
 
-MediaFlowSwift is the Mac app this guide describes. [Download it](/download.html) and the full app runs for 14 days, with no card asked for — macOS 14 or later, on a Mac with Apple silicon.
+On-device transcription and search are built into MediaFlowSwift. [Download it](/download.html) — the full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.

@@ -3,7 +3,7 @@ layout: guide
 title: "How to Automate Video File Organization on Your Mac"
 description: "MediaFlowSwift sorts clips into Category and Camera folders automatically, and Workflow Templates chain that with other steps into one command."
 published: "2026-10-13"
-updated: 2026-10-20
+updated: "2026-11-03"
 permalink: /guides/automate-video-file-organization-on-mac/
 ---
 # How to Automate Video File Organization on Your Mac
@@ -11,6 +11,10 @@ permalink: /guides/automate-video-file-organization-on-mac/
 To automate video file organization on a Mac, run Organize Media in MediaFlowSwift. Organize Media sorts every clip into Destination / Category / Camera / Filename folders, the same way every time. Workflow Templates chain Organize with other steps, so one command runs your whole routine. Copies and deletions still wait for your confirmation.
 
 Re-filing after you change a clip's category or camera happens on its own, in the background. Here's what's actually automatic, and what you still choose.
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 ## Folders happen on their own, every time
 
@@ -78,7 +82,7 @@ Either way, nothing is applied to a clip automatically. Suggestions arrive as pr
 - [Workflow Templates](/manual/organizing-media/#workflow-templates) — the three built-in templates and how to build a routine around them
 - [Using the Proxy Queue](/manual/batch-operations/#using-the-proxy-queue) and [Processing the Proxy Queue](/manual/batch-operations/#processing-the-proxy-queue) — batch thumbnail and proxy generation
 - [Importing from a Card, Drive or Folder](/manual/importing-media/#importing-from-a-card-drive-or-folder) — the "Ask a Model to Suggest Categories" checkbox quoted above, and what each option sends
-- [Using a Model to Suggest Categories](/manual/organizing-media/#using-a-model-to-suggest-categories) — the fuller explanation of the same opt-in feature, including the daily spending cap
+- [Using a Model to Suggest Categories](/manual/organizing-media/#using-ai-to-suggest-categories) — the fuller explanation of the same opt-in feature, including the daily spending cap
 
 ## Other guides
 
@@ -87,6 +91,6 @@ Either way, nothing is applied to a clip automatically. Suggestions arrive as pr
 
 [All guides](/guides/) — the full list.
 
-## Try it on your own footage
+## Put it to work on your own library
 
-MediaFlowSwift is the Mac app this guide describes. [Download it](/download.html) and the full app runs for 14 days, with no card asked for — macOS 14 or later, on a Mac with Apple silicon.
+MediaFlowSwift is the app that runs Organize Media and the Workflow Templates described above. [Download it](/download.html) and try the full version for 14 days — no card required, macOS 13 or later on an Apple silicon or Intel Mac.

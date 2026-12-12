@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>MediaFlowSwift Blog</title>
+  <link>https://mediaflowswift.com/blog/</link>
+  <atom:link href="https://mediaflowswift.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Articles on storing, organizing and archiving video footage: NAS and drive setups, backups, archive tiers, and choosing the right software for the job.</description>
+  <language>en-us</language>
+  <lastBuildDate>Wed, 25 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Video Creator Workflow on a Mac: From Memory Card to YouTube to Archive</title>
+    <link>https://mediaflowswift.com/blog/2026/11/video-creator-workflow-mac/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/11/video-creator-workflow-mac/</guid>
+    <pubDate>Tue, 24 Nov 2026 12:00:00 +0000</pubDate>
+    <category>Workflow</category>
+    <description>A video creator workflow for the Mac, step by step: import, sort, review, organize, hand off to the editor, write the YouTube details, then archive.</description>
+  </item>
+  <item>
+    <title>External Hard Drives for Video Storage: A Mac Buyer&#x27;s Guide</title>
+    <link>https://mediaflowswift.com/blog/2026/11/external-hard-drives-for-video-mac/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/11/external-hard-drives-for-video-mac/</guid>
+    <pubDate>Wed, 04 Nov 2026 12:00:00 +0000</pubDate>
+    <category>Storage &amp; Backup</category>
+    <description>How to choose external hard drives for video storage on a Mac: SSD or hard drive, which port, how much capacity per camera, and what two drives cost.</description>
+  </item>
+  <item>
+    <title>SD Card as Backup for Video Footage: What to Buy, How to Spot Fakes, and How to Verify Copies</title>
+    <link>https://mediaflowswift.com/blog/2026/11/sd-card-as-backup/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/11/sd-card-as-backup/</guid>
+    <pubDate>Tue, 03 Nov 2026 12:00:00 +0000</pubDate>
+    <category>Storage &amp; Backup</category>
+    <description>Using an SD card as backup for video footage: which speed class and capacity to buy, how to test for fake cards on a Mac, and how to verify every copy.</description>
+  </item>
+  <item>
+    <title>Old Archive Footage: Where to Find It and How to License It</title>
+    <link>https://mediaflowswift.com/blog/2026/11/old-archive-footage/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/11/old-archive-footage/</guid>
+    <pubDate>Mon, 02 Nov 2026 12:00:00 +0000</pubDate>
+    <category>Workflow</category>
+    <description>Where to find old archive footage, free or licensed: Library of Congress, National Archives, Prelinger, CriticalPast, Historic Films, and how rights work.</description>
+  </item>
+  <item>
+    <title>Best Mac Video Library App: Photos, Final Cut, Catalogers and Footage Managers Compared</title>
+    <link>https://mediaflowswift.com/blog/2026/11/best-mac-video-library-app/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/11/best-mac-video-library-app/</guid>
+    <pubDate>Sun, 01 Nov 2026 12:00:00 +0000</pubDate>
+    <category>Choosing Software</category>
+    <description>The best Mac video library app for footage you already have: Photos, Final Cut Pro, NeoFinder, offload tools, Silverstack XT and MediaFlowSwift compared.</description>
+  </item>
+  <item>
+    <title>How to Find All Video Files on Mac (and Verify Them)</title>
+    <link>https://mediaflowswift.com/blog/2026/10/find-all-video-files-on-mac/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/10/find-all-video-files-on-mac/</guid>
+    <pubDate>Sat, 31 Oct 2026 12:00:00 +0000</pubDate>
+    <category>Footage Organization</category>
+    <description>Finder misses GoPro, BRAW and drone footage. Find all video files on a Mac with Spotlight and Terminal, then verify copies before deleting anything.</description>
+  </item>
+  <item>
+    <title>Dailies Workflow: Card Offload to Editor Hand-Off on Mac</title>
+    <link>https://mediaflowswift.com/blog/2026/10/dailies-workflow-mac/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/10/dailies-workflow-mac/</guid>
+    <pubDate>Fri, 30 Oct 2026 12:00:00 +0000</pubDate>
+    <category>Workflow</category>
+    <description>A dailies workflow for Mac shooters: organize the day&#x27;s footage, review and pick selects, write a dailies report, and hand off files your editor can open.</description>
+  </item>
+  <item>
+    <title>Does rsync Verify Copied Files? What It Checks and What It Misses</title>
+    <link>https://mediaflowswift.com/blog/2026/10/rsync-verify-copied-files/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/10/rsync-verify-copied-files/</guid>
+    <pubDate>Wed, 28 Oct 2026 12:00:00 +0000</pubDate>
+    <category>Workflow</category>
+    <description>rsync checks the files it copies — but skips unchanged ones and never rereads the copy. Here's what it misses, and the shasum fix for Mac.</description>
+  </item>
+  <item>
+    <title>How to Clear a Memory Card Without Losing Footage</title>
+    <link>https://mediaflowswift.com/blog/2026/10/clear-memory-card-without-losing-footage/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/10/clear-memory-card-without-losing-footage/</guid>
+    <pubDate>Tue, 27 Oct 2026 12:00:00 +0000</pubDate>
+    <category>Workflow</category>
+    <description>Copy, verify, then format — the safe order to clear a memory card. In-camera steps for Sony, GoPro and DJI, plus recovery if you format too soon.</description>
+  </item>
+  <item>
+    <title>Can&#x27;t Find Video Files on SD Card? Why Footage Hides and Where to Look</title>
+    <link>https://mediaflowswift.com/blog/2026/10/cant-find-video-files-on-sd-card/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/10/cant-find-video-files-on-sd-card/</guid>
+    <pubDate>Sun, 25 Oct 2026 12:00:00 +0000</pubDate>
+    <category>Workflow</category>
+    <description>Can&#x27;t find video files on an SD card? See where Sony, Canon, Nikon, GoPro and DJI cameras save clips, how to search a card, and what to do if it&#x27;s damaged.</description>
+  </item>
+  <item>
+    <title>Digital Asset Management for Video Production: What It Means on a Mac</title>
+    <link>https://mediaflowswift.com/blog/2026/10/digital-asset-management-for-video-production/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/10/digital-asset-management-for-video-production/</guid>
+    <pubDate>Fri, 23 Oct 2026 12:00:00 +0000</pubDate>
+    <category>Choosing Software</category>
+    <description>Digital asset management for video production explained: DAM vs MAM vs footage managers, what a video catalog tracks, and how it fits shoot to archive.</description>
+  </item>
+  <item>
+    <title>Checksum Verification: Prove Your Card Copy Before Erasing</title>
+    <link>https://mediaflowswift.com/blog/2026/10/checksum-verification-before-erasing-card/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/10/checksum-verification-before-erasing-card/</guid>
+    <pubDate>Thu, 22 Oct 2026 12:00:00 +0000</pubDate>
+    <category>Workflow</category>
+    <description>Checksum verification for video: how SHA-256, MD5 and xxHash prove a card copy, how to check one on a Mac, and what a failed check means.</description>
+  </item>
+  <item>
+    <title>Video Archive Storage: LTO vs NAS vs Cloud, With Real Five-Year Costs</title>
+    <link>https://mediaflowswift.com/blog/2026/10/video-archive-storage-lto-vs-nas-vs-cloud/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/10/video-archive-storage-lto-vs-nas-vs-cloud/</guid>
+    <pubDate>Wed, 21 Oct 2026 12:00:00 +0000</pubDate>
+    <category>Storage &amp; Backup</category>
+    <description>Video archive storage compared: five-year cost per TB and restore times for LTO tape, NAS, drives and cloud, using October 2026 prices in US dollars.</description>
+  </item>
+  <item>
+    <title>External Hard Drive Organization for Video Creators</title>
+    <link>https://mediaflowswift.com/blog/2026/10/external-hard-drive-organization-for-video/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/10/external-hard-drive-organization-for-video/</guid>
+    <pubDate>Wed, 21 Oct 2026 12:00:00 +0000</pubDate>
+    <category>Footage Organization</category>
+    <description>How to organize an external hard drive for video: a folder tree, naming rules, the right Mac file system, verified card offloads and safe backups.</description>
+  </item>
+  <item>
+    <title>Evaluating Video File Management Software: A Pass/Fail Checklist for Mac</title>
+    <link>https://mediaflowswift.com/blog/2026/10/evaluating-video-file-management-software/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/10/evaluating-video-file-management-software/</guid>
+    <pubDate>Wed, 21 Oct 2026 12:00:00 +0000</pubDate>
+    <category>Choosing Software</category>
+    <description>A pass/fail checklist for video file management software on Mac: test verified offloads, drive tracking, search and relinking, then compare the main tools.</description>
+  </item>
+</channel>
+</rss>

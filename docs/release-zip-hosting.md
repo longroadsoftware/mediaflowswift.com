@@ -1,0 +1,36 @@
+# Release zips out of git history (proposal, #141)
+
+Status: proposal only. Nothing here changes `tools/publish-release.sh`; 1.13 (Dec 21) ships with the current script.
+
+## Where we are (2026-12-05)
+
+- The site has been on Cloudflare (Worker `mediaflowswift-site`) since 2026-11-11, not GitHub Pages. #141 was written with Pages in mind.
+- Since 1.12 the zip (48.8 MB) is over Cloudflare's 25 MiB asset limit, so `_config.yml` excludes `downloads/*.zip` from the build. The Worker answers `/downloads/MediaFlowswift-<v>.zip` by fetching the GitHub Release asset of the same version and **streaming it back with status 200, no redirect** (`cloudflare/worker.js`). That is what the app's updater downloads today.
+- So the zip that `publish-release.sh` still commits to `downloads/` is never served. It only adds to history: about 49 MB per release now (not 16), and 1.12 had three hotfixes. `.git` is 644 MiB today. At this rate GitHub's 1 GB soft limit is about 7 more releases away, so after 1.13 is the right time.
+
+## The three options
+
+| | A. Git LFS for `downloads/*.zip` | B. Zip only on the GitHub Release, Worker streams it (already live) | C. Deploy the zip as a build artifact, not from git |
+|---|---|---|---|
+| Updater (refuses redirects) | Doesn't help: the build would still skip the zip (25 MiB limit), and Cloudflare's build would have to fetch LFS objects. The Worker stream would still do the serving. | Works today: 1.12 to 1.12.3 were all delivered this way. | GitHub Pages artifacts no longer apply (we left Pages). On Cloudflare the same idea is blocked by the 25 MiB asset limit. |
+| Release day for Hermes | Install `git lfs`, and the script commits the zip as LFS. | One step fewer: the script stops copying and committing the zip. The GitHub Release becomes required, not optional. | n/a |
+| Cost | GitHub LFS storage and bandwidth count against a quota. At about 49 MB a release it may need a paid data pack; check the current quota before choosing this. | Zero: GitHub Releases on a public repo, and the Worker plan we already use. | n/a |
+| Rollback | Untrack LFS and commit zips normally again. | Revert the script change. A zip in `downloads/` is ignored by the build anyway, so nothing visible changes either way. | n/a |
+| Stops history growth | Moves it to LFS storage, which also never forgets. | Yes. | — |
+
+## Recommendation: B
+
+Option B is already how the zip reaches users; the copy in git does nothing. The follow-up change to `tools/publish-release.sh`, after 1.13, would be:
+
+1. Make the GitHub Release required: if `gh release create` fails or the asset isn't there, stop before writing `latest.json`. (Today the script falls back to "the site copy", which on Cloudflare does not exist, so a failed Release would break both the updater and the Download button.)
+2. Stop copying the zip into `downloads/`, and stop deleting old ones there. Delete the current `downloads/MediaFlowswift-1.12.3.zip` from the tree once, with Mike's OK (deleting files needs it).
+3. Check the size and sha256 against the uploaded asset (`gh release download`) instead of the local copy, so `latest.json` still describes exactly the bytes the Worker will stream.
+4. After the push, fetch `https://mediaflowswift.com/downloads/MediaFlowswift-<v>.zip` once and confirm status 200, no redirect, and the same sha256.
+5. Update the README's `downloads/` line and the script's header comment.
+
+If depending on GitHub Releases ever becomes a problem, the same Worker route could read from Cloudflare R2 instead. That needs a billing account on Cloudflare, so it isn't zero-cost to set up and would need Mike's approval.
+
+## Not part of this work
+
+- **Rewriting history** to reclaim the ~600 MiB already in `.git` (for example `git filter-repo --path-glob 'downloads/*.zip' --invert-paths`, then a force-push to `main`) is a separate step. It needs Hermes/Mike: it rewrites every commit id, breaks existing clones and open branches, and must be timed away from a release. Before it, confirm that every version still offered (1.12.2 and later) has its zip on a GitHub Release.
+- **Deleting files** (the zip in `downloads/`, old Releases) needs Mike's OK. This proposal does neither.

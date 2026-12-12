@@ -3,7 +3,7 @@ layout: guide
 title: "Footage Missing After Moving to an External Drive?"
 description: "MediaFlowSwift showing clips missing after moving your library to a new drive? Run Library Moved to repoint every project. Nothing is copied or deleted."
 published: "2026-10-13"
-updated: 2026-10-20
+updated: "2026-11-03"
 permalink: /guides/footage-missing-after-moving-to-external-drive/
 ---
 # Footage Missing After Moving to an External Drive?
@@ -11,6 +11,10 @@ permalink: /guides/footage-missing-after-moving-to-external-drive/
 Your clips aren't lost: your MediaFlowSwift projects still point at the old location. Choose Workflow → Repair → Library Moved…, set the old and new folders, and click Check and Point. MediaFlowSwift points every project at the new drive and checks each clip before it changes anything. Nothing is copied, moved or deleted on either drive.
 
 Library Moved is built for one case. You copied your whole projects folder to a new drive or network share yourself, by hand in the Finder, and every project still points at the old location. Moving a project through MediaFlowSwift itself is a different command (Move Project).
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 ## Why do clips read Missing, not Not at destination?
 
@@ -81,6 +85,6 @@ Library Moved is for a library you moved in one go. If just a handful of clips a
 
 [All guides](/guides/) — the full list.
 
-## Try it on your own footage
+## Fix your own missing footage
 
-MediaFlowSwift is the Mac app this guide describes. [Download it](/download.html) and the full app runs for 14 days, with no card asked for — macOS 14 or later, on a Mac with Apple silicon.
+Library Moved ships in MediaFlowSwift, the app this guide is about. [Download it](/download.html); the full app runs 14 days with no card asked for, on an Apple silicon or Intel Mac with macOS 13 or later.

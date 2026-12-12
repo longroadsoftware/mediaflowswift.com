@@ -3,7 +3,7 @@ layout: guide
 title: "Is It Safe to Erase Your Card After Importing on a Mac?"
 description: "Checksums, not playback, prove a copy is safe. See how MediaFlowSwift checks a copy at import, at organize, and once more before Clear Card erases a card."
 published: "2026-10-13"
-updated: "2026-10-20"
+updated: "2026-12-12"
 permalink: /guides/verify-footage-copied-before-erasing-card/
 ---
 # Is It Safe to Erase Your Card After Importing on a Mac?
@@ -13,6 +13,10 @@ Yes, for the clips MediaFlowSwift imported and checked. Clear Card deletes a cli
 Clear Card's reach depends on the card. On an ordinary card, Clear Card only scans the DCIM folder. On a card the camera laid out itself (Sony PRIVATE/M4ROOT, AVCHD and the like), Clear Card checks the whole card instead. Import only ever takes certain formats, so some files are never imported or checked at all.
 
 You just finished a shoot and want the card back for tomorrow. Here's exactly what has to be true before erasing the card is safe, and how MediaFlowSwift gets you there.
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 ## The real risk: a copy that looks right but isn't
 
@@ -30,7 +34,7 @@ Clearing a card in MediaFlowSwift is a separate, deliberate step from importing.
 
 1. **Import.** As each file is copied, MediaFlowSwift computes its SHA-256 checksum from the card and writes the copy to the drive. It then reads the whole copy back from the drive, not from the Mac's memory, and compares the two. A copy that doesn't match is made once more; if it fails again, the import stops and names the file. Import never deletes anything from the card.
 2. **Organize.** MediaFlowSwift files each clip into its Category and Camera folder at the project's destination. It checks that copy against the checksum taken from the card at import.
-3. **Clear Card.** When you confirm, Clear Card reads each organized copy back in full and matches it against the recorded checksum before it deletes the card file. It never relies on the check made at organize time. It checks again, from scratch, right before anything is deleted.
+3. **Clear Card.** When you confirm, Clear Card reads each organized copy back in full and matches it against the recorded checksum before it deletes the card file. It never relies on the check made at organize time. It checks again, from scratch, right before anything is deleted. If the clip also has a second copy from Also copy to, Clear Card reads that one back too, and keeps the clip on the card unless both copies match.
 
 Formatting the card afterwards happens in the camera, not in MediaFlowSwift. By that point Clear Card has checked every clip it imported and organized from the card. As the next section covers, that is not necessarily every file on the card.
 
@@ -75,14 +79,20 @@ Don't erase the card. Try the import again. A failed check usually means a bad r
 - [Clear Card](/manual/organizing-media/#clear-card) — how clearing a card works, and what it scans.
 - [Cards Laid Out by the Camera](/manual/organizing-media/#cards-laid-out-by-the-camera) — what "safe to format" does and doesn't cover on these cards.
 - [Importing media](/manual/importing-media/) — the import steps in full, including what formats are left out.
+- [MediaFlowSwift vs Carbon Copy Cloner](/vs/carbon-copy-cloner/) — how CCC's own checksum check compares, since it's a setting you turn on yourself rather than something that runs on every card.
+- [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto calls a copy "verified" only in its SECURE and PRO modes; see how that compares to the read-back check that runs on every MediaFlowSwift import.
+- [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO checks a copy with its own choice of checksum algorithms on the way to LTO tape.
+- [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/) — Premiere's Copy With MD5 Verification preset, next to the checksum that runs on every MediaFlowSwift import by default.
+- [How MediaFlowSwift Proves Every Copy](/proof/) — every check in one place: at import, at organize, and right before Clear Card deletes anything.
 
 ## Other guides
 
-- [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — getting a second checked copy, one step after the first.
+- [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — getting a second checked copy, at import or later.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders, sorted the same way every time.
+- [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — two checked copies on the road, then space cleared on your Mac.
 
 [All guides](/guides/) — the full list.
 
-## Try it on your own footage
+## Check your own card before you erase it
 
-MediaFlowSwift is the Mac app this guide describes. [Download it](/download.html) and the full app runs for 14 days, with no card asked for — macOS 14 or later, on a Mac with Apple silicon.
+Clear Card's read-back and checksum match are part of MediaFlowSwift, the app this guide describes. [Download it](/download.html) and run the full app for 14 days, no card required, on macOS 13 or later on an Apple silicon or Intel Mac.

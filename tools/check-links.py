@@ -9,9 +9,11 @@ the manual) inside their layouts. Heading ids on Markdown pages are made the way
 og:url, og:image) are checked like any other.
 
 Also checks that each manual page has exactly one heading of level 1, that every sitemap.xml entry exists and is
-not marked noindex, that every manual page is in the sitemap, and that every old-anchor redirect on /manual/ leads
-to a heading. Exits 1 if anything is wrong.
+not marked noindex, that every page a search engine may index is in the sitemap once with a lastmod no older than
+the page's own published/updated date, that every old-anchor redirect on /manual/ leads to a heading, and that every
+guide and /vs/ page links to the free trial download before its first section heading. Exits 1 if anything is wrong.
 """
+import datetime
 import json
 import os
 import re
@@ -80,12 +82,15 @@ def front_matter(text):
     for line in text[4:end].split("\n"):
         k, _, v = line.partition(":")
         v = v.strip()
-        fields[k.strip()] = json.loads(v) if v.startswith('"') else v
+        try:
+            fields[k.strip()] = json.loads(v) if v.startswith('"') else v
+        except ValueError:  # a YAML list item or a multi-line value (the blog posts' takeaways, faq, sources)
+            fields[k.strip()] = v
     return fields, text[end + 5:]
 
 
 # --- What is published ------------------------------------------------------------------------------------------
-pages = {}  # url path -> {"file", "ids", "links", "noindex"}
+pages = {}  # url path -> {"file", "ids", "links", "noindex", "text"}
 excluded = {"README.md", "tools", "images/LICENSES.md"}
 for dirpath, dirnames, filenames in os.walk(ROOT):
     rel_dir = os.path.relpath(dirpath, ROOT)
@@ -100,7 +105,7 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
         if name.endswith(".html") and not text.startswith("---\n"):
             s = scan(text)
             url = "/" + rel
-            pages[url] = {"file": rel, "ids": s.ids, "links": s.links, "noindex": s.noindex}
+            pages[url] = {"file": rel, "ids": s.ids, "links": s.links, "noindex": s.noindex, "text": text}
             if name == "index.html":
                 pages[url[: -len("index.html")]] = pages[url]
         elif name.endswith(".md") and text.startswith("---\n"):
@@ -108,13 +113,19 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
             url = fields.get("permalink") or ("/" + rel[: -len("index.md")] if name == "index.md" else "/" + rel[:-3] + ".html")
             layout = open(os.path.join(ROOT, "_layouts", fields["layout"] + ".html"), encoding="utf-8").read()
             layout = layout.replace("{{ site.url }}{{ page.url }}", SITE + url)
-            layout_scan = scan(re.sub(r"{{.*?}}", "", layout))
+            # Liquid: keep a simple {% if page.x %}...{% endif %} only when the page sets x (the blog's noindex),
+            # and leave out links built from page variables (the post layout's category links); those are
+            # checked by tools/build-blog.py, which knows every category.
+            layout = re.sub(r"{% if page\.(\w+) %}(.*?){% endif %}",
+                            lambda m: m.group(2) if fields.get(m.group(1)) not in (None, "", "false") else "", layout)
+            layout = re.sub(r'(href|src)="[^"]*{{[^"]*"', "", layout)
+            layout_scan = scan(re.sub(r"{{.*?}}|{%.*?%}", "", layout))
             body_scan = scan(body)  # raw HTML inside the Markdown
             md_links = [m.group(1) for m in re.finditer(r"\]\(([^)\s]+)\)", body)]
             h1 = [line for line in body.split("\n") if re.match(r"^#[ \t]", line)]
             pages[url] = {"file": rel, "ids": set(kramdown_ids(body)) | body_scan.ids | layout_scan.ids,
                           "links": layout_scan.links + body_scan.links + md_links, "noindex": layout_scan.noindex,
-                          "h1": len(h1), "body": body}
+                          "h1": len(h1), "body": body, "text": text}
 
 # --- Links ------------------------------------------------------------------------------------------------------
 checked = external = 0
@@ -140,7 +151,8 @@ for url, page in sorted(pages.items()):
             problems.append(f"{page['file']}: {link} leads to no heading or id on {path}")
 
 # --- The manual -------------------------------------------------------------------------------------------------
-manual = {u: p for u, p in pages.items() if u.startswith("/manual/")}
+# A noindex page under /manual/ is a forward from a renamed chapter, not a chapter: no heading, not in the sitemap.
+manual = {u: p for u, p in pages.items() if u.startswith("/manual/") and not p["noindex"]}
 for url, page in sorted(manual.items()):
     if page.get("h1") != 1:
         problems.append(f"{page['file']}: {page.get('h1')} headings of level 1")
@@ -163,21 +175,53 @@ if len(manual) > 1:
         if own:
             problems.append(f"manual/index.md: redirects ids that are on the contents page itself: {sorted(own)}")
 
+# --- Trial download near the top ----------------------------------------------------------------------------------
+# Most visitors arrive on a guide or a /vs/ page, so each one offers the free trial in its first section: the part
+# of the article before its first heading of level 2. The menu's Download link does not count.
+trial_pages = 0
+for url, page in sorted(pages.items()):
+    if not re.match(r"^/(guides|vs)/[^/]+/$", url) or page["noindex"]:
+        continue
+    trial_pages += 1
+    top = page["body"] if "body" in page else page["text"].partition("<main")[2]
+    top = re.split(r"^#{2}[ \t]|<h2[\s>]", top, maxsplit=1, flags=re.M)[0]
+    if not re.search(r'href="/download\.html"|\]\(/download\.html\)', top):
+        problems.append(f"{page['file']}: no free trial download link before the first section heading")
+
 # --- Sitemap ----------------------------------------------------------------------------------------------------
-locs = re.findall(r"<loc>([^<]+)</loc>", open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read())
-for loc in locs:
+# Every page a search engine may index is listed once, with a real date no later than today and no earlier than
+# the date the page itself says it was updated (or published).
+entries = re.findall(r"<url>(.*?)</url>", open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read(), re.S)
+locs = [(re.search(r"<loc>([^<]+)</loc>", e) or [None, ""])[1] for e in entries]
+today = datetime.date.today().isoformat()
+for entry, loc in zip(entries, locs):
     path = urlsplit(loc).path
     if not loc.startswith(SITE + "/") or path not in pages:
         problems.append(f"sitemap.xml: {loc} is not a page")
-    elif pages[path]["noindex"]:
+        continue
+    if pages[path]["noindex"]:
         problems.append(f"sitemap.xml: {loc} is marked noindex")
-for url in manual:
-    if SITE + url not in locs:
-        problems.append(f"sitemap.xml: {url} is missing")
+    if locs.count(loc) > 1:
+        problems.append(f"sitemap.xml: {loc} is listed {locs.count(loc)} times")
+    lastmod = (re.search(r"<lastmod>([^<]*)</lastmod>", entry) or [None, ""])[1]
+    stated = re.findall(r'^(?:published|updated):\s*"?(\d{4}-\d\d-\d\d)', pages[path]["text"], re.M)
+    stated += re.findall(r'"date(?:Published|Modified)":\s*"(\d{4}-\d\d-\d\d)', pages[path]["text"])
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", lastmod):
+        problems.append(f"sitemap.xml: {loc} has no lastmod date")
+    elif lastmod > today:
+        problems.append(f"sitemap.xml: {loc} lastmod {lastmod} is in the future")
+    elif stated and lastmod < max(stated):
+        problems.append(f"sitemap.xml: {loc} lastmod {lastmod} is older than the page's own date {max(stated)}")
+# Not pages for people: the Google Search Console ownership file.
+unlisted = {u for u in pages if re.fullmatch(r"/google[0-9a-f]+\.html", u)}
+for url, page in sorted(pages.items()):
+    if not (url.endswith("/index.html") or page["noindex"] or url in unlisted or SITE + url in locs):
+        problems.append(f"sitemap.xml: {url} ({page['file']}) is missing")
 
 print(f"{len({p['file'] for p in pages.values()})} pages, {checked} links on this site checked "
       f"({external} to other sites not fetched), {len(manual)} manual pages, {redirects} old manual anchors, "
-      f"{len(locs)} sitemap entries")
+      f"{len(locs)} sitemap entries, "
+      f"{trial_pages} guide and /vs/ pages checked for a trial link")
 if problems:
     print("\n".join(problems), file=sys.stderr)
     sys.exit(1)
