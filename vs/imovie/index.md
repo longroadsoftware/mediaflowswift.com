@@ -47,8 +47,8 @@ iMovie's search looks at a clip's name or media type. Apple's guide doesn't desc
 ## What are the limits on each side?
 
 - MediaFlowSwift is not an editor, and doesn't open or read an iMovie library. It leaves libraries alone when it catalogs a drive.
-- Rejected clips don't arrive as rejected in iMovie. They carry a tag for their select status that you can filter on there.
-- MediaFlowSwift imports MP4, MOV, M4V and AVI video, and JPG, PNG, HEIC and DNG stills. It leaves out other formats, such as MTS, MXF, BRAW and R3D.
+- MediaFlowSwift has no hand-off to iMovie, so its star ratings, tags and selects stay in MediaFlowSwift. You add the clips to iMovie from their folders and mark favorites or rejects again there.
+- MediaFlowSwift imports MP4, MOV, M4V and AVI video, JPG, JPEG, PNG, HEIC and DNG stills, and WAV, MP3, AAC and M4A audio. It leaves out other formats, such as MTS, MXF, BRAW and R3D.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later.
 - Apple's iMovie guide describes no checksum check of an import, no camera or category folders on your drives, no numbered archive drives and no search by what was said.
 
