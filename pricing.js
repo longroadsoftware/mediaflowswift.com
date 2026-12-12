@@ -48,6 +48,23 @@
     return url.toString();
   }
 
+  /* Tell analytics.js that a checkout finished, before we leave for the thank-you page (which never
+   * loads analytics). It decides whether anything is sent: only with the visitor's analytics yes, and
+   * not for a $0 order. Only the total paid, its currency and Paddle's transaction number (txn_…) leave
+   * here; the event's customer, email and address are never passed on. Sandbox checkouts are tests,
+   * not sales, so they are not reported. */
+  function reportPurchase(data) {
+    if (cfg.isSandbox() || !data) return;
+    var detail = {
+      total: data.totals && typeof data.totals.total === "number" ? data.totals.total : null,
+      currency: typeof data.currency_code === "string" ? data.currency_code : null,
+      transactionId: typeof data.transaction_id === "string" ? data.transaction_id : null
+    };
+    try {
+      document.dispatchEvent(new CustomEvent("mfs:purchase", { detail: detail }));
+    } catch (e) { /* an old browser without CustomEvent: the redirect still happens */ }
+  }
+
   function open(tier) {
     // No successUrl here: Paddle does not add the transaction number to it, and the thank-you page needs it.
     // The checkout.completed event below carries the number, and we go to the thank-you page ourselves.
@@ -103,6 +120,7 @@
     eventCallback: function (event) {
       if (event.name === "checkout.completed") {
         var txn = event.data && (event.data.transaction_id || event.data.id);
+        reportPurchase(event.data);
         say("Payment complete. Fetching your licence key\u2026");
         setTimeout(function () { window.location.href = thanksUrl(txn); }, 1500);
       }
