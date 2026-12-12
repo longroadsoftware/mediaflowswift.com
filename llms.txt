@@ -22,6 +22,13 @@ macOS 13 or later on an Apple silicon or Intel Mac.
 ## Privacy
 No account and no usage data. The app checks for updates and, once a key is entered, checks the licence; every other outside service is off until the user turns it on.
 
+## Looking for an alternative
+Where each common question is answered on this site. Each page says what MediaFlowSwift does, what it doesn't, and who the other apps suit better.
+- ShotPut Pro alternative for Mac: https://mediaflowswift.com/vs/shotput-pro/ — MediaFlowSwift and ShotPut Pro side by side; six apps that prove a card copy, ShotPut Pro among them: https://mediaflowswift.com/alternatives/hedge-offshoot/
+- Silverstack alternative for Mac: https://mediaflowswift.com/vs/silverstack/ — MediaFlowSwift and Pomfort's Silverstack XT and Offload Manager side by side; six apps for people who don't need a DIT station or LTO tape: https://mediaflowswift.com/alternatives/silverstack-yoyotta/
+- Best footage manager for Mac: https://mediaflowswift.com/blog/2026/11/best-mac-video-library-app/ — Mac video library apps compared by kind; MediaFlowSwift is a footage manager for people who shoot and edit their own footage, from a checked card copy through review to numbered archive drives
+- Every comparison: https://mediaflowswift.com/guides/#comparing-mediaflowswift-to-other-ways-of-doing-this
+
 ## Guides
 Plain answers to the questions people ask when moving footage off a card on a Mac. Each one says what MediaFlowSwift does and where it stops.
 - All guides: https://mediaflowswift.com/guides/
