@@ -21,18 +21,19 @@ const SANDBOX = "https://mediaflow-licence.mediaflow-licence.workers.dev";
 const PRODUCTION = "https://mediaflow-licence-production.mediaflow-licence.workers.dev";
 
 /* A licence service that gives the key only to EMAIL. With old, it has no POST /key yet, as before LON-7266:
-   "404" answers not_found; "preflight" fails the browser's CORS preflight, so fetch rejects with a TypeError. */
+   "404" answers not_found; "preflight" fails the browser's CORS preflight, so fetch rejects with a TypeError;
+   "unknown" fails the preflight and its lookup by number answers not_found too. */
 function service(fetched, old) {
   return (url, opts = {}) => {
     fetched.push([url, opts]);
     const reply = (status, body) => Promise.resolve({ status, json: () => Promise.resolve(body) });
     if (opts.method === "POST") {
-      if (old === "preflight") return Promise.reject(new TypeError("Failed to fetch"));
+      if (old === "preflight" || old === "unknown") return Promise.reject(new TypeError("Failed to fetch"));
       if (old) return reply(404, { ok: false, error: "not_found" });
       const body = JSON.parse(opts.body);
       return body.email === EMAIL ? reply(200, { ok: true, key: "MFS-KEY" }) : reply(404, { ok: false, error: "unknown_transaction" });
     }
-    return reply(200, { ok: true, key: "MFS-KEY" });
+    return old === "unknown" ? reply(404, { ok: false, error: "not_found" }) : reply(200, { ok: true, key: "MFS-KEY" });
   };
 }
 
@@ -109,6 +110,12 @@ oldKey.els.email.value = EMAIL;
 oldKey.submit("lookup");
 await tick();
 ok("key: a failed preflight falls back to the old lookup", oldKey.fetched.length === 2 && oldKey.els.key.textContent === "MFS-KEY");
+const unknown = load("key.html", "", { old: "unknown" });
+unknown.els.txn.value = TXN;
+unknown.els.email.value = EMAIL;
+unknown.submit("lookup");
+await tick();
+ok("key: when the old lookup also finds nothing, it is asked only once", unknown.fetched.length === 2 && unknown.els.keybox.hidden);
 const domainless = load("key.html", "");
 domainless.els.txn.value = TXN;
 domainless.els.email.value = "robin@example";

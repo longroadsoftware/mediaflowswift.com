@@ -12,13 +12,10 @@ window.MediaFlowKey = (function () {
     function byNumber() {
       return window.fetch(base + "/key?transaction_id=" + encodeURIComponent(txn), { cache: "no-store", referrerPolicy: "origin" }).then(answer);
     }
+    function orOld(res) { return res.status === 404 && res.body && res.body.error === "not_found" ? byNumber() : res; }
     return window.fetch(base + "/key", { method: "POST", cache: "no-store", referrerPolicy: "origin",
       headers: { "Content-Type": "application/json" }, body: JSON.stringify({ transaction_id: txn, email: email }) })
-      .then(answer, byNumber)
-      .then(function (res) {
-        if (res.status !== 404 || !res.body || res.body.error !== "not_found") return res;
-        return byNumber();
-      });
+      .then(function (r) { return answer(r).then(orOld); }, byNumber);   // the old lookup runs at most once
   }
 
   /** The checkout's email, kept in this tab only (sessionStorage) so the thank-you page can send it. Never in the address. */
