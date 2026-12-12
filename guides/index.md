@@ -193,6 +193,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs Organizing in Final Cut Pro Libraries](/vs/final-cut-pro-libraries/)**
   What Final Cut does well for the edit, and where a checked offload and a searchable archive help around it.
 
+- **[MediaFlowSwift vs iMovie](/vs/imovie/)**
+  iMovie is free and sorts clips into events by date; what its own guide doesn't describe, and what MediaFlowSwift adds around the edit.
+
 - **[MediaFlowSwift vs YoYotta](/vs/yoyotta/)**
   Both prove a card copy. YoYotta adds LTO tape archiving, conform and transcode for post; what MediaFlowSwift adds for review and publishing.
 
