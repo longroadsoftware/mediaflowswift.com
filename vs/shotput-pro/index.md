@@ -3,7 +3,7 @@ layout: guide
 title: "ShotPut Pro Alternative for Mac: MediaFlowSwift vs ShotPut Pro"
 description: "Looking for a ShotPut Pro alternative for Mac? See how MediaFlowSwift compares to ShotPut Pro, what each app does better, what each costs, and which fits how you work."
 published: "2026-11-05"
-updated: "2026-12-11"
+updated: "2026-12-12"
 permalink: /vs/shotput-pro/
 ---
 <script type="application/ld+json">
@@ -26,7 +26,7 @@ ShotPut Pro describes itself as making "[lightning fast verified offloads and me
 
 ## What does ShotPut Pro do better?
 
-ShotPut Pro is built for the person on set whose job is the offload. It writes PDF offload reports with thumbnails, writes ASC MHL files, lets you pick the checksum, and saves destinations as presets. It runs on Windows as well as on Mac, and on Intel Macs as well as Apple silicon. Imagine Products has sold it for years, and many DITs and assistant editors already know it.
+ShotPut Pro is built for the person on set whose job is the offload. It writes PDF offload reports with thumbnails, writes ASC MHL files, lets you pick the checksum, and saves destinations as presets. It runs on Windows as well as on Mac, and on Intel Macs as well as Apple silicon. Imagine Products has sold it for years, and many DITs and assistant editors already know it. Imagine Products' own ShotPut Studio adds transcoding, cloud upload and multi-format reporting on top of the same offload; see [MediaFlowSwift vs ShotPut Studio](/vs/shotput-studio/) if that is what you need.
 
 ## ShotPut Pro alternative: what MediaFlowSwift does better
 
@@ -85,4 +85,4 @@ Pick ShotPut Pro if your job ends at the offload and you need ASC MHL, PDF trans
   <li><a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow verifies copies, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs Hedge](/vs/hedge/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs Hailo](/vs/hailo/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs ShotPut Studio](/vs/shotput-studio/) &middot; [MediaFlowSwift vs Hedge](/vs/hedge/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs Hailo](/vs/hailo/)

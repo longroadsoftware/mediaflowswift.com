@@ -165,6 +165,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/)**
   Both prove a card copy. ShotPut Pro stops at the offload and report; what MediaFlowSwift adds, and what each costs.
 
+- **[MediaFlowSwift vs ShotPut Studio](/vs/shotput-studio/)**
+  ShotPut Studio adds transcoding, cloud upload and reporting to the offload; what MediaFlowSwift adds for review, sorting and archiving instead.
+
 - **[MediaFlowSwift vs Silverstack and Offload Manager](/vs/silverstack/)**
   Pomfort's tools for DITs on set, next to MediaFlowSwift for people who shoot and edit their own footage.
 
