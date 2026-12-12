@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Paddle brings the buyer here with ?_ptxn=<transaction id>, and that number can be exchanged
-     for the licence key (LON-7267, audit M3). No referrer at all leaves this page, and the script
+     for the licence key together with the buyer's email (LON-7267, audit M3). The home page's
+     checkout keeps that email in this tab; without it the page asks for it. No referrer at all leaves this page, and the script
      below takes the number out of the address bar as soon as it has read it (keeping sandbox=1),
-     so it is not passed on as a referrer. This page loads no analytics. A CORS GET
+     so it is not passed on as a referrer. This page loads no analytics. A CORS request
      sends this site's Origin whatever the referrer policy, which the licence service checks; the
      key fetch also sends an origin-only Referer, as a precaution, not a fix. -->
 <meta name="referrer" content="no-referrer">
@@ -60,6 +61,14 @@
     <span class="copied" id="copied" hidden>Copied</span>
   </div>
 
+  <form id="ask" class="keyform" hidden>
+    <label for="email">Email address you used at checkout</label>
+    <div class="row">
+      <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" required>
+      <button type="submit" class="cta" id="find">Show my key</button>
+    </div>
+  </form>
+
   <p class="paddle-notice" id="status" hidden></p>
 
   <h2>Enter it in the app</h2>
@@ -68,7 +77,7 @@
     <li>Paste the key into <strong>Licence key</strong> and click <strong>Activate</strong>.</li>
     <li>That Mac now takes one of the key&rsquo;s three places; Settings &rsaquo; Plan lists them, and each Mac can release only itself.</li>
   </ol>
-  <p class="note">The key is also on the receipt Paddle emails you, and you can fetch it again any time from <a href="/key.html">Lost your key?</a> with the transaction number on that receipt. Questions: <a href="mailto:support@mediaflowswift.com">support@mediaflowswift.com</a>.</p>
+  <p class="note">The key is also on the receipt Paddle emails you, and you can fetch it again any time from <a href="/key.html">Lost your key?</a> with the transaction number on that receipt and the email address you bought with. Questions: <a href="mailto:support@mediaflowswift.com">support@mediaflowswift.com</a>.</p>
 
   <h2 id="heard">Where did you hear about MediaFlowSwift?</h2>
   <p>Optional, and it helps us learn where people find the app.</p>
@@ -92,10 +101,11 @@
 </footer>
 
 <script src="url-params.js"></script>
+<script src="key-lookup.js"></script>
 <script src="paddle-config.js"></script>
 <script>
-/* Paddle sends the buyer here with ?_ptxn=<transaction id>. The licence service turns that into a key.
- * The webhook usually gets there first; if not, the service reads the transaction from Paddle itself. */
+/* Paddle sends the buyer here with ?_ptxn=<transaction id>. The licence service turns that number and the
+ * buyer's email into a key. The webhook usually gets there first; if not, the service reads the transaction from Paddle itself. */
 (function () {
   var cfg = window.MediaFlowPaddle;
   var taken = window.MediaFlowUrl.takeParams(["_ptxn", "transaction_id"], true); // a reload still shows the key
@@ -104,10 +114,21 @@
   var lead = document.getElementById("lead");
   var keybox = document.getElementById("keybox");
   var keyEl = document.getElementById("key");
+  var ask = document.getElementById("ask");
+  var emailEl = document.getElementById("email");
+  var find = document.getElementById("find");
+  var email = window.MediaFlowKey.recall(txn);
 
   function say(text) { status.textContent = text; status.hidden = !text; }
 
+  function askEmail(text) {
+    ask.hidden = false;
+    find.disabled = false;
+    say(text);
+  }
+
   function show(key) {
+    ask.hidden = true;
     keyEl.textContent = key;
     keybox.hidden = false;
     lead.textContent = "Your payment went through. Here is your licence key; keep it somewhere safe.";
@@ -135,21 +156,35 @@
   var tries = 0;
   function fetchKey() {
     tries += 1;
-    fetch(base + "/key?transaction_id=" + encodeURIComponent(txn), { cache: "no-store", referrerPolicy: "origin" })
-      .then(function (r) { return r.json().then(function (body) { return { status: r.status, body: body }; }); })
+    window.MediaFlowKey.lookup(base, txn, email)
       .then(function (res) {
         if (res.body && res.body.ok && res.body.key) return show(res.body.key);
         if (res.status === 409 && tries < 6) {
           say("Paddle is still confirming the payment. Checking again in a moment…");
           return setTimeout(fetchKey, 5000);
         }
+        if (res.status === 404) return askEmail("No purchase matches that number and email address. Enter the email address you used at checkout; it is on your receipt.");
+        find.disabled = false;
         say((res.body && res.body.message) || "The key could not be fetched. It will also be on your receipt; if it is not there within an hour, email support@mediaflowswift.com with transaction " + txn + ".");
       })
       .catch(function () {
         if (tries < 3) return setTimeout(fetchKey, 5000);
+        find.disabled = false;
         say("The licence service did not answer. Your key will be on your receipt; if not, email support@mediaflowswift.com with transaction " + txn + ".");
       });
   }
+  ask.addEventListener("submit", function (event) {
+    event.preventDefault();
+    email = emailEl.value.trim();
+    if (!window.MediaFlowKey.isEmail(email)) return say("Enter the email address you used at checkout.");
+    window.MediaFlowKey.remember(txn, email);   // a reload of this tab asks no more
+    find.disabled = true;
+    tries = 0;
+    say("Fetching your key…");
+    fetchKey();
+  });
+
+  if (!email) return askEmail("Enter the email address you used at checkout to see your key.");
   say("Fetching your key…");
   fetchKey();
 })();
