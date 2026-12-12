@@ -59,7 +59,7 @@ Plain answers to the questions people ask when moving footage off a card on a Ma
 - How to organize wedding and event footage on a Mac: https://mediaflowswift.com/guides/organize-wedding-event-footage-on-mac/ — checked import from several cameras, each camera and each part of the day kept apart
 - How to organize multi-camera event footage on a Mac: https://mediaflowswift.com/guides/multi-camera-event-footage-workflow/ — checked import from a main camera, a GoPro and a drone kept in their own camera folders, then lined up with Audio Sync for a multicam edit
 - How to organize real estate and Airbnb listing footage on a Mac: https://mediaflowswift.com/guides/organize-real-estate-airbnb-listing-footage-on-mac/ — drone, gimbal and phone footage from a listing shoot imported with every copy checked, each room and each property kept apart
-- How to organize documentary interview footage on a Mac: https://mediaflowswift.com/guides/organize-documentary-interview-footage-on-mac/ — interview clips in the Interview category and cutaways in B-roll, tagged by subject, found later by combining a subject tag with words spoken in the transcript; FCPXML keeps tags and ratings, an EDL does not
+- How to organize documentary interview footage on a Mac: https://mediaflowswift.com/guides/organize-documentary-interview-footage-on-mac/ — interview clips in the Interview category and cutaways in B-roll, tagged by subject, found later by combining a subject tag with words spoken in the transcript; FCPXML keeps tags, ratings and selects; an EDL drops tags and select status
 
 ## Blog
 
