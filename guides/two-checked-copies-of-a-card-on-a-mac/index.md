@@ -136,6 +136,7 @@ Once Image Capture has handed a file over, MediaFlowSwift copies it to your impo
 - [Clear Card](/manual/organizing-media/#clear-card) — what has to be true before the card itself is cleared
 - [Change destination folder](/manual/organizing-media/#change-destination-folder) — pointing a project at organized media you have copied somewhere else
 - [MediaFlowSwift vs Carbon Copy Cloner](/vs/carbon-copy-cloner/) — CCC's checksum option is one you turn on yourself; see how it compares to checking every card import by default
+- [How MediaFlowSwift Proves Every Copy](/proof/) — the full chain from a card's SHA-256 to a second checked copy and the receipt it leaves
 
 ## Other guides
 
