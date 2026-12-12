@@ -46,7 +46,7 @@ Photo Mechanic's own pages are about ingesting, captioning and culling stills; t
 ## What are the limits on each side?
 
 - MediaFlowSwift has no IPTC caption, keyword or copyright embedding, and no code-replacement automation for batch captioning the way Photo Mechanic does.
-- MediaFlowSwift reviews video with frame-accurate playback; Photo Mechanic's culling tools are built around viewing and comparing still images, not scrubbing or playing back clips.
+- MediaFlowSwift reviews video with frame-accurate playback; Photo Mechanic plays clips on a Mac, but its culling tools are built around viewing and comparing still images.
 - Photo Mechanic's own documentation describes no checksum run at ingest, only a reminder to check manually before ejecting a card.
 - Photo Mechanic plays common video formats on macOS, but has no frame-accurate video review, no categorizing clips into folders, no speech search, no numbered archive-drive tracking and no YouTube publishing.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later. Photo Mechanic is sold for both Mac (macOS 13.1 or later) and Windows 10 64-bit or later.
