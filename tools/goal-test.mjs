@@ -137,28 +137,30 @@ const cfgSrc = fs.readFileSync("paddle-config.js", "utf8");
 /* Runs paddle-config.js + pricing.js with a fake Paddle and hands back its eventCallback.
    listeners is shared with an analytics.js run, so a dispatched mfs:purchase reaches it. */
 function checkoutPage({ search = "", listeners = {}, log = [] } = {}) {
+  const buyButton = { listeners: [], getAttribute: () => "pro", set disabled(v) {}, addEventListener(t, f) { this.listeners.push(f); } };
   const el = () => ({ textContent: "", hidden: true, disabled: false, getAttribute: () => "pro", setAttribute() {}, addEventListener() {} });
-  const loc = { search, origin: "https://mediaflowswift.com", set href(v) { log.push(["redirect", v]); }, get href() { return ""; } };
-  const win = { location: loc, matchMedia: () => ({ matches: false }) };
+  const loc = { search, pathname: "/", hash: "#plans", origin: "https://mediaflowswift.com", set href(v) { log.push(["redirect", v]); }, get href() { return ""; } };
+  const history = { state: null, replaceState(st, t, u) { log.push(["address", u]); const q = u.indexOf("?"); loc.search = q < 0 ? "" : u.slice(q, u.indexOf("#") < 0 ? undefined : u.indexOf("#")); } };
+  const win = { location: loc, history, matchMedia: () => ({ matches: false }) };
   new Function("window", cfgSrc)(win);
   let callback = null;
   const Paddle = {
     Environment: { set() {} },
     Initialize(o) { callback = o.eventCallback; },
     PricePreview: () => new Promise(() => {}),
-    Checkout: { open() {} },
+    Checkout: { open(o) { log.push(["checkout", JSON.parse(JSON.stringify(o))]); } },
   };
   win.Paddle = Paddle;
   const doc = {
     getElementById: () => el(),
-    querySelectorAll: () => [],
+    querySelectorAll: (sel) => (sel === "[data-buy]" ? [buyButton] : []),
     dispatchEvent(e) { log.push(["dispatch", e.type, JSON.parse(JSON.stringify(e.detail))]); (listeners[e.type] || []).forEach(f => f(e)); return true; },
   };
   class FakeCustomEvent { constructor(type, init) { this.type = type; this.detail = init && init.detail; } }
   const laters = [];
   new Function("window", "document", "Paddle", "CustomEvent", "setTimeout", "console", pricingSrc)(
     win, doc, Paddle, FakeCustomEvent, (f) => laters.push(f), { error() {}, warn() {} });
-  return { fire: (name, data) => callback({ name, data }), log, runLaters: () => laters.splice(0).forEach(f => f()) };
+  return { fire: (name, data) => callback({ name, data }), log, loc, buy: () => buyButton.listeners.forEach(f => f()), runLaters: () => laters.splice(0).forEach(f => f()) };
 }
 /* checkout.completed as Paddle.js v2 sends it (shape from developer.paddle.com, checkout-completed). */
 const completed = (total = 32.66) => ({
@@ -212,6 +214,23 @@ page = checkoutPage({ listeners, search: "?sandbox=1" });
 page.fire("checkout.completed", completed());
 ok("purchase: a sandbox (test) checkout is not reported", purchasesOf(t).length === 0 && !page.log.some(l => l[0] === "dispatch"));
 
+
+listeners = {}; t = run({ listeners }); await tick();
+page = checkoutPage({ listeners });
+page.fire("checkout.completed", Object.assign(completed(), { transaction_id: undefined, id: undefined }));
+ok("purchase: a completed event with no transaction or checkout id is not reported (can't promise once)", purchasesOf(t).length === 0);
+
+/* A checkout link with ?email=: the email leaves the address before analytics.js runs, and still fills Paddle. */
+page = checkoutPage({ search: "?email=sam%40example.com&discount=SPRING26" });
+ok("email link: the email is taken out of the page address at once, other parameters kept",
+  JSON.stringify(page.log.filter(l => l[0] === "address")) === JSON.stringify([["address", "/?discount=SPRING26#plans"]]) &&
+  !/email|sam/.test(page.loc.search));
+page.buy();
+const opened = (page.log.find(l => l[0] === "checkout") || [])[1] || {};
+ok("email link: Paddle's checkout is still filled in with it, and the discount still applies",
+  opened.customer && opened.customer.email === "sam@example.com" && opened.discountCode === "SPRING26");
+page = checkoutPage({ search: "?sandbox=1" });
+ok("no email in the link: the address is left alone", !page.log.some(l => l[0] === "address"));
 /* The thank-you and key pages: no analytics, no pixel, no purchase report (the redirect target). */
 for (const p of ["thanks.html", "key.html", "site.js"]) {
   const text = fs.readFileSync(p, "utf8");
