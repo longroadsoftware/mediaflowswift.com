@@ -135,6 +135,7 @@ Once Image Capture has handed a file over, MediaFlowSwift copies it to your impo
 - [Archiving a Project to USB](/manual/project-management/#archiving-a-project-to-usb) — a second checked copy made later, on a separate drive
 - [Clear Card](/manual/organizing-media/#clear-card) — what has to be true before the card itself is cleared
 - [Change destination folder](/manual/organizing-media/#change-destination-folder) — pointing a project at organized media you have copied somewhere else
+- [MediaFlowSwift vs Carbon Copy Cloner](/vs/carbon-copy-cloner/) — CCC's checksum option is one you turn on yourself; see how it compares to checking every card import by default
 
 ## Other guides
 
