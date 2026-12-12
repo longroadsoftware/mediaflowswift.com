@@ -1,19 +1,23 @@
 /* Fetches a licence key with the transaction number and the buyer's email (LON-7267, audit M3). The number
  * alone is no longer enough: it is on receipts and in support mail. Used by thanks.html and key.html. */
 window.MediaFlowKey = (function () {
-  var STORE = "mfs:buyer";   // pricing.js writes it at checkout.completed
+  var STORE = "mfs:buyer";   // written by remember(), which pricing.js calls at checkout.completed
 
   function answer(r) { return r.json().then(function (body) { return { status: r.status, body: body }; }); }
 
-  /** POST /key {transaction_id, email}. A licence service that does not have that route yet answers "not_found";
-   *  only then is the old lookup by number alone used, which that service still answers. */
+  /** POST /key {transaction_id, email}. A licence service that does not have that route yet answers "not_found",
+   *  or its browser preflight fails so the request rejects; only then is the old lookup by number alone used,
+   *  which that service still answers. A wrong email gets a different error and never reaches it. */
   function lookup(base, txn, email) {
+    function byNumber() {
+      return window.fetch(base + "/key?transaction_id=" + encodeURIComponent(txn), { cache: "no-store", referrerPolicy: "origin" }).then(answer);
+    }
     return window.fetch(base + "/key", { method: "POST", cache: "no-store", referrerPolicy: "origin",
       headers: { "Content-Type": "application/json" }, body: JSON.stringify({ transaction_id: txn, email: email }) })
-      .then(answer)
+      .then(answer, byNumber)
       .then(function (res) {
         if (res.status !== 404 || !res.body || res.body.error !== "not_found") return res;
-        return window.fetch(base + "/key?transaction_id=" + encodeURIComponent(txn), { cache: "no-store", referrerPolicy: "origin" }).then(answer);
+        return byNumber();
       });
   }
 
@@ -30,7 +34,8 @@ window.MediaFlowKey = (function () {
     } catch (e) { return ""; }
   }
 
-  function isEmail(text) { return /^[^\s@]+@[^\s@]+$/.test(text); }
+  /** One check for every page: something@domain.tld. The licence service checks again. */
+  function isEmail(text) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text); }
 
   return { lookup: lookup, remember: remember, recall: recall, isEmail: isEmail };
 })();

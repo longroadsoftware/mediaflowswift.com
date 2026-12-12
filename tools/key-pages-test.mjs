@@ -20,12 +20,14 @@ const EMAIL = "robin@example.com";
 const SANDBOX = "https://mediaflow-licence.mediaflow-licence.workers.dev";
 const PRODUCTION = "https://mediaflow-licence-production.mediaflow-licence.workers.dev";
 
-/* A licence service that gives the key only to EMAIL. With old, it has no POST /key yet, as before LON-7266. */
+/* A licence service that gives the key only to EMAIL. With old, it has no POST /key yet, as before LON-7266:
+   "404" answers not_found; "preflight" fails the browser's CORS preflight, so fetch rejects with a TypeError. */
 function service(fetched, old) {
   return (url, opts = {}) => {
     fetched.push([url, opts]);
     const reply = (status, body) => Promise.resolve({ status, json: () => Promise.resolve(body) });
     if (opts.method === "POST") {
+      if (old === "preflight") return Promise.reject(new TypeError("Failed to fetch"));
       if (old) return reply(404, { ok: false, error: "not_found" });
       const body = JSON.parse(opts.body);
       return body.email === EMAIL ? reply(200, { ok: true, key: "MFS-KEY" }) : reply(404, { ok: false, error: "unknown_transaction" });
@@ -95,10 +97,24 @@ noEmail.submit("ask");
 await tick();
 ok("thanks: the right email shows the key", noEmail.fetched.length === 2 && posted(noEmail.fetched[1]).email === EMAIL && noEmail.els.key.textContent === "MFS-KEY" && noEmail.els.ask.hidden);
 
-const old = load("thanks.html", `?_ptxn=${TXN}`, { storage: afterCheckout(), old: true });
+for (const how of ["404", "preflight"]) {
+  const old = load("thanks.html", `?_ptxn=${TXN}`, { storage: afterCheckout(), old: how });
+  await tick();
+  ok(`thanks: a licence service without POST /key yet (${how}) is asked the old way`,
+    old.fetched.length === 2 && old.fetched[1][0] === `${PRODUCTION}/key?transaction_id=${TXN}` && old.els.key.textContent === "MFS-KEY");
+}
+const oldKey = load("key.html", "", { old: "preflight" });
+oldKey.els.txn.value = TXN;
+oldKey.els.email.value = EMAIL;
+oldKey.submit("lookup");
 await tick();
-ok("thanks: a licence service without POST /key yet is asked the old way",
-  old.fetched.length === 2 && old.fetched[1][0] === `${PRODUCTION}/key?transaction_id=${TXN}` && old.els.key.textContent === "MFS-KEY");
+ok("key: a failed preflight falls back to the old lookup", oldKey.fetched.length === 2 && oldKey.els.key.textContent === "MFS-KEY");
+const domainless = load("key.html", "");
+domainless.els.txn.value = TXN;
+domainless.els.email.value = "robin@example";
+domainless.submit("lookup");
+await tick();
+ok("key: an email without a dot in its domain is refused before any fetch", domainless.fetched.length === 0);
 
 for (const [label, search, base] of [["sandbox", `?sandbox=1&transaction_id=${TXN}`, SANDBOX], ["live", `?transaction_id=${TXN}`, PRODUCTION]]) {
   const p = load("key.html", search);
