@@ -3,7 +3,7 @@ layout: guide
 title: "How to Label and Catalog Your Archive Drives for Video"
 description: "MediaFlowSwift numbers every archive drive and keeps a record of what's on it, so labeling your shelf of USB drives takes one sticker, not a spreadsheet."
 published: "2026-10-13"
-updated: "2026-11-27"
+updated: "2026-12-12"
 permalink: /guides/label-and-catalog-archive-drives-for-video/
 ---
 # How to Label and Catalog Your Archive Drives for Video
@@ -100,6 +100,9 @@ If you don't have a database set up yet, Archive to USB offers to make a plain d
 - [Footage Missing After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — why clips show as missing, and the command that repoints them.
 - [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — two checked copies on the road, then space cleared on your Mac.
 - [MediaFlowSwift vs NeoFinder](/vs/neofinder/) — NeoFinder catalogs an unplugged drive too, across any file type; what checking, sorting and review add before a drive goes on the shelf.
+- [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto writes MHL and ASC MHL manifests; what MediaFlowSwift records about a numbered archive drive instead.
+- [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO catalogs LTO tapes; MediaFlowSwift catalogs numbered hard drives the same way.
+- [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/) — Premiere's Ingest stops at the copy; archiving to a numbered drive is one of the steps MediaFlowSwift adds after it.
 - [Best Mac Video Library App](/blog/2026/11/best-mac-video-library-app/) — Photos, Final Cut Pro, disk catalogers and footage managers compared for footage you already have.
 
 [All guides](/guides/) — the full list.
