@@ -34,7 +34,7 @@ ShotPut Studio is built for a production that needs more than an offload. Its Pr
 
 ## ShotPut Studio alternative: what MediaFlowSwift does better
 
-ShotPut Studio's own pages are about offloading, transcoding, uploading and reporting for a production. They don't describe reviewing or categorizing clips once the copy is made, and Imagine Products' [Advanced Search](https://www.imagineproducts.com/news/blog/shotput-studio-2024-2-1-search-has-arrived/) tool searches file metadata and checksum values rather than what was said in a clip. MediaFlowSwift covers that work in the same app:
+ShotPut Studio's own pages are about offloading, transcoding, uploading and reporting for a production. They do not describe reviewing or categorizing clips once the copy is made, and Imagine Products' [Advanced Search](https://www.imagineproducts.com/news/blog/shotput-studio-2024-2-1-search-has-arrived/) tool searches file metadata and checksum values rather than what was said in a clip. MediaFlowSwift covers that work in the same app:
 
 - **Categorize and review.** It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
 - **Free up space only after a proved copy.** Clear Card and Free Up Space delete nothing until every clip is proved copied. See [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/) and [how MediaFlowSwift proves every copy](/proof/).
