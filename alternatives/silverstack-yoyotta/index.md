@@ -14,6 +14,20 @@ faq:
     a: "No. MediaFlowSwift proves every copy with SHA-256 and archives to numbered drives with a record of what went where, but it writes no ASC MHL file or DIT-style transfer report, and it has no LTO or LTFS tape support. If a production needs those, Silverstack XT, YoYotta, Offload Manager or ShotPut Pro cover them."
   - q: "What is the difference between Silverstack and YoYotta?"
     a: "Silverstack XT is a DIT workstation: verified offloads plus a clip library with more than 100 metadata fields per clip, SDI playback, scopes and QC notes. YoYotta centres on offload, LTO tape archiving, transcoding and conforming camera clips to an edit timeline. Both verify copies with checksums and write MHL."
+itemlist:
+  - name: "MediaFlowSwift"
+    url: "https://mediaflowswift.com/"
+    os: "macOS 13 or later"
+  - name: "Pomfort Silverstack XT"
+    url: "https://pomfort.com/silverstack/"
+  - name: "YoYotta"
+    url: "https://yoyotta.com/yoyotta/main.html"
+  - name: "ShotPut Pro"
+    url: "https://imagineproducts.com/product/shotput-pro/mac"
+  - name: "Pomfort Offload Manager"
+    url: "https://pomfort.com/offloadmanager/"
+  - name: "Kyno"
+    url: "https://lesspain.software/kyno/features/"
 ---
 # 6 Silverstack and YoYotta Alternatives for Mac in 2026
 

@@ -6,7 +6,8 @@
 Run through tools/import-guide.sh, which is what a release calls. Each H1 of the guide is a chapter and becomes
 manual/<slug>/index.md (served at /manual/<slug>/). manual/index.md becomes the contents page, served at /manual/
 as before, with a small script that sends an old /manual/#heading link to the chapter that heading is in now.
-The manual's entries in sitemap.xml, between its two marker comments, are rewritten.
+The manual's entries in sitemap.xml, between its two marker comments, are rewritten, and each page's published and
+updated dates in _data/manual_dates.json (tools/manual_dates.py) are kept, or moved to today where its text changed.
 
 Everything is built and checked in memory first. Nothing is written unless every chapter has exactly one H1,
 every link in the guide leads to a heading, every chapter has a description, and sitemap.xml has its markers.
@@ -22,6 +23,8 @@ import os
 import re
 import sys
 import unicodedata
+
+import manual_dates
 
 SITE = "https://mediaflowswift.com"
 MARK = "generated: tools/import-guide.sh"
@@ -432,14 +435,17 @@ def main():
     head, rest = sitemap.split(SITEMAP_BEGIN)
     block, tail = rest.split(SITEMAP_END)
     old_dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", block))
-    today = datetime.date.today().isoformat()
-    entries = []
-    for path in ["manual/index.md"] + [f"manual/{s}/index.md" for s in slugs]:
-        url = SITE + "/" + path[: -len("index.md")]
+    paths = ["manual/index.md"] + [f"manual/{s}/index.md" for s in slugs]
+
+    def changed(path):
         full = os.path.join(root, path)
-        same = os.path.isfile(full) and open(full, encoding="utf-8").read() == pages[path]
-        date = old_dates.get(url, today) if same else today
-        entries.append(f"  <url><loc>{url}</loc><lastmod>{date}</lastmod></url>\n")
+        return not os.path.isfile(full) or open(full, encoding="utf-8").read() != pages[path]
+
+    dates = manual_dates.dates(root, paths, changed, old_dates, datetime.date.today().isoformat())
+    entries = []
+    for path in paths:
+        url = "/" + path[: -len("index.md")]
+        entries.append(f"  <url><loc>{SITE}{url}</loc><lastmod>{dates[url]['updated']}</lastmod></url>\n")
     indent = head[head.rfind("\n") + 1 :]
     pages["sitemap.xml"] = head + SITEMAP_BEGIN + "\n" + "".join(entries) + indent + SITEMAP_END + tail
 
@@ -465,6 +471,7 @@ def main():
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "w", encoding="utf-8") as f:
             f.write(text)
+    manual_dates.write(root, dates)
     for page in stale:
         os.remove(page)
         try:
@@ -474,11 +481,11 @@ def main():
         print(f"removed {os.path.relpath(page, root)}: the guide no longer has that chapter")
     words = sum(len(t.split()) for p, t in pages.items() if p != "sitemap.xml")
     print(f"manual written from {source}: {len(chapters)} chapters and the contents page ({words} words), "
-          f"{len(moved)} old anchors redirected, sitemap.xml updated")
+          f"{len(moved)} old anchors redirected, sitemap.xml and {manual_dates.DATES} updated")
     if pictures or waiting:
         print(f"{len(pictures)} screenshots placed from {SCREENSHOTS}; "
               + (f"{len(waiting)} not taken yet: " + ", ".join(waiting) if waiting else "none waiting"))
-    print("Commit manual/ and sitemap.xml together.")
+    print(f"Commit manual/, sitemap.xml and {manual_dates.DATES} together.")
 
 
 if __name__ == "__main__":
