@@ -2,9 +2,9 @@
 layout: post
 title: "What's New in MediaFlowSwift 1.13"
 seo_title: "What's New in MediaFlowSwift 1.13"
-description: "What MediaFlowSwift 1.13 brings: transcript editing for YouTube prep, new search filters, file-type choices on import, editor tags and yearly drive checkups."
+description: "What MediaFlowSwift 1.13 brings: transcript editing for YouTube prep, search filter chips, file-type choices on import, shot-type categories and drive checkups."
 published: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-12"
 permalink: /blog/2026/12/mediaflowswift-1-13/
 category: "workflow"
 tags: ["release-notes", "mediaflowswift", "youtube", "search", "import"]
@@ -18,7 +18,7 @@ The transcript now opens in its own window, so you can read it over and fix anyt
 
 ## Search clips with new filter chips
 
-Search now offers filter chips for category, camera, media type and more. Narrow a search by clicking a chip instead of typing a query, and combine chips to get to the right clips faster.
+Search now offers filter chips for category, camera, media type and more. Narrow a search by clicking a chip instead of typing a query, and combine chips to get to the right clips faster. The manual's [Search Chips](/manual/managing-clips/#search-chips) section has the details.
 
 ## Choose which kinds of files come in during import
 
@@ -26,11 +26,11 @@ The Import sheet now has checkboxes for video, photos and audio, so you can brin
 
 ## New shot-type categories and edit-note tags
 
-The editor now has shot-type categories and edit-note tags, so you can mark what a clip is and leave a note for the edit as you go through footage.
+New projects now start with standard shot-type categories such as Close-Up, Insert and Reaction, and existing projects can add them with one button in Manage Categories. Edit notes such as J Cut, L Cut and Dissolve are ready-made tags, so you can mark what a clip is and leave a note for the edit as you go through footage.
 
 ## Use a clip from another project without duplicating it
 
-Search All Projects now lets you move, copy or link a clip from one project into another, so footage you already organized doesn't have to be imported twice.
+Search All Projects now lets you move, copy or link a clip from one project into another, so footage you already organized doesn't have to be imported twice. See [Use in This Project](/manual/shared-database/#use-in-this-project) in the manual.
 
 ## Support & Feedback is one guided window
 
@@ -40,8 +40,8 @@ Questions, feature ideas, comments and problem reports now go through a single g
 
 You can now sign up for the "email me when a new version is out" mailing list right from the app, without visiting the website.
 
-## Drive Checkup re-checks archive drives every year
+## Drive Checkup: know your archive drives are still whole
 
-Drive Checkup now re-checks your archive drives on a yearly schedule, so a drive sitting on a shelf is less likely to fail silently between checks.
+Manage Archive Volumes now shows when each archive drive was last checked, and Check This Drive reads every file again and compares it with the fingerprint MediaFlowSwift took of it. When a drive is due, a year after its last check to begin with, Checkup Due shows in the window, so a drive sitting on a shelf is less likely to fail silently.
 
 MediaFlowSwift is free to try for 14 days, no account and no card. [Download it here](/download.html), and settings in Settings &rsaquo; Privacy still control what, if anything, leaves your Mac.
