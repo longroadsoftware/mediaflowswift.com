@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-11"
+updated: "2026-12-12"
 permalink: /guides/
 ---
 # Guides
@@ -158,6 +158,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 
 - **[MediaFlowSwift vs Organizing Footage Yourself in Finder](/vs/organizing-footage-in-finder/)**
   Folders you name yourself, where that breaks down, and when finding a clip by what it is beats finding it by folder name.
+
+- **[MediaFlowSwift vs Ingesto](/vs/ingesto/)**
+  Both prove a copy with a checksum. Ingesto is free, open source and also runs on Windows and Linux; what MediaFlowSwift adds after the copy.
 
 - **[MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/)**
   Both prove a card copy. ShotPut Pro stops at the offload and report; what MediaFlowSwift adds, and what each costs.
