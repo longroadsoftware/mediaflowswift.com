@@ -24,10 +24,11 @@ function makeEl(tag) {
   return el;
 }
 
-function run({ stored = null, blocked = false, privacyPage = false, host = "mediaflowswift.com" } = {}) {
+function run({ stored = null, blocked = false, privacyPage = false, host = "mediaflowswift.com", ask = null, nav = {} } = {}) {
   const head = makeEl("head"), body = makeEl("body");
   const tag = makeEl("script");
   tag.setAttribute("data-ga", "G-TEST123");
+  if (ask !== null) tag.setAttribute("data-ask", ask);
   const choice = privacyPage ? makeEl("p") : null;
   const store = { v: stored };
   const win = {
@@ -44,17 +45,22 @@ function run({ stored = null, blocked = false, privacyPage = false, host = "medi
     querySelector: () => tag,
     getElementById: (id) => (id === "analytics-choice" ? choice : null),
     createTextNode: (t) => ({ textContent: t }),
-    addEventListener() {},
+    _on: {},
+    addEventListener(t, f) { (this._on[t] ||= []).push(f); },
+    dispatchEvent(e) { (this._on[e.type] || []).forEach(f => f(e)); return true; },
     set cookie(v) { (this._cookies ||= []).push(v); },
     get cookie() { return ""; },
   };
-  new Function("window", "document", "localStorage", "location", src)(win, doc, win.localStorage, { hostname: host });
+  new Function("window", "document", "localStorage", "location", "navigator", src)(win, doc, win.localStorage, { hostname: host }, nav);
   const notice = body.children.find(c => c.className === "consent") || null;
   return {
     body, head, win, doc, notice, choice, store,
     ga: () => head.children.filter(c => String(c.src).includes("googletagmanager")).length,
     rdt: () => head.children.filter(c => String(c.src).includes("redditstatic.com/ads/pixel.js")).length,
     rdtCalls: () => ((win.rdt && win.rdt.callQueue) || []).map(a => a[0] + ":" + (a[1] || "")),
+    rdtQueue: () => ((win.rdt && win.rdt.callQueue) || []).map(a => Array.from(a)),
+    /* What pricing.js sends when Paddle says checkout.completed. */
+    buy: (detail) => doc.dispatchEvent({ type: "mfs:purchase", detail }),
     press: (said) => {
       const btn = makeEl("button"); btn.setAttribute("data-said", said);
       notice.click(btn);
@@ -183,6 +189,65 @@ rToggle();
 ok("reddit: after pixel.js loaded, a no sends nothing", sent.length === 0);
 rToggle();
 ok("reddit: after pixel.js loaded, on again sends PageVisit only", sent.join(",") === "track:PageVisit");
+
+// 11 Reddit Purchase: only from a finished checkout, only with the yes, only amount and currency
+const PAID = { total: 32.66, currency: "USD" };
+const purchases = (t) => t.rdtQueue().filter(a => a[0] === "track" && a[1] === "Purchase");
+t = run(); t.press("yes"); t.buy(PAID);
+let pq = purchases(t);
+ok("purchase: yes + finished checkout sends one Purchase", pq.length === 1);
+ok("purchase: carries the amount and currency",
+  pq[0] && pq[0][2].value === 32.66 && pq[0][2].currency === "USD");
+ok("purchase: nothing else on it (no conversionId/order id, email, name, address, no advanced matching)",
+  pq[0] && Object.keys(pq[0][2]).sort().join(",") === "currency,value");
+ok("purchase: init carries no advanced-matching fields",
+  JSON.stringify(t.rdtQueue().find(a => a[0] === "init")[2]) === JSON.stringify({ optOut: false, useDecimalCurrencyValues: true }));
+t = run({ stored: "yes" }); t.buy(Object.assign({ email: "sam@example.com", name: "Sam", address: { postal_code: "90210" }, transactionId: "txn_01k9ppwf885xk7azx0xgnp6kp1" }, PAID));
+pq = purchases(t);
+ok("purchase: extra buyer fields or a transaction id handed in are never passed on",
+  pq.length === 1 && !/sam@|Sam|90210|txn_/.test(JSON.stringify(t.rdtQueue())));
+t = run({ stored: "yes" });
+t.buy({ total: 0, currency: "USD" });
+ok("purchase: a $0 order is not sent", purchases(t).length === 0);
+t.buy({ total: "32.66", currency: "USD" });
+t.buy({ total: 32.66, currency: "usd dollars" });
+t.buy({ total: 32.66 });
+t.buy({ total: -5, currency: "USD" });
+t.buy(undefined);
+ok("purchase: a missing or odd total or currency is not sent", purchases(t).length === 0);
+t = run(); t.buy(PAID);
+ok("purchase: must-ask visitor with no answer: nothing", !t.win.rdt && t.rdt() === 0);
+t = run(); t.press("no"); t.buy(PAID);
+ok("purchase: after a no: nothing", !t.win.rdt);
+t = run({ stored: "no" }); t.buy(PAID);
+ok("purchase: return visitor who said no: nothing", !t.win.rdt);
+t = run({ ask: "0", nav: { globalPrivacyControl: true } }); t.buy(PAID);
+ok("purchase: outside the EU with Global Privacy Control: nothing", !t.win.rdt && t.ga() === 0);
+t = run({ ask: "0", nav: { doNotTrack: "1" } }); t.buy(PAID);
+ok("purchase: outside the EU with Do Not Track: nothing", !t.win.rdt && t.ga() === 0);
+t = run({ ask: "0" }); t.buy(PAID);
+ok("purchase: outside the EU with no signal: sent like the other events", purchases(t).length === 1);
+t = run({ stored: "yes", host: "longroadsoftware.com" }); t.buy(PAID);
+ok("purchase: never from another host", !t.win.rdt);
+// turned off after a yes, with pixel.js already here: the purchase is not sent
+t = run({ stored: "yes", privacyPage: true });
+const psent = [];
+t.win.rdt.sendEvent = (...a) => psent.push(a[1]);
+t.choice.children.filter(c => c.className === "consent-change").pop().click();
+t.buy(PAID);
+ok("purchase: after 'Turn it off': nothing sent", psent.length === 0);
+// opted out outside the EU (the privacy page switch; the footer button calls the same stop())
+t = run({ ask: "0", privacyPage: true });
+t.choice.children.filter(c => c.className === "consent-change").pop().click();
+const before11 = t.rdtQueue().length; t.buy(PAID);
+ok("purchase: opted out outside the EU: nothing queued", t.rdtQueue().length === before11 && purchases(t).length === 0);
+
+// 12 the thank-you and key pages never load analytics.js, the pixel or the checkout script
+for (const page of ["thanks.html", "key.html"]) {
+  const html = fs.readFileSync(page, "utf8");
+  ok(`${page}: no analytics.js, no Reddit pixel, no rdt(), no pricing.js`,
+    !/analytics\.js|redditstatic|rdt\(|pricing\.js|mfs:purchase/.test(html));
+}
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

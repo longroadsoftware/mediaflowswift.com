@@ -12,6 +12,21 @@
   var prices = {}; // price id -> Paddle's formatted price before tax
   var ready = false;
 
+  /* A link may carry ?email=... to fill in Paddle's checkout. Read it once, keep it in memory, and take it
+   * out of the address bar now: analytics.js is deferred, so it runs after this, and Google Analytics and
+   * Reddit's pixel both send the page address. Without this they would receive the buyer's email. */
+  var prefillEmail = (function () {
+    var params = new URLSearchParams(window.location.search);
+    if (!params.has("email")) return null;
+    var email = params.get("email");
+    params.delete("email");
+    try {
+      var rest = params.toString();
+      window.history.replaceState(window.history.state, "", window.location.pathname + (rest ? "?" + rest : "") + window.location.hash);
+    } catch (e) { /* no history API: nothing to tidy */ }
+    return email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+  })();
+
   function say(text) {
     notice.textContent = text;
     notice.hidden = !text;
@@ -48,14 +63,33 @@
     return url.toString();
   }
 
+  /* Tell analytics.js that a checkout finished, before we leave for the thank-you page (which never
+   * loads analytics). It decides whether anything is sent: only with the visitor's analytics yes, and
+   * not for a $0 order. Only the total paid and its currency leave here: never the transaction number,
+   * the customer, their email or address (Mike, 2026-12-11: value/currency only). Each checkout is
+   * reported once, even if Paddle repeats the event. Sandbox checkouts are tests, not sales. */
+  var reported = {};
+  function reportPurchase(data) {
+    if (cfg.isSandbox() || !data) return;
+    var key = data.transaction_id || data.id;
+    if (!key || reported[key]) return; // no id: we can't promise once, so don't report it
+    reported[key] = true;
+    var detail = {
+      total: data.totals && typeof data.totals.total === "number" ? data.totals.total : null,
+      currency: typeof data.currency_code === "string" ? data.currency_code : null
+    };
+    try {
+      document.dispatchEvent(new CustomEvent("mfs:purchase", { detail: detail }));
+    } catch (e) { /* an old browser without CustomEvent: the redirect still happens */ }
+  }
+
   function open(tier) {
     // No successUrl here: Paddle does not add the transaction number to it, and the thank-you page needs it.
     // The checkout.completed event below carries the number, and we go to the thank-you page ourselves.
     var open = { items: [{ priceId: priceId(tier), quantity: 1 }],
       settings: { displayMode: "overlay", variant: "one-page", theme: theme(), showAddDiscounts: true } };
     var params = new URLSearchParams(window.location.search);
-    var email = params.get("email");
-    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) open.customer = { email: email };
+    if (prefillEmail) open.customer = { email: prefillEmail };
     // A code in the link (?discount=CODE) is applied before the checkout opens; the field stays for typing one.
     var code = params.get("discount");
     if (code && /^[A-Za-z0-9]{1,32}$/.test(code)) open.discountCode = code;
@@ -103,6 +137,7 @@
     eventCallback: function (event) {
       if (event.name === "checkout.completed") {
         var txn = event.data && (event.data.transaction_id || event.data.id);
+        reportPurchase(event.data);
         say("Payment complete. Fetching your licence key\u2026");
         setTimeout(function () { window.location.href = thanksUrl(txn); }, 1500);
       }

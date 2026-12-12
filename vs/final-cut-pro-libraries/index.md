@@ -101,4 +101,4 @@ You don't have to pick. Final Cut Pro is where you edit, and its library is a go
 
 <p>Comparing more ways to keep a video library? See <a href="/blog/2026/11/best-mac-video-library-app/">the best Mac video library app, compared by kind</a>.</p>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs keeping videos in Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing footage in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs DaVinci Resolve's Clone tool](/vs/davinci-resolve-clone-tool/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs keeping videos in Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing footage in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs DaVinci Resolve's Clone tool](/vs/davinci-resolve-clone-tool/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/)

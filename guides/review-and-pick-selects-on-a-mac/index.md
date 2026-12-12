@@ -3,7 +3,7 @@ layout: guide
 title: "How to Review Footage and Pick Your Selects on a Mac"
 description: "Review plays, rates and rejects clips by keyboard. Smart Selects scores each one first, so you review in quality order, not import order."
 published: "2026-10-13"
-updated: "2026-12-08"
+updated: "2026-12-12"
 permalink: /guides/review-and-pick-selects-on-a-mac/
 ---
 # How to Review Footage and Pick Your Selects on a Mac
@@ -88,6 +88,9 @@ Category, rating and select-status changes in MediaFlowSwift go through Edit →
 
 - [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) — circle takes and ratings, laid out by shooting day.
 - [How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/) — finding a clip by a line in it, not just its filename.
+- [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto stops once a copy is verified; this is the review step MediaFlowSwift adds after it.
+- [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO's pages are about tape archiving; see where frame-accurate review fits in MediaFlowSwift instead.
+- [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/) — Premiere's Ingest copies a card; MediaFlowSwift rates and sorts clips with the keyboard above before you ever open an editor.
 
 [All guides](/guides/) — the full list.
 

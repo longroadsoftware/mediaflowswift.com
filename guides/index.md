@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-08"
+updated: "2026-12-12"
 permalink: /guides/
 ---
 # Guides
@@ -159,8 +159,14 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs Organizing Footage Yourself in Finder](/vs/organizing-footage-in-finder/)**
   Folders you name yourself, where that breaks down, and when finding a clip by what it is beats finding it by folder name.
 
+- **[MediaFlowSwift vs Ingesto](/vs/ingesto/)**
+  Both prove a copy with a checksum. Ingesto is free, open source and also runs on Windows and Linux; what MediaFlowSwift adds after the copy.
+
 - **[MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/)**
   Both prove a card copy. ShotPut Pro stops at the offload and report; what MediaFlowSwift adds, and what each costs.
+
+- **[MediaFlowSwift vs ShotPut Studio](/vs/shotput-studio/)**
+  ShotPut Studio adds transcoding, cloud upload and reporting to the offload; what MediaFlowSwift adds for review, sorting and archiving instead.
 
 - **[MediaFlowSwift vs Silverstack and Offload Manager](/vs/silverstack/)**
   Pomfort's tools for DITs on set, next to MediaFlowSwift for people who shoot and edit their own footage.
@@ -186,6 +192,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs YoYotta](/vs/yoyotta/)**
   Both prove a card copy. YoYotta adds LTO tape archiving, conform and transcode for post; what MediaFlowSwift adds for review and publishing.
 
+- **[MediaFlowSwift vs myLTO](/vs/mylto/)**
+  Imagine Products discontinued PreRoll Post; myLTO is its current LTO archiving app. What myLTO does on tape, and what MediaFlowSwift does instead on hard drives.
+
 - **[MediaFlowSwift vs ChronoSync](/vs/chronosync/)**
   ChronoSync backs up and syncs your whole Mac and can make a bootable clone; what it covers for whole-disk backup, and what MediaFlowSwift adds for camera footage.
 
@@ -209,6 +218,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 
 - **[MediaFlowSwift vs Adobe Lightroom](/vs/lightroom/)**
   Lightroom is a subscription RAW photo catalog with basic video import and no checksum verification; what MediaFlowSwift proves and adds after the card, and how the two fit together.
+
+- **[MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/)**
+  Prelude is retired; its ingest tools now live inside Premiere Pro. What Premiere's Ingest Settings check on a card copy, and what MediaFlowSwift adds after it.
 
 - **[Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/)**
   Six apps that prove a card copy with checksums, who each is for, and prices checked on each app's own site.
