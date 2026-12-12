@@ -78,20 +78,36 @@
     <p class="note" id="check" hidden>Want to check it yourself before you open it? Upload the zip to <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a>, a free service that scans a file with dozens of antivirus engines. Or, without uploading anything, type <kbd>shasum -a 256</kbd> and a space in Terminal, drag the zip onto the window and press Return. Either way, the SHA-256 fingerprint you get should match ours exactly, which shows your copy is the same file we published: <code id="sha"></code> If Safari unzipped the download and the zip is gone, turn off &ldquo;Open &lsquo;safe&rsquo; files after downloading&rdquo; in Safari&rsquo;s General settings and download it again.</p>
   </div>
 
+  <div class="keybox" id="windows">
+    <span class="tag">Windows</span>
+    <!-- TODO(LON-549): installer file name, version, size, link and SHA-256 come from LON-547 when the signed .msi is published. Fill them in here before this PR leaves draft. -->
+    <p class="key"><strong>MediaFlowSwift for Windows</strong></p>
+    <a class="cta" aria-disabled="true">Download for Windows</a>
+    <p class="note">Want to check it yourself before you open it? Upload the installer to <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a>, or, without uploading anything, type <kbd>Get-FileHash</kbd> and a space in PowerShell, drag the installer onto the window and press Enter. The SHA-256 fingerprint you get should match ours exactly: <code><!-- TODO(LON-549): installer SHA-256 from LON-547 --></code></p>
+    <p class="note">The Windows app includes FFmpeg, under the LGPL. <a href="/downloads/windows/ffmpeg-source-autobuild-2026-10-31-12-59.tar.xz">FFmpeg source for this build (LGPL)</a> &middot; <a href="/downloads/windows/ffmpeg-source-autobuild-2026-10-31-12-59.tar.xz.sha256">its SHA-256</a></p>
+  </div>
+
   <h2>Requirements</h2>
   <ul>
-    <li>macOS 13 Ventura or later, on an Apple silicon or Intel Mac. A Windows version is coming: <a href="/#coming">we&rsquo;ll notify you when it&rsquo;s ready</a>.</li>
-    <li>Signed with an Apple Developer ID and notarized by Apple, so macOS opens it without a fuss.</li>
+    <li>Mac: macOS 13 Ventura or later, on an Apple silicon or Intel Mac. Signed with an Apple Developer ID and notarized by Apple, so macOS opens it without a fuss.</li>
+    <li>Windows: Windows 10 (version 1809 or later) or Windows 11, on a 64-bit (x64) PC. <!-- TODO(LON-549): one line on how the installer is signed, once LON-547's signing is done. --></li>
     <li>No account, no sign-in. The app never contacts a server of ours except to check for new versions and, once you enter a key, to check your licence; the <a href="/privacy.html">privacy page</a> lists exactly what is sent.</li>
   </ul>
 
   <h2>Installing</h2>
+  <h3>On a Mac</h3>
   <ol class="steps">
     <li>Double-click the downloaded zip in Finder to unzip it (Safari may have done this for you), and drag <strong>MediaFlowswift</strong> into your Applications folder.</li>
     <li>Open it from Applications. The 14-day trial of Studio Pro starts the first time it opens.</li>
     <li>If you use a network share or a database server on your network, macOS asks once whether the app may use your local network. Say yes; the <a href="/manual/">manual</a> explains why.</li>
   </ol>
-  <p class="note send-to-mac">On a phone? MediaFlowSwift runs on a Mac. <a href="mailto:?subject=MediaFlowSwift%20free%20trial&amp;body=Download%20the%2014-day%20trial%20on%20my%20Mac%3A%20https%3A%2F%2Fmediaflowswift.com%2Fdownload.html" data-send-to-mac>Send yourself the download link</a> to open later on your Mac.</p>
+  <h3>On Windows</h3>
+  <ol class="steps">
+    <li>Double-click the downloaded installer. It installs MediaFlowSwift for everyone on the PC, so Windows asks whether it may make changes: say yes.</li>
+    <li>Open MediaFlowSwift from the Start menu. The 14-day trial of Studio Pro starts the first time it opens.</li>
+    <li>To remove it, use <strong>Settings &rsaquo; Apps</strong>. Your projects, media and settings stay where they are.</li>
+  </ol>
+  <p class="note send-to-mac">On a phone? MediaFlowSwift runs on a Mac or a Windows PC. <a href="mailto:?subject=MediaFlowSwift%20free%20trial&amp;body=Download%20the%2014-day%20trial%20on%20my%20computer%3A%20https%3A%2F%2Fmediaflowswift.com%2Fdownload.html" data-send-to-mac>Send yourself the download link</a> to open later on your computer.</p>
   <p class="note">Won&rsquo;t open, or macOS says it is damaged? See <a href="/support.html#wont-open">what to do when MediaFlowSwift won&rsquo;t open</a>.</p>
 
   <h2>Updating</h2>
