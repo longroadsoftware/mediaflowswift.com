@@ -79,6 +79,7 @@ Don't erase the card. Try the import again. A failed check usually means a bad r
 - [Clear Card](/manual/organizing-media/#clear-card) — how clearing a card works, and what it scans.
 - [Cards Laid Out by the Camera](/manual/organizing-media/#cards-laid-out-by-the-camera) — what "safe to format" does and doesn't cover on these cards.
 - [Importing media](/manual/importing-media/) — the import steps in full, including what formats are left out.
+- [MediaFlowSwift vs Carbon Copy Cloner](/vs/carbon-copy-cloner/) — how CCC's own checksum check compares, since it's a setting you turn on yourself rather than something that runs on every card.
 
 ## Other guides
 

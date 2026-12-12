@@ -18,7 +18,7 @@ faq:
 
 To recover deleted video from an SD card on a Mac, stop using the card at once, check the Trash, and then scan the card with a data recovery app through a card reader, saving whatever it finds to a different drive. A deleted clip usually stays on the card until new footage is written over it, so the sooner you stop, the better your chances. Nothing can promise it all comes back, and a card that has been overwritten or securely erased can't be undone by any app.
 
-One thing to know up front: MediaFlowSwift doesn't recover deleted files. It's on the other side of the problem. It keeps footage from being lost in the first place: its Clear Card never erases a clip from a card until the copy is proved. This guide covers both: what to try now, and how to make sure you never need to again.
+One thing to know up front: MediaFlowSwift doesn't recover deleted files. It's on the other side of the problem. It keeps footage from being lost in the first place: its Clear Card never erases a clip from a card until the copy is proved. This guide covers both: what to try now, and how to make sure you never need to again. If your clips aren't actually deleted, just hard to find, see [where cameras hide video files on an SD card](/blog/2026/10/cant-find-video-files-on-sd-card/) instead.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
