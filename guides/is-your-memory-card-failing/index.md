@@ -52,13 +52,13 @@ MediaFlowSwift checks each file instead of trusting that the copy worked. In the
 
 That last point is what matters for a card you suspect is failing. If a file won't copy cleanly off it, you find out which file, right then, while the original is still on the card and still readable. The import stopping on a named file is a more useful signal than a clip that happened to play back fine.
 
-When you're ready to clear the card, Clear Card deletes only clips whose organized copy it has read back in full and found to match. Anything it can't prove stays on the card, so a card with a copy problem doesn't get formatted on the strength of a copy that was never actually checked.
+When you're ready to clear the card, Clear Card deletes only clips whose organized copy it has read back in full and found to match. Anything it can't prove stays on the card, so a card with a copy problem doesn't get cleared on the strength of a copy that was never actually checked.
 
 What MediaFlowSwift can't do: it doesn't test a card's health the way a manufacturer's diagnostic tool might, and it can't predict whether a card that reads fine today will fail tomorrow. It can only tell you, file by file, whether the copy it just made matches what's on the card.
 
 ## Rule out the reader and cable before you blame the card
 
-Readers, adapters, and cables fail more often than cards do, and a failing reader can look exactly like a failing card: slow copies, disconnects, files that won't read. Before you retire a card, put a card you trust into the same reader and port.
+Readers, adapters, and cables can fail too, and a failing reader can look exactly like a failing card: slow copies, disconnects, files that won't read. Before you retire a card, put a card you trust into the same reader and port.
 
 - If the good card also struggles, the reader, cable, or port is the problem.
 - If the good card copies cleanly and only the questionable one still gives trouble, the card is the one to set aside.
