@@ -3,7 +3,7 @@ layout: guide
 title: "ShotPut Pro Alternative for Mac: MediaFlowSwift vs ShotPut Pro"
 description: "Looking for a ShotPut Pro alternative for Mac? See how MediaFlowSwift compares to ShotPut Pro, what each app does better, what each costs, and which fits how you work."
 published: "2026-11-05"
-updated: "2026-12-06"
+updated: "2026-12-11"
 permalink: /vs/shotput-pro/
 ---
 <script type="application/ld+json">
@@ -33,7 +33,7 @@ ShotPut Pro is built for the person on set whose job is the offload. It writes P
 ShotPut Pro's own page centres on offloading, checking and reporting. It does not describe reviewing or sorting clips. MediaFlowSwift covers the work after the copy:
 
 - **Categorize and review.** It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
-- **Free up space only after a proved copy.** Clear Card and Free Up Space delete nothing until every clip is proved copied. See [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/).
+- **Free up space only after a proved copy.** Clear Card and Free Up Space delete nothing until every clip is proved copied. See [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/) and [how MediaFlowSwift proves every copy](/proof/).
 - **Search by what was said.** It transcribes speech on your Mac, so you can find a clip by a word someone said in it. See [how to find a clip by what was said](/guides/search-video-by-what-was-said/).
 - **Archive to numbered drives.** It records which clip went to which numbered drive. See [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/).
 - **YouTube drafting.** Studio Pro drafts the title, description, chapters and tags from the finished video. See [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/).

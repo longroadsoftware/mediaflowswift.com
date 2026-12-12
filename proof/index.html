@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How MediaFlowSwift proves every copy of your footage</title>
+<meta name="description" content="What MediaFlowSwift checks before you trust a copy: SHA-256 from the card, a read-back from the drive, a second checked copy, a receipt, and no deletes without proof.">
+<link rel="canonical" href="https://mediaflowswift.com/proof/">
+<meta property="og:site_name" content="MediaFlowSwift">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How MediaFlowSwift proves every copy of your footage">
+<meta property="og:description" content="What MediaFlowSwift checks before you trust a copy: SHA-256 from the card, a read-back from the drive, a second checked copy, a receipt, and no deletes without proof.">
+<meta property="og:url" content="https://mediaflowswift.com/proof/">
+<meta property="og:image" content="https://mediaflowswift.com/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MediaFlowSwift — Video footage manager for Mac">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How MediaFlowSwift proves every copy of your footage">
+<meta name="twitter:description" content="What MediaFlowSwift checks before you trust a copy: SHA-256 from the card, a read-back from the drive, a second checked copy, a receipt, and no deletes without proof.">
+<meta name="twitter:image" content="https://mediaflowswift.com/images/og-image.png">
+<meta name="twitter:image:alt" content="MediaFlowSwift — Video footage manager for Mac">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","@id":"https://mediaflowswift.com/proof/#article","headline":"How MediaFlowSwift proves every copy of your footage","description":"What MediaFlowSwift checks before you trust a copy: SHA-256 from the card, a read-back from the drive, a second checked copy, a receipt, and no deletes without proof.","url":"https://mediaflowswift.com/proof/","image":"https://mediaflowswift.com/images/og-image.png","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@id":"https://longroadsoftware.com/#organization"},"publisher":{"@id":"https://longroadsoftware.com/#organization"},"isPartOf":{"@id":"https://mediaflowswift.com/#website"}}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+<!-- Analytics: asks first in the EU, EEA, UK and Switzerland; elsewhere on unless turned off. See /privacy.html -->
+<script src="/analytics.js" data-ga="G-392DG1V9T5" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="5" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10h4M6 14h4M6 18h4M18 10h4M18 14h4M18 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 11l5 3-5 3z" fill="currentColor"/></svg>MediaFlowSwift</a>
+    <details class="menu-drop">
+      <summary>Products</summary>
+      <div class="menu-panel">
+        <a href="https://mediaflowswift.com/" aria-current="page"><strong>MediaFlowSwift</strong><span>Footage manager for Mac</span></a>
+        <a href="https://checkandroll.app/"><strong>Check &amp; Roll</strong><span>RV checklists for iPhone and iPad</span></a>
+        <a href="https://longroadsoftware.com/proof-copy/"><strong>Proof Copy</strong><span>Coming soon</span></a>
+      </div>
+    </details>
+    <nav class="menu" aria-label="Site">
+      <a href="/">Overview</a>
+      <a href="/download.html">Download</a>
+      <a href="/#how">How it works</a>
+      <a href="/#plans">Plans</a>
+      <a href="/compare/">Compare plans</a>
+      <a href="/manual/">Manual</a>
+      <a href="/guides/">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/support.html">Support</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="doc">
+  <h1>How MediaFlowSwift proves every copy</h1>
+  <p class="lead">Before you erase a card or remove a file, you want to know the copy is good, not just that a progress bar finished. This page sets out what MediaFlowSwift checks, and when, in the version you can download today. It leaves out anything that has not shipped yet.</p>
+
+  <div class="hero-actions">
+    <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  </div>
+
+  <h2>What does &ldquo;proved&rdquo; mean here?</h2>
+  <p>A copy counts as proved when the bytes on the drive are the same as the bytes on the card. MediaFlowSwift shows that with SHA-256, a fingerprint of every byte of a file: change a single bit and the fingerprint changes. It takes the fingerprint from the card while it copies, keeps it with the clip, and checks every later copy against that same fingerprint. A file with the right name and size is not taken as proof.</p>
+
+  <h2>Is every copy read back from the drive?</h2>
+  <p>Yes, at import. As each file copies, MediaFlowSwift takes its SHA-256 from the card, writes the copy, then reads the whole copy back from the drive, not from the Mac&rsquo;s memory, and compares the two. A copy that doesn&rsquo;t match is made once more. If it fails again, the import stops and names the file. Once the last file is copied, it asks the drive to finish writing what it still holds in its own memory before any copy counts as checked. Importing never deletes anything from the card.</p>
+  <p>When Organize later files a clip into its folder, it checks that copy against the fingerprint taken from the card, so the chain from card to destination is proved at each step. Reading the whole copy back is on by default, in Settings &rsaquo; Storage. With it off, Organize checks the size plus three 1&nbsp;MB samples, at the start, middle and end, which is faster over a network but misses damage outside those samples. Nothing is ever removed on the strength of that sample check.</p>
+  <p>On a network share, the read-back comes over the network from the server, and the server may answer from its own memory. On a drive connected to your Mac, it comes from the drive itself.</p>
+
+  <h2>Can I leave a shoot with two checked copies?</h2>
+  <p>Yes, since version 1.12. Turn on Also copy to on the Import sheet and pick a second drive or folder. The card is read once for both copies. Each copy is then read back from its own drive and checked against the fingerprint taken from the card. A second copy that reads back different is made once more from the first copy; if it still doesn&rsquo;t match, that clip has no second copy, and the import says so.</p>
+  <p>If the second drive filled up or wasn&rsquo;t connected, Finish Second Copy makes the missing copies later, each one read back and checked against the card&rsquo;s fingerprint. MediaFlowSwift asks before it uses a second folder on the same drive as the first, because one failed drive would take both copies with it. The guide to <a href="/guides/two-checked-copies-of-a-card-on-a-mac/">keeping two checked copies of a card</a> walks through it.</p>
+
+  <h2>What record does an import leave?</h2>
+  <p>The card at the end of an import says what was proved, for example &ldquo;All 24 clips copied and checked against the card.&rdquo; With a second copy, it says how each place went. If the drive couldn&rsquo;t be asked to finish writing, it says that instead of claiming the copies are checked.</p>
+  <p>An import with Also copy to also leaves a receipt: a small file named Proof Copy Receipt.json that lists every file it copied there with its size and checksum. When every clip has both copies, a receipt goes in each place&rsquo;s folder; otherwise only where imports go, and the import names which folders got one. The receipt lets a folder be checked again later, on any drive: a file changed or missing since the import shows up. MediaFlowSwift reads it back when you catalog that drive with Take checksums now on.</p>
+
+  <h2>When does MediaFlowSwift delete anything?</h2>
+  <p>Only after a proof that it reads again at the time it deletes. Importing and organizing remove nothing from the card.</p>
+  <ul>
+    <li><strong>Clear Card.</strong> It deletes only clips verified at their destination, with no override. When you confirm, it reads each organized copy in full and matches it against the recorded fingerprint before it deletes the card file. In its default mode it reads every card file in full too. On a card the camera laid out itself, it deletes nothing and says whether the card is safe to format in the camera.</li>
+    <li><strong>Free Up Space.</strong> It lists every file first. Before it removes one, it reads that file in full and compares its SHA-256 with the organized copy&rsquo;s. The organized copy is read in full too, unless you choose to use the earlier check. A card original that was imported with a second copy is removed only when that second copy also reads back in full and matches the card.</li>
+    <li><strong>Returning from an editing drive.</strong> It reads the files in both places and compares them before it removes the editing copy.</li>
+  </ul>
+  <p>A file that fails its check is not removed. The manual&rsquo;s <a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow Verifies Copies</a> sets out each check in full.</p>
+
+  <h2>What doesn&rsquo;t it do?</h2>
+  <ul>
+    <li>It writes no ASC MHL file and no DIT-style transfer report. If a client or studio asks for one, <a href="/vs/shotput-pro/">ShotPut Pro</a> and <a href="/vs/offshoot/">OffShoot Pro</a> write them.</li>
+    <li>It copies a card to at most two places in one import, not many sources to many drives in one job.</li>
+    <li>Some formats are not imported, among them camera raw other than DNG, MTS and M2TS, MXF, BRAW, R3D, INSV and TIFF. Those files get no checked copy, so <a href="/guides/verify-footage-copied-before-erasing-card/">copy them yourself before you format the card</a>.</li>
+    <li>It can&rsquo;t stop a drive failing later. What it promises is narrower: a copy is checked before it counts, and a file that fails its check is left where it is.</li>
+  </ul>
+
+  <p><a href="/guides/">All guides</a> &middot; <a href="/vs/shotput-pro/">MediaFlowSwift vs ShotPut Pro</a> &middot; <a href="/vs/offshoot/">MediaFlowSwift vs OffShoot</a> &middot; <a href="/alternatives/hedge-offshoot/">Hedge and OffShoot alternatives for Mac</a> &middot; <a href="/about/">About MediaFlowSwift</a></p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 <a href="https://longroadsoftware.com/">Long Road Software LLC</a> &middot; MediaFlowSwift</span>
+    <nav aria-label="Legal"><a href="/about/">About</a><a href="/guides/#comparing-mediaflowswift-to-other-ways-of-doing-this">Compare</a><a href="/contact.html">Contact</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms of service</a><a href="/refunds.html">Refund policy</a><a href="mailto:support@mediaflowswift.com">support@mediaflowswift.com</a></nav>
+    <span class="founder"><picture><source srcset="/images/mike-williams-400.webp" type="image/webp"><img class="founder-thumb" src="/images/mike-williams-400.jpg" width="32" height="32" loading="lazy" alt="Mike Williams, who makes MediaFlowSwift, outdoors under palm trees"></picture>Made by Mike, who also films <a href="https://www.youtube.com/@onislandtimeRV">On Island Time</a> &middot; Questions? <a href="/contact.html">Contact us</a></span>
+  </div>
+</footer>
+</body>
+</html>
