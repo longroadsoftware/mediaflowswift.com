@@ -45,6 +45,39 @@ test("Google Ads click ids count as YouTube paid (the promos carry no utm tag)",
   assert.deepEqual(src("/?gad_source=1&gad_campaignid=2346"), { source: "youtube", medium: "paid", campaign: "2346" });
 });
 
+test("Reddit Ads clicks count as Reddit paid (no referrer from the Reddit apps, no utm on the ad)", () => {
+  const R = (campaign = "reddit-ads") => ({ source: "reddit", medium: "paid", campaign });
+  assert.deepEqual(src("/?rdt_cid=1234567890abcdef"), R());
+  assert.deepEqual(src("/download.html?rdt_cid=x&utm_campaign=MFS%20Campaign"), R("mfscampaign"));
+  for (const m of ["paid", "cpc", "ads", "paid_social", "CPC"])
+    assert.deepEqual(src(`/?utm_source=reddit&utm_medium=${m}`), R(), m);
+  assert.deepEqual(src("/?utm_source=Reddit&utm_medium=paid&utm_campaign=mfs-sales"), R("mfs-sales"));
+  // a click id with no ad referrer still wins over "direct", and over the Reddit forum referrer
+  assert.deepEqual(src("/?rdt_cid=x", "https://www.reddit.com/"), R());
+  assert.deepEqual(src("/", "https://www.reddit.com/"), { source: "reddit", medium: "forum", campaign: "" });
+});
+
+test("explicit utm tags still win over a Reddit click id, as they do over gclid", () => {
+  assert.deepEqual(src("/?rdt_cid=x&utm_source=newsletter&utm_medium=email&utm_campaign=dec"),
+    { source: "newsletter", medium: "email", campaign: "dec" });
+  assert.deepEqual(src("/?utm_source=reddit&utm_medium=social"), { source: "reddit", medium: "social", campaign: "" });
+  assert.deepEqual(src("/?gclid=a&rdt_cid=b").source, "youtube"); // same order as before: Google's id first
+});
+
+test("the Reddit click id value is never stored or carried", () => {
+  const id = "secretclickid123";
+  const r = req(`/?rdt_cid=${id}`, { "User-Agent": PHONE });
+  Object.defineProperty(r, "cf", { value: { country: "US" } });
+  const landing = landingFor(r, ENV, "mediaflowswift.com");
+  assert.deepEqual(landing, { who: "human", source: "reddit", medium: "paid", campaign: "reddit-ads", landing: "/", country: "us", device: "mobile" });
+  assert.equal(JSON.stringify(landing).includes(id), false);
+  const carry = carryParams(new URL(`https://mediaflowswift.com/?rdt_cid=${id}`), landing);
+  assert.equal(carry, "src=reddit&med=paid&cmp=reddit-ads");
+  assert.equal(tagHref("/download.html", carry), "/download.html?src=reddit&med=paid&cmp=reddit-ads");
+  // the next page carries the same source and is not counted again
+  assert.equal(landingFor(req("/download.html?src=reddit&med=paid&cmp=reddit-ads"), ENV, "mediaflowswift.com"), null);
+});
+
 test("no referrer = direct; our own referrer = not a landing", () => {
   assert.deepEqual(src("/", null), { source: "direct", medium: "", campaign: "" });
   assert.equal(src("/faq.html", "https://mediaflowswift.com/"), null);
@@ -94,4 +127,29 @@ test("carry params come from the landing, or are passed on from the link", () =>
 test("the notice is asked in the EU, EEA, UK and Switzerland, and when the country is unknown", () => {
   for (const c of ["DE", "fr", "IE", "GB", "CH", "NO", "IS", "LI", "JE", "GI", "", null, "XX", "T1", "zzz"]) assert.equal(mustAsk(c), true, String(c));
   for (const c of ["US", "CA", "ZA", "AU", "NZ", "MX", "BR", "IN", "JP"]) assert.equal(mustAsk(c), false, c);
+});
+
+// download.html builds its /get link in the page; run that script with a tiny fake page.
+async function downloadHref(search, servedHref) {
+  const fs = await import("node:fs");
+  const html = fs.readFileSync(new URL("../download.html", import.meta.url), "utf8");
+  const script = html.match(/<script>\s*(\/\* The same manifest[^]*?)<\/script>/)[1];
+  const el = (attrs = {}) => ({ attrs, hidden: false, textContent: "", dataset: {},
+    getAttribute(k) { return this.attrs[k]; }, removeAttribute(k) { delete this.attrs[k]; } });
+  const els = { version: el(), meta: el(), get: el({ href: servedHref }), status: el(), sha: el(), check: el() };
+  const document = { getElementById: (id) => els[id] };
+  const location = { search, href: "https://mediaflowswift.com/download.html" + search };
+  const fetch = async () => ({ ok: true, json: async () => ({ version: "1.12.0", url: "https://x/y.zip", size: 1e7 }) });
+  new Function("document", "location", "fetch", "URL", "URLSearchParams", script)(document, location, fetch, URL, URLSearchParams);
+  for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r));
+  return els.get.href;
+}
+
+test("download.html passes the carried source to /get, also for a visitor who landed on it", async () => {
+  assert.equal(await downloadHref("?src=reddit&med=paid&cmp=reddit-ads", "/?src=reddit&med=paid&cmp=reddit-ads#plans"),
+    "/get?src=reddit&med=paid&cmp=reddit-ads");
+  // landed straight on download.html from a Reddit ad: the address has only rdt_cid, the Worker tagged the button
+  assert.equal(await downloadHref("?rdt_cid=secret", "/?src=reddit&med=paid&cmp=reddit-ads#plans"),
+    "/get?src=reddit&med=paid&cmp=reddit-ads");
+  assert.equal(await downloadHref("", "/#plans"), "/get");
 });
