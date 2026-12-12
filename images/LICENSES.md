@@ -12,9 +12,11 @@ og-image.png is not a photograph: it is drawn by `tools/make_og_image.swift` fro
 
 mike-williams-400/800 (.jpg, .webp) is a photograph of Mike Williams, the founder, taken by him and supplied for this site (2026-10-19). Location and camera data were removed. Use it only for the founder on the About page and footer.
 
-demo-video-poster.jpg is a frame of `videos/mediaflowswift-demo.mp4`, the MediaFlowSwift feature demo made by Long Road Software (2026-10-18): a screen recording of the app on a demo project, with On Island Time B-roll that shows no people. The site file includes the voice-over from that same demo. Metadata removed.
+demo-video-poster.jpg is a frame of `videos/mediaflowswift-demo.mp4`, the MediaFlowSwift feature demo made by Long Road Software (2026-10-18; re-rendered 2026-12-10 from the same recordings with a corrected end card): a screen recording of the app on a demo project, with On Island Time B-roll that shows no people. The site file includes the voice-over from that same demo. Metadata removed.
 
 hero-offload.jpg and hero-offload.webp are a crop of hero-card-import.jpg (the laptop screen, which showed another app, is out of frame). Camera data was removed. Same Envato licence. Used on the home page.
+
+hero-offload-800 and storage-devices-800 (.jpg, .webp) are the same pictures as hero-offload and storage-devices, 800 pixels wide for phones, and memory-cards.webp is memory-cards.jpg re-encoded as WebP (Pillow, metadata removed, 2026-11-27). Same licence.
 
 The .webp files beside app-lake-day-grid(-1272).jpg and storage-devices.jpg are the same pictures re-encoded as WebP (cwebp -q 80, metadata removed), under the same terms as their .jpg.
 

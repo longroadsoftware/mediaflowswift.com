@@ -98,16 +98,25 @@ export function mapHost(host) {
   return { source: clean(host, 60) || "unknown", medium: "referral" };
 }
 
-/** Where this landing came from: utm tags first, then a Google Ads click id, then the referrer host. */
+// utm_medium values an ad tool may use for a paid Reddit click; all are counted as "paid".
+const REDDIT_PAID_MEDIUMS = new Set(["paid", "cpc", "ads", "paid_social"]);
+const redditPaid = (q) => ({ source: "reddit", medium: "paid", campaign: clean(q.get("utm_campaign")) || "reddit-ads" });
+
+/** Where this landing came from: utm tags first, then an ad click id (Google, Reddit), then the referrer host. */
 export function sourceOf(url, referer, ownHost) {
   const q = url.searchParams;
   if (q.get("utm_source")) {
-    return { source: clean(q.get("utm_source")) || "unknown", medium: clean(q.get("utm_medium")), campaign: clean(q.get("utm_campaign")) };
+    const source = clean(q.get("utm_source")) || "unknown", medium = clean(q.get("utm_medium"));
+    if (source === "reddit" && REDDIT_PAID_MEDIUMS.has(medium)) return redditPaid(q);
+    return { source, medium, campaign: clean(q.get("utm_campaign")) };
   }
   // The YouTube promotions carry no utm tag (Mike left them as they are). Google adds a click id.
   if (q.get("gclid") || q.get("gad_source") || q.get("gbraid") || q.get("wbraid") || q.get("gad_campaignid")) {
     return { source: "youtube", medium: "paid", campaign: clean(q.get("gad_campaignid") || q.get("utm_campaign")) };
   }
+  // Reddit Ads clicks carry no utm tag and the Reddit apps send no referrer; Reddit adds rdt_cid.
+  // Only whether it is there counts: the click id's value is never copied into the count or kept.
+  if (q.get("rdt_cid")) return redditPaid(q);
   let host = "";
   try { host = referer ? new URL(referer).hostname : ""; } catch { host = ""; }
   if (!host) return { source: "direct", medium: "", campaign: "" };

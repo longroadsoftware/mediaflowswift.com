@@ -105,14 +105,31 @@
   });
 
   // REC timecode (hours:minutes:seconds:frames at 24 fps)
+  /* Endless animations stop while they are out of view: the CSS ones get
+     .offscreen (paused), the timecode skips its update. Nothing changes on screen. */
+  var tcVisible = true;
   var tc = document.querySelector("[data-timecode]");
+  if ("IntersectionObserver" in window) {
+    var away = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        e.target.classList.toggle("offscreen", !e.isIntersecting);
+        if (e.target === tc) tcVisible = e.isIntersecting;
+      });
+    });
+    document.querySelectorAll(".aurora, .plan.recommended, [data-timecode]").forEach(function (el) { away.observe(el); });
+  }
+
   if (tc && !still) {
     var start = performance.now();
+    var shown = "";
     var pad = function (n) { return (n < 10 ? "0" : "") + n; };
     (function frame(now) {
       var f = Math.floor((now - start) / (1000 / 24));
       var s = Math.floor(f / 24);
-      tc.textContent = "REC " + pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60) + ":" + pad(f % 24);
+      var text = "REC " + pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60) + ":" + pad(f % 24);
+      /* Only touch the page when the frame number changes (24 a second, not every
+         screen refresh), and not at all while the timecode is out of view. */
+      if (tcVisible && text !== shown) { tc.textContent = text; shown = text; }
       requestAnimationFrame(frame);
     })(start);
   }

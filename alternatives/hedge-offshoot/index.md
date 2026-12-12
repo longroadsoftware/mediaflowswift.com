@@ -1,12 +1,26 @@
 ---
 layout: guide
-title: "Hedge Alternative for Mac: Six Apps Compared to OffShoot"
-description: "Looking for a Hedge or OffShoot alternative for Mac? Six apps that check a card copy with checksums, who each is for, and what each costs in US dollars."
+title: "6 OffShoot (Hedge) Alternatives for Mac in 2026"
+description: "Six Mac apps that verify a card copy with a checksum like OffShoot (Hedge) does — what each costs, who it's for, and what we don't do compared to it."
 published: "2026-11-05"
-updated: "2026-11-24"
+updated: "2026-12-11"
 permalink: /alternatives/hedge-offshoot/
+itemlist:
+  - name: "MediaFlowSwift"
+    url: "https://mediaflowswift.com/"
+    os: "macOS 13 or later"
+  - name: "ShotPut Pro"
+    url: "https://imagineproducts.com/product/shotput-pro/mac"
+  - name: "Pomfort Offload Manager"
+    url: "https://pomfort.com/offloadmanager/"
+  - name: "Pomfort Silverstack XT"
+    url: "https://pomfort.com/silverstack/"
+  - name: "Kyno"
+    url: "https://lesspain.software/kyno/features/"
+  - name: "habitat flow"
+    url: "https://habitat-flow.com"
 ---
-# Hedge Alternative for Mac: Six Apps Compared to OffShoot
+# 6 OffShoot (Hedge) Alternatives for Mac in 2026
 
 <p class="vs-answer">OffShoot is the copy app from Hedge; many people still call it "Hedge". Every app below proves a card copy with a checksum, not just a finished drag in Finder. They differ in who they are built for: a DIT on a film set, an assistant editor, or someone who shoots and edits their own footage. We make MediaFlowSwift, so it is listed first, but we have tried to be fair to the rest.</p>
 
@@ -18,7 +32,7 @@ OffShoot is a fast, well-made offload tool. It copies many sources to many desti
 
 ## 1. MediaFlowSwift: for people who shoot and edit their own footage
 
-MediaFlowSwift proves every copy with SHA-256, then keeps going. It gives each clip a category, files it into Category and Camera folders, and lets you review clips with star ratings and tags. It frees up space only after every clip is proved copied. You can search clips by what was said in them, and it archives to numbered drives with a record of what went where. Studio Pro drafts YouTube titles, descriptions, chapters and tags.
+MediaFlowSwift proves every copy with SHA-256, then keeps going. It gives each clip a category, files it into Category and Camera folders, and lets you review clips with star ratings and tags. It frees up space only after every clip is proved copied ([how every copy is proved](/proof/)). You can search clips by what was said in them, and it archives to numbered drives with a record of what went where. Studio Pro drafts YouTube titles, descriptions, chapters and tags.
 
 - **Not for you if:** you need an MHL file or a DIT-style transfer report, or you work on Windows. That version is not out yet. It also copies a card to at most two places per import, with Also copy to, not many sources to many drives in one job. A second copy can also come later, when you archive.
 - **Price:** Studio is $49.99 a year and Studio Pro is $99.99 a year, or $4.99 and $9.99 a month. There is a 14-day free trial with no card, and one key covers up to three Macs.
@@ -37,7 +51,7 @@ Offload Manager copies to several destinations at once with xxHash, MD5 or SHA-1
 
 - **Not for you if:** you'd rather not pay again when the licence ends. Every licence is for a set time.
 - **Price:** $49 for 14 days, $75 for a month or $199 for a year, before tax. There is a free 10-day trial ([pomfort.com](https://pomfort.com/store/offloadmanager/licenses/)).
-- **More:** [MediaFlowSwift vs Silverstack and Offload Manager](/vs/silverstack/)
+- **More:** [MediaFlowSwift vs Offload Manager](/vs/offload-manager/)
 
 ## 4. Pomfort Silverstack XT: the full DIT workstation
 
@@ -87,6 +101,10 @@ A dash means the feature is not offered, or is not listed on that app's own page
 ## Which one should you pick?
 
 For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro. To browse and convert footage on Mac or Windows, look at Kyno. For a free, light offload tool, look at habitat flow. If you shoot and edit your own footage on a Mac and want one app from card to archive, [try MediaFlowSwift free for 14 days](/download.html), with no card.
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 ## Sources
 

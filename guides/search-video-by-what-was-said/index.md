@@ -3,7 +3,7 @@ layout: guide
 title: "How to Find a Clip by What Was Said in It on a Mac"
 description: "Transcribe your clips on-device, then search every transcript at once for a word or phrase and select the clip it's in."
 published: "2026-10-13"
-updated: "2026-11-03"
+updated: "2026-12-12"
 permalink: /guides/search-video-by-what-was-said/
 ---
 # How to Find a Clip by What Was Said in It on a Mac
@@ -11,6 +11,10 @@ permalink: /guides/search-video-by-what-was-said/
 To find a clip by the words spoken in it, transcribe your clips in MediaFlowSwift, then open any clip's Transcript tab. Type a word or phrase into Search and tick All clips. MediaFlowSwift searches every transcript in the project at once and lists the matching lines. Clicking a result selects that clip.
 
 In the Transcript tab's Read view, clicking a line's time jumps the preview to that line. Next: how MediaFlowSwift's transcription works, what it costs you in privacy, and one limit worth knowing — the toolbar search field does not search speech.
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+</div>
 
 ## How do I transcribe a clip?
 
@@ -75,6 +79,9 @@ MediaFlowSwift's .vtt option follows the W3C's [WebVTT specification](https://ww
 
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging clips with the keyboard.
 - [How to Write Your YouTube Title, Chapters and Tags](/guides/write-youtube-title-description-chapters-tags/) — a transcript is also where that draft starts.
+- [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto's own README has no feature for searching speech; see what MediaFlowSwift adds after the copy.
+- [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO's pages don't describe searching by speech; MediaFlowSwift's Transcript tab does.
+- [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/) — Ingest copies a card into your project; speech search like this happens afterward, in MediaFlowSwift.
 
 [All guides](/guides/) — the full list.
 

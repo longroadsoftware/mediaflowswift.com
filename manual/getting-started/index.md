@@ -4,6 +4,13 @@ title: "Getting Started — MediaFlowSwift Manual"
 description: "What MediaFlow does for a video creator, the basic workflow from card to archive, and where to find help."
 permalink: /manual/getting-started/
 generated: tools/import-guide.sh
+faq:
+  - q: "What does MediaFlow do?"
+    a: "MediaFlow keeps track of the footage from a shoot. You import clips from cards, phones and folders, sort them into categories, review them, and copy them into a tidy folder structure at the project's destination folder, ready for editing and archiving."
+  - q: "What are the basic steps for working on a new project in MediaFlow?"
+    a: "The basic workflow is five steps: create or open a project, import media from your cards, phones and folders, categorize and review your clips, organize the clips to the project's destination folder, then generate a report for your editor and archive the project. The pipeline strip under the toolbar follows these steps and always offers the next one."
+  - q: "What happens the first time you open MediaFlowSwift?"
+    a: "MediaFlowSwift first shows its terms of use, which you agree to before anything else happens. A short tour then explains the app, followed by a Setup Wizard that asks where your footage and your organized media should go. You can skip any question and answer it later from Settings › General › Run Setup Again…"
 ---
 # Getting Started
 
@@ -148,6 +155,8 @@ See also: [Opening an Existing Project](#opening-an-existing-project), [Understa
 
 *A tour of the main window: pipeline strip, sidebar, media list, preview panel and metadata panel.*
 
+<figure class="guide-figure"><img src="/images/manual/main-window.png" width="2048" height="1370" style="max-width:100%;height:auto" alt="The MediaFlowSwift main window with a project open: the pipeline strip across the top, the sidebar on the left, the clip table in the middle, and below it the metadata panel and the video preview." loading="lazy"><figcaption>The main window: pipeline strip, sidebar, media list, preview panel and metadata panel.</figcaption></figure>
+
 The main window is divided into five areas:
 
 ### Pipeline Strip (Top)
@@ -203,6 +212,8 @@ See also: [What Is MediaFlow?](#what-is-mediaflow), [Understanding the Pipeline 
 ## Understanding the Pipeline Strip
 
 *The row under the toolbar that shows how far the project has come and offers the one next action.*
+
+<figure class="guide-figure"><img src="/images/manual/pipeline-strip.png" width="1640" height="76" style="max-width:100%;height:auto" alt="The pipeline strip: seven segments, Import, Categorize, Review, Organize, Free up space, Archive and Eject, each with a count of the work left or its status, and the button for the next action at the right." loading="lazy"><figcaption>The pipeline strip shows how far the project has come and offers the next action.</figcaption></figure>
 
 The pipeline strip shows the seven steps of a shoot and how much work each one still has. It runs across the top of the clips, beside the sidebar, whenever a project is open. A notice, such as Storage Warning, shows above it and moves it and the clips down while it shows; the sidebar stays where it is. Every segment is a button.
 

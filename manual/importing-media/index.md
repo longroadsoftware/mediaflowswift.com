@@ -4,12 +4,21 @@ title: "Importing Media — MediaFlowSwift Manual"
 description: "Pick a card, drive or folder, choose the files and the camera that shot them, and copy them into your project."
 permalink: /manual/importing-media/
 generated: tools/import-guide.sh
+faq:
+  - q: "How does MediaFlowSwift make sure an import copied correctly?"
+    a: "As each file copies, MediaFlowSwift computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive and compares the two. A copy that doesn't match is made once more; if it fails again, the import stops and names the file. Nothing is ever deleted from the card during an import."
+  - q: "Which file types does MediaFlowSwift import?"
+    a: "Import takes only these by file extension: video (MP4, MOV, M4V, AVI), images (JPG, JPEG, PNG, HEIC, DNG) and audio (WAV, MP3, AAC, M4A). Everything else, such as camera raw stills other than DNG, AVCHD and Insta360 recordings, MXF, BRAW, R3D and TIFF, is left out and counted at the bottom of the Import sheet, so convert what you need first."
+  - q: "Can MediaFlowSwift copy a card to two places at once?"
+    a: "Yes. The Also copy to line on the Import sheet copies each clip to a second folder or drive as well, so you leave a shoot with two checked copies besides the card, not one. The card is read once for both copies; each is then read back from its own drive and checked against the checksum taken from the card."
 ---
 # Importing Media
 
 ## Importing from a Card, Drive or Folder
 
 *Pick a card, drive or folder, choose the files and the camera that shot them, and copy them into your project.*
+
+<figure class="guide-figure"><img src="/images/manual/import-sheet.png" width="1892" height="1216" style="max-width:100%;height:auto" alt="The Import sheet with a card chosen as the source, its files listed with checkboxes, and the Camera picker set to the camera that shot them." loading="lazy"><figcaption>The Import sheet: pick the source, check the files, set the camera.</figcaption></figure>
 
 An import copies media from a card, a drive or a folder to the place you chose in Settings › Storage › Imports go to (this Mac, an external drive, or the drive your organized media goes to) and adds the clips to the project. The original files are not changed, and nothing is ever deleted from the card. See Where Imports Go.
 
@@ -195,6 +204,8 @@ See also: [Importing from a Card, Drive or Folder](#importing-from-a-card-drive-
 ## The Import Sheet and Completion Card
 
 *One Import sheet for every source, its per-import options, and the card that appears when the import finishes.*
+
+<figure class="guide-figure"><img src="/images/manual/import-complete.png" width="1760" height="480" style="max-width:100%;height:auto" alt="The completion card at the end of an import, giving the number of clips imported, their size and camera, with Eject, Categorize now and Done buttons." loading="lazy"><figcaption>When the import finishes, the completion card offers the next step.</figcaption></figure>
 
 File → Import… opens a single Import sheet. The Source picker, in the box above the preview on the right, chooses the source: Cards & drives (detected SD cards and USB drives), iPhone (phones and cameras over USB), or Folder (any directory). The list of files takes two thirds of the sheet. The right third holds three parts of equal height: the Source box, the Preview, and the details of the item you clicked. The banner that appears across the top of the clips, beside the sidebar, when a card or phone is plugged in opens the sheet on Cards & drives; it moves the pipeline strip and the clips down while it shows, so it never covers them.
 

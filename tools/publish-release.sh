@@ -13,6 +13,9 @@
 # The What's New page (changes/index.html, and its sitemap line) is written from the same change log by
 # tools/import-changelog.py before anything is published: a change log it cannot read, or whose newest
 # version is not this one, stops the release here. downloads/CHANGELOG.md itself is copied unchanged.
+# Before that it also refuses an app not signed to the Developer ID requirement, one whose licence keys are not the
+# live ones, one without this change log inside it, and one whose build is not above the live latest.json's
+# (the same version and build again is a re-run, and is allowed).
 # Run it AFTER stapling.
 set -u
 APP="${1:?the stapled .app}"
@@ -27,6 +30,22 @@ VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$PLIST
 BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$PLIST") || { echo "no build in $PLIST"; exit 1; }
 [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,3}$ ]] || { echo "version '$VERSION' is not digits and dots"; exit 1; }
 xcrun stapler validate "$APP" >/dev/null 2>&1 || { echo "$APP is not stapled; staple before publishing"; exit 1; }
+# Four checks the app's updater would otherwise make silently, by never offering the update (VideoProductionManager
+# #954 F7). Both scripts come from the release worktree whose CHANGELOG.md this is, so the rules stay in one place.
+TREE="$(cd "$(dirname "$LOG")" && pwd)"
+CHECKS="$TREE/MediaFlowSwift/scripts/release-checks.sh"
+KEYS="$TREE/MediaFlowSwift/scripts/check_licence_keys.py"
+[[ -f "$CHECKS" && -f "$KEYS" ]] || { echo "$TREE is not a MediaFlowSwift release worktree; pass its CHANGELOG.md"; exit 1; }
+REQUIREMENT=$(bash "$CHECKS" requirement) || { echo "could not read the Developer ID requirement"; exit 1; }
+codesign --verify --deep --strict -R="$REQUIREMENT" "$APP" 2>/dev/null \
+  || { echo "$APP is not signed with the Developer ID the updater accepts"; exit 1; }
+EXE=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$PLIST") || { echo "no executable in $PLIST"; exit 1; }
+python3 "$KEYS" "$APP/Contents/MacOS/$EXE" || { echo "the licence keys in $APP are not the live ones"; exit 1; }
+cmp -s "$APP/Contents/Resources/CHANGELOG.md" "$LOG" \
+  || { echo "the CHANGELOG.md inside $APP is missing or is not $LOG"; exit 1; }
+curl -fsS --max-time 30 https://mediaflowswift.com/downloads/latest.json -o "$WORK/live.json" \
+  || { echo "could not read the live latest.json, so the build could not be compared"; exit 1; }
+python3 "$SITE/tools/check-newer-build.py" "$WORK/live.json" "$VERSION" "$BUILD" || exit 1
 python3 "$SITE/tools/import-changelog.py" "$LOG" "$SITE" --newest "$VERSION" \
   || { echo "the What's New page could not be made from $LOG; nothing was published"; exit 1; }
 

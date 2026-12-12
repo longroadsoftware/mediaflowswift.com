@@ -1,0 +1,89 @@
+{
+  "about": "FAQs for the online manual's chapters, for AI answer engines. tools/import-guide.py reads this and writes each chapter's `faq` front matter; _layouts/manual.html turns that into a visible Frequently Asked Questions section and FAQPage structured data. Keyed by chapter slug (the page's address under /manual/). Grounded only in what the chapter itself already says. After editing, run tools/import-guide.sh and commit manual/ together with this file.",
+  "faqs": {
+    "troubleshooting": [
+      {
+        "q": "Why does a clip show as Missing in MediaFlowSwift?",
+        "a": "A red X and the word Missing in the Where column mean MediaFlowSwift cannot find the file at any path it has recorded for it. The usual causes are a drive or network share that isn't mounted, a file moved or renamed outside the app, or a share that mounted under a different name than before. Mount the drive or share, then choose Workflow → Repair → Re-check files; if the files moved, use Relink Missing Media instead and point it at the folder they are in now."
+      },
+      {
+        "q": "Why does Import show no files, or leave some out?",
+        "a": "Import lists only these by file extension: video (MP4, MOV, M4V, AVI), images (JPG, JPEG, PNG, HEIC, DNG) and audio (WAV, MP3, AAC, M4A). Anything else, including camera raw stills other than DNG, is left out and counted at the bottom of the sheet. If the list is empty because the source itself isn't being read, check that a card or drive appears in the Finder and click Rescan, or unlock an iPhone and tap Trust, then click Refresh."
+      },
+      {
+        "q": "Why does a clip read 'Not downloaded' from iCloud or another cloud service?",
+        "a": "When a folder MediaFlowSwift uses is kept in iCloud, Google Drive, OneDrive or Dropbox, the service can later move a clip's file off the Mac and leave a placeholder with the same name and size. That clip reads Not downloaded (or Online-only) in the Where column; it is not Missing and isn't counted toward Free Up Space. Download it back in the Finder, then choose Workflow → Repair → Re-check files."
+      }
+    ],
+    "importing-media": [
+      {
+        "q": "How does MediaFlowSwift make sure an import copied correctly?",
+        "a": "As each file copies, MediaFlowSwift computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive and compares the two. A copy that doesn't match is made once more; if it fails again, the import stops and names the file. Nothing is ever deleted from the card during an import."
+      },
+      {
+        "q": "Which file types does MediaFlowSwift import?",
+        "a": "Import takes only these by file extension: video (MP4, MOV, M4V, AVI), images (JPG, JPEG, PNG, HEIC, DNG) and audio (WAV, MP3, AAC, M4A). Everything else, such as camera raw stills other than DNG, AVCHD and Insta360 recordings, MXF, BRAW, R3D and TIFF, is left out and counted at the bottom of the Import sheet, so convert what you need first."
+      },
+      {
+        "q": "Can MediaFlowSwift copy a card to two places at once?",
+        "a": "Yes. The Also copy to line on the Import sheet copies each clip to a second folder or drive as well, so you leave a shoot with two checked copies besides the card, not one. The card is read once for both copies; each is then read back from its own drive and checked against the checksum taken from the card."
+      }
+    ],
+    "tags-categories": [
+      {
+        "q": "What's the difference between a category and a tag in MediaFlowSwift?",
+        "a": "A category says what kind of clip this is, such as a close-up, a reaction or a way stop, and each clip has exactly one; it decides the folder Organize Media files the clip into. A tag is a free-form label for how you mean to cut it, such as a J cut or a dissolve, and a clip can carry any number of them."
+      },
+      {
+        "q": "Can MediaFlowSwift suggest categories for me?",
+        "a": "Yes. Workflow → Analyze… → Categories examines every clip whose category is empty or Uncategorized and proposes one from filename keywords, your own past choices for that camera or duration, frame rate and clip length, each with a confidence badge. Accept All applies every suggestion as one undoable step, and the suggester learns from the categories you actually choose."
+      },
+      {
+        "q": "What happens to organized files when I change a clip's category?",
+        "a": "The change applies at once, and if MediaFlowSwift already has a record of organizing that clip, it moves the organized copy into the folder for the new category in the background; you don't start or confirm this. If a move fails, the clip keeps its new category but the file stays in the old folder until you run Workflow → Repair → Re-file folders by category."
+      }
+    ],
+    "getting-started": [
+      {
+        "q": "What does MediaFlow do?",
+        "a": "MediaFlow keeps track of the footage from a shoot. You import clips from cards, phones and folders, sort them into categories, review them, and copy them into a tidy folder structure at the project's destination folder, ready for editing and archiving."
+      },
+      {
+        "q": "What are the basic steps for working on a new project in MediaFlow?",
+        "a": "The basic workflow is five steps: create or open a project, import media from your cards, phones and folders, categorize and review your clips, organize the clips to the project's destination folder, then generate a report for your editor and archive the project. The pipeline strip under the toolbar follows these steps and always offers the next one."
+      },
+      {
+        "q": "What happens the first time you open MediaFlowSwift?",
+        "a": "MediaFlowSwift first shows its terms of use, which you agree to before anything else happens. A short tour then explains the app, followed by a Setup Wizard that asks where your footage and your organized media should go. You can skip any question and answer it later from Settings › General › Run Setup Again…"
+      }
+    ],
+    "managing-clips": [
+      {
+        "q": "What's the difference between Table view and Grid view in MediaFlowSwift?",
+        "a": "Table view lists one row per clip in columns; click a header such as Filename, Date, Where or Rating to sort by it. Grid view shows the same clips as thumbnail cards in a layout that adapts to the window's width, each card carrying the filename, category, rating and any Hero, Maybe or Reject badge. Use the Table/Grid control in the toolbar to switch between them."
+      },
+      {
+        "q": "How does MediaFlowSwift show a GoPro recording that's split into several files?",
+        "a": "A GoPro splits a long recording into several files, such as GX012324 and GX022324. In Table view they appear as one row, the first chapter, with a label such as '2 chapters · 20:54' giving the count and total length; click the arrow at the left of the row to show the other chapters beneath it. Each row is still one file, so rating, tagging or playing the first row only affects that file."
+      },
+      {
+        "q": "What happens when the same video file ends up in a project twice?",
+        "a": "Choose Projects → Find Clips Added Twice… to see each group of duplicate clips side by side, with what differs between them shown in bold. Click Keep This One to keep one copy, or Keep Both to leave the group as it is. The clip you keep picks up the other's rating, category and other details where it has none. Nothing on your disk is ever changed or deleted by this; the other clip is only taken out of the project once you confirm."
+      }
+    ],
+    "batch-operations": [
+      {
+        "q": "What is the Proxy queue for in MediaFlowSwift?",
+        "a": "The Proxy queue is a list of clips marked for thumbnail and proxy generation. You add clips to the queue by right-clicking them and choosing Add to Proxy queue, then process the whole queue at once from the Workflow Tools tab, which can generate thumbnails, proxies, or both."
+      },
+      {
+        "q": "Where does MediaFlowSwift store proxy files?",
+        "a": "Proxies are saved on this Mac in MediaFlow's Application Support folder, in a Proxies folder for each project, named after the clip's own ID so two clips with the same file name from different cards keep separate proxies. Proxies are not stored in the project folder and do not move with the project."
+      },
+      {
+        "q": "What happens to a proxy if the original clip can't be reached?",
+        "a": "If the original is on a drive that isn't connected, MediaFlowSwift plays the proxy anyway and the badge at the top-left of the player says the original isn't reachable. This is the one way to watch a clip whose drive is on the shelf; the original itself is never changed."
+      }
+    ]
+  }
+}

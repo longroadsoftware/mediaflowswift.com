@@ -6,7 +6,8 @@
 Run through tools/import-guide.sh, which is what a release calls. Each H1 of the guide is a chapter and becomes
 manual/<slug>/index.md (served at /manual/<slug>/). manual/index.md becomes the contents page, served at /manual/
 as before, with a small script that sends an old /manual/#heading link to the chapter that heading is in now.
-The manual's entries in sitemap.xml, between its two marker comments, are rewritten.
+The manual's entries in sitemap.xml, between its two marker comments, are rewritten, and each page's published and
+updated dates in _data/manual_dates.json (tools/manual_dates.py) are kept, or moved to today where its text changed.
 
 Everything is built and checked in memory first. Nothing is written unless every chapter has exactly one H1,
 every link in the guide leads to a heading, every chapter has a description, and sitemap.xml has its markers.
@@ -23,6 +24,8 @@ import re
 import sys
 import unicodedata
 
+import manual_dates
+
 SITE = "https://mediaflowswift.com"
 MARK = "generated: tools/import-guide.sh"
 MANUAL_TITLE = "MediaFlowSwift Manual"
@@ -32,6 +35,7 @@ SITEMAP_BEGIN = "<!-- manual: written by tools/import-guide.sh, do not edit by h
 SITEMAP_END = "<!-- end of manual -->"
 DESCRIPTION_LIMIT = 154  # characters, so it stays under the 155 search engines show
 SCREENSHOTS = "tools/manual-screenshots.json"  # pictures put under headings; the guide itself has none
+FAQS = "tools/manual-faqs.json"  # FAQPage data per chapter, for AI answer engines; the guide itself has none
 
 
 def fail(message):
@@ -191,8 +195,37 @@ def yaml_string(text):
     return json.dumps(text, ensure_ascii=False)  # a JSON string is a valid YAML double-quoted scalar
 
 
-def front_matter(fields):
-    return "---\n" + "".join(f"{k}: {v}\n" for k, v in fields) + "---\n"
+def front_matter(fields, extra=""):
+    return "---\n" + "".join(f"{k}: {v}\n" for k, v in fields) + extra + "---\n"
+
+
+def faqs_for(root, slugs):
+    """Chapter slug -> list of {"q", "a"} from tools/manual-faqs.json, or {} if the file is missing.
+
+    Every chapter named must be one the guide still has, so a renamed chapter stops the import instead of its
+    FAQs quietly disappearing. Rendered into the chapter's `faq` front matter, which _layouts/manual.html turns
+    into visible questions and FAQPage structured data."""
+    path = os.path.join(root, FAQS)
+    if not os.path.isfile(path):
+        return {}
+    try:
+        data = json.load(open(path, encoding="utf-8"))["faqs"]
+    except (ValueError, KeyError, TypeError) as e:
+        fail(f"{FAQS} is not readable: {e}")
+    for slug, items in data.items():
+        if slug not in slugs:
+            fail(f"{FAQS}: no chapter '{slug}' in the guide (was it renamed?)")
+        for item in items:
+            q, a = item.get("q", "").strip(), item.get("a", "").strip()
+            if not q or not a:
+                fail(f"{FAQS}: chapter '{slug}' has a question or answer missing")
+            if "{{" in q + a or "{%" in q + a:
+                fail(f"{FAQS}: chapter '{slug}' contains {{{{ or {{%, which Jekyll would read as Liquid")
+    return data
+
+
+def faq_front_matter(items):
+    return "faq:\n" + "".join(f"  - q: {yaml_string(i['q'].strip())}\n    a: {yaml_string(i['a'].strip())}\n" for i in items)
 
 
 def main():
@@ -327,6 +360,7 @@ def main():
 
     # --- The pages ----------------------------------------------------------------------------------------------
     pictures, waiting = screenshots(root, chapters)
+    faqs = faqs_for(root, slugs)
     pages = {}  # path relative to root -> content
     for n, c in enumerate(chapters):
         nav = ['<div class="chapter-nav" role="navigation" aria-label="Chapters">']
@@ -349,7 +383,7 @@ def main():
             ("description", yaml_string(c["description"])),
             ("permalink", f"/manual/{c['slug']}/"),
             ("generated", "tools/import-guide.sh"),
-        ])
+        ], extra=faq_front_matter(faqs[c["slug"]]) if c["slug"] in faqs else "")
         page = escaped(lines[starts[n]] + "\n" + "\n".join(c["body"])).split("\n")
         text += "\n".join(with_pictures(page, c["slug"], pictures)) + "\n\n" + "\n".join(nav) + "\n"
         pages[f"manual/{c['slug']}/index.md"] = text
@@ -401,14 +435,17 @@ def main():
     head, rest = sitemap.split(SITEMAP_BEGIN)
     block, tail = rest.split(SITEMAP_END)
     old_dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", block))
-    today = datetime.date.today().isoformat()
-    entries = []
-    for path in ["manual/index.md"] + [f"manual/{s}/index.md" for s in slugs]:
-        url = SITE + "/" + path[: -len("index.md")]
+    paths = ["manual/index.md"] + [f"manual/{s}/index.md" for s in slugs]
+
+    def changed(path):
         full = os.path.join(root, path)
-        same = os.path.isfile(full) and open(full, encoding="utf-8").read() == pages[path]
-        date = old_dates.get(url, today) if same else today
-        entries.append(f"  <url><loc>{url}</loc><lastmod>{date}</lastmod></url>\n")
+        return not os.path.isfile(full) or open(full, encoding="utf-8").read() != pages[path]
+
+    dates = manual_dates.dates(root, paths, changed, old_dates, datetime.date.today().isoformat())
+    entries = []
+    for path in paths:
+        url = "/" + path[: -len("index.md")]
+        entries.append(f"  <url><loc>{SITE}{url}</loc><lastmod>{dates[url]['updated']}</lastmod></url>\n")
     indent = head[head.rfind("\n") + 1 :]
     pages["sitemap.xml"] = head + SITEMAP_BEGIN + "\n" + "".join(entries) + indent + SITEMAP_END + tail
 
@@ -434,6 +471,7 @@ def main():
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "w", encoding="utf-8") as f:
             f.write(text)
+    manual_dates.write(root, dates)
     for page in stale:
         os.remove(page)
         try:
@@ -443,11 +481,11 @@ def main():
         print(f"removed {os.path.relpath(page, root)}: the guide no longer has that chapter")
     words = sum(len(t.split()) for p, t in pages.items() if p != "sitemap.xml")
     print(f"manual written from {source}: {len(chapters)} chapters and the contents page ({words} words), "
-          f"{len(moved)} old anchors redirected, sitemap.xml updated")
+          f"{len(moved)} old anchors redirected, sitemap.xml and {manual_dates.DATES} updated")
     if pictures or waiting:
         print(f"{len(pictures)} screenshots placed from {SCREENSHOTS}; "
               + (f"{len(waiting)} not taken yet: " + ", ".join(waiting) if waiting else "none waiting"))
-    print("Commit manual/ and sitemap.xml together.")
+    print(f"Commit manual/, sitemap.xml and {manual_dates.DATES} together.")
 
 
 if __name__ == "__main__":
