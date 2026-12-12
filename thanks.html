@@ -3,14 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Paddle brings the buyer here with ?_ptxn=<transaction id>, and that number can be
-     exchanged for the licence key. Send only the bare origin as the referrer, so the
-     number does not travel to Google Analytics (or anywhere else) in document.referrer
-     when the buyer clicks on to a page that has analytics. "origin" rather than
-     "no-referrer" on purpose: no-referrer also makes the Origin header null on
-     cross-origin requests, and the licence service matches Origin against this site,
-     so the key fetch below would be refused by the browser. -->
-<meta name="referrer" content="origin">
+<!-- Paddle brings the buyer here with ?_ptxn=<transaction id>, and that number can be exchanged
+     for the licence key (LON-7267, audit M3). No referrer at all leaves this page, and the script
+     below takes the number out of the address bar as soon as it has read it, so it stays out of
+     history, document.referrer and analytics. The key fetch alone sends referrerPolicy "origin",
+     so every browser still sends this site's Origin, which the licence service checks. -->
+<meta name="referrer" content="no-referrer">
 <title>Thank you — MediaFlowSwift</title>
 <meta name="description" content="Your MediaFlowSwift licence key and how to enter it in the app.">
 <meta name="robots" content="noindex">
@@ -100,6 +98,7 @@
   var cfg = window.MediaFlowPaddle;
   var params = new URLSearchParams(window.location.search);
   var txn = params.get("_ptxn") || params.get("transaction_id") || "";
+  if (window.location.search) history.replaceState(null, "", window.location.pathname + window.location.hash);
   var status = document.getElementById("status");
   var lead = document.getElementById("lead");
   var keybox = document.getElementById("keybox");
@@ -135,7 +134,7 @@
   var tries = 0;
   function fetchKey() {
     tries += 1;
-    fetch(base + "/key?transaction_id=" + encodeURIComponent(txn), { cache: "no-store" })
+    fetch(base + "/key?transaction_id=" + encodeURIComponent(txn), { cache: "no-store", referrerPolicy: "origin" })
       .then(function (r) { return r.json().then(function (body) { return { status: r.status, body: body }; }); })
       .then(function (res) {
         if (res.body && res.body.ok && res.body.key) return show(res.body.key);
