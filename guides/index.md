@@ -23,6 +23,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Offload and check cards with no signal, or a slow one | [Organize Footage With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) |
 | Get back clips deleted or erased from a card before they were copied | [Recover Deleted Footage from an SD Card](/guides/recover-deleted-video-footage-from-sd-card-mac/) |
 | Get a card that won't show up to mount, without reformatting it | [SD Card Not Showing Up on Your Mac?](/guides/sd-card-not-showing-up-on-mac/) |
+| Spot the warning signs a card is starting to fail, before a clip is lost | [Is Your Memory Card Failing?](/guides/is-your-memory-card-failing/) |
 | Fix clips that show as missing after a drive change | [Footage Missing After a Move](/guides/footage-missing-after-moving-to-external-drive/) |
 | Stop sorting folders by hand | [Automate File Organization](/guides/automate-video-file-organization-on-mac/) |
 | Get iPhone videos off the phone without Photos, dates and places intact | [Organize iPhone Video](/guides/organize-iphone-video-on-mac/) |
@@ -36,6 +37,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Keep a wedding or event shoot's cameras and parts of the day apart | [Organize Wedding and Event Footage](/guides/organize-wedding-event-footage-on-mac/) |
 | Keep a main camera, a GoPro and a drone apart at any multi-camera event | [Organize Multi-Camera Event Footage](/guides/multi-camera-event-footage-workflow/) |
 | Keep a listing's rooms, cameras and audio recorder apart | [Organize Real Estate and Airbnb Footage](/guides/organize-real-estate-airbnb-listing-footage-on-mac/) |
+| Keep an interview subject's answers apart from B-roll, and find any quote later | [Organize Documentary Interview Footage](/guides/organize-documentary-interview-footage-on-mac/) |
 | Know which shelf drive holds an old project | [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/) |
 | Bring a drive you filled by hand into MediaFlow | [Bring Your Existing Archive Drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/) |
 | Get from 300 clips to your best 30 | [Review and Pick Selects](/guides/review-and-pick-selects-on-a-mac/) |
@@ -71,6 +73,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[SD Card Not Showing Up on Your Mac? Here's How to Fix It](/guides/sd-card-not-showing-up-on-mac/)**
   Tell a reader problem from a card problem, copy the footage off the moment it mounts, and know when to stop before reformatting costs you footage.
+
+- **[How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/)**
+  The warning signs that come before a card gives out, what to do the moment you see one, and when to stop using the card for good.
 
 - **[Footage Missing After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/)**
   Your clips aren't lost. Library Moved repoints every project, and checks each file before it changes anything. Nothing is copied or deleted.
@@ -114,6 +119,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize Real Estate and Airbnb Listing Video Footage on a Mac](/guides/organize-real-estate-airbnb-listing-footage-on-mac/)**
   Import drone, gimbal and phone footage from a listing shoot with every copy checked, keep each room and each property apart, and get a walkthrough ready for MLS or Airbnb fast.
+
+- **[How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/)**
+  Tag each subject's interview and B-roll, keep the two apart in their own folders, and find any answer later by searching what was said.
 
 - **[How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/)**
   Every archive drive gets a number, and the app keeps the record of what went where. One sticker per drive, not a spreadsheet.
@@ -188,6 +196,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 
 - **[MediaFlowSwift vs Organizing in Final Cut Pro Libraries](/vs/final-cut-pro-libraries/)**
   What Final Cut does well for the edit, and where a checked offload and a searchable archive help around it.
+
+- **[MediaFlowSwift vs iMovie](/vs/imovie/)**
+  iMovie is free and sorts clips into events by date; what its own guide doesn't describe, and what MediaFlowSwift adds around the edit.
 
 - **[MediaFlowSwift vs YoYotta](/vs/yoyotta/)**
   Both prove a card copy. YoYotta adds LTO tape archiving, conform and transcode for post; what MediaFlowSwift adds for review and publishing.

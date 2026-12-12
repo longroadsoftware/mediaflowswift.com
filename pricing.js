@@ -16,15 +16,8 @@
    * out of the address bar now: analytics.js is deferred, so it runs after this, and Google Analytics and
    * Reddit's pixel both send the page address. Without this they would receive the buyer's email. */
   var prefillEmail = (function () {
-    var params = new URLSearchParams(window.location.search);
-    if (!params.has("email")) return null;
-    var email = params.get("email");
-    params.delete("email");
-    try {
-      var rest = params.toString();
-      window.history.replaceState(window.history.state, "", window.location.pathname + (rest ? "?" + rest : "") + window.location.hash);
-    } catch (e) { /* no history API: nothing to tidy */ }
-    return email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+    var email = window.MediaFlowUrl.takeParams(["email"]).email;
+    return email && window.MediaFlowKey.isEmail(email) ? email : null;
   })();
 
   function say(text) {
@@ -138,7 +131,10 @@
       if (event.name === "checkout.completed") {
         var txn = event.data && (event.data.transaction_id || event.data.id);
         reportPurchase(event.data);
-        say("Payment complete. Fetching your licence key\u2026");
+        // The thank-you page sends this email with the number: the number alone no longer gets the key (LON-7267).
+        // Kept in this tab only (key-lookup.js); never in the address.
+        window.MediaFlowKey.remember(txn, event.data && event.data.customer && event.data.customer.email);
+        say("Payment complete. Fetching your licence key…");
         setTimeout(function () { window.location.href = thanksUrl(txn); }, 1500);
       }
       if (event.name === "checkout.error" || event.name === "checkout.payment-error") console.warn(event.name, event);

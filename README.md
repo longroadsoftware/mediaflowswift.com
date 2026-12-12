@@ -11,7 +11,9 @@ The public website for MediaFlowSwift, hosted on **Cloudflare** since 2026-11-11
 - `paddle-config.js` — the plans, price ids and client-side tokens for sandbox and live; edit prices here and nowhere else
 - `pricing.js` — the Plans section: local prices from Paddle, monthly/yearly toggle, Buy buttons opening Paddle's overlay checkout
 - `thanks.html` — where Paddle sends a buyer; shows the licence key from the licence service
-- `key.html` — Lost your key: the key again from the transaction number on a Paddle receipt
+- `key.html` — Lost your key: the key again from the transaction number on a Paddle receipt and the email address used at checkout
+- `key-lookup.js` — the one key lookup for `thanks.html` and `key.html`: sends the transaction number and email to the licence service in a POST body, and keeps the checkout email in the tab's sessionStorage only (never in an address or analytics)
+- `url-params.js` — takes private values (a transaction number, an email) out of the page address for `thanks.html` and `key.html`, keeping every other parameter
 - `download.html` — the current version from `downloads/latest.json`, requirements, installing
 - `downloads/` — `latest.json`, `CHANGELOG.md` and the newest zip, written by `tools/publish-release.sh` with each release. The app's update window reads `downloads/CHANGELOG.md` (`notesURL` in `latest.json`), so both stay exactly as the script writes them
 - `changes/index.html` — What's New (`/changes/`), GENERATED from the change log by `tools/import-changelog.py` through `tools/changes-template.html`; change the template or the change log, never the page. Each version is a row that opens to its changes, with the id `v` + the version with its dots as hyphens: **`/changes/#v1-10-33` is a public, stable link format** (the app may link to it), and the page opens the row such a link names
