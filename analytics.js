@@ -49,7 +49,7 @@
 
   /* Reddit's ad pixel (Mike, 2026-12-11): tells Reddit which visits came from
      our Reddit ads and what they did next (a page view, a download, opening
-     checkout), so those ads can be measured. Same yes as Google Analytics:
+     checkout, buying), so those ads can be measured. Same yes as Google Analytics:
      it loads only when they load and stops when they stop.
      MEDIAFLOWSWIFT.COM ONLY. longroadsoftware.com has its own copy of this
      file and its privacy page does not name Reddit, so the pixel refuses to
@@ -106,6 +106,25 @@
     if (name === "download_clicked") window.rdt("track", "Lead");
     else if (name === "checkout_opened") window.rdt("track", "AddToCart");
   }
+
+  /* A Paddle checkout finished on this page (Mike, 2026-12-11 22:50, via
+     Hermes clarify: value/currency only). pricing.js sends "mfs:purchase"
+     from Paddle's checkout.completed event, once per checkout, before it moves
+     on to the thank-you page (which never loads this file). Reddit gets a
+     Purchase with the amount paid and its currency, and nothing else: no
+     order or transaction number, no name, email, address or card, and no
+     Reddit advanced matching. A $0 order (a trial, a full discount) is not
+     sent. Same yes as everything else: off, it sends nothing. */
+  function purchaseReddit(event) {
+    if (!rdtOn || !window.rdt) return;
+    var d = (event && event.detail) || {};
+    var value = typeof d.total === "number" ? d.total : NaN;
+    var currency = typeof d.currency === "string" ? d.currency : "";
+    if (!isFinite(value) || value <= 0) return;
+    if (!/^[A-Z]{3}$/.test(currency)) return;
+    window.rdt("track", "Purchase", { value: value, currency: currency });
+  }
+  document.addEventListener("mfs:purchase", purchaseReddit);
 
   /* What the visitor said on this page, when the browser will not keep it. */
   var saidHere = null;
@@ -176,7 +195,7 @@
       "<p>Google Analytics would keep a random visitor id in your browser and be told " +
       "the pages, the buttons and links you click, where you came from, your browser and device, " +
       "and roughly where you are. Reddit’s ad pixel would keep its own visitor id and be told " +
-      "the pages you visit and whether you download or open checkout, to measure our ads on Reddit. " +
+      "the pages you visit and whether you download, open checkout or buy, to measure our ads on Reddit. " +
       "Both stay off unless you say yes. Saying no changes nothing on the site.</p>" +
       '<p class="consent-buttons">' +
       '<button type="button" data-said="yes">Yes, count my visit</button>' +
