@@ -5,6 +5,20 @@ description: "Six Mac apps that verify a card copy with a checksum like OffShoot
 published: "2026-11-05"
 updated: "2026-12-11"
 permalink: /alternatives/hedge-offshoot/
+itemlist:
+  - name: "MediaFlowSwift"
+    url: "https://mediaflowswift.com/"
+    os: "macOS 13 or later"
+  - name: "ShotPut Pro"
+    url: "https://imagineproducts.com/product/shotput-pro/mac"
+  - name: "Pomfort Offload Manager"
+    url: "https://pomfort.com/offloadmanager/"
+  - name: "Pomfort Silverstack XT"
+    url: "https://pomfort.com/silverstack/"
+  - name: "Kyno"
+    url: "https://lesspain.software/kyno/features/"
+  - name: "habitat flow"
+    url: "https://habitat-flow.com"
 ---
 # 6 OffShoot (Hedge) Alternatives for Mac in 2026
 
