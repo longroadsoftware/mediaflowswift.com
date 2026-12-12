@@ -18,9 +18,13 @@ permalink: /vs/carbon-copy-cloner/
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
+## Is Carbon Copy Cloner a camera-card tool?
+
+No. Carbon Copy Cloner, or CCC, is a general Mac backup app from Bombich Software. It makes bootable clones, keeps scheduled backups of a whole Mac, and takes snapshots. It has no features built around camera cards, clips or footage review, though it can copy any folder, including a card.
+
 ## What does each app actually verify?
 
-MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder, every single time, then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch.
+MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder, every single time, then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch. See [how MediaFlowSwift proves every copy](/proof/) for each of those checks, at import, at organize and before a delete.
 
 Bombich Software's own documentation says CCC "[normally uses file size and modification date](https://bombich.com/en/kb/ccc/6/how-verify-or-test-your-backup)" to decide whether a file needs copying, not a checksum. Turning on the Find and replace corrupted files setting makes CCC calculate a checksum of every file on the source and destination, and a separate Re-verify files that were copied setting checks files again right after they are written. Both are settings you turn on yourself, and Bombich's documentation says frequent use of the checksum option "is unnecessary and may be a burden upon your productivity," suggesting weekly or monthly use instead of every run. That is a reasonable trade for a nightly Mac backup. For a camera card you are about to format and reuse, it means a checksum check is not guaranteed unless you remember to turn it on first.
 
@@ -89,4 +93,4 @@ Pick Carbon Copy Cloner if you want to clone or schedule backups of a whole Mac.
   <li><a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow verifies copies, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs ChronoSync](/vs/chronosync/) &middot; [MediaFlowSwift vs Hedge](/vs/hedge/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/) &middot; [MediaFlowSwift vs Adobe Lightroom](/vs/lightroom/)
+[All guides](/guides/) &middot; [How MediaFlowSwift proves every copy](/proof/) &middot; [MediaFlowSwift vs ChronoSync](/vs/chronosync/) &middot; [MediaFlowSwift vs Hedge](/vs/hedge/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/) &middot; [MediaFlowSwift vs Adobe Lightroom](/vs/lightroom/)
