@@ -14,7 +14,7 @@
 - Studio Pro: drafts YouTube titles, descriptions, chapters and tags; uploads to YouTube as Private, Unlisted or Public (optional; off until turned on in Settings › Privacy); reads back views, watch time and subscribers; shared database server across several Macs
 
 ## Requirements
-macOS 13 or later on an Apple silicon or Intel Mac.
+macOS 13 or later on an Apple silicon or Intel Mac, or Windows 10 (version 1809 or later) or Windows 11, on a 64-bit (x64) PC.
 
 ## Pricing
 14-day free trial of the full app, no card required. Studio: USD 4.99/month or USD 49.99/year. Studio Pro: USD 9.99/month or USD 99.99/year. Yearly is about 17% off the monthly price. On either plan, one licence key covers up to three Macs at once, whoever uses them; a fourth Mac needs another key. Payment through Paddle, merchant of record. Full refund within 14 days.
