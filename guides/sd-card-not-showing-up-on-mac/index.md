@@ -98,7 +98,7 @@ Often, yes. Readers, adapters, hubs and cables fail more often than cards do. Tr
 
 Look before you assume it's empty. Camera clips are often a few folders down, such as DCIM, or PRIVATE on a Sony card. Select the card in Finder and choose File → Get Info to see how much of it is used.
 
-If Get Info shows space used but you can't find any files, don't format the card and don't record on it. Copy what you can, or take it to a recovery service.
+If Get Info shows space used but you can't find any files, don't format the card and don't record on it. Copy what you can, or take it to a recovery service. If the card mounts and files are clearly there, but you just can't find your clips, see [where cameras hide video files on an SD card](/blog/2026/10/cant-find-video-files-on-sd-card/) for the folder each camera brand uses.
 
 ## Read more
 
