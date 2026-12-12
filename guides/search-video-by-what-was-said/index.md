@@ -56,11 +56,11 @@ Transcribe Again throws out your corrections along with the rest of the transcri
 
 ## What doesn't the project-wide search field do?
 
-MediaFlowSwift's main search field (the one in the toolbar, Cmd+F) is a different search from the Transcript tab's. The toolbar search does not look inside a transcript:
+MediaFlowSwift's main search field (the one in the toolbar, Cmd+F) is a different search from the Transcript tab's. Plain words typed into the toolbar search don't look inside a transcript:
 
 > A clip is found by its file name, its notes, its tags, its category, the camera it came from and its scene.
 
-Typing a line of dialogue into the toolbar search as plain words won't find the clip. A spoken-word chip will: type `said:"the budget"` and the list shows the clips whose transcript has those words in that order, and it combines with other chips such as a tag. To read the matching lines themselves, use the Transcript tab's Search instead. With All clips ticked, the Transcript tab's Search is the one that reads what's actually in each transcript.
+Typing a line of dialogue into the toolbar search as plain words won't find the clip. A spoken-word chip will: type `said:"the budget"` and the list shows the clips whose transcript has those words in that order, and it combines with other chips such as a tag. Words typed under Spoken Words in Filters do the same. To read the matching lines themselves, use the Transcript tab's Search instead. With All clips ticked, the Transcript tab's Search is the one that reads what's actually in each transcript.
 
 ## How do I get a transcript out of MediaFlowSwift?
 

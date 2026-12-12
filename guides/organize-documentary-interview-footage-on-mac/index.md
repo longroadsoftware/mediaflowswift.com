@@ -12,7 +12,7 @@ faq:
   - q: "How do I keep an interview apart from the B-roll shot the same day?"
     a: "Give the interview clips the Interview category and the B-roll clips the B-roll category. Each clip has one category, and when you organize media the category name becomes the folder, so the two never mix on disk."
   - q: "Will my subject tags and categories survive the hand-off to my editor?"
-    a: "With NLE Template Export to Final Cut Pro, yes: tags, star ratings and Hero, Maybe or Reject travel as keywords, and keyword collections are built from the fields you choose, such as category. An EDL carries none of that, only cuts, so use NLE Template Export or Report when your organization needs to travel with the footage."
+    a: "With NLE Template Export to Final Cut Pro, yes: tags, star ratings and Hero, Maybe or Reject travel as keywords, and events and keyword collections are built from the fields you choose, such as category for events and camera for keyword collections. An EDL carries none of that, only cuts, so use NLE Template Export or Report when your organization needs to travel with the footage."
 ---
 # How to Organize Documentary Interview Footage on a Mac
 
@@ -73,8 +73,8 @@ Hero marks the strongest answers, Maybe the ones worth a second look, and Reject
 
 A dailies report is for a producer to read; Workflow → Plan & Deliver → Generate Dailies builds one by shooting day, with ratings and notes included. For your editor's software, the file and the fields it carries depend on the target:
 
-- **Final Cut Pro** — NLE Template Export, Final Cut Pro target. Tags, star ratings and select status travel as keywords, keyword collections are built from the fields you choose, such as category, and 4-star-and-up or Hero clips arrive as Final Cut favorites, so a subject's name and their best answers are still findable inside Final Cut
-- **DaVinci Resolve** — the same FCPXML, or the DaVinci Resolve target's EDL, which carries only cuts: "An EDL carries no file paths, so the editor must already have the clips to match the cuts against. Tags, select status and audio flags are not in the file at all"
+- **Final Cut Pro** — NLE Template Export, Final Cut Pro target. Tags, star ratings and select status travel as keywords, events and keyword collections are built from the fields you choose, such as category for events and camera for keyword collections, and 4-star-and-up or Hero clips arrive as Final Cut favorites, so a subject's name and their best answers are still findable inside Final Cut
+- **DaVinci Resolve** — the same FCPXML (MediaFlow writes version 1.11, which may be newer than your Resolve accepts, so try it on a small project first), or the DaVinci Resolve target's EDL, which carries only cuts: "An EDL carries no file paths, so the editor must already have the clips to match the cuts against. Tags, select status and audio flags are not in the file at all"
 - **Any other tool** — NLE Template Export's CSV target, or Report → CSV
 
 If your subject tags and ratings matter to the edit, use NLE Template Export, not an EDL.
