@@ -17,7 +17,7 @@
    * Reddit's pixel both send the page address. Without this they would receive the buyer's email. */
   var prefillEmail = (function () {
     var email = window.MediaFlowUrl.takeParams(["email"]).email;
-    return email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+    return email && window.MediaFlowKey.isEmail(email) ? email : null;
   })();
 
   function say(text) {
@@ -131,6 +131,9 @@
       if (event.name === "checkout.completed") {
         var txn = event.data && (event.data.transaction_id || event.data.id);
         reportPurchase(event.data);
+        // The thank-you page sends this email with the number: the number alone no longer gets the key (LON-7267).
+        // Kept in this tab only (key-lookup.js); never in the address.
+        window.MediaFlowKey.remember(txn, event.data && event.data.customer && event.data.customer.email);
         say("Payment complete. Fetching your licence key…");
         setTimeout(function () { window.location.href = thanksUrl(txn); }, 1500);
       }
