@@ -3,7 +3,7 @@ layout: guide
 title: "Is It Safe to Erase Your Card After Importing on a Mac?"
 description: "Checksums, not playback, prove a copy is safe. See how MediaFlowSwift checks a copy at import, at organize, and once more before Clear Card erases a card."
 published: "2026-10-13"
-updated: "2026-11-27"
+updated: "2026-12-12"
 permalink: /guides/verify-footage-copied-before-erasing-card/
 ---
 # Is It Safe to Erase Your Card After Importing on a Mac?
@@ -80,6 +80,9 @@ Don't erase the card. Try the import again. A failed check usually means a bad r
 - [Cards Laid Out by the Camera](/manual/organizing-media/#cards-laid-out-by-the-camera) — what "safe to format" does and doesn't cover on these cards.
 - [Importing media](/manual/importing-media/) — the import steps in full, including what formats are left out.
 - [MediaFlowSwift vs Carbon Copy Cloner](/vs/carbon-copy-cloner/) — how CCC's own checksum check compares, since it's a setting you turn on yourself rather than something that runs on every card.
+- [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto calls a copy "verified" only in its SECURE and PRO modes; see how that compares to the read-back check that runs on every MediaFlowSwift import.
+- [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO checks a copy with its own choice of checksum algorithms on the way to LTO tape.
+- [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/) — Premiere's Copy With MD5 Verification preset, next to the checksum that runs on every MediaFlowSwift import by default.
 - [How MediaFlowSwift Proves Every Copy](/proof/) — every check in one place: at import, at organize, and right before Clear Card deletes anything.
 
 ## Other guides

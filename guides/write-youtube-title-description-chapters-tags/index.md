@@ -3,7 +3,7 @@ layout: guide
 title: "How to Write Your YouTube Title, Chapters and Tags"
 description: "MediaFlowSwift transcribes your finished video and drafts a title, description, chapters and tags from it. You edit the draft before anything goes live."
 published: "2026-10-13"
-updated: "2026-12-08"
+updated: "2026-12-12"
 permalink: /guides/write-youtube-title-description-chapters-tags/
 ---
 # How to Write Your YouTube Title, Chapters and Tags
@@ -100,6 +100,9 @@ The manual's warning about the SEO agent's draft:
 
 - [How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/) — the same on-this-Mac transcription that feeds this draft.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — pick your best clips before you cut and export the video you'll transcribe here.
+- [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto's own README lists no YouTube publishing feature; Studio Pro drafts this from the finished video's transcript.
+- [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO's pages are about tape archiving, not publishing; see what Studio Pro adds instead.
+- [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/) — Ingest gets footage into your edit; this draft happens once the finished video is exported.
 
 [All guides](/guides/) — the full list.
 
