@@ -78,6 +78,8 @@ Stop trying fixes and talk to a data-recovery service when:
 
 Until then, don't format it, don't run repair tools on it, and don't put it back in a camera to record. Each of those writes to the card, and the more that's written, the less a recovery service can get back.
 
+A card that mounts and reads, but has shown other warning signs such as recording errors or playback glitches, is a different case; see [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/).
+
 ## Why does my SD card show up in Disk Utility but not in Finder?
 
 Disk Utility lists the card itself. Finder only shows a card once its volume is mounted. If the volume is greyed out in Disk Utility, select it and click Mount.
@@ -108,6 +110,7 @@ If Get Info shows space used but you can't find any files, don't format the card
 
 ## Other guides
 
+- [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/) — warning signs to watch for once a card mounts and reads, but still isn't acting right.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — how to know a copy is good before the card is cleared.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second copy before the card goes back in the camera.
 - [Footage Missing After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — when the drive shows up fine, but your projects can't find the clips.
