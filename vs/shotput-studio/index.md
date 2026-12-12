@@ -7,12 +7,12 @@ updated: "2026-12-12"
 permalink: /vs/shotput-studio/
 ---
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","@id":"https://mediaflowswift.com/vs/shotput-studio/#faq","mainEntity":[{"@type":"Question","name":"What is ShotPut Studio?","acceptedAnswer":{"@type":"Answer","text":"ShotPut Studio is Imagine Products' broader workflow app, built from the same company as ShotPut Pro. Its own pages describe copying, verification, uploading to cloud storage, transcoding, MHL sealing and PDF, CSV or TXT reporting, all in one interface. Its product page offers a Mac download only, with no Windows option the way ShotPut Pro has."}},{"@type":"Question","name":"What does each app actually verify?","acceptedAnswer":{"@type":"Answer","text":"MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder, every time, then reads the whole copy back and compares the two. Right before Clear Card deletes anything from the card, it checks again from scratch. ShotPut Studio's own announcement describes an MHL tool for sealing and verifying folders and a Copy tool for verified copies, but Imagine Products' public pages do not name a specific checksum algorithm for Studio the way they do for ShotPut Pro's xxHash64 default."}},{"@type":"Question","name":"What does ShotPut Studio do better?","acceptedAnswer":{"@type":"Answer","text":"ShotPut Studio bundles far more than an offload: copy presets with transcoding attached, direct upload to an S3 cloud bucket, an MHL tool, PDF/CSV/TXT reports, a Job History log and end-of-shoot Wrap Reports. It is built for a production that needs copying, transcoding and cloud delivery handled in one app."}},{"@type":"Question","name":"What does MediaFlowSwift do better?","acceptedAnswer":{"@type":"Answer","text":"ShotPut Studio's own pages centre on offloading, transcoding, uploading and reporting for a production workflow. They do not describe reviewing or categorizing clips afterward. MediaFlowSwift gives each clip a category, files it into Category and Camera folders, offers frame-accurate review with star ratings and tags, deletes nothing until every clip is proved copied, transcribes speech so clips can be found by what was said, archives to numbered drives with a record of what went where, and Studio Pro drafts YouTube titles, descriptions, chapters and tags."}},{"@type":"Question","name":"Which one should you pick?","acceptedAnswer":{"@type":"Answer","text":"Pick ShotPut Studio if you need copy, transcode, cloud upload and reporting handled together on a production. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project, with every card import checksummed by default."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","@id":"https://mediaflowswift.com/vs/shotput-studio/#faq","mainEntity":[{"@type":"Question","name":"What is ShotPut Studio?","acceptedAnswer":{"@type":"Answer","text":"ShotPut Studio is Imagine Products' broader workflow app, built from the same company as ShotPut Pro. Its own pages describe copying, verification, uploading to cloud storage, transcoding, MHL sealing and PDF, CSV or TXT reporting, all in one interface. Its product page offers a Mac download only, with no Windows option the way ShotPut Pro has."}},{"@type":"Question","name":"What does each app actually verify?","acceptedAnswer":{"@type":"Answer","text":"MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder and, by default, reads the whole copy back and compares the two. Right before Clear Card deletes anything from the card, it checks again from scratch. ShotPut Studio's own announcement describes an MHL tool for sealing and verifying folders and a Copy tool for verified copies, but Imagine Products' public pages do not name a specific checksum algorithm for Studio the way they do for ShotPut Pro's xxHash64 default."}},{"@type":"Question","name":"What does ShotPut Studio do better?","acceptedAnswer":{"@type":"Answer","text":"ShotPut Studio bundles far more than an offload: copy presets with transcoding attached, direct upload to an S3 cloud bucket, an MHL tool for sealing and verifying folders, TXT transfer reports, a Job History log and end-of-shoot Wrap Reports. It is built for a production that needs copying, transcoding and cloud delivery handled in one app."}},{"@type":"Question","name":"What does MediaFlowSwift do better?","acceptedAnswer":{"@type":"Answer","text":"ShotPut Studio's own pages centre on offloading, transcoding, uploading and reporting for a production workflow. They do not describe reviewing or categorizing clips afterward. MediaFlowSwift gives each clip a category, files it into Category and Camera folders, offers frame-accurate review with star ratings and tags, deletes nothing until every clip is proved copied, transcribes speech so clips can be found by what was said, archives to numbered drives with a record of what went where, and Studio Pro drafts YouTube titles, descriptions, chapters and tags."}},{"@type":"Question","name":"Which one should you pick?","acceptedAnswer":{"@type":"Answer","text":"Pick ShotPut Studio if you need copy, transcode, cloud upload and reporting handled together on a production. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project, with every card import checksummed and read back by default."}}]}
 </script>
 
 # ShotPut Studio Alternative for Mac: MediaFlowSwift vs ShotPut Studio
 
-<p class="vs-answer">ShotPut Studio, from Imagine Products (the makers of ShotPut Pro), is a wider workflow app: copying, verification, cloud upload, transcoding and reporting bundled into one interface, for a Mac. MediaFlowSwift also copies and checksums a card, on Mac, then keeps going in a different direction: it sorts, reviews, archives and helps publish the footage, rather than transcoding and uploading it to the cloud.</p>
+<p class="vs-answer">ShotPut Studio, from Imagine Products (the makers of ShotPut Pro), is a wider workflow app: copying, verification, cloud upload, transcoding and reporting bundled into one interface, for a Mac. MediaFlowSwift also copies and checksums a card, on Mac, then keeps going in a different direction: it sorts, reviews, archives and helps publish the footage, rather than transcoding it for delivery and uploading it to the cloud.</p>
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -24,13 +24,13 @@ ShotPut Studio is a separate, larger product from the same company as ShotPut Pr
 
 ## What does each app actually verify?
 
-MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder, every single time, then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch.
+MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder and, by default, reads the whole copy back from the drive and compares the two (read-back can be turned off in Settings > Storage for faster copies over a network). SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch.
 
 Imagine Products' own announcement of ShotPut Studio describes its Copy tool performing "verified copies in just a few quick steps" and its MHL tool "sealing/verifying folders." Imagine Products' public pages for Studio do not name a specific checksum algorithm the way its ShotPut Pro pages name xxHash64 as the default, so this page does not claim one for Studio.
 
 ## What does ShotPut Studio do better?
 
-ShotPut Studio is built for a production that needs more than an offload. Its Preset Tool copies and transcodes in the same step, with templates for common delivery resolutions; a plain Copy tool handles a quick verified copy; its MHL and Report tools seal or verify folders and write PDF, CSV or TXT reports; it can upload straight to an S3 cloud bucket from the same preset as a local copy, for a 3-2-1 backup; and it keeps a Job History log plus end-of-shoot Wrap Reports that gather a production's offloaded footage into one PDF. None of that — transcoding, cloud upload, multi-format reporting — is something MediaFlowSwift does.
+ShotPut Studio is built for a production that needs more than an offload. Its Preset Tool copies and transcodes in the same step, with templates for common delivery resolutions; a plain Copy tool handles a quick verified copy; its MHL and Report tools seal or verify folders and write PDF, CSV or TXT reports; it can upload straight to an S3 cloud bucket from the same preset as a local copy, for a 3-2-1 backup; and it keeps a Job History log plus end-of-shoot Wrap Reports that gather a production's offloaded footage into one PDF. MediaFlowSwift does none of the transcode-to-delivery, cloud upload or MHL sealing. It does write PDF, HTML and CSV reports, but they list a project's clips rather than log each transfer.
 
 ## ShotPut Studio alternative: what MediaFlowSwift does better
 
@@ -44,19 +44,22 @@ ShotPut Studio's own pages are about offloading, transcoding, uploading and repo
 
 ## What are the limits on each side?
 
-- MediaFlowSwift has no transcode tool and uploads to no cloud storage provider; it works only with local and directly attached drives. If a production needs transcoding and S3 delivery handled in the same app as the offload, ShotPut Studio covers that and MediaFlowSwift does not.
-- MediaFlowSwift writes no MHL file and no CSV or TXT report; its PDF project report is built around clips, not a DIT-style transfer log.
+- MediaFlowSwift makes playback proxies of clips but has no transcode-to-delivery presets tied to the copy, and it does not upload to cloud storage such as S3. It copies to drives on the Mac or to a network share. If a production needs transcoding and S3 delivery handled in the same app as the offload, ShotPut Studio covers that and MediaFlowSwift does not.
+- MediaFlowSwift writes no MHL file and no TXT transfer log. Its PDF, HTML and CSV reports list a project's clips, not a DIT-style record of each transfer.
 - ShotPut Studio's own pages list no clip review, no categorize-and-file step, no star ratings or tags, no speech search, no numbered-archive-drive tracking and no YouTube publishing.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later; ShotPut Studio's product page also offers a Mac download only, so this is not a platform difference between the two.
 
-## How is each one priced?
+## What does each one do?
 
 <div class="tablewrap">
 <table class="compare">
   <tr><th>What you can do</th><th>MediaFlowSwift</th><th>ShotPut Studio</th></tr>
   <tr><td colspan="3" class="group">Proving the copy</td></tr>
-  <tr><td>Checksum verification on every copy, by default</td><td>&#10003;</td><td>&mdash;</td></tr>
-  <tr><td>MHL sealing/verification tool, PDF/CSV/TXT reports</td><td>&mdash;</td><td>&#10003;</td></tr>
+  <tr><td>Verified copies</td><td>&#10003;</td><td>&#10003;</td></tr>
+  <tr><td>Names its checksum (SHA-256) and reads the whole copy back, by default</td><td>&#10003;</td><td>&mdash;</td></tr>
+  <tr><td>MHL sealing and verification tool</td><td>&mdash;</td><td>&#10003;</td></tr>
+  <tr><td>TXT transfer reports</td><td>&mdash;</td><td>&#10003;</td></tr>
+  <tr><td>PDF and CSV reports (MediaFlowSwift's list a project's clips)</td><td>&#10003;</td><td>&#10003;</td></tr>
   <tr><td colspan="3" class="group">Beyond the copy</td></tr>
   <tr><td>Transcoding built into copy presets</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td>Direct upload to an S3 cloud bucket</td><td>&mdash;</td><td>&#10003;</td></tr>
@@ -69,6 +72,8 @@ ShotPut Studio's own pages are about offloading, transcoding, uploading and repo
 </div>
 
 A dash means the feature is not offered, or is not listed on that app's own pages.
+
+## How is each one priced?
 
 MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
 
