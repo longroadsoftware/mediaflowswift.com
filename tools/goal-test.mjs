@@ -178,12 +178,14 @@ ok("purchase: no other Paddle event sends a Purchase", purchasesOf(t).length ===
 page.fire("checkout.completed", completed());
 let pq = purchasesOf(t);
 ok("purchase: checkout.completed with a yes sends one Purchase", pq.length === 1);
-ok("purchase: value and currency are Paddle's total paid; conversionId is the transaction id",
-  pq[0] && JSON.stringify(pq[0][2]) === JSON.stringify({ value: 32.66, currency: "USD", conversionId: "txn_01k9ppwf885xk7azx0xgnp6kp1" }));
-ok("purchase: pricing.js hands over only total, currency and transaction id",
-  JSON.stringify((page.log.find(l => l[0] === "dispatch") || [])[2]) === JSON.stringify({ total: 32.66, currency: "USD", transactionId: "txn_01k9ppwf885xk7azx0xgnp6kp1" }));
-ok("purchase: no email, name, address, customer id or card leaves the page",
-  !/sam@example|90210|ctm_|4242|visa/.test(JSON.stringify(page.log) + JSON.stringify(t.win.rdt.callQueue.map(a => Array.from(a)))));
+ok("purchase: Reddit gets exactly Paddle's total paid and its currency, nothing else",
+  pq[0] && JSON.stringify(pq[0][2]) === JSON.stringify({ value: 32.66, currency: "USD" }));
+ok("purchase: pricing.js hands over only total and currency",
+  JSON.stringify((page.log.find(l => l[0] === "dispatch") || [])[2]) === JSON.stringify({ total: 32.66, currency: "USD" }));
+ok("purchase: no transaction or checkout id, email, address, customer id or card goes to Reddit or analytics.js",
+  !/txn_|che_|sam@example|90210|ctm_|4242|visa/.test(JSON.stringify(page.log.filter(l => l[0] === "dispatch")) + JSON.stringify(t.win.rdt.callQueue.map(a => Array.from(a)))));
+page.fire("checkout.completed", completed());
+ok("purchase: Paddle repeating checkout.completed for the same checkout is not counted twice", purchasesOf(t).length === 1);
 ok("purchase: sent before the move to the thank-you page", !page.log.some(l => l[0] === "redirect"));
 page.runLaters();
 ok("purchase: then the thank-you page, with the transaction number as before",

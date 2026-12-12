@@ -190,31 +190,31 @@ ok("reddit: after pixel.js loaded, a no sends nothing", sent.length === 0);
 rToggle();
 ok("reddit: after pixel.js loaded, on again sends PageVisit only", sent.join(",") === "track:PageVisit");
 
-// 11 Reddit Purchase: only from a finished checkout, only with the yes, only amount/currency/transaction id
-const PAID = { total: 32.66, currency: "USD", transactionId: "txn_01k9ppwf885xk7azx0xgnp6kp1" };
+// 11 Reddit Purchase: only from a finished checkout, only with the yes, only amount and currency
+const PAID = { total: 32.66, currency: "USD" };
 const purchases = (t) => t.rdtQueue().filter(a => a[0] === "track" && a[1] === "Purchase");
 t = run(); t.press("yes"); t.buy(PAID);
 let pq = purchases(t);
 ok("purchase: yes + finished checkout sends one Purchase", pq.length === 1);
-ok("purchase: carries value, currency and the Paddle transaction id as conversionId",
-  pq[0] && pq[0][2].value === 32.66 && pq[0][2].currency === "USD" && pq[0][2].conversionId === "txn_01k9ppwf885xk7azx0xgnp6kp1");
-ok("purchase: nothing else on it (no email, name, address, no advanced matching)",
-  pq[0] && Object.keys(pq[0][2]).sort().join(",") === "conversionId,currency,value");
+ok("purchase: carries the amount and currency",
+  pq[0] && pq[0][2].value === 32.66 && pq[0][2].currency === "USD");
+ok("purchase: nothing else on it (no conversionId/order id, email, name, address, no advanced matching)",
+  pq[0] && Object.keys(pq[0][2]).sort().join(",") === "currency,value");
 ok("purchase: init carries no advanced-matching fields",
   JSON.stringify(t.rdtQueue().find(a => a[0] === "init")[2]) === JSON.stringify({ optOut: false, useDecimalCurrencyValues: true }));
-t = run({ stored: "yes" }); t.buy(Object.assign({ email: "sam@example.com", name: "Sam", address: { postal_code: "90210" } }, PAID));
+t = run({ stored: "yes" }); t.buy(Object.assign({ email: "sam@example.com", name: "Sam", address: { postal_code: "90210" }, transactionId: "txn_01k9ppwf885xk7azx0xgnp6kp1" }, PAID));
 pq = purchases(t);
-ok("purchase: extra buyer fields handed in are never passed on",
-  pq.length === 1 && !/sam@|Sam|90210/.test(JSON.stringify(t.rdtQueue())));
+ok("purchase: extra buyer fields or a transaction id handed in are never passed on",
+  pq.length === 1 && !/sam@|Sam|90210|txn_/.test(JSON.stringify(t.rdtQueue())));
 t = run({ stored: "yes" });
-t.buy({ total: 0, currency: "USD", transactionId: "txn_01free" });
+t.buy({ total: 0, currency: "USD" });
 ok("purchase: a $0 order is not sent", purchases(t).length === 0);
-t.buy({ total: "32.66", currency: "USD", transactionId: "txn_01abc" });
-t.buy({ total: 32.66, currency: "usd dollars", transactionId: "txn_01abc" });
-t.buy({ total: 32.66, currency: "USD", transactionId: null });
-t.buy({ total: 32.66, currency: "USD", transactionId: "sam@example.com" });
+t.buy({ total: "32.66", currency: "USD" });
+t.buy({ total: 32.66, currency: "usd dollars" });
+t.buy({ total: 32.66 });
+t.buy({ total: -5, currency: "USD" });
 t.buy(undefined);
-ok("purchase: a missing or odd total, currency or transaction id is not sent", purchases(t).length === 0);
+ok("purchase: a missing or odd total or currency is not sent", purchases(t).length === 0);
 t = run(); t.buy(PAID);
 ok("purchase: must-ask visitor with no answer: nothing", !t.win.rdt && t.rdt() === 0);
 t = run(); t.press("no"); t.buy(PAID);

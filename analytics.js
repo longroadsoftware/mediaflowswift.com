@@ -108,23 +108,21 @@
   }
 
   /* A Paddle checkout finished on this page (Mike, 2026-12-11 22:50, via
-     Hermes clarify). pricing.js sends "mfs:purchase" from Paddle's
-     checkout.completed event, before it moves on to the thank-you page (which
-     never loads this file). Reddit gets a Purchase with the amount paid, its
-     currency and Paddle's transaction number (txn_...), which Reddit uses to
-     drop a duplicate. Nothing about the buyer: no name, email, address or card,
-     and no Reddit advanced matching. A $0 order (a trial, a full discount) is
-     not sent. Same yes as everything else: off, it sends nothing. */
+     Hermes clarify: value/currency only). pricing.js sends "mfs:purchase"
+     from Paddle's checkout.completed event, once per checkout, before it moves
+     on to the thank-you page (which never loads this file). Reddit gets a
+     Purchase with the amount paid and its currency, and nothing else: no
+     order or transaction number, no name, email, address or card, and no
+     Reddit advanced matching. A $0 order (a trial, a full discount) is not
+     sent. Same yes as everything else: off, it sends nothing. */
   function purchaseReddit(event) {
     if (!rdtOn || !window.rdt) return;
     var d = (event && event.detail) || {};
     var value = typeof d.total === "number" ? d.total : NaN;
     var currency = typeof d.currency === "string" ? d.currency : "";
-    var txn = typeof d.transactionId === "string" ? d.transactionId : "";
     if (!isFinite(value) || value <= 0) return;
     if (!/^[A-Z]{3}$/.test(currency)) return;
-    if (!/^txn_[a-z0-9]+$/.test(txn)) return;
-    window.rdt("track", "Purchase", { value: value, currency: currency, conversionId: txn });
+    window.rdt("track", "Purchase", { value: value, currency: currency });
   }
   document.addEventListener("mfs:purchase", purchaseReddit);
 

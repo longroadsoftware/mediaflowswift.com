@@ -50,15 +50,18 @@
 
   /* Tell analytics.js that a checkout finished, before we leave for the thank-you page (which never
    * loads analytics). It decides whether anything is sent: only with the visitor's analytics yes, and
-   * not for a $0 order. Only the total paid, its currency and Paddle's transaction number (txn_…) leave
-   * here; the event's customer, email and address are never passed on. Sandbox checkouts are tests,
-   * not sales, so they are not reported. */
+   * not for a $0 order. Only the total paid and its currency leave here: never the transaction number,
+   * the customer, their email or address (Mike, 2026-12-11: value/currency only). Each checkout is
+   * reported once, even if Paddle repeats the event. Sandbox checkouts are tests, not sales. */
+  var reported = {};
   function reportPurchase(data) {
     if (cfg.isSandbox() || !data) return;
+    var key = data.transaction_id || data.id || "";
+    if (key && reported[key]) return;
+    if (key) reported[key] = true;
     var detail = {
       total: data.totals && typeof data.totals.total === "number" ? data.totals.total : null,
-      currency: typeof data.currency_code === "string" ? data.currency_code : null,
-      transactionId: typeof data.transaction_id === "string" ? data.transaction_id : null
+      currency: typeof data.currency_code === "string" ? data.currency_code : null
     };
     try {
       document.dispatchEvent(new CustomEvent("mfs:purchase", { detail: detail }));
