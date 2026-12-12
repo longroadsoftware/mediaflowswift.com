@@ -95,6 +95,7 @@ Honest, dated comparisons against other ways of getting footage off a card.
 - MediaFlowSwift vs DaVinci Resolve's Clone tool: https://mediaflowswift.com/vs/davinci-resolve-clone-tool/ — both make checked copies of a camera card; when Resolve alone is enough, and what MediaFlowSwift adds after the copy
 - MediaFlowSwift vs YoYotta: https://mediaflowswift.com/vs/yoyotta/ — both prove a copy with a checksum; YoYotta adds LTO tape archiving, conform and transcode for production and post, MediaFlowSwift adds review, speech search and YouTube publishing
 - MediaFlowSwift vs ChronoSync: https://mediaflowswift.com/vs/chronosync/ — ChronoSync is a general Mac backup and sync app with no camera-card features and can make a bootable clone; MediaFlowSwift is built around the card and keeps sorting, reviewing and archiving footage after it
+- MediaFlowSwift vs Carbon Copy Cloner: https://mediaflowswift.com/vs/carbon-copy-cloner/ — Carbon Copy Cloner clones and backs up a whole Mac with opt-in checksum verification; what MediaFlowSwift checksums by default on every card import, and adds after it
 - MediaFlowSwift vs Card Offload: https://mediaflowswift.com/vs/card-offload/ — Card Offload is a free-while-in-beta, drone-only Mac app from Remington Drones with no stated price and no Windows or Intel build; MediaFlowSwift is a shipped, priced product covering every camera type plus review, archive and YouTube publishing after the copy
 - MediaFlowSwift vs PostLab: https://mediaflowswift.com/vs/postlab/ — PostLab, from Hedge, locks and versions shared editing projects (Final Cut Pro, Premiere Pro, Resolve, Media Composer) for a team; MediaFlowSwift has no project locking or versioning and instead takes one person's footage from the card to a checked, sorted, reviewed archive
 - MediaFlowSwift vs Adobe Lightroom: https://mediaflowswift.com/vs/lightroom/ — Lightroom is a subscription RAW photo catalog with basic video import and no checksum verification; MediaFlowSwift proves the card copy and adds sorting, review, speech search and archiving, and the two can be used side by side
@@ -106,6 +107,7 @@ Honest, dated comparisons against other ways of getting footage off a card.
 
 ## Key pages
 - Overview and plans: https://mediaflowswift.com/
+- How every copy is proved: https://mediaflowswift.com/proof/
 - Studio vs Studio Pro, side by side: https://mediaflowswift.com/compare/
 - Download: https://mediaflowswift.com/download.html
 - What's new in each version: https://mediaflowswift.com/changes/
