@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-08"
+updated: "2026-12-11"
 permalink: /guides/
 ---
 # Guides
@@ -182,6 +182,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 
 - **[MediaFlowSwift vs YoYotta](/vs/yoyotta/)**
   Both prove a card copy. YoYotta adds LTO tape archiving, conform and transcode for post; what MediaFlowSwift adds for review and publishing.
+
+- **[MediaFlowSwift vs myLTO](/vs/mylto/)**
+  Imagine Products discontinued PreRoll Post; myLTO is its current LTO archiving app. What myLTO does on tape, and what MediaFlowSwift does instead on hard drives.
 
 - **[MediaFlowSwift vs ChronoSync](/vs/chronosync/)**
   ChronoSync backs up and syncs your whole Mac and can make a bootable clone; what it covers for whole-disk backup, and what MediaFlowSwift adds for camera footage.
