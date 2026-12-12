@@ -71,7 +71,7 @@ A verified copy and an organized copy therefore aren't quite the same promise at
 
 ## What if a copy fails?
 
-Don't erase the card. Try the import again. A failed check usually means a bad read, a loose cable, or a card reader hiccup, and a second attempt from the same original often succeeds. If it keeps failing, check the card or the connection before you trust anything else from that shoot.
+Don't erase the card. Try the import again. A failed check usually means a bad read, a loose cable, or a card reader hiccup, and a second attempt from the same original often succeeds. If it keeps failing, check the card or the connection before you trust anything else from that shoot. Repeated failures from the same card, rather than a one-off, are also a sign worth reading on their own: see [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/).
 
 ## Read more
 
@@ -87,6 +87,7 @@ Don't erase the card. Try the import again. A failed check usually means a bad r
 
 ## Other guides
 
+- [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/) — the warning signs that come before a card gives out, and when to stop using one.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — getting a second checked copy, at import or later.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders, sorted the same way every time.
 - [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — two checked copies on the road, then space cleared on your Mac.
