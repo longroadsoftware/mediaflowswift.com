@@ -116,6 +116,7 @@
   var version = document.getElementById("version");
   var meta = document.getElementById("meta");
   var get = document.getElementById("get");
+  var firstHref = get.getAttribute("href"); // as the site Worker served it (may carry src/med/cmp)
   var status = document.getElementById("status");
   function say(text) { status.textContent = text; status.hidden = !text; }
   fetch("/downloads/latest.json", { cache: "no-store" })
@@ -131,8 +132,11 @@
       // The app's updater keeps using m.url, so updates are never counted.
       get.href = "/get"; // = lrs-downloads Worker on our own domain (route mediaflowswift.com/get)
       // Pass on where this visit came from (src/med/cmp, added to our links by the site Worker; no cookie),
-      // so the counter can add the download to that source's daily total.
+      // so the counter can add the download to that source's daily total. A visitor who landed right here
+      // (an ad pointing at this page) has no src in the address yet: the Worker then put it on this
+      // button's first link (/#plans), so read it from there before the link is replaced.
       var from = new URLSearchParams(location.search), carry = new URLSearchParams();
+      if (!from.get("src")) { try { from = new URL(firstHref || "", location.href).searchParams; } catch (e) {} }
       ["src", "med", "cmp"].forEach(function (k) { if (from.get(k)) carry.set(k, from.get(k)); });
       if (carry.toString()) get.href += "?" + carry.toString();
       get.rel = "nofollow";

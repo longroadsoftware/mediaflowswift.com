@@ -53,6 +53,8 @@ Check Storage Forecast before a shoot day you can't offload during. Import each 
 - [Storage Forecast](/manual/storage-maintenance/#storage-forecast) — the usage ring, import rate and What-If calculator
 - [Freeing Up Space](/manual/organizing-media/#freeing-up-space) — what Free Up Space checks, stages and deletes
 - [How MediaFlow Verifies Copies](/manual/organizing-media/#how-mediaflow-verifies-copies) — what Organize, Clear Card and Free Up Space each check, and when
+- [How MediaFlowSwift Proves Every Copy](/proof/) — the same checks, laid out in order from card to receipt
+- [MediaFlowSwift vs Carbon Copy Cloner](/vs/carbon-copy-cloner/) — CCC backs up a whole Mac on a schedule; this guide's two-checked-copies routine is built around a card you clear on the road
 
 ## Other guides
 

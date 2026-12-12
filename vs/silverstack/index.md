@@ -75,7 +75,7 @@ In US dollars, as listed in Pomfort's store on 5 November 2026, before any tax:
 
 ## Which one should you pick?
 
-Pick Offload Manager or Silverstack XT if you are a DIT, or you hand media to a production that wants ASC MHL, offload reports and a full clip library on set. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick Offload Manager or Silverstack XT if you are a DIT, or you hand media to a production that wants ASC MHL, offload reports and a full clip library on set. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project. For how Silverstack XT compares with Photos, Final Cut Pro and disk catalogers as a library, see [the best Mac video library app](/blog/2026/11/best-mac-video-library-app/). [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
 
 ## Sources
 
@@ -89,4 +89,4 @@ Pick Offload Manager or Silverstack XT if you are a DIT, or you hand media to a 
   <li><a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow verifies copies, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [Silverstack and YoYotta alternatives for Mac](/alternatives/silverstack-yoyotta/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/) &middot; [MediaFlowSwift vs Hailo](/vs/hailo/)
+[All guides](/guides/) &middot; [Silverstack and YoYotta alternatives for Mac](/alternatives/silverstack-yoyotta/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs Carbon Copy Cloner](/vs/carbon-copy-cloner/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/) &middot; [MediaFlowSwift vs Hailo](/vs/hailo/)
