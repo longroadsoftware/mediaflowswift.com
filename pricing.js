@@ -16,7 +16,7 @@
    * out of the address bar now: analytics.js is deferred, so it runs after this, and Google Analytics and
    * Reddit's pixel both send the page address. Without this they would receive the buyer's email. */
   var prefillEmail = (function () {
-    var email = cfg.takeParams(["email"]).email;
+    var email = window.MediaFlowUrl.takeParams(["email"]).email;
     return email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
   })();
 

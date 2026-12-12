@@ -133,7 +133,7 @@ ok("reddit: nothing at all after a no", !t.win.rdt);
 
 // Reddit Purchase: pricing.js reports a finished Paddle checkout, analytics.js sends it
 const pricingSrc = fs.readFileSync("pricing.js", "utf8");
-const cfgSrc = fs.readFileSync("paddle-config.js", "utf8");
+const cfgSrc = fs.readFileSync("url-params.js", "utf8") + "\n" + fs.readFileSync("paddle-config.js", "utf8");
 /* Runs paddle-config.js + pricing.js with a fake Paddle and hands back its eventCallback.
    listeners is shared with an analytics.js run, so a dispatched mfs:purchase reaches it. */
 function checkoutPage({ search = "", listeners = {}, log = [] } = {}) {

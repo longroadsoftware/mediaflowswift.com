@@ -6,7 +6,7 @@
 <!-- Paddle brings the buyer here with ?_ptxn=<transaction id>, and that number can be exchanged
      for the licence key (LON-7267, audit M3). No referrer at all leaves this page, and the script
      below takes the number out of the address bar as soon as it has read it (keeping sandbox=1),
-     so it stays out of browsing history and referrers. This page loads no analytics. A CORS GET
+     so it is not passed on as a referrer. This page loads no analytics. A CORS GET
      sends this site's Origin whatever the referrer policy, which the licence service checks; the
      key fetch also sends an origin-only Referer, as a precaution, not a fix. -->
 <meta name="referrer" content="no-referrer">
@@ -91,13 +91,14 @@
   </div>
 </footer>
 
+<script src="url-params.js"></script>
 <script src="paddle-config.js"></script>
 <script>
 /* Paddle sends the buyer here with ?_ptxn=<transaction id>. The licence service turns that into a key.
  * The webhook usually gets there first; if not, the service reads the transaction from Paddle itself. */
 (function () {
   var cfg = window.MediaFlowPaddle;
-  var taken = cfg.takeParams(["_ptxn", "transaction_id"], true); // a reload still shows the key
+  var taken = window.MediaFlowUrl.takeParams(["_ptxn", "transaction_id"], true); // a reload still shows the key
   var txn = taken._ptxn || taken.transaction_id || "";
   var status = document.getElementById("status");
   var lead = document.getElementById("lead");

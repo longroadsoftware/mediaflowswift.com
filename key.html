@@ -92,6 +92,7 @@
   </div>
 </footer>
 
+<script src="url-params.js"></script>
 <script src="paddle-config.js"></script>
 <script>
 (function () {
@@ -113,7 +114,7 @@
     });
   });
 
-  var preset = cfg.takeParams(["transaction_id"]).transaction_id;
+  var preset = window.MediaFlowUrl.takeParams(["transaction_id"]).transaction_id;
   if (preset) input.value = preset;
 
   form.addEventListener("submit", function (event) {

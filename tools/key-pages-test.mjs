@@ -8,7 +8,7 @@ let pass = 0, fail = 0;
 function ok(name, cond) { if (cond) { pass++; } else { fail++; console.log("FAIL:", name); } }
 const tick = () => new Promise(r => setTimeout(r, 0));
 
-const cfgSrc = fs.readFileSync("paddle-config.js", "utf8");
+const cfgSrc = fs.readFileSync("url-params.js", "utf8") + "\n" + fs.readFileSync("paddle-config.js", "utf8");
 const inline = (page) => {
   const html = fs.readFileSync(page, "utf8");
   const at = html.indexOf('<script src="paddle-config.js"></script>');
