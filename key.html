@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- This page can be opened as ?transaction_id=txn_..., and that number can be exchanged for the
      licence key (LON-7267, audit M3). No referrer at all leaves this page, and the script below
-     takes the number out of the address bar as soon as it has read it. The key fetch alone sends
-     referrerPolicy "origin", so every browser still sends this site's Origin, which the licence
-     service checks. -->
+     takes the number out of the address bar as soon as it has read it (keeping sandbox=1). A CORS
+     GET sends this site's Origin whatever the referrer policy, which the licence service checks;
+     the key fetch also sends an origin-only Referer, as a precaution, not a fix. -->
 <meta name="referrer" content="no-referrer">
 <title>Lost your key? — MediaFlowSwift</title>
 <meta name="description" content="Find your MediaFlowSwift licence key again from the transaction number on your Paddle receipt.">
@@ -113,9 +113,8 @@
     });
   });
 
-  var preset = new URLSearchParams(window.location.search).get("transaction_id");
+  var preset = cfg.takeParams(["transaction_id"]).transaction_id;
   if (preset) input.value = preset;
-  if (window.location.search) history.replaceState(null, "", window.location.pathname + window.location.hash);
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();

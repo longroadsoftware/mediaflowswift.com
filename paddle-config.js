@@ -81,5 +81,26 @@ window.MediaFlowPaddle = (function () {
     return null;
   }
 
-  return { tiers: tiers, environmentName: environmentName, environment: environment, isSandbox: isSandbox, missing: missing };
+  /** Reads the named query parameters and takes them out of the address bar, keeping every other
+   *  parameter (sandbox=1 above all: isSandbox() reads the address each time). Returns name -> value
+   *  for the ones present. Used for anything private in a link: a buyer's email, a transaction number.
+   *  With remember, the values go into this tab's history entry instead (never the address), so a
+   *  reload of the same page still finds them. */
+  function takeParams(names, remember) {
+    var params = new URLSearchParams(window.location.search);
+    var state = window.history.state;
+    var taken = {};
+    names.forEach(function (n) {
+      if (params.has(n)) { taken[n] = params.get(n); params.delete(n); }
+    });
+    if (!Object.keys(taken).length) return remember && state && state.taken ? state.taken : taken;
+    if (remember) state = Object.assign({}, state, { taken: taken });
+    try {
+      var rest = params.toString();
+      window.history.replaceState(state, "", window.location.pathname + (rest ? "?" + rest : "") + window.location.hash);
+    } catch (e) { /* no history API: nothing to tidy */ }
+    return taken;
+  }
+
+  return { tiers: tiers, environmentName: environmentName, environment: environment, isSandbox: isSandbox, missing: missing, takeParams: takeParams };
 })();
