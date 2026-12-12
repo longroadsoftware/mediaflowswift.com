@@ -1,0 +1,10 @@
+# Comparison pages under /vs/ that are plain HTML with no front matter, so they are not in site.pages.
+# _layouts/guide.html adds them to the /guides/ comparisons ItemList. Names match their links on /guides/.
+- name: "MediaFlowSwift vs OffShoot"
+  url: /vs/offshoot/
+- name: "MediaFlowSwift vs habitat flow"
+  url: /vs/habitat-flow/
+- name: "MediaFlowSwift vs Just Using Finder and a Spreadsheet"
+  url: /vs/finder-and-spreadsheet/
+- name: "MediaFlowSwift vs Organizing Footage Yourself in Finder"
+  url: /vs/organizing-footage-in-finder/

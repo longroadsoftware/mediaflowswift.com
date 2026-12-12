@@ -31,6 +31,12 @@
 {% if page.faq %}<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","@id":"{{ site.url }}{{ page.url }}#faq","mainEntity":[{% for f in page.faq %}{"@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
 </script>
+{% endif %}{% if page.itemlist %}<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","@id":"{{ site.url }}{{ page.url }}#apps","name":{{ page.title | jsonify }},"itemListOrder":"https://schema.org/ItemListOrderAscending","numberOfItems":{{ page.itemlist.size }},"itemListElement":[{% for a in page.itemlist %}{"@type":"ListItem","position":{{ forloop.index }},"item":{"@type":"SoftwareApplication","name":{{ a.name | jsonify }},"url":{{ a.url | jsonify }},"applicationCategory":"MultimediaApplication"{% if a.os %},"operatingSystem":{{ a.os | jsonify }}{% endif %}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>
+{% endif %}{% if page.url == "/guides/" %}{% assign vs_pages = site.pages | sort: "url" %}{% assign n = 0 %}<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","@id":"{{ site.url }}/guides/#comparisons","name":"Comparing MediaFlowSwift to other ways of doing this","itemListElement":[{% for p in vs_pages %}{% assign head = p.url | slice: 0, 14 %}{% if p.title and head == "/alternatives/" %}{% if n > 0 %},{% endif %}{% assign n = n | plus: 1 %}{"@type":"ListItem","position":{{ n }},"name":{{ p.title | jsonify }},"url":"{{ site.url }}{{ p.url }}"}{% endif %}{% endfor %}{% for p in vs_pages %}{% assign head = p.url | slice: 0, 4 %}{% if p.title and head == "/vs/" %}{% if n > 0 %},{% endif %}{% assign n = n | plus: 1 %}{"@type":"ListItem","position":{{ n }},"name":{{ p.title | jsonify }},"url":"{{ site.url }}{{ p.url }}"}{% endif %}{% endfor %}{% for p in site.data.vs_static %}{% if n > 0 %},{% endif %}{% assign n = n | plus: 1 %}{"@type":"ListItem","position":{{ n }},"name":{{ p.name | jsonify }},"url":"{{ site.url }}{{ p.url }}"}{% endfor %}]}
+</script>
 {% endif %}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
