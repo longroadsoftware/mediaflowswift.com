@@ -41,7 +41,7 @@ Put each card in a reader, or the Mac's SD slot, and import it on its own. For e
 
 The camera name you pick becomes the camera folder later, so import each card under its own name rather than one generic "Camera" for the whole event. Each file is checked as it's copied:
 
-> As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac’s memory, and compares the two.
+> As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two.
 
 Importing never deletes anything from the card, so a GoPro or a second shooter's card can be handed back the moment its import finishes. A GoPro's own small bookkeeping files, its LRV and THM, are left out of the import quietly, the same as a DJI drone's LRF and SRT; neither is footage, so neither is counted as left out. [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) and [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) cover what each camera's card holds in full.
 
@@ -96,6 +96,7 @@ On a card where the camera keeps its own list of clips, such as a Sony or Canon 
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — importing a drone card on its own, with GPS Scenes and the Shoot Map in more detail.
 - [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — keeping ceremony, reception and toasts apart on top of the camera folders this guide covers.
 - [How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/) — keeping each interview apart from B-roll, and finding any quote later.
+- [How to Organize Podcast Video Footage on a Mac](/guides/organize-podcast-video-footage-on-mac/) — lining up a host and a guest camera with Audio Sync the same way, episode after episode.
 
 [All guides](/guides/) — the full list.
 
