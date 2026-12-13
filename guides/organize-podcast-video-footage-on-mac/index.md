@@ -16,7 +16,7 @@ faq:
 ---
 # How to Organize Podcast Video Footage on a Mac
 
-To organize podcast video footage on a Mac, import each episode's sources (host camera, guest camera, screen share, backup audio) into MediaFlowSwift with the Camera picker set to that source's own name, then run Organize Media. Each source's clips are copied into a folder for their category and a folder for their camera, every copy checked as it's made, and a tag or a project per episode keeps one week's recording apart from the next. Audio Sync then works out how far apart sources that weren't started together are, since a podcast is rarely one multicam rig.
+To organize podcast video footage on a Mac, import each episode's sources (host camera, guest camera, screen share, backup audio) into MediaFlowSwift with the Camera picker set to that source's own name, give each clip a category, then run Organize Media. Each source's clips are copied into a folder for their category and a folder for their camera, every copy checked as it's made, and a tag or a project per episode keeps one week's recording apart from the next. Audio Sync then works out how far apart sources that weren't started together are, since a podcast is rarely one multicam rig.
 
 Next: what makes podcast footage different, importing several sources without mixing them up, keeping episodes apart, lining up a host and a guest, catching bad audio early, and finding a quote fast.
 
@@ -44,14 +44,16 @@ Whichever source, each file is checked the same way:
 
 > As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two.
 
-A folder import is checksummed the same way, read back from the destination drive and compared, even though there's no card underneath it to protect. Import the camera that isn't listed in MediaFlowSwift's default categories, such as a screen-share recording, under a category you add yourself: open Settings › Categories, type a name such as "Screen Share" into the New category field and click Add. The category becomes a folder once you organize media, alongside the built-in A-roll, B-roll, Interview and the rest.
+For a Folder source, the checksum is taken from the file in the source folder instead of a card, then the copy is read back from the destination drive and compared the same way.
+
+The Import sheet sets each clip's camera, not its category, so give clips their category after the import. When a source doesn't fit MediaFlowSwift's built-in categories, such as a screen-share recording, add a category for it first: open Settings › Categories, type a name such as "Screen Share" into the New category field and click Add. Then select those clips, choose the category from the Category picker in the Edit tab and click Apply Category. The category becomes a folder once you organize media, alongside the built-in A-roll, B-roll, Interview and the rest.
 
 ## How do I keep one episode apart from the next?
 
 Camera folders keep the host, the guest and the screen share apart within an episode. Keeping episode 42 apart from episode 43 is a separate question, and the answer depends on how you work:
 
 - **One project per episode** — name the project for the episode, such as "Ep042 — Guest Name". Nothing from one episode is ever in the same project as another, so there's no tag to remember
-- **One library across episodes, with a shared database** — tag every clip from an episode with its number, for example `ep042`, right after import. A `tag:"ep042"` chip in the toolbar search field then brings together that episode's host, guest and screen-share clips out of a library holding every episode you've made, in any project connected to the same database
+- **One library across episodes, with a shared database** — tag every clip from an episode with its number, for example `ep042`, right after import. A `tag:"ep042"` chip in the toolbar search field (Cmd+F) then brings together that episode's host, guest and screen-share clips in the open project. To find them in every project connected to the same database, choose Edit → Search All Projects… (Cmd+Shift+F), or choose All Projects under the search field, and add the same `tag:"ep042"` filter
 
 Either way, Organize Media's folders stay Destination / Category / Camera / Filename: the episode number doesn't become a folder on its own unless your project naming puts it there.
 
@@ -73,11 +75,11 @@ Transcribe the episode's clips, either the whole project with Workflow → Analy
 
 > Speech is recognized on this Mac. Apple's online recognition is used only if you turn it on in Settings › Privacy, and only for a language this Mac has no on-device model for.
 
-Once an episode is transcribed, the toolbar search field (Cmd+F) answers the question a clip's filename can't: a `said:"the phrase"` chip finds the clips whose transcript has those words in that order, across the whole project. Combine it with a camera or tag chip to narrow it further, for example `camera:"guest cam" said:"the first time I"` for one guest's answer. That's the clip you clip out for a highlight reel, or the line you quote in the episode's description.
+Once an episode is transcribed, the toolbar search field (Cmd+F) answers the question a clip's filename can't: a `said:"the phrase"` chip finds the clips whose transcript has those words in that order, across the whole open project. Spoken words are searched in This Project only, even with All Projects chosen in a shared database. Combine it with a camera or tag chip to narrow it further, for example `camera:"guest cam" said:"the first time I"` for one guest's answer. That's the clip you clip out for a highlight reel, or the line you quote in the episode's description.
 
 ## How do I hand an episode off to my editor?
 
-NLE Template Export (Workflow → Plan & Deliver → NLE Template Export) carries your organization with the clips. For Final Cut Pro, tags and star ratings travel as keywords, and you choose which fields become events and keyword collections, so a `tag:"ep042"` or a camera name is still there to filter by once the footage is inside Final Cut. For DaVinci Resolve, export the same target's FCPXML, or an EDL if your workflow needs one — an EDL carries no tags, ratings or file paths, so use NLE Template Export instead when the episode's tags need to come with it.
+NLE Template Export (Workflow → Plan & Deliver → NLE Template Export) carries your organization with the clips. For Final Cut Pro, tags and star ratings travel as keywords, and you choose which fields become events and keyword collections, so a `tag:"ep042"` or a camera name is still there to filter by once the footage is inside Final Cut. For DaVinci Resolve, try the Final Cut Pro target's FCPXML on a small project first: MediaFlow writes version 1.11, which may be newer than your Resolve accepts. The other choice is the DaVinci Resolve target's EDL. An EDL has no file paths, so your editor must already have the clips, and it carries no tags, select status or audio flags; its rating and notes lines are comments that don't import. When the episode's tags need to travel with the clips, use the Final Cut Pro target (or Report → FCPXML), not the EDL.
 
 ## What about publishing?
 
