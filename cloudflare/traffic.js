@@ -161,10 +161,14 @@ export async function recordVisit(db, site, day, v) {
   ).bind(day, site, v.who, v.source, v.medium, v.campaign, v.landing, v.country, v.device).run();
 }
 
-// First-launch count (LRS-7627, design on LRS-7620, Mike 2026-12-13). MediaFlowSwift sends one POST the first time
-// a new copy opens, with only its version number. The day's total goes up by one and that is all. Never stored:
-// IP address (only compared in memory with EXCLUDE_IPS, like visits), user agent, country, any header or any id.
+// First-launch count (LRS-7627). Mike's decision is board task LRS-7620 (2026-12-13), which replaces LON-1646's
+// "skip the anonymous daily count" for this one count; the app sends it only after the person says yes (house rule).
+// MediaFlowSwift sends one POST the first time a new copy opens, with its version number. The day's total goes up
+// by one and that is all. Never stored: IP address (only compared in memory with EXCLUDE_IPS, like visits), user
+// agent, country, any header, any id, or anything else the sender chooses (`source` is always "" for now, so no
+// caller-picked value can become a per-install id).
 const VERSION = /^\d{1,3}(\.\d{1,3}){1,3}$/;
+const LAUNCH_MAX_BYTES = 1024;
 
 /** What to count for a first-launch body (parsed JSON, or null when it wasn't JSON). Junk still counts, as "other". */
 export function launchFor(body, ip, env) {
@@ -172,15 +176,32 @@ export function launchFor(body, ip, env) {
   return {
     who: ipExcluded(ip, env.EXCLUDE_IPS || "") ? "us" : "human",
     version: typeof b.v === "string" && VERSION.test(b.v) ? b.v : "other",
-    source: typeof b.src === "string" ? clean(b.src, 60) : "",
+    source: "",
   };
+}
+
+/** The body as text, or null once it passes `max` bytes. Stops reading there, whatever Content-Length claims. */
+async function readCapped(request, max) {
+  if (+(request.headers.get("Content-Length") || 0) > max) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader(), parts = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) { await reader.cancel().catch(() => {}); return null; }
+    parts.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) { all.set(p, at); at += p.byteLength; }
+  return new TextDecoder().decode(all);
 }
 
 export async function launchFromRequest(request, env) {
   let body = null;
-  if (+(request.headers.get("Content-Length") || 0) <= 1024) {
-    try { body = JSON.parse((await request.text()).slice(0, 1024)); } catch { body = null; }
-  }
+  try { body = JSON.parse(await readCapped(request, LAUNCH_MAX_BYTES)); } catch { body = null; }
   return launchFor(body, request.headers.get("CF-Connecting-IP") || "", env);
 }
 
