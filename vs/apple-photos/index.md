@@ -100,4 +100,4 @@ Keep using Photos if your videos are mostly from your iPhone, fit on one Mac, an
 
 <p>Comparing more ways to keep a video library? See <a href="/blog/2026/11/best-mac-video-library-app/">the best Mac video library app, compared by kind</a>.</p>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs organizing footage in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs Finder and a spreadsheet](/vs/finder-and-spreadsheet/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs iMovie](/vs/imovie/) &middot; [MediaFlowSwift vs organizing footage in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs Finder and a spreadsheet](/vs/finder-and-spreadsheet/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/)

@@ -230,6 +230,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs Adobe Lightroom](/vs/lightroom/)**
   Lightroom is a subscription RAW photo catalog with basic video import and no checksum verification; what MediaFlowSwift proves and adds after the card, and how the two fit together.
 
+- **[MediaFlowSwift vs Photo Mechanic](/vs/photo-mechanic/)**
+  Photo Mechanic is a fast still-photo ingest and culling tool with IPTC captioning, not built for video; what MediaFlowSwift checks, sorts and reviews when the card holds footage.
+
 - **[MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/)**
   Prelude is retired; its ingest tools now live inside Premiere Pro. What Premiere's Ingest Settings check on a card copy, and what MediaFlowSwift adds after it.
 
