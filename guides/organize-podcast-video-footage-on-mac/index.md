@@ -96,7 +96,7 @@ Once an episode is cut and exported, [How to Write Your YouTube Title, Chapters 
 
 - [How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/) — tagging by subject and finding any answer later by what was said, the same way.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — lining up cameras that weren't started together with Audio Sync, in more detail.
-- [How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/) — the Transcript tab's search across every clip, in full.
+- [How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/) — searching every clip's transcript from the Transcript tab.
 - [How to Write Your YouTube Title, Chapters and Tags](/guides/write-youtube-title-description-chapters-tags/) — turning a finished episode's transcript into a title, description, chapters and tags.
 
 [All guides](/guides/) — the full list.
