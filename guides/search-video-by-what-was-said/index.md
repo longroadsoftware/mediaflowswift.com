@@ -79,6 +79,7 @@ MediaFlowSwift's .vtt option follows the W3C's [WebVTT specification](https://ww
 
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging clips with the keyboard.
 - [How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/) — tag each interview subject, then find any answer with a subject tag and a spoken-word search together.
+- [How to Organize Podcast Video Footage on a Mac](/guides/organize-podcast-video-footage-on-mac/) — finding a highlight quote in an episode with a said: chip.
 - [How to Write Your YouTube Title, Chapters and Tags](/guides/write-youtube-title-description-chapters-tags/) — a transcript is also where that draft starts.
 - [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto's own README has no feature for searching speech; see what MediaFlowSwift adds after the copy.
 - [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO's pages don't describe searching by speech; MediaFlowSwift's Transcript tab does.
