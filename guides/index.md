@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-12"
+updated: "2026-12-13"
 permalink: /guides/
 ---
 # Guides
@@ -43,6 +43,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Bring a drive you filled by hand into MediaFlow | [Bring Your Existing Archive Drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/) |
 | Get from 300 clips to your best 30 | [Review and Pick Selects](/guides/review-and-pick-selects-on-a-mac/) |
 | Find the clip where someone said a phrase | [Search by What Was Said](/guides/search-video-by-what-was-said/) |
+| Know which clips need a proxy, and in what codec, before you edit | [Proxy Workflow for 4K Footage](/guides/proxy-workflow-4k-video-mac/) |
 | Send a director a day's report, or an editor a file | [Dailies Report and Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) |
 | See where each clip was shot | [Find Where Footage Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) |
 | Write a YouTube title, description and chapters | [YouTube Title, Chapters and Tags](/guides/write-youtube-title-description-chapters-tags/) |
@@ -140,6 +141,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/)**
   Transcribe your footage on-device, then search every transcript at once for a word or phrase.
+
+- **[How to Set Up a Proxy Workflow for 4K Footage on a Mac](/guides/proxy-workflow-4k-video-mac/)**
+  Find out which clips actually need a proxy and the codec your editor wants, before you make a single one.
 
 - **[How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/)**
   A by-day report for a director to read, and a separate export for your editor's software.
