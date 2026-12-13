@@ -38,7 +38,7 @@ Support & Feedback used to send you down a different path depending on what you 
 
 ## Sign up for release emails without leaving the app
 
-Want an email when a new version ships? You can join that list from inside the app now, no trip to the website required.
+You can now join the release mailing list right from the app, no trip to the website required.
 
 ## Drive Checkup
 
