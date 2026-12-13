@@ -10,7 +10,7 @@ faq:
   - q: "How much shared sound does Audio Sync need?"
     a: "At least five seconds of sound the recorder and the camera both picked up, or half the shorter file's length when it runs under ten seconds. A recorder left running in the same room as the camera almost always clears that easily."
   - q: "Can I sync more than one camera against the recorder at once?"
-    a: "Yes. Select every camera clip and the recorder's file together and run Audio Sync once. With fewer than two items selected, it compares every clip with sound in the project, which also works but takes longer on a big project."
+    a: "Yes. Select every camera clip and the recorder's file together and run Audio Sync once. With fewer than two items selected, it compares every clip with sound in the project."
   - q: "Does Audio Sync move, trim or change my files?"
     a: "No. It only reports how far apart two files started, for example an offset in seconds. Nothing about the clip or the recorder's file changes; you carry the offset into your editing app yourself."
 ---
@@ -38,7 +38,11 @@ A field recorder isn't a camera card, so bring its file in with the Folder sourc
 4. Set the Camera picker to a name for the recorder, such as "Zoom H6" or "Boom", so it gets its own folder and its own name in the project. Click New camera… if it isn't listed yet
 5. Click Import Selected
 
-> For a Folder source, the checksum is taken from the file in the source folder instead of a card, then the copy is read back from the destination drive and compared the same way.
+The import is checked the same way as a camera card's. In the manual's words:
+
+> As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two.
+
+With a recorder, its SD card or the folder you copied its files to stands in for the camera card.
 
 Import your camera cards the same way you always do, each under its own camera name. By the time every source is in the project, the recorder's file sits beside the camera clips it needs to line up with, each one checked against its original the moment it was copied.
 
