@@ -18,6 +18,17 @@ Status: proposal only. Nothing here changes `tools/publish-release.sh`; 1.13 (De
 | Rollback | Untrack LFS and commit zips normally again. | Revert the script change. A zip in `downloads/` is ignored by the build anyway, so nothing visible changes either way. | n/a |
 | Stops history growth | Moves it to LFS storage, which also never forgets. | Yes. | — |
 
+## Checked live (2026-12-12, LON-7441)
+
+The updater path for B was tested against the live site, not just read from the code:
+
+- `curl --max-redirs 0 https://mediaflowswift.com/downloads/MediaFlowswift-1.12.3.zip`: status 200, 0 redirects, `application/zip`, 48,833,882 bytes.
+- sha256 of the downloaded bytes is `94d7cd3c…85b2fdcc`, exactly the `size` and `sha256` in the live `downloads/latest.json`.
+- The same file straight from the GitHub Release answers 302, so the updater can't use that URL directly. The Worker stream is what makes B work.
+- `_config.yml` excludes `downloads/*.zip`, so the zip committed by the script is not in the deployed site at all.
+
+Re-run the first two checks after the first release made by the changed script (step 4 below).
+
 ## Recommendation: B
 
 Option B is already how the zip reaches users; the copy in git does nothing. The follow-up change to `tools/publish-release.sh`, after 1.13, would be:
