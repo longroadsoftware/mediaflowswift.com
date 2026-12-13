@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize Podcast Video Footage on a Mac"
 description: "Keep host, guest and screen-share recordings apart across episodes, line up cameras that weren't synced on set, and find a quote for a highlight clip fast."
 published: "2026-12-12"
+updated: "2026-12-21"
 permalink: /guides/organize-podcast-video-footage-on-mac/
 faq:
   - q: "Does MediaFlowSwift sync a host camera and a guest camera that were started separately?"
@@ -79,7 +80,7 @@ Once an episode is transcribed, the toolbar search field (Cmd+F) answers the que
 
 ## How do I hand an episode off to my editor?
 
-NLE Template Export (Workflow → Plan & Deliver → NLE Template Export) carries your organization with the clips. For Final Cut Pro, tags and star ratings travel as keywords, and you choose which fields become events and keyword collections, so a `tag:"ep042"` or a camera name is still there to filter by once the footage is inside Final Cut. For DaVinci Resolve, try the Final Cut Pro target's FCPXML on a small project first: MediaFlow writes version 1.11, which may be newer than your Resolve accepts. The other choice is the DaVinci Resolve target's EDL. An EDL has no file paths, so your editor must already have the clips, and it carries no tags, select status or audio flags; its rating and notes lines are comments that don't import. When the episode's tags need to travel with the clips, use the Final Cut Pro target (or Report → FCPXML), not the EDL.
+NLE Template Export (Workflow → Plan & Deliver → NLE Template Export) carries your organization with the clips. For Final Cut Pro, tags and star ratings travel as keywords, and you choose which fields become events and keyword collections, so a `tag:"ep042"` or a camera name is still there to filter by once the footage is inside Final Cut. For DaVinci Resolve, use the Final Cut Pro target's FCPXML with Create timeline of all clips left on. Resolve's File → Import → Timeline brings in that timeline with every clip, linked to its file. The other choice is the DaVinci Resolve target's EDL. An EDL has no file paths, so your editor must already have the clips, and it carries no tags, select status or audio flags; its rating and notes lines are comments that don't import. When the episode's tags need to travel with the clips, use the Final Cut Pro target (or Report → FCPXML), not the EDL.
 
 ## What about publishing?
 

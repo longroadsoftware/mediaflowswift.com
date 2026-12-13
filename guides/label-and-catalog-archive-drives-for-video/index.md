@@ -3,7 +3,7 @@ layout: guide
 title: "How to Label and Catalog Your Archive Drives for Video"
 description: "MediaFlowSwift numbers every archive drive and keeps a record of what's on it, so labeling your shelf of USB drives takes one sticker, not a spreadsheet."
 published: "2026-10-13"
-updated: "2026-12-12"
+updated: "2026-12-21"
 permalink: /guides/label-and-catalog-archive-drives-for-video/
 ---
 # How to Label and Catalog Your Archive Drives for Video
@@ -62,7 +62,11 @@ Your project's destination can be any folder: a network share, an external drive
 
 > 3 clips (12.4 GB) are organized outside this project's folder and will not be on the archive drive.
 
-The outside-the-folder count can include clips that are imported but not yet organized, or missing, not only clips organized elsewhere on purpose. The Archive sheet gives you a count and a size, not a list of names. Check the count before you label a drive and shelve it.
+Clips you imported but haven't organized yet are outside the folder too, because an import leaves them where Settings › Storage › Imports go to put them. The sheet says those apart:
+
+> 12 clips (1.13 GB) were imported and not organized yet, so they are outside this project’s folder and will not be on the archive drive.
+
+The count can also include clips that are missing from a place outside the folder. The Archive sheet gives you a count and a size, not a list of names. Check the count before you label a drive and shelve it.
 
 ## Projects too large for one drive still get tracked
 
