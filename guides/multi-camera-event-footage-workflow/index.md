@@ -96,6 +96,7 @@ On a card where the camera keeps its own list of clips, such as a Sony or Canon 
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — importing a drone card on its own, with GPS Scenes and the Shoot Map in more detail.
 - [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — keeping ceremony, reception and toasts apart on top of the camera folders this guide covers.
 - [How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/) — keeping each interview apart from B-roll, and finding any quote later.
+- [How to Organize Podcast Video Footage on a Mac](/guides/organize-podcast-video-footage-on-mac/) — lining up a host and a guest camera with Audio Sync the same way, episode after episode.
 
 [All guides](/guides/) — the full list.
 

@@ -84,3 +84,28 @@ NLE Template Export (Workflow → Plan & Deliver → NLE Template Export) carrie
 ## What about publishing?
 
 Once an episode is cut and exported, [How to Write Your YouTube Title, Chapters and Tags](/guides/write-youtube-title-description-chapters-tags/) covers turning a transcript of the finished video into a title, description, chapters and tags you edit and publish yourself.
+
+## Read more
+
+- [Audio Waveform Sync](/manual/organizing-media/#audio-waveform-sync) — lining up cameras, or a sound recorder's file, by their sound
+- [Speech Transcription](/manual/organizing-media/#speech-transcription) — transcribing, correcting and exporting a transcript, in full
+- [Filtering and Searching](/manual/managing-clips/#filtering-and-searching) — every search chip, including said and tag
+- [Choosing an Export for Your Editor](/manual/reports/#choosing-an-export-for-your-editor) — what each hand-off format carries, in full
+
+## Other guides
+
+- [How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/) — tagging by subject and finding any answer later by what was said, the same way.
+- [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — lining up cameras that weren't started together with Audio Sync, in more detail.
+- [How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/) — searching every clip's transcript from the Transcript tab.
+- [How to Write Your YouTube Title, Chapters and Tags](/guides/write-youtube-title-description-chapters-tags/) — turning a finished episode's transcript into a title, description, chapters and tags.
+
+[All guides](/guides/) — the full list.
+
+## Organize your own podcast footage
+
+Checked imports, Audio Sync's offsets and search across every transcript are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+
+<div class="hero-actions">
+  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta quiet" href="/#plans">See the plans</a>
+</div>
