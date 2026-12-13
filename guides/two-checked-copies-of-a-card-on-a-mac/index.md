@@ -3,7 +3,7 @@ layout: guide
 title: "How to Keep Two Checked Copies of a Memory Card on a Mac"
 description: "Import a card to two places at once with Also copy to, or archive the project to a second drive later. Two checksum-verified copies either way."
 published: "2026-10-13"
-updated: "2026-12-12"
+updated: "2026-12-21"
 permalink: /guides/two-checked-copies-of-a-card-on-a-mac/
 faq:
   - q: "How do I get two checked copies of a card in one import?"
@@ -68,6 +68,8 @@ The project folder matters because your project's destination doesn't have to be
 MediaFlowSwift warns you before archiving goes ahead, with how many clips and how much data are outside the project folder:
 
 > 3 clips (12.4 GB) are organized outside this project's folder and will not be on the archive drive.
+
+Clips you imported but haven't organized yet get their own wording, "were imported and not organized yet". Organize them first, and they go wherever the project's destination is.
 
 If you see that warning and want those clips on the archive drive too, changing the project's destination on its own will not move them:
 
