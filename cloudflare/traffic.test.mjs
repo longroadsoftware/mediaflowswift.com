@@ -1,7 +1,7 @@
 // node --test cloudflare/traffic.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mustAsk, sourceOf, mapHost, landingFor, whoIs, isPageLink, tagHref, carryParams, deviceOf } from "./traffic.js";
+import { mustAsk, sourceOf, mapHost, landingFor, whoIs, isPageLink, tagHref, carryParams, deviceOf, launchFor, launchFromRequest, recordLaunch, stats } from "./traffic.js";
 
 const HOME = "50.42.107.18/32,2001:1960:6800:88df::/64";
 const ENV = { EXCLUDE_IPS: HOME };
@@ -152,4 +152,49 @@ test("download.html passes the carried source to /get, also for a visitor who la
   assert.equal(await downloadHref("?rdt_cid=secret", "/?src=reddit&med=paid&cmp=reddit-ads#plans"),
     "/get?src=reddit&med=paid&cmp=reddit-ads");
   assert.equal(await downloadHref("", "/#plans"), "/get");
+});
+
+const post = (body, h = {}) => new Request("https://mediaflowswift.com/api/first-launch", {
+  method: "POST", body, headers: { "Content-Type": "application/json", "CF-Connecting-IP": "41.0.0.1", ...h },
+});
+
+test("a first launch counts the version only; junk becomes other", async () => {
+  assert.deepEqual(await launchFromRequest(post('{"v":"1.14.0"}'), ENV), { who: "human", version: "1.14.0", source: "" });
+  assert.deepEqual(await launchFromRequest(post('{"v":"1.14.0","src":"YouTube<x>"}'), ENV), { who: "human", version: "1.14.0", source: "youtubex" });
+  assert.equal((await launchFromRequest(post('{"v":"1.14.0"}', { "CF-Connecting-IP": "50.42.107.18" }), ENV)).who, "us");
+  for (const bad of ['{"v":"1.14.0; DROP"}', '{"v":"1"}', '{"v":"1.2.3.4.5"}', '{"v":14}', "not json", "[1]", "", '"x"'])
+    assert.equal((await launchFromRequest(post(bad), ENV)).version, "other", bad);
+  assert.equal((await launchFromRequest(post('{"v":"1.14.0","pad":"' + "x".repeat(2000) + '"}'), ENV)).version, "other");
+  assert.equal(launchFor({ v: "1.14.0", src: { a: 1 } }, "", ENV).source, "");
+  assert.deepEqual(Object.keys(launchFor({ v: "1.14.0", ip: "1.2.3.4", id: "abc" }, "41.0.0.1", ENV)).sort(), ["source", "version", "who"]);
+});
+
+function fakeDb(missingLaunches = false) {
+  const calls = [];
+  return {
+    calls,
+    prepare(sql) {
+      return {
+        bind(...args) {
+          calls.push({ sql, args });
+          const fail = missingLaunches && sql.includes("launches");
+          return {
+            run: async () => ({}),
+            all: async () => { if (fail) throw new Error("no such table: launches"); return { results: [{ sql }] }; },
+          };
+        },
+      };
+    },
+  };
+}
+
+test("a launch adds one to that day's row, and stats carry launches (none before the migration)", async () => {
+  const db = fakeDb();
+  await recordLaunch(db, "2027-01-25", { who: "human", version: "1.14.0", source: "" });
+  assert.match(db.calls[0].sql, /INSERT INTO launches[^]*DO UPDATE SET n = n \+ 1/);
+  assert.deepEqual(db.calls[0].args, ["2027-01-25", "human", "1.14.0", ""]);
+  assert.equal((await stats(fakeDb(), 7)).launches.length, 1);
+  const s = await stats(fakeDb(true), 7);
+  assert.deepEqual(s.launches, []);
+  assert.equal(s.visits.length, 1);
 });

@@ -161,6 +161,36 @@ export async function recordVisit(db, site, day, v) {
   ).bind(day, site, v.who, v.source, v.medium, v.campaign, v.landing, v.country, v.device).run();
 }
 
+// First-launch count (LRS-7627, design on LRS-7620, Mike 2026-12-13). MediaFlowSwift sends one POST the first time
+// a new copy opens, with only its version number. The day's total goes up by one and that is all. Never stored:
+// IP address (only compared in memory with EXCLUDE_IPS, like visits), user agent, country, any header or any id.
+const VERSION = /^\d{1,3}(\.\d{1,3}){1,3}$/;
+
+/** What to count for a first-launch body (parsed JSON, or null when it wasn't JSON). Junk still counts, as "other". */
+export function launchFor(body, ip, env) {
+  const b = body && typeof body === "object" && !Array.isArray(body) ? body : {};
+  return {
+    who: ipExcluded(ip, env.EXCLUDE_IPS || "") ? "us" : "human",
+    version: typeof b.v === "string" && VERSION.test(b.v) ? b.v : "other",
+    source: typeof b.src === "string" ? clean(b.src, 60) : "",
+  };
+}
+
+export async function launchFromRequest(request, env) {
+  let body = null;
+  if (+(request.headers.get("Content-Length") || 0) <= 1024) {
+    try { body = JSON.parse((await request.text()).slice(0, 1024)); } catch { body = null; }
+  }
+  return launchFor(body, request.headers.get("CF-Connecting-IP") || "", env);
+}
+
+export async function recordLaunch(db, day, l) {
+  await db.prepare(
+    `INSERT INTO launches (day, who, version, source, n) VALUES (?1, ?2, ?3, ?4, 1)
+     ON CONFLICT (day, who, version, source) DO UPDATE SET n = n + 1`
+  ).bind(day, l.who, l.version, l.source).run();
+}
+
 /** Internal page link (not an asset, not another site, not a #fragment)? */
 export function isPageLink(href) {
   if (!href || href.startsWith("#")) return false;
@@ -209,7 +239,10 @@ export async function stats(db, days) {
   const since = new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
   const v = await db.prepare(`SELECT day, site, who, source, medium, campaign, landing, country, device, n FROM visits WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all();
   const d = await db.prepare(`SELECT day, site, who, source, medium, campaign, country, device, n FROM downloads WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all();
-  return { since, visits: v.results, downloads: d.results };
+  // Until Hermes runs the launches migration on lrs-traffic, the table is missing: report none rather than fail.
+  const l = await db.prepare(`SELECT day, who, version, source, n FROM launches WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all()
+    .catch(() => ({ results: [] }));
+  return { since, visits: v.results, downloads: d.results, launches: l.results };
 }
 
 // Where the law asks for a yes before analytics cookies (Mike, 2026-11-13): the EU, the rest of the
