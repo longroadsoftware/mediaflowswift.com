@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mediaflowswift.com/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://mediaflowswift.com/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://mediaflowswift.com/download.html</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://mediaflowswift.com/changes/</loc><lastmod>2026-11-30</lastmod></url>
   <!-- manual: written by tools/import-guide.sh, do not edit by hand -->
@@ -22,7 +22,7 @@
   <url><loc>https://mediaflowswift.com/manual/keyboard-shortcuts/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://mediaflowswift.com/manual/troubleshooting/</loc><lastmod>2026-12-05</lastmod></url>
   <!-- end of manual -->
-  <url><loc>https://mediaflowswift.com/faq.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://mediaflowswift.com/faq.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://mediaflowswift.com/guides/verify-footage-copied-before-erasing-card/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mediaflowswift.com/guides/recover-deleted-video-footage-from-sd-card-mac/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://mediaflowswift.com/guides/sd-card-not-showing-up-on-mac/</loc><lastmod>2026-12-12</lastmod></url>
@@ -74,7 +74,7 @@
   <url><loc>https://mediaflowswift.com/vs/davinci-resolve-clone-tool/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://mediaflowswift.com/vs/apple-photos/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://mediaflowswift.com/vs/final-cut-pro-libraries/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://mediaflowswift.com/vs/card-offload/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://mediaflowswift.com/vs/card-offload/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://mediaflowswift.com/vs/postlab/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://mediaflowswift.com/vs/lightroom/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://mediaflowswift.com/vs/carbon-copy-cloner/</loc><lastmod>2026-12-11</lastmod></url>
@@ -90,9 +90,9 @@
   <url><loc>https://mediaflowswift.com/contact.html</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://mediaflowswift.com/refunds.html</loc><lastmod>2026-09-24</lastmod></url>
   <url><loc>https://mediaflowswift.com/terms.html</loc><lastmod>2026-10-17</lastmod></url>
-  <url><loc>https://mediaflowswift.com/privacy.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://mediaflowswift.com/privacy.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://mediaflowswift.com/creators/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://mediaflowswift.com/about/</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://mediaflowswift.com/about/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://mediaflowswift.com/proof/</loc><lastmod>2026-12-12</lastmod></url>
   <!-- blog: written by tools/build-blog.py, do not edit by hand -->
   <url><loc>https://mediaflowswift.com/blog/</loc><lastmod>2026-11-25</lastmod></url>
@@ -100,7 +100,7 @@
   <url><loc>https://mediaflowswift.com/blog/category/organization/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://mediaflowswift.com/blog/category/software/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://mediaflowswift.com/blog/category/workflow/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://mediaflowswift.com/blog/2026/11/video-creator-workflow-mac/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://mediaflowswift.com/blog/2026/11/video-creator-workflow-mac/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://mediaflowswift.com/blog/2026/11/external-hard-drives-for-video-mac/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://mediaflowswift.com/blog/2026/11/sd-card-as-backup/</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://mediaflowswift.com/blog/2026/11/old-archive-footage/</loc><lastmod>2026-11-02</lastmod></url>
