@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Paddle brings the buyer here with ?_ptxn=<transaction id>, and that number can be exchanged
-     for the licence key together with the buyer's email (LON-7267, audit M3). The home page's
+     for the license key together with the buyer's email (LON-7267, audit M3). The home page's
      checkout keeps that email in this tab; without it the page asks for it. No referrer at all leaves this page, and the script
      below takes the number out of the address bar as soon as it has read it (keeping sandbox=1),
      so it is not passed on as a referrer. This page loads no analytics. A CORS request
-     sends this site's Origin whatever the referrer policy, which the licence service checks; the
+     sends this site's Origin whatever the referrer policy, which the license service checks; the
      key fetch also sends an origin-only Referer, as a precaution, not a fix. -->
 <meta name="referrer" content="no-referrer">
 <title>Thank you — MediaFlowSwift</title>
-<meta name="description" content="Your MediaFlowSwift licence key and how to enter it in the app.">
+<meta name="description" content="Your MediaFlowSwift license key and how to enter it in the app.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,10 +52,10 @@
 <main class="wrap">
 <article class="doc">
   <h1>Thank you</h1>
-  <p id="lead">Your payment went through. Your licence key is on its way.</p>
+  <p id="lead">Your payment went through. Your license key is on its way.</p>
 
   <div class="keybox" id="keybox" hidden>
-    <span class="tag">Your licence key</span>
+    <span class="tag">Your license key</span>
     <p class="key"><code id="key"></code></p>
     <button type="button" class="cta" id="copy">Copy key</button>
     <span class="copied" id="copied" hidden>Copied</span>
@@ -104,7 +104,7 @@
 <script src="key-lookup.js"></script>
 <script src="paddle-config.js"></script>
 <script>
-/* Paddle sends the buyer here with ?_ptxn=<transaction id>. The licence service turns that number and the
+/* Paddle sends the buyer here with ?_ptxn=<transaction id>. The license service turns that number and the
  * buyer's email into a key. The webhook usually gets there first; if not, the service reads the transaction from Paddle itself. */
 (function () {
   var cfg = window.MediaFlowPaddle;
@@ -131,7 +131,7 @@
     ask.hidden = true;
     keyEl.textContent = key;
     keybox.hidden = false;
-    lead.textContent = "Your payment went through. Here is your licence key; keep it somewhere safe.";
+    lead.textContent = "Your payment went through. Here is your license key; keep it somewhere safe.";
     say("");
   }
 
@@ -170,7 +170,7 @@
       .catch(function () {
         if (tries < 3) return setTimeout(fetchKey, 5000);
         find.disabled = false;
-        say("The licence service did not answer. Your key will be on your receipt; if not, email support@mediaflowswift.com with transaction " + txn + ".");
+        say("The license service did not answer. Your key will be on your receipt; if not, email support@mediaflowswift.com with transaction " + txn + ".");
       });
   }
   ask.addEventListener("submit", function (event) {

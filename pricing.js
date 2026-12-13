@@ -134,7 +134,7 @@
         // The thank-you page sends this email with the number: the number alone no longer gets the key (LON-7267).
         // Kept in this tab only (key-lookup.js); never in the address.
         window.MediaFlowKey.remember(txn, event.data && event.data.customer && event.data.customer.email);
-        say("Payment complete. Fetching your licence key…");
+        say("Payment complete. Fetching your license key…");
         setTimeout(function () { window.location.href = thanksUrl(txn); }, 1500);
       }
       if (event.name === "checkout.error" || event.name === "checkout.payment-error") console.warn(event.name, event);

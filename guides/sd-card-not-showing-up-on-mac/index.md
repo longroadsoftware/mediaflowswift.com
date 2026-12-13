@@ -6,7 +6,7 @@ published: "2026-12-08"
 permalink: /guides/sd-card-not-showing-up-on-mac/
 faq:
   - q: "Why does my SD card show up in Disk Utility but not in Finder?"
-    a: "Disk Utility lists the card itself; Finder only shows a card once its volume is mounted. If the volume is greyed out in Disk Utility, select it and click Mount. Also check Finder → Settings, where External disks can be turned off for the sidebar and the desktop. If Mount fails, the Mac can reach the card but can't read what's on it, and that is a card problem, not a reader problem."
+    a: "Disk Utility lists the card itself; Finder only shows a card once its volume is mounted. If the volume is grayed out in Disk Utility, select it and click Mount. Also check Finder → Settings, where External disks can be turned off for the sidebar and the desktop. If Mount fails, the Mac can reach the card but can't read what's on it, and that is a card problem, not a reader problem."
   - q: "Is it safe to reformat a card that won't mount?"
     a: "Not if it still has footage you don't have anywhere else. Formatting starts a new, empty card. When the Mac says the disk you inserted was not readable, click Ignore or Eject, not Initialize. Try the card in the camera that shot it and in another reader first, and if it still won't read, ask a data-recovery service before anything writes to the card."
   - q: "Could the card reader or cable be the problem, not the card?"
@@ -47,7 +47,7 @@ Also check that the card is pushed all the way in, and that a microSD card is se
 
 Open Disk Utility (in Applications → Utilities) and choose View → Show All Devices. You're looking for the card in the list on the left.
 
-- **The card is listed, greyed out.** The Mac sees the card, but its volume isn't mounted. Select it and click **Mount**. [Apple's Disk Utility guide](https://support.apple.com/guide/disk-utility/mount-a-volume-thats-been-ejected-dskutl1027/mac) explains this step.
+- **The card is listed, grayed out.** The Mac sees the card, but its volume isn't mounted. Select it and click **Mount**. [Apple's Disk Utility guide](https://support.apple.com/guide/disk-utility/mount-a-volume-thats-been-ejected-dskutl1027/mac) explains this step.
 - **The card is listed, but Mount fails.** The Mac can reach the card, but can't read what's on it. That's a card problem. Try it in the camera that shot it: if the camera can still play the clips, the card isn't empty, and the steps below still apply.
 - **The card isn't listed at all.** The Mac can't reach the card. If Step 1 already ruled out the reader and port, the card itself may have failed.
 
@@ -82,7 +82,7 @@ A card that mounts and reads, but has shown other warning signs such as recordin
 
 ## Why does my SD card show up in Disk Utility but not in Finder?
 
-Disk Utility lists the card itself. Finder only shows a card once its volume is mounted. If the volume is greyed out in Disk Utility, select it and click Mount.
+Disk Utility lists the card itself. Finder only shows a card once its volume is mounted. If the volume is grayed out in Disk Utility, select it and click Mount.
 
 If it's mounted and still missing from Finder, check Finder → Settings. External disks can be turned off for the sidebar and for the desktop. If Mount fails, the Mac can reach the card but can't read what's on it. That is a card problem, not a reader problem.
 

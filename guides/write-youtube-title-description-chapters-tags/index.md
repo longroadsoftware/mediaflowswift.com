@@ -69,7 +69,7 @@ The checklist beside the editor runs on whatever's in the fields, whether you wr
 
 The tag count follows the [YouTube Data API's videos reference](https://developers.google.com/youtube/data/reference/rest/v3/videos). That reference gives tags a 500-character limit, counts the commas between tags, and counts a tag with a space as if it were wrapped in quotation marks. The same reference caps a title at 100 characters and rules out &lt; and > in a title or description.
 
-Past the red items, the rest of the checklist is advice, not a YouTube rule. The grey items flag a title cut off in search past about 60 characters. They also check that your main phrase sits early in the title and within the first 150 characters of the description. Capitals that make a title harder to scan, and repeated tags, are flagged too.
+Past the red items, the rest of the checklist is advice, not a YouTube rule. The gray items flag a title cut off in search past about 60 characters. They also check that your main phrase sits early in the title and within the first 150 characters of the description. Capitals that make a title harder to scan, and repeated tags, are flagged too.
 
 ## How do I get the words onto the video?
 
@@ -93,7 +93,7 @@ The manual's warning about the SEO agent's draft:
 
 - [Preparing a Video for YouTube](/manual/publishing/#preparing-a-video-for-youtube) — the full workflow, step by step
 - [The SEO Agent](/manual/publishing/#the-seo-agent) — what it does, which model writes it, and what's sent where
-- [The Publishing Checklist](/manual/publishing/#the-publishing-checklist) — every check, red and grey, in full
+- [The Publishing Checklist](/manual/publishing/#the-publishing-checklist) — every check, red and gray, in full
 - [Applying Your Details to the Video You Uploaded](/manual/publishing/#applying-your-details-to-the-video-you-uploaded) — what Apply changes on the video, and what it never touches
 
 ## Other guides

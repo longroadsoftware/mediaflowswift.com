@@ -91,7 +91,7 @@ Import takes common video, photo and audio formats, and it counts [what it leave
 
 ### Sorting happens as suggestions
 
-After an import, MediaFlowSwift proposes a category, a camera and a scene for each new clip. A [proposal](/manual/organizing-media/#proposals-what-import-analysis-suggests) is only a suggestion. It shows in grey italics, and the clip keeps its real category until you accept. The basic pass runs on the Mac. A model can refine the proposals, but that is optional and off by default.
+After an import, MediaFlowSwift proposes a category, a camera and a scene for each new clip. A [proposal](/manual/organizing-media/#proposals-what-import-analysis-suggests) is only a suggestion. It shows in gray italics, and the clip keeps its real category until you accept. The basic pass runs on the Mac. A model can refine the proposals, but that is optional and off by default.
 
 ## How do you pick the good clips quickly?
 
