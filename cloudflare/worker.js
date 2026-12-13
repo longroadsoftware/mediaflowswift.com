@@ -11,8 +11,8 @@
 // It also runs first for files (run_worker_first), so it can count where each visit came from
 // (cloudflare/traffic.js, D1 `lrs-traffic`, daily totals only; LON-3645) and serve those totals at
 // /api/traffic-stats to the KPI report. Counting never slows or breaks a page: it runs after the
-// response (waitUntil) and every error is caught.
-import { landingFor, recordVisit, chicagoDate, carryParams, rewriteLinks, stats, mustAsk } from "./traffic.js";
+// response (waitUntil) and every error is caught. /api/first-launch adds one to the day's count of new app copies.
+import { landingFor, recordVisit, chicagoDate, carryParams, rewriteLinks, stats, mustAsk, launchFromRequest, recordLaunch } from "./traffic.js";
 
 const SITE = "mediaflowswift.com";
 
@@ -79,6 +79,20 @@ export default {
       return new Response(JSON.stringify(await stats(env.TRAFFIC, url.searchParams.get("days"))), {
         headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
       });
+    }
+
+    // First launch of a new copy of the app (LRS-7627; Mike's decision LRS-7620; the app sends it only after the
+    // person says yes). Always 204, even for junk, so the app has nothing to learn or retry. Only the day's total is
+    // kept; nothing about who sent it.
+    if (path === "/api/first-launch") {
+      if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
+      try {
+        const l = await launchFromRequest(request, env);
+        if (env.TRAFFIC) ctx.waitUntil(recordLaunch(env.TRAFFIC, chicagoDate(), l).catch((e) => console.error("launch count failed", String(e))));
+      } catch (e) {
+        console.error("launch count failed", String(e));
+      }
+      return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
     }
 
     // The app zip (over the 25 MiB asset limit) comes from the GitHub Release of the same version. Fetched here and
