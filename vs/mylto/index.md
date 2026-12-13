@@ -78,7 +78,7 @@ A dash means the feature is not offered, or is not listed on that app's own page
 
 MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
 
-In US dollars, as listed on [myLTO's Mac page](https://www.imagineproducts.com/product/mylto/mac) on 11 December 2026: a perpetual licence is $299.00. Extended update coverage after the first 12 months is $79.00 a year if it renews automatically, or $99.00 a year paid as you go. A 30-day rental is $100.00. No free tier is listed; a demo requires an Imagine Products account login.
+In US dollars, as listed on [myLTO's Mac page](https://www.imagineproducts.com/product/mylto/mac) on 11 December 2026: a perpetual license is $299.00. Extended update coverage after the first 12 months is $79.00 a year if it renews automatically, or $99.00 a year paid as you go. A 30-day rental is $100.00. No free tier is listed; a demo requires an Imagine Products account login.
 
 ## Which one should you pick?
 

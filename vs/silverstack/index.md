@@ -43,7 +43,7 @@ Silverstack XT can sort, rate, label and search clips too, so the difference her
 - MediaFlowSwift writes no MHL file and no DIT-style transfer report, and it has no SDI playback, scopes or ALE export. If a production needs those, Pomfort covers them.
 - MediaFlowSwift can copy a card to two places in one import, with Also copy to on the Import sheet. It reads the card once and checks each copy against the card. A second copy can also come later, when you archive the project to another drive. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later. A Windows version is not out yet.
-- Pomfort's licences end. After a timed licence or a subscription ends, Pomfort gives you read-only access to your projects.
+- Pomfort's licenses end. After a timed license or a subscription ends, Pomfort gives you read-only access to your projects.
 
 ## How is each one priced?
 
@@ -82,8 +82,8 @@ Pick Offload Manager or Silverstack XT if you are a DIT, or you hand media to a 
 <ul class="vs-sources">
   <li><a href="https://pomfort.com/offloadmanager/">Offload Manager product page, Pomfort</a></li>
   <li><a href="https://pomfort.com/silverstack/">Silverstack XT product page, Pomfort</a></li>
-  <li><a href="https://pomfort.com/store/offloadmanager/licenses/">Offload Manager licences, Pomfort store</a> (prices checked 5 November 2026)</li>
-  <li><a href="https://pomfort.com/store/silverstack/licenses/">Silverstack XT licences, Pomfort store</a> (prices checked 5 November 2026)</li>
+  <li><a href="https://pomfort.com/store/offloadmanager/licenses/">Offload Manager licenses, Pomfort store</a> (prices checked 5 November 2026)</li>
+  <li><a href="https://pomfort.com/store/silverstack/licenses/">Silverstack XT licenses, Pomfort store</a> (prices checked 5 November 2026)</li>
   <li><a href="https://theasc.com/mitc/asc-media-hash-list/">ASC Media Hash List, American Society of Cinematographers</a></li>
   <li><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">Secure Hash Standard (FIPS 180-4), NIST</a></li>
   <li><a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow verifies copies, MediaFlowSwift manual</a></li>
