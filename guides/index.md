@@ -38,6 +38,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Keep a main camera, a GoPro and a drone apart at any multi-camera event | [Organize Multi-Camera Event Footage](/guides/multi-camera-event-footage-workflow/) |
 | Keep a listing's rooms, cameras and audio recorder apart | [Organize Real Estate and Airbnb Footage](/guides/organize-real-estate-airbnb-listing-footage-on-mac/) |
 | Keep an interview subject's answers apart from B-roll, and find any quote later | [Organize Documentary Interview Footage](/guides/organize-documentary-interview-footage-on-mac/) |
+| Keep a host, a guest and a screen share apart episode after episode, and find a quote for a highlight | [Organize Podcast Video Footage](/guides/organize-podcast-video-footage-on-mac/) |
 | Know which shelf drive holds an old project | [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/) |
 | Bring a drive you filled by hand into MediaFlow | [Bring Your Existing Archive Drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/) |
 | Get from 300 clips to your best 30 | [Review and Pick Selects](/guides/review-and-pick-selects-on-a-mac/) |
@@ -122,6 +123,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/)**
   Tag each subject's interview and B-roll, keep the two apart in their own folders, and find any answer later by searching what was said.
+
+- **[How to Organize Podcast Video Footage on a Mac](/guides/organize-podcast-video-footage-on-mac/)**
+  Import a host camera, a guest camera and a screen share without mixing them up, line up sources that weren't started together, and find a quote for a highlight clip by what was said.
 
 - **[How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/)**
   Every archive drive gets a number, and the app keeps the record of what went where. One sticker per drive, not a spreadsheet.

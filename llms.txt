@@ -60,6 +60,7 @@ Plain answers to the questions people ask when moving footage off a card on a Ma
 - How to organize multi-camera event footage on a Mac: https://mediaflowswift.com/guides/multi-camera-event-footage-workflow/ — checked import from a main camera, a GoPro and a drone kept in their own camera folders, then lined up with Audio Sync for a multicam edit
 - How to organize real estate and Airbnb listing footage on a Mac: https://mediaflowswift.com/guides/organize-real-estate-airbnb-listing-footage-on-mac/ — drone, gimbal and phone footage from a listing shoot imported with every copy checked, each room and each property kept apart
 - How to organize documentary interview footage on a Mac: https://mediaflowswift.com/guides/organize-documentary-interview-footage-on-mac/ — interview clips in the Interview category and cutaways in B-roll, tagged by subject, found later by combining a subject tag with words spoken in the transcript; FCPXML keeps tags, ratings and selects; an EDL drops tags and select status
+- How to organize podcast video footage on a Mac: https://mediaflowswift.com/guides/organize-podcast-video-footage-on-mac/ — host camera, guest camera and screen share imported under their own camera name, a Zoom or screen-capture recording imported and checksummed from a folder since it isn't on a card, episodes kept apart with a tag or one project each, cameras lined up with Audio Sync, and a highlight quote found by searching what was said
 
 ## Blog
 
