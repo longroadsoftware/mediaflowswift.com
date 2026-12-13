@@ -5,10 +5,18 @@
    - on the home page, the menu link for the section on screen is lit
    - [data-reveal] blocks and the seven-step timeline animate in (motion allowed only)
    - feature cards get a light that follows the pointer
+   - seasonal [data-until] lines are removed once their date has passed
    - the hero's REC timecode runs, and the screenshot tilts flat as you scroll */
 (function () {
   var root = document.documentElement;
   root.classList.add("js");
+  // Seasonal lines ([data-until="YYYY-MM-DD"]) disappear after that day, local time
+  var today = new Date();
+  var ymd = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) + "-" + ("0" + today.getDate()).slice(-2);
+  document.querySelectorAll("[data-until]").forEach(function (el) {
+    if (ymd > el.getAttribute("data-until")) el.remove();
+  });
+
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Header: shadow and progress line
