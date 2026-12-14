@@ -42,6 +42,12 @@
     return url.toString();
   }
 
+  /* Coming back with the Back button shows the page as it was left ("Taking you to the yearly plans…",
+   * button off); make it usable again. */
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) { checkBtn.disabled = false; say(""); }
+  });
+
   askForm.addEventListener("submit", function (event) {
     event.preventDefault();
     var typed = emailEl.value.trim();

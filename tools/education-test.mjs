@@ -1,9 +1,11 @@
 /* Walks the school discount from end to end (LRS-7619) in a small fake browser: the /education/ page asks the
    licence service for a code, checks the code, and sends the visitor to the home page's plans; pricing.js there
    starts on the yearly prices and opens Paddle's checkout with the discount, and the code leaves the address.
-   The licence service is faked with the replies its EDUCATION.md describes. No install:
+   The licence service is faked with the replies its EDUCATION.md describes. The links in from the other pages
+   are followed on a served copy of the site (python3 -m http.server, the README's test step). No install:
      node tools/education-test.mjs            (from the repo root) */
 import fs from "node:fs";
+import { spawn } from "node:child_process";
 
 let pass = 0, fail = 0;
 function ok(name, cond) { if (cond) { pass++; } else { fail++; console.log("FAIL:", name); } }
@@ -44,11 +46,12 @@ function load(search, opts) {
     disabled: false, listeners: {}, addEventListener(t, f) { this.listeners[t] = f; } });
   const loc = { search, pathname: "/education/", hash: "", origin: "https://mediaflowswift.com", href: "" };
   const fetch = service(fetched, opts);
-  const win = { location: loc, fetch };
+  const winListeners = {};
+  const win = { location: loc, fetch, addEventListener(t, f) { winListeners[t] = f; } };
   const src = scripts.map(f => fs.readFileSync(f, "utf8")).join("\n");
   new Function("window", "document", "URL", src)(win, { getElementById: el }, URL);
   const submit = (form) => els[form].listeners.submit({ preventDefault() {} });
-  return { loc, fetched, els, submit };
+  return { loc, fetched, els, submit, winListeners };
 }
 const sent = (f) => JSON.parse(f[1].body);
 
@@ -76,6 +79,8 @@ for (const [label, search, base] of [["sandbox", "?sandbox=1", SANDBOX], ["live"
     && to.hash === "#plans" && to.searchParams.get("discount") === CODE && to.searchParams.get("period") === "year"
     && (to.searchParams.get("sandbox") === "1") === (label === "sandbox") && !/@/.test(p.loc.href));
   last = to;
+  p.winListeners.pageshow({ persisted: true });
+  ok(`${label}: back with the Back button, the code button works again`, !p.els["edu-check"].disabled && p.els["edu-status"].hidden);
 }
 
 const notSchool = load("");
@@ -149,13 +154,51 @@ const reload = plans(home.loc.search, home.history.state);
 reload.buy("studio");
 ok("plans: after a reload of the same tab, Studio yearly still opens with the discount", reload.log.length === 1
   && reload.log[0].items[0].priceId === live.studio.year && reload.log[0].discountCode === CODE);
+const switched = plans(home.loc.search, home.history.state);
+switched.choices.find(c => c.attrs["data-period"] === "month").listeners.forEach(f => f());
+switched.buy("pro");
+ok("plans: switched to monthly, the checkout opens without the yearly-only code", switched.log.length === 1
+  && switched.log[0].items[0].priceId === live.pro.month && !("discountCode" in switched.log[0]));
 ok("plans: without period=year in the link, monthly stays first", plans("").choices.find(c => c.attrs["data-period"] === "month").attrs["aria-pressed"] === "true");
 
-/* The links in: the plans section, the FAQ and the privacy page. */
-ok("home page Plans section links to /education/", /<section id="plans">[\s\S]*href="\/education\/"[\s\S]*<\/section>/.test(fs.readFileSync("index.html", "utf8")));
-ok("FAQ links to /education/", /href="\/education\/"/.test(fs.readFileSync("faq.html", "utf8")));
-ok("privacy page has the education section the page links to", /id="education-discount"/.test(fs.readFileSync("privacy.html", "utf8")));
-ok("the sitemap lists /education/", /<loc>https:\/\/mediaflowswift\.com\/education\/<\/loc>/.test(fs.readFileSync("sitemap.xml", "utf8")));
+/* The links in, followed on a served copy of the site: each page comes back 200 and carries the link, and
+   the link's target comes back 200 with the form (or the anchor) the link promises. */
+const port = 18000 + Math.floor(Math.random() * 2000);
+const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { stdio: "ignore" });
+const site = `http://127.0.0.1:${port}`;
+async function get(path) {
+  for (let i = 0; i < 50; i++) {
+    try { const r = await fetch(site + path); return { status: r.status, text: await r.text() }; }
+    catch { await new Promise(r => setTimeout(r, 100)); }
+  }
+  return { status: 0, text: "" };
+}
+const isEducation = (html) => ["edu-ask", "edu-email", "edu-code", "edu-digits", "edu-status"].every(id => html.includes(`id="${id}"`));
+const isPrivacy = (html) => /<h1/.test(html);
+async function follow(name, from, href, check, scope = (html) => html) {
+  const src = await get(from);
+  const found = src.status === 200 && scope(src.text).includes(`href="${href}"`);
+  const [path, anchor] = href.split("#");
+  const dest = found ? await get(path) : { status: 0, text: "" };
+  ok(name, found && dest.status === 200 && check(dest.text) && (!anchor || dest.text.includes(`id="${anchor}"`)));
+  return dest;
+}
+try {
+  const plansSection = (html) => (html.match(/<section id="plans">[\s\S]*?<\/section>/) || [""])[0];
+  const edu = await follow("served: home page Plans section → /education/ loads with the form", "/", "/education/", isEducation, plansSection);
+  const scriptsServed = await Promise.all(scripts.map(f => get("/" + f)));
+  ok("served: every script /education/ loads comes back 200", edu.status === 200 && scriptsServed.every(r => r.status === 200 && r.text.length > 0));
+  await follow("served: FAQ → /education/ loads with the form", "/faq.html", "/education/", isEducation);
+  await follow("served: privacy page → /education/ loads with the form", "/privacy.html", "/education/", isEducation);
+  await follow("served: /education/ → /privacy.html#education-discount loads with that section", "/education/",
+    "/privacy.html#education-discount", isPrivacy);
+  const map = await get("/sitemap.xml");
+  const loc = (map.text.match(/<loc>https:\/\/mediaflowswift\.com(\/education\/)<\/loc>/) || [])[1];
+  const fromMap = loc ? await get(loc) : { status: 0, text: "" };
+  ok("served: the sitemap lists /education/ and it loads with the form", map.status === 200 && fromMap.status === 200 && isEducation(fromMap.text));
+} finally {
+  server.kill();
+}
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

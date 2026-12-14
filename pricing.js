@@ -27,7 +27,8 @@
     var code = window.MediaFlowUrl.takeParams(["discount"], true).discount;
     return code && /^[A-Za-z0-9]{1,32}$/.test(code) ? code : null;
   })();
-  if (new URLSearchParams(window.location.search).get("period") === "year") period = "year";
+  var yearOnly = new URLSearchParams(window.location.search).get("period") === "year";
+  if (yearOnly) period = "year";
 
   function say(text) {
     notice.textContent = text;
@@ -92,7 +93,8 @@
       settings: { displayMode: "overlay", variant: "one-page", theme: theme(), showAddDiscounts: true } };
     if (prefillEmail) open.customer = { email: prefillEmail };
     // A code in the link (?discount=CODE) is applied before the checkout opens; the field stays for typing one.
-    if (linkDiscount) open.discountCode = linkDiscount;
+    // A link with ?period=year carries a yearly-only code, so a visitor who switched to monthly checks out without it.
+    if (linkDiscount && (period === "year" || !yearOnly)) open.discountCode = linkDiscount;
     Paddle.Checkout.open(open);
   }
 
