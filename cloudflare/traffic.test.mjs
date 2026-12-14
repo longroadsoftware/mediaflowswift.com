@@ -26,10 +26,14 @@ test("referrer hosts map to sources", () => {
     "chatgpt.com": "ai-chatgpt", "www.perplexity.ai": "ai-perplexity", "claude.ai": "ai-claude",
     "gemini.google.com": "ai-gemini", "peerpush.com": "peerpush", "longroadsoftware.com": "longroadsoftware",
     "news.ycombinator.com": "hackernews", "alternativeto.net": "alternativeto",
+    "saashub.com": "saashub", "www.uneed.best": "uneed", "sideprojectors.com": "sideprojectors",
+    "comingup.io": "comingup",
     "some-blog.example.org": "some-blog.example.org",
   };
   for (const [host, want] of Object.entries(cases)) assert.equal(mapHost(host).source, want, host);
   assert.equal(mapHost("googleads.g.doubleclick.net").medium, "paid");
+  for (const host of ["saashub.com", "uneed.best", "sideprojectors.com", "comingup.io"])
+    assert.equal(mapHost(host).medium, "referral", host);
 });
 
 test("utm beats referrer; junk utm is cleaned", () => {
