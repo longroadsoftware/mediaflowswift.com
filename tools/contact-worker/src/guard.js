@@ -53,7 +53,7 @@ export async function verifyTurnstile(token, env, ip, fetchFn = fetch) {
     if (!res.ok) return false;
     const out = await res.json();
     return out.success === true && SITE_HOSTS.has(out.hostname || "")
-      && (!out.action || out.action === "contact");
+      && out.action === "contact";
   } catch (e) {
     return false;
   }

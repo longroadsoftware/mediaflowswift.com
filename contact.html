@@ -163,6 +163,11 @@
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var button = form.querySelector("button");
+    var token = (form["cf-turnstile-response"] && form["cf-turnstile-response"].value) || "";
+    if (widget.getAttribute("data-sitekey") && !token) {
+      status.textContent = "The check that you’re a person hasn’t finished yet. Give it a few seconds, then press Send again.";
+      return;
+    }
     var data = {
       topic: (form.topic.value || ""),
       name: form.name.value,
@@ -172,7 +177,7 @@
       version: form.version.value,
       company_url: form.company_url.value,
       started: Number(form.started.value),
-      turnstile: (form["cf-turnstile-response"] && form["cf-turnstile-response"].value) || ""
+      turnstile: token
     };
     button.disabled = true;
     status.textContent = "Sending…";
