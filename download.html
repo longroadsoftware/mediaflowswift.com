@@ -76,7 +76,23 @@
     <p class="key"><strong id="version">Being prepared</strong> <span class="note" id="meta"></span></p>
     <a class="cta" id="get" href="/#plans" aria-disabled="true">Download for Mac</a>
     <p class="paddle-notice" id="status" hidden></p>
-    <p class="note" id="check" hidden>Want to check it yourself before you open it? Upload the zip to <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a>, a free service that scans a file with dozens of antivirus engines. Or, without uploading anything, type <kbd>shasum -a 256</kbd> and a space in Terminal, drag the zip onto the window and press Return. Either way, the SHA-256 fingerprint you get should match ours exactly, which shows your copy is the same file we published: <code id="sha"></code> If Safari unzipped the download and the zip is gone, turn off &ldquo;Open &lsquo;safe&rsquo; files after downloading&rdquo; in Safari&rsquo;s General settings and download it again.</p>
+    <section class="verify" id="check" hidden aria-labelledby="check-title">
+      <h2 id="check-title">Want to check it before you open it?</h2>
+      <p class="verify-intro">Optional, and either way takes about a minute.</p>
+      <div class="verify-ways">
+        <div>
+          <h3>Scan it online</h3>
+          <p>Upload the zip to <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a>, a free service that runs it past dozens of antivirus engines.</p>
+        </div>
+        <div>
+          <h3>Or check it on your Mac</h3>
+          <p>Nothing gets uploaded. In Terminal, type <kbd>shasum -a 256</kbd> and a space, drag the zip onto the window and press Return.</p>
+        </div>
+      </div>
+      <p class="verify-match">Either way you get a SHA-256 fingerprint. It should match ours exactly, which shows your copy is the same file we published:</p>
+      <code class="fingerprint" id="sha"></code>
+      <p class="verify-foot">Zip gone? Safari may have unzipped it for you. Turn off &ldquo;Open &lsquo;safe&rsquo; files after downloading&rdquo; in Safari&rsquo;s General settings and download it again.</p>
+    </section>
   </div>
 
   <h2>Requirements</h2>
