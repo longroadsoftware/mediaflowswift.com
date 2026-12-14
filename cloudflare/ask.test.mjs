@@ -112,8 +112,14 @@ test("a refund question promises nothing and offers a person", async () => {
   assert.doesNotMatch(res.text, PROMISE);
   assert.equal(ai.calls.length, 0);
   const hits = [{ title: "Support", url: "/support.html", text: "" }];
-  for (const said of ["We will refund you in full [1].", "You'll get a full refund [1].", "This will be fixed in the next release [1].", "We are working on that [1]."]) {
+  for (const said of ["We will refund you in full [1].", "You'll get a full refund [1].", "This will be fixed in the next release [1].", "We are working on that [1].",
+    "That's a known issue. It will be fixed soon in an update [1].", "This will be resolved in time [1].", "A fix is on the way [1].",
+    "It should be addressed in a later version [1].", "You can get a full refund [1].", "You could get your money back [1]."]) {
     assert.equal(shape(said, hits).kind, "handoff", said);
+  }
+  // Plain manual answers still get through.
+  for (const said of ["The clip will be added to the bin [1].", "Copies are checked before the card can be erased [1].", "Choose Update Library from the File menu [1]."]) {
+    assert.equal(shape(said, hits).kind, "answer", said);
   }
 });
 
@@ -183,7 +189,9 @@ test("rate limit per address, input length, origin, method", async () => {
 });
 
 test("Turnstile, once switched on: first question checked, then a 30-minute pass", async () => {
-  const env = { AI: fakeAI(), TURNSTILE_SITE_KEY: "fixture-site-key", TURNSTILE_SECRET: "fixture-secret" };
+  // Test placeholders, not credentials: siteverify below is a stand-in that never calls Cloudflare.
+  const siteKey = "fixture-site-key", placeholder = "fixture-secret";
+  const env = { AI: fakeAI(), TURNSTILE_SITE_KEY: siteKey, TURNSTILE_SECRET: placeholder };
   const verified = [];
   const siteverify = async (url, init) => {
     verified.push(Object.fromEntries(init.body));
@@ -192,7 +200,7 @@ test("Turnstile, once switched on: first question checked, then a 30-minute pass
   const post = (extra) => handleAsk(new Request(ORIGIN + "/api/ask", {
     method: "POST", headers: { Origin: ORIGIN }, body: JSON.stringify({ q: CASES.known[0].q, ...extra }),
   }), env, siteverify);
-  assert.equal((await (await handleAsk(new Request(ORIGIN + "/api/ask"), env)).json()).turnstile, "fixture-site-key");
+  assert.equal((await (await handleAsk(new Request(ORIGIN + "/api/ask"), env)).json()).turnstile, siteKey);
   assert.equal((await post({})).status, 403);
   assert.equal((await (await post({ ts: "bad-token" })).json()).kind, "verify");
   const first = await (await post({ ts: "good-token" })).json();
@@ -203,7 +211,7 @@ test("Turnstile, once switched on: first question checked, then a 30-minute pass
   assert.equal((await (await post({ pass: first.pass })).json()).kind, "answer");
   assert.equal(verified.length, n, "a pass needs no second check");
   assert.equal((await post({ pass: first.pass.replace(/.$/, (c) => (c === "0" ? "1" : "0")) })).status, 403);
-  assert.equal(await passOk("fixture-secret", await makePass("fixture-secret", Date.now() - 31 * 60 * 1000)), false);
+  assert.equal(await passOk(placeholder, await makePass(placeholder, Date.now() - 31 * 60 * 1000)), false);
 });
 
 test("search is cheap enough for the free plan's CPU limit", () => {
@@ -229,7 +237,7 @@ test("the footer gets Ask a question after Support, except on the checkout pages
   assert.deepEqual(used, ['footer nav a[href="/support.html"]']);
   assert.deepEqual(out.after, [[ASK_LINK, { html: true }]]);
   assert.match(ASK_LINK, /href="\/contact.html" data-ask-open>Ask a question</);
-  for (const p of ["/thanks.html", "/thanks", "/key.html", "/key"]) assert.equal(askInFooter("page", p, Rewriter), "page", p);
+  for (const p of ["/thanks.html", "/thanks", "/key.html", "/key", "/proof-copy/thanks.html", "/proof-copy/key"]) assert.equal(askInFooter("page", p, Rewriter), "page", p);
   // Every footer the rule looks for really has a Support link (so the helper is reachable from every page).
   const footers = execFileSync("git", ["grep", "-l", '<nav aria-label="Legal">', "--", "*.html"]).toString().trim().split("\n");
   for (const f of footers) assert.ok(fs.readFileSync(f, "utf8").includes('<a href="/support.html">Support</a>'), f);
