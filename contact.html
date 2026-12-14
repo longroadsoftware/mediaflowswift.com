@@ -97,6 +97,8 @@
     <p class="hp" aria-hidden="true"><label for="company_url">Leave this blank</label>
       <input id="company_url" name="company_url" type="text" tabindex="-1" autocomplete="off"></p>
     <input type="hidden" name="started" value="">
+    <!-- Cloudflare Turnstile checks a person sent this (LRS-7877). The site key is public; the secret is only in the contact Worker. -->
+    <div class="cf-turnstile" id="turnstile" data-sitekey="" data-action="contact"></div>
 
     <p><button class="cta" type="submit">Send</button></p>
     <p class="fine" id="contact-status" role="status"></p>
@@ -145,12 +147,27 @@
     other: "This goes to hello@longroadsoftware.com."
   };
   form.started.value = String(Date.now());
+  var widget = document.getElementById("turnstile");
+  if (widget.getAttribute("data-sitekey")) {
+    var api = document.createElement("script");
+    api.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    api.async = true;
+    document.head.appendChild(api);
+  }
+  function resetCheck() {
+    if (window.turnstile) window.turnstile.reset(widget);
+  }
   form.addEventListener("change", function (event) {
     if (event.target.name === "topic" && notes[event.target.value]) note.textContent = notes[event.target.value];
   });
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var button = form.querySelector("button");
+    var token = (form["cf-turnstile-response"] && form["cf-turnstile-response"].value) || "";
+    if (widget.getAttribute("data-sitekey") && !token) {
+      status.textContent = "The check that you’re a person hasn’t finished yet. Give it a few seconds, then press Send again.";
+      return;
+    }
     var data = {
       topic: (form.topic.value || ""),
       name: form.name.value,
@@ -159,7 +176,8 @@
       message: form.message.value,
       version: form.version.value,
       company_url: form.company_url.value,
-      started: Number(form.started.value)
+      started: Number(form.started.value),
+      turnstile: token
     };
     button.disabled = true;
     status.textContent = "Sending…";
@@ -176,9 +194,11 @@
         return;
       }
       status.textContent = (result.body && result.body.error) || "That did not send. Use one of the addresses below.";
+      resetCheck();
       button.disabled = false;
     }).catch(function () {
       status.textContent = "That did not send. Use one of the addresses below.";
+      resetCheck();
       button.disabled = false;
     });
   });
