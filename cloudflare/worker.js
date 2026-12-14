@@ -12,6 +12,8 @@
 // (cloudflare/traffic.js, D1 `lrs-traffic`, daily totals only; LON-3645) and serve those totals at
 // /api/traffic-stats to the KPI report. Counting never slows or breaks a page: it runs after the
 // response (waitUntil) and every error is caught. /api/first-launch adds one to the day's count of new app copies.
+// /api/ask is the "Ask a question" helper (cloudflare/ask.js).
+import { handleAsk } from "./ask.js";
 import { landingFor, recordVisit, chicagoDate, carryParams, rewriteLinks, stats, mustAsk, launchFromRequest, recordLaunch } from "./traffic.js";
 
 const SITE = "mediaflowswift.com";
@@ -48,9 +50,20 @@ function markRegion(resp, request) {
   return new HTMLRewriter().on("script[data-ga]", { element(el) { el.setAttribute("data-ask", ask); } }).transform(resp);
 }
 
+/**
+ * "Ask a question" in every page's footer, after Support (LRS-7798), added here so the many hand-made footers
+ * need no edit. Not on the thank-you and key pages (checkout). The link only goes to the contact page until
+ * site.js, on click, loads the helper.
+ */
+export const ASK_LINK = '<a href="/contact.html" data-ask-open>Ask a question</a>';
+export function askInFooter(resp, path, Rewriter = HTMLRewriter) {
+  if (/^\/(thanks|key)(\.html)?$/.test(path)) return resp;
+  return new Rewriter().on('footer nav a[href="/support.html"]', { element(el) { el.after(ASK_LINK, { html: true }); } }).transform(resp);
+}
+
 /** A page went out: count the landing (if it is one) and carry its source on internal links. */
 function page(resp, request, env, ctx, status) {
-  const out = markRegion(withHeaders(resp, status), request);
+  const out = askInFooter(markRegion(withHeaders(resp, status), request), new URL(request.url).pathname);
   if ((status || resp.status) !== 200 || request.method !== "GET") return out;
   let landing = null;
   try {
@@ -94,6 +107,9 @@ export default {
       }
       return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
     }
+
+    // The "Ask a question" helper (LRS-7798): answers from our own pages through Workers AI (Free plan), see ask.js.
+    if (path === "/api/ask") return handleAsk(request, env);
 
     // The app zip (over the 25 MiB asset limit) comes from the GitHub Release of the same version. Fetched here and
     // streamed back, never redirected: the app's updater refuses redirects. Same bytes as latest.json's sha256.
@@ -150,7 +166,7 @@ export default {
     }
 
     const nf = await asset(env, url, "/404.html");
-    if (nf) return markRegion(withHeaders(nf, 404), request);
+    if (nf) return askInFooter(markRegion(withHeaders(nf, 404), request), "/404.html");
     return new Response("Not found", { status: 404 });
   },
 };
