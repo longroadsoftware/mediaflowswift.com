@@ -20,6 +20,15 @@
     return email && window.MediaFlowKey.isEmail(email) ? email : null;
   })();
 
+  /* A link may carry ?discount=CODE (the /education/ page sends a one-time school code this way) and
+   * ?period=year to start on the yearly prices, which that code is limited to. The code leaves the address
+   * bar for the same reason as the email, and stays in this tab's history entry so a reload keeps it. */
+  var linkDiscount = (function () {
+    var code = window.MediaFlowUrl.takeParams(["discount"], true).discount;
+    return code && /^[A-Za-z0-9]{1,32}$/.test(code) ? code : null;
+  })();
+  if (new URLSearchParams(window.location.search).get("period") === "year") period = "year";
+
   function say(text) {
     notice.textContent = text;
     notice.hidden = !text;
@@ -81,11 +90,9 @@
     // The checkout.completed event below carries the number, and we go to the thank-you page ourselves.
     var open = { items: [{ priceId: priceId(tier), quantity: 1 }],
       settings: { displayMode: "overlay", variant: "one-page", theme: theme(), showAddDiscounts: true } };
-    var params = new URLSearchParams(window.location.search);
     if (prefillEmail) open.customer = { email: prefillEmail };
     // A code in the link (?discount=CODE) is applied before the checkout opens; the field stays for typing one.
-    var code = params.get("discount");
-    if (code && /^[A-Za-z0-9]{1,32}$/.test(code)) open.discountCode = code;
+    if (linkDiscount) open.discountCode = linkDiscount;
     Paddle.Checkout.open(open);
   }
 
