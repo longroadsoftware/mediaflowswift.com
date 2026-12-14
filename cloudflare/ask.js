@@ -23,7 +23,7 @@ const TERMS = { title: "Terms of service", url: "/terms.html" };
 const PRIVACY = { title: "Privacy policy", url: "/privacy.html" };
 
 export const SAY = {
-  price: "I can't quote prices here. They depend on the plan and your country, and the plans section on the home page always shows the current price for where you are. There's a 14-day free trial too.",
+  price: "I can't quote prices here. The plans section on the home page shows the current price in your currency. There's a 14-day free trial too.",
   refund: "I can't decide or promise refunds. The refund policy explains how they work, and a person on the support team looks at every request. Send yours to support below and they'll write back.",
   legal: "I can't give legal advice or explain what the terms mean for your situation. Here are the terms of service and the privacy policy, and a person can answer questions about them.",
   uncovered: "I couldn't find that in the manual, FAQ or guides, and I'd rather not guess. A person on the support team can help. Send it to them below.",
@@ -43,7 +43,12 @@ const MONEY = /[$€£]\s?\d|\b\d[\d,]*(?:\.\d+)?\s?(?:usd|dollars|euros|eur|gbp
 const PROMISE = new RegExp([
   String.raw`\b(?:we|we'll|we will|mike|the team|support|long road)\b[^.?!\n]{0,60}\b(?:refund|will fix|'ll fix|will add|'ll add|will release|'ll release|will ship|is working on|are working on|plan to|planning to)`,
   String.raw`\b(?:you(?:'ll| will)? (?:get|receive|be (?:given|issued|entitled to)) (?:a |your )?(?:full |partial )?refund|money back)`,
-  String.raw`\b(?:next (?:week|month|year|release|version|update)|coming soon|in an upcoming|in a future (?:release|version|update))`,
+  String.raw`\b(?:you )?(?:can|could) (?:get|receive|ask for) (?:a |your )?(?:full |partial )?(?:refund|money back)`,
+  String.raw`\b(?:next (?:week|month|year|release|version|update)|coming soon|in an upcoming|in a (?:future|later|coming|new) (?:release|version|update)|in an update)`,
+  // Passive or subject-less: "It will be fixed soon", "This should be resolved in time", "a fix is on the way".
+  String.raw`\b(?:will|'ll|should|is going to|are going to|is expected to|are expected to)\s+be\s+(?:fixed|resolved|addressed|patched|corrected|released|shipped)\b`,
+  String.raw`\b(?:fix|fixed|fixes|patch|release|released|update|feature)\b[^.?!\n]{0,40}\b(?:soon|shortly|eventually|in time|on (?:the|its) way|in the works)\b`,
+  String.raw`\b(?:soon|shortly|eventually|on (?:the|its) way|in the works)\b[^.?!\n]{0,40}\b(?:fix|fixed|fixes|patch|release|released|update|feature)\b`,
 ].join("|"), "i");
 
 // An answer that repeats its instructions has been talked out of its role.
