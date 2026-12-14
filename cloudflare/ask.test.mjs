@@ -1,6 +1,7 @@
 // node --test cloudflare/ask.test.mjs   (from the repo root; no install)
 // The "Ask a question" helper's endpoint (cloudflare/ask.js) with a stand-in for Workers AI. The real model is
-// walked by tools/ask-path-test.mjs --live once the site is deployed.
+// walked by tools/ask-path-test.mjs --live once the site is deployed; the site Worker with its footer link, in the
+// real Cloudflare runtime, by tools/worker-pages-test.mjs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -182,7 +183,7 @@ test("rate limit per address, input length, origin, method", async () => {
 });
 
 test("Turnstile, once switched on: first question checked, then a 30-minute pass", async () => {
-  const env = { AI: fakeAI(), TURNSTILE_SITE_KEY: "0x4AAA-site", TURNSTILE_SECRET: "test-secret" };
+  const env = { AI: fakeAI(), TURNSTILE_SITE_KEY: "fixture-site-key", TURNSTILE_SECRET: "fixture-secret" };
   const verified = [];
   const siteverify = async (url, init) => {
     verified.push(Object.fromEntries(init.body));
@@ -191,7 +192,7 @@ test("Turnstile, once switched on: first question checked, then a 30-minute pass
   const post = (extra) => handleAsk(new Request(ORIGIN + "/api/ask", {
     method: "POST", headers: { Origin: ORIGIN }, body: JSON.stringify({ q: CASES.known[0].q, ...extra }),
   }), env, siteverify);
-  assert.equal((await (await handleAsk(new Request(ORIGIN + "/api/ask"), env)).json()).turnstile, "0x4AAA-site");
+  assert.equal((await (await handleAsk(new Request(ORIGIN + "/api/ask"), env)).json()).turnstile, "fixture-site-key");
   assert.equal((await post({})).status, 403);
   assert.equal((await (await post({ ts: "bad-token" })).json()).kind, "verify");
   const first = await (await post({ ts: "good-token" })).json();
@@ -202,7 +203,7 @@ test("Turnstile, once switched on: first question checked, then a 30-minute pass
   assert.equal((await (await post({ pass: first.pass })).json()).kind, "answer");
   assert.equal(verified.length, n, "a pass needs no second check");
   assert.equal((await post({ pass: first.pass.replace(/.$/, (c) => (c === "0" ? "1" : "0")) })).status, 403);
-  assert.equal(await passOk("test-secret", await makePass("test-secret", Date.now() - 31 * 60 * 1000)), false);
+  assert.equal(await passOk("fixture-secret", await makePass("fixture-secret", Date.now() - 31 * 60 * 1000)), false);
 });
 
 test("search is cheap enough for the free plan's CPU limit", () => {
@@ -213,7 +214,7 @@ test("search is cheap enough for the free plan's CPU limit", () => {
 });
 
 test("the footer gets Ask a question after Support, except on the checkout pages", async () => {
-  const { askInFooter, ASK_LINK } = await import("./worker.js");
+  const { askInFooter, ASK_LINK } = await import("./ask-footer.js");
   const used = [];
   class Rewriter {
     on(selector, handler) { this.selector = selector; this.handler = handler; return this; }

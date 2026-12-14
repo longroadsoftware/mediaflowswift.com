@@ -14,6 +14,7 @@
 // response (waitUntil) and every error is caught. /api/first-launch adds one to the day's count of new app copies.
 // /api/ask is the "Ask a question" helper (cloudflare/ask.js).
 import { handleAsk } from "./ask.js";
+import { askInFooter } from "./ask-footer.js";
 import { landingFor, recordVisit, chicagoDate, carryParams, rewriteLinks, stats, mustAsk, launchFromRequest, recordLaunch } from "./traffic.js";
 
 const SITE = "mediaflowswift.com";
@@ -48,17 +49,6 @@ function safeEqual(a, b) {
 function markRegion(resp, request) {
   const ask = mustAsk(request.cf && request.cf.country) ? "1" : "0";
   return new HTMLRewriter().on("script[data-ga]", { element(el) { el.setAttribute("data-ask", ask); } }).transform(resp);
-}
-
-/**
- * "Ask a question" in every page's footer, after Support (LRS-7798), added here so the many hand-made footers
- * need no edit. Not on the thank-you and key pages (checkout). The link only goes to the contact page until
- * site.js, on click, loads the helper.
- */
-export const ASK_LINK = '<a href="/contact.html" data-ask-open>Ask a question</a>';
-export function askInFooter(resp, path, Rewriter = HTMLRewriter) {
-  if (/^\/(thanks|key)(\.html)?$/.test(path)) return resp;
-  return new Rewriter().on('footer nav a[href="/support.html"]', { element(el) { el.after(ASK_LINK, { html: true }); } }).transform(resp);
 }
 
 /** A page went out: count the landing (if it is one) and carry its source on internal links. */
