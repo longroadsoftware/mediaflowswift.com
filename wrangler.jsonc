@@ -28,9 +28,10 @@
   // Questions per network address per minute, counted in memory at the edge; nothing is stored.
   "ratelimits": [{ "name": "ASK_RATE", "namespace_id": "7798", "simple": { "limit": 6, "period": 60 } }],
   "vars": {
-    // Turnstile for the helper's first question. Empty = off. Set this to the widget's site key and
-    // `wrangler secret put TURNSTILE_SECRET` to its secret key to turn it on.
-    "TURNSTILE_SITE_KEY": "",
+    // Turnstile for the helper's first question: the site key of the mediaflowswift.com Managed widget (the one
+    // the contact handoff uses; public, it is sent to every visitor). Its secret key is the Worker secret
+    // TURNSTILE_SECRET. On since LRS-7985; empty = off.
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGvSNymoZRtOcQMg",
     // Mike & Sheri's home internet, not counted as visitors (same list as lrs-downloads EXCLUDE_IPS).
     "EXCLUDE_IPS": "50.42.107.18/32,2001:1960:6800:88df::/64"
   },

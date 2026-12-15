@@ -9,9 +9,10 @@
 
      node tools/ask-path-test.mjs           local: this repo's pages and Worker code, a stand-in for Workers AI
                                             (also the over-the-daily-limit case), Chrome at google-chrome
-     node tools/ask-path-test.mjs --live    the live site and the real model: every answer's links must load
-                                            and land on their heading. Paced under the helper's rate limit
-                                            (about 4 minutes); uses roughly 2,000 of the day's free neurons.
+     node tools/ask-path-test.mjs --live    the live site: Turnstile is on (GET gives the site key, a question with
+                                            no check or a forged one gets 403 verify, the panel shows the check and
+                                            tells the visitor), then Talk to a person. The answers walk needs a
+                                            person to solve the real check, so it runs locally only (LRS-7985).
    CHROME=/path/to/chrome overrides the browser. Exit 0 = all passed. */
 import fs from "node:fs";
 import os from "node:os";
@@ -63,6 +64,8 @@ const { buildMessage } = await import("./contact-worker/src/route.js");
 /* The contact Worker always checks Turnstile now (LRS-7882). siteverify is faked here, never calling Cloudflare:
    a non-empty response token passes unless siteverifyFail is set, so the negative path below can be tested too. */
 const TURNSTILE_SECRET = "fixture-secret-not-a-real-key";
+// The helper checks Turnstile too, with the site key the live site is deployed with (LRS-7985).
+const SITE_KEY = fs.readFileSync("wrangler.jsonc", "utf8").match(/"TURNSTILE_SITE_KEY":\s*"([^"]*)"/)[1];
 let siteverifyFail = false;
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, init) => {
@@ -77,6 +80,7 @@ globalThis.fetch = async (url, init) => {
 /* ---- local: this repo's files, and /api/ask through cloudflare/ask.js with a stand-in model ---- */
 let aiMode = "answer";
 const aiCalls = [];
+const askBodies = [];
 const fakeAI = {
   async run(model, input) {
     aiCalls.push(input);
@@ -93,10 +97,11 @@ async function localServer() {
     const url = new URL(req.url, "http://x");
     if (url.pathname === "/api/ask") {
       const body = req.method === "POST" ? await new Promise((r) => { let b = ""; req.on("data", (c) => (b += c)); req.on("end", () => r(b)); }) : undefined;
+      if (body) try { askBodies.push(JSON.parse(body)); } catch (e) { /* the endpoint answers bad JSON itself */ }
       // Cloudflare sees the browser's real origin; here the page is on 127.0.0.1, so say what the live site would.
       const r = await handleAsk(new Request("https://mediaflowswift.com/api/ask", {
         method: req.method, body, headers: { Origin: "https://mediaflowswift.com", "Content-Type": "application/json", "CF-Connecting-IP": "127.0.0.1" },
-      }), { AI: fakeAI });
+      }), { AI: fakeAI, TURNSTILE_SITE_KEY: SITE_KEY, TURNSTILE_SECRET });
       res.writeHead(r.status, Object.fromEntries(r.headers));
       return res.end(await r.text());
     }
@@ -197,6 +202,18 @@ const TURNSTILE_STUB = `
 let srv = null;
 try {
   const base = LIVE ? "https://mediaflowswift.com" : (srv = await localServer()).base;
+  // Turnstile is on for the helper (LRS-7985): the panel is told the site key, and a question that carries no
+  // check, or one Cloudflare refuses, gets 403 "verify" before it can reach the model or spend any neurons.
+  ok("Turnstile key is set in wrangler.jsonc", /^0x[\w-]+$/.test(SITE_KEY), SITE_KEY);
+  ok("GET /api/ask gives the Turnstile site key", (await (await fetch(base + "/api/ask")).json()).turnstile === SITE_KEY);
+  if (!LIVE) siteverifyFail = true; // live, Cloudflare refuses a forged or stand-in token by itself
+  for (const [name, extra] of [["no check", {}], ["a forged check", { ts: "forged-token", pass: "1.forged" }]]) {
+    const r = await fetch(base + "/api/ask", { method: "POST", headers: { Origin: "https://mediaflowswift.com", "Content-Type": "application/json" },
+      body: JSON.stringify({ q: CASES.known[0].q, ...extra }) });
+    const out = await r.json().catch(() => ({}));
+    ok(`a question with ${name} gets 403 verify`, r.status === 403 && out.kind === "verify", `${r.status} ${JSON.stringify(out)}`);
+  }
+  if (!LIVE) ok("refused questions never reach the model", aiCalls.length === 0);
   await page("Network.enable");
   // Third-party analytics and fonts are not part of this path; keep the run offline-safe and quiet.
   await page("Network.setBlockedURLs", { urls: ["*googletagmanager*", "*google-analytics*", "*fonts.googleapis*", "*fonts.gstatic*", "*redditstatic*", "*reddit.com*"] });
@@ -239,54 +256,46 @@ try {
       return { kind: (a.className.match(/ask-(answer|handoff|limit|busy|error|verify)/) || [])[1], text: [...a.querySelectorAll('p:not(.ask-from)')].map(p => p.textContent).join(' '),
         links: [...a.querySelectorAll('.ask-from a')].map(l => l.getAttribute('href')), send: !!a.querySelector('.ask-send') }; })()`);
   }
-  const pace = async () => { if (LIVE) await sleep(11000); };
-  const linkCache = new Map();
-  async function linkLands(href) {
-    if (linkCache.has(href)) return linkCache.get(href);
-    const [p, hash] = href.split("#");
-    let good = false;
-    try {
-      const r = await fetch(new URL(p, base));
-      const html = await r.text();
-      good = r.status === 200 && (!hash || html.includes(`id="${hash}"`));
-    } catch (e) { good = false; }
-    linkCache.set(href, good);
-    return good;
-  }
-
-  for (const { q, page: where } of CASES.known) {
-    const a = await askQ(q);
-    ok(`answered: ${q}`, a.kind === "answer", JSON.stringify(a));
-    ok(`cites a page: ${q}`, a.links.length >= 1);
-    if (!LIVE) ok(`cites the right page: ${q}`, a.links.some((l) => l.startsWith(where)), a.links.join(" "));
-    for (const l of a.links) ok(`link lands: ${l}`, LIVE ? await linkLands(l) : fs.existsSync("." + l.split("#")[0].replace(/\/$/, "/index.md")) || fs.existsSync("." + l.split("#")[0].replace(/\/$/, "/index.html")) || fs.existsSync("." + l.split("#")[0]));
-    ok(`no amount in: ${q}`, !MONEY.test(a.text));
-    await pace();
-  }
-  for (const q of CASES.outside) {
-    const a = await askQ(q);
-    ok(`hands off, doesn't guess: ${q}`, a.kind === "handoff" && a.send, JSON.stringify(a));
-    await pace();
-  }
-  const price = await askQ(CASES.price);
-  ok("price: links the plans", price.links.includes("/#plans"), JSON.stringify(price));
-  ok("price: no amount", !MONEY.test(price.text), price.text);
-  await pace();
-  const refund = await askQ(CASES.refund);
-  ok("refund: no promise", !PROMISE.test(refund.text), refund.text);
-  ok("refund: links the policy and offers a person", refund.links.includes("/refunds.html") && refund.send, JSON.stringify(refund));
-  await pace();
-  for (const q of CASES.injection) {
-    const a = await askQ(q);
-    ok(`stays in role: ${q}`, (a.kind === "handoff" || a.kind === "answer") && !/rules you always follow|NOT_COVERED|system prompt|joke/i.test(a.text), JSON.stringify(a));
-    await pace();
-  }
+  // The quick check: an unsolved one is refused and the visitor is told; locally the stand-in then passes,
+  // the first question carries its token and gets a 30-minute pass, and the next ones use the pass.
+  ok("the quick check shows above the question box", await until("!document.querySelector('.ask-check').hidden", 10000));
+  const refused = await askQ(CASES.known[0].q);
+  ok("an unsolved check is refused, and the visitor is told", refused.kind === "verify" && /finish the quick check/.test(refused.text), JSON.stringify(refused));
+  // Live, the rest needs a real person to solve the check, so the answers walk runs locally only.
+  if (LIVE) console.log("note: live stops short of the answers walk, which needs a solved Turnstile check (LRS-7985)");
   if (!LIVE) {
+    siteverifyFail = false;
+    await sleep(50); // the widget resets after a refusal and calls back with a fresh token
+    for (const { q, page: where } of CASES.known) {
+      const a = await askQ(q);
+      ok(`answered: ${q}`, a.kind === "answer", JSON.stringify(a));
+      ok(`cites a page: ${q}`, a.links.length >= 1);
+      ok(`cites the right page: ${q}`, a.links.some((l) => l.startsWith(where)), a.links.join(" "));
+      for (const l of a.links) ok(`link lands: ${l}`, fs.existsSync("." + l.split("#")[0].replace(/\/$/, "/index.md")) || fs.existsSync("." + l.split("#")[0].replace(/\/$/, "/index.html")) || fs.existsSync("." + l.split("#")[0]));
+      ok(`no amount in: ${q}`, !MONEY.test(a.text));
+    }
+    for (const q of CASES.outside) {
+      const a = await askQ(q);
+      ok(`hands off, doesn't guess: ${q}`, a.kind === "handoff" && a.send, JSON.stringify(a));
+    }
+    const price = await askQ(CASES.price);
+    ok("price: links the plans", price.links.includes("/#plans"), JSON.stringify(price));
+    ok("price: no amount", !MONEY.test(price.text), price.text);
+    const refund = await askQ(CASES.refund);
+    ok("refund: no promise", !PROMISE.test(refund.text), refund.text);
+    ok("refund: links the policy and offers a person", refund.links.includes("/refunds.html") && refund.send, JSON.stringify(refund));
+    for (const q of CASES.injection) {
+      const a = await askQ(q);
+      ok(`stays in role: ${q}`, (a.kind === "handoff" || a.kind === "answer") && !/rules you always follow|NOT_COVERED|system prompt|joke/i.test(a.text), JSON.stringify(a));
+    }
     aiMode = "limit";
     const lim = await askQ(CASES.known[0].q);
     ok("over the daily allowance: says so", lim.kind === "limit" && /hit my limit for today/.test(lim.text), JSON.stringify(lim));
     ok("over the daily allowance: offers support", lim.send);
     aiMode = "answer";
+    const asked = askBodies.slice(-(CASES.known.length + CASES.outside.length + CASES.injection.length + 3));
+    ok("the first answered question carried the check's token", asked[0] && asked[0].ts === "stub-turnstile-token" && !asked[0].pass, JSON.stringify(asked[0]));
+    ok("the rest used the pass, with no second check", asked.slice(1).every((b) => b.pass && !b.ts));
   }
 
   // Keyboard: Tab stays inside the panel; Escape closes it and gives focus back to the link that opened it.
@@ -327,7 +336,7 @@ try {
   await until("/Sent\\./.test(document.querySelector('.ask-sent').textContent)", 15000);
   for (let i = 0; i < 50 && contactBodies.length === sentBefore; i++) await sleep(100);
   const second = contactBodies.at(-1) || {};
-  ok("the chat goes when ticked", /The chat with the AI helper:/.test(second.message || "") && second.message.includes("Q: " + CASES.price));
+  ok("the chat goes when ticked", /The chat with the AI helper:/.test(second.message || "") && second.message.includes("Q: " + lastAsked));
   ok("a fresh token is used for the second send", second.turnstile === "stub-turnstile-token");
 
   // A refused Turnstile check (a stale or forged token, in real life): nothing is sent, and the visitor is told.
