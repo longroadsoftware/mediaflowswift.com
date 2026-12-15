@@ -3,7 +3,9 @@
    tools/ask-cases.json by typing them, read each answer and follow its links, use the keyboard (focus moves in,
    Tab stays in, Escape closes and gives focus back), then Talk to a person: the message goes to the contact
    form's Worker (tools/contact-worker, its real code) and on to a stand-in mail server that records the envelope
-   (RCPT TO) and delivers nothing, so no support ticket is ever made.
+   (RCPT TO) and delivers nothing, so no support ticket is ever made. The contact Worker always checks Cloudflare
+   Turnstile (LRS-7882, LRS-7946), so this walk also solves a stand-in Turnstile widget, the same way the real
+   one would call back, and checks a refused check sends nothing.
 
      node tools/ask-path-test.mjs           local: this repo's pages and Worker code, a stand-in for Workers AI
                                             (also the over-the-daily-limit case), Chrome at google-chrome
@@ -57,6 +59,20 @@ globalThis.__smtp = () => {
 };
 const contactWorker = (await import("./contact-worker/src/index.js")).default;
 const { buildMessage } = await import("./contact-worker/src/route.js");
+
+/* The contact Worker always checks Turnstile now (LRS-7882). siteverify is faked here, never calling Cloudflare:
+   a non-empty response token passes unless siteverifyFail is set, so the negative path below can be tested too. */
+const TURNSTILE_SECRET = "fixture-secret-not-a-real-key";
+let siteverifyFail = false;
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (url, init) => {
+  if (String(url).startsWith("https://challenges.cloudflare.com/turnstile/v0/siteverify")) {
+    const token = init && init.body && typeof init.body.get === "function" ? init.body.get("response") : null;
+    const success = !siteverifyFail && !!token;
+    return new Response(JSON.stringify({ success, hostname: "mediaflowswift.com", action: "contact" }));
+  }
+  return realFetch(url, init);
+};
 
 /* ---- local: this repo's files, and /api/ask through cloudflare/ask.js with a stand-in model ---- */
 let aiMode = "answer";
@@ -150,13 +166,33 @@ on(async (m) => {
   if (m.method === "Fetch.requestPaused") {
     const rq = m.params.request;
     // The contact Worker, run here from its source, never the deployed one (so nothing reaches the desk).
-    const r = await contactWorker.fetch(new Request(CONTACT, { method: rq.method, headers: rq.headers, body: rq.postData }), { SMTP_USER: "u", SMTP_PASSWORD: "p" });
+    // Turnstile is switched on (TURNSTILE_SECRET), the same as production since LRS-7882: the request is
+    // refused unless it carries a token that passes the faked siteverify above.
+    const r = await contactWorker.fetch(new Request(CONTACT, { method: rq.method, headers: rq.headers, body: rq.postData }), { SMTP_USER: "u", SMTP_PASSWORD: "***", TURNSTILE_SECRET });
     if (rq.method === "POST") contactBodies.push(JSON.parse(rq.postData));
     const body = Buffer.from(await r.text()).toString("base64");
     await page("Fetch.fulfillRequest", { requestId: m.params.requestId, responseCode: r.status,
       responseHeaders: [...r.headers].map(([name, value]) => ({ name, value })), body });
   }
 });
+
+/* A stand-in for the real Cloudflare Turnstile widget, in place before any page script runs: a real check needs
+   a person at challenges.cloudflare.com, which this walk cannot do, so it calls back the way a solved one would. */
+const TURNSTILE_STUB = `
+  window.turnstile = {
+    render: function (el, opts) {
+      var id = Math.random().toString(36).slice(2);
+      window.__tsWidgets = window.__tsWidgets || {};
+      window.__tsWidgets[id] = opts;
+      setTimeout(function () { if (opts.callback) opts.callback("stub-turnstile-token"); }, 10);
+      return id;
+    },
+    reset: function (id) {
+      var w = (window.__tsWidgets || {})[id];
+      if (w && w.callback) setTimeout(function () { w.callback("stub-turnstile-token"); }, 10);
+    },
+  };
+`;
 
 let srv = null;
 try {
@@ -167,6 +203,7 @@ try {
   await page("Fetch.enable", { patterns: [{ urlPattern: CONTACT + "*" }] });
   await page("Runtime.enable");
   await page("Page.enable");
+  await page("Page.addScriptToEvaluateOnNewDocument", { source: TURNSTILE_STUB });
   await page("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
   await page("Page.navigate", { url: base + "/support.html" });
   await until("document.readyState === 'complete'");
@@ -260,7 +297,8 @@ try {
   ok("Escape closes the panel", await js("document.querySelector('.ask-backdrop').hidden"));
   ok("focus goes back to the link", await js("document.activeElement === document.querySelector('main [data-ask-open]')"));
 
-  // Talk to a person: question pre-filled, chat only when ticked, through the contact Worker to support@.
+  // Talk to a person: question pre-filled, chat only when ticked, through the contact Worker to support@,
+  // only once the stand-in Turnstile check (always on since LRS-7882) has called back with a token.
   await click("main [data-ask-open]");
   await until("!document.querySelector('.ask-backdrop').hidden");
   await sleep(2100); // the contact Worker drops forms filled in under 2 seconds
@@ -272,21 +310,37 @@ try {
   await js("document.getElementById('ask-email').focus()");
   await page("Input.insertText", { text: "path-test@example.com" });
   smtpLog.length = 0;
+  await sleep(50); // the stand-in check needs a moment to call back with a token
   await click(".ask-handoff button[type=submit]");
   ok("sent without the chat", await until("/Sent\\./.test(document.querySelector('.ask-sent').textContent)", 15000), await js("document.querySelector('.ask-sent').textContent"));
   ok("reached the contact Worker: RCPT to support@", smtpLog.some((x) => x.cmd === "RCPT TO:<support@mediaflowswift.com>"), JSON.stringify(smtpLog.map((x) => x.cmd)));
   const first = contactBodies.at(-1) || {};
   ok("help topic", first.topic === "help" && buildMessage(first, Date.now()).to === "support@mediaflowswift.com");
+  ok("the handoff carries a Turnstile token", first.turnstile === "stub-turnstile-token", JSON.stringify(first));
   ok("the chat is not included unless ticked", !/The chat with the AI helper/.test(first.message || ""));
   ok("says which page", /Sent from the Ask a question helper on \/support\.html/.test(first.message || ""));
   await js("document.getElementById('ask-msg').value = 'Second note, with the chat please.'");
   await click("#ask-include");
+  await sleep(50); // the check resets and calls back again after a send
   const sentBefore = contactBodies.length;
   await click(".ask-handoff button[type=submit]");
   await until("/Sent\\./.test(document.querySelector('.ask-sent').textContent)", 15000);
   for (let i = 0; i < 50 && contactBodies.length === sentBefore; i++) await sleep(100);
   const second = contactBodies.at(-1) || {};
   ok("the chat goes when ticked", /The chat with the AI helper:/.test(second.message || "") && second.message.includes("Q: " + CASES.price));
+  ok("a fresh token is used for the second send", second.turnstile === "stub-turnstile-token");
+
+  // A refused Turnstile check (a stale or forged token, in real life): nothing is sent, and the visitor is told.
+  siteverifyFail = true;
+  await js("document.getElementById('ask-msg').value = 'Third note, the check will be refused.'");
+  await sleep(50);
+  smtpLog.length = 0;
+  const bodiesBeforeRefusal = contactBodies.length;
+  await click(".ask-handoff button[type=submit]");
+  ok("a refused check tells the visitor, not a generic error", await until("/could not check this came from a person/.test(document.querySelector('.ask-sent').textContent)", 15000), await js("document.querySelector('.ask-sent').textContent"));
+  ok("a refused check reaches the Worker but sends no mail", contactBodies.length === bodiesBeforeRefusal + 1 && !smtpLog.some((x) => x.cmd && x.cmd.startsWith("RCPT TO")));
+  siteverifyFail = false;
+
   ok("no cookie after using it", (await js("document.cookie")) === "");
   ok("nothing kept in browser storage", (await js("localStorage.length + sessionStorage.length")) === 0 ||
     !(await js("JSON.stringify({...localStorage, ...sessionStorage})")).includes(CASES.price));
