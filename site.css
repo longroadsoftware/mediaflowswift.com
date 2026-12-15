@@ -503,6 +503,17 @@ ol.steps li { margin: 0.4rem 0; }
 #release code.fingerprint { display: block; margin-top: 0.618rem; padding: 0.618rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--paper);
   font-family: ui-monospace, Menlo, monospace; font-size: 0.875rem; letter-spacing: 0.02em; line-height: 1.618; color: var(--ink); word-break: break-all; user-select: all; -webkit-user-select: all; }
 #release .verify p.verify-foot { margin-top: 1rem; font-size: 0.9rem; }
+/* On a phone the card leads with "Send the link to my Mac" (send-to-mac.js opens the share sheet, else a mailto);
+   the zip download drops to a small text link and the Mac-only checking steps are left for the Mac. */
+#release .phone-send { display: none; }
+@media (max-width: 40rem) {
+  #release .phone-send { display: block; margin-bottom: 1rem; }
+  #release .phone-send p { margin: 0 0 1rem; color: var(--ink-2); line-height: 1.618; }
+  #release .phone-send .cta { display: flex; width: 100%; }
+  #release #get { display: inline; padding: 0; background: none; box-shadow: none; border-radius: 0; color: var(--accent); font-weight: 600; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 0.15em; }
+  #release #get:hover { transform: none; box-shadow: none; }
+  #release .verify { display: none; }
+}
 /* Phone: two even lines of 32 characters instead of two and a stray end. */
 @media (max-width: 30rem) { #release code.fingerprint { font-size: 0.8rem; letter-spacing: 0; } }
 

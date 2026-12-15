@@ -21,7 +21,15 @@ ok("Terminal command shown", html.includes("<kbd>shasum -a 256</kbd>"));
 const css = fs.readFileSync("site.css", "utf8");
 ok("check section padding overrides the page-section padding", /#release \.verify \{[^}]*padding: 1\.618rem 0 0/.test(css));
 ok("fingerprint is not shown at licence-key size", /#release code\.fingerprint \{[^}]*font-size: 0\.875rem/.test(css));
-ok("nothing sets display on #check (hidden must keep working)", !/#release \.verify \{[^}]*display:/.test(css) && !/#check \{[^}]*display:/.test(css));
+ok("nothing shows #check by display (hidden must keep working)", ![...css.matchAll(/#release \.verify \{[^}]*\}/g)].some(m => /display:\s*(?![\s]|none)/.test(m[0])) && !/#check \{[^}]*display:/.test(css));
+// Phones: the card leads with sending the link to a Mac; the zip becomes a small link; the old buried line is gone.
+ok("phone send block sits before the download button", /<div class="phone-send">[\s\S]*data-send-to-mac[\s\S]*<\/div>\s*<a class="cta" id="get"/.test(html));
+ok("phone send link is a mailto with the download page", /class="phone-send">[\s\S]*?href="mailto:\?subject=[^"]*mediaflowswift\.com%2Fdownload\.html"/.test(html));
+ok("send-to-mac.js loaded", html.includes('<script src="/send-to-mac.js" defer></script>'));
+ok("no second send-to-mac line further down", !html.includes('class="note send-to-mac"'));
+ok("phone block hidden on wide screens", /#release \.phone-send \{ display: none; \}/.test(css));
+const phone = css.match(/\/\* On a phone the card leads[\s\S]*?\n\}\n/)[0];
+ok("phone: block shown, verify hidden, download becomes a text link", /\(max-width: 40rem\)/.test(phone) && /\.phone-send \{ display: block/.test(phone) && /\.verify \{ display: none/.test(phone) && /#get \{[^}]*background: none/.test(phone));
 
 function el(attrs = {}) {
   const a = { ...attrs };
@@ -52,6 +60,22 @@ ok("no hash, no check section", noSha.check.hidden === true);
 const down = await run(() => Promise.resolve({ ok: false, status: 404 }));
 ok("manifest missing: says so", down.status.hidden === false && down.status.textContent.length > 0);
 ok("manifest missing: check section stays hidden", down.check.hidden === true);
+
+// send-to-mac.js: with a share sheet, a tap shares the download page instead of opening mail; without one, the mailto stays.
+const sendJs = fs.readFileSync("send-to-mac.js", "utf8");
+function sendRun(share) {
+  const handlers = [], shared = [];
+  const link = { addEventListener: (ev, fn) => handlers.push([ev, fn]) };
+  const document = { querySelectorAll: s => (s === "[data-send-to-mac]" ? [link] : []) };
+  const navigator = share ? { share: d => { shared.push(d); return Promise.resolve(); } } : {};
+  new Function("document", "navigator", sendJs)(document, navigator);
+  let prevented = false;
+  handlers.forEach(([ev, fn]) => ev === "click" && fn({ preventDefault: () => { prevented = true; } }));
+  return { handlers, shared, prevented };
+}
+const withShare = sendRun(true);
+ok("share sheet opens with the download page", withShare.prevented && withShare.shared.length === 1 && withShare.shared[0].url === "https://mediaflowswift.com/download.html");
+ok("no share sheet: mailto left alone", sendRun(false).handlers.length === 0);
 
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
