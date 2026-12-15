@@ -2,15 +2,20 @@
    someone clicks an [data-ask-open] link, so a page view never fetches either. Questions go to /api/ask
    (cloudflare/ask.js); nothing is kept in cookies or storage, and the chat lives only in this page.
    "Talk to a person" is always in the header. It sends the question (and the chat, only if the box is ticked)
-   to the support desk through the contact form's Worker, the same way contact.html does. */
+   to the support desk through the contact form's Worker, the same way contact.html does. Since LRS-7882 that
+   Worker always checks Cloudflare Turnstile (contact.html's own check, same site key), so the handoff renders
+   that same widget, only once the panel is opened, and sends its token along. */
 (function () {
   if (window.MFSAsk) return;
   var CONTACT = "https://mediaflow-contact.mediaflow-licence.workers.dev";
+  var CONTACT_SITE_KEY = "0x4AAAAAAGvSNymoZRtOcQMg"; // same key and action ("contact") as contact.html
   var TURNSTILE = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
   var chat = [];       // [{q, a}] for this page only
   var lastQ = "";
   var pass = "";       // the server's 30-minute pass after a first question passes Turnstile
   var tsKey = null, tsWidget = null, tsToken = "";
+  var handWidget = null, handToken = "", handCheck;
+  var tsReady = false, tsRequested = false, tsQueue = [];
   var opener = null, root, panel, log, form, box, ask, check, hand, sent, ready = false, busy = false;
 
   function el(tag, attrs, text) {
@@ -96,6 +101,8 @@
     var hp = el("p", { class: "hp", "aria-hidden": "true" });
     hp.appendChild(el("input", { name: "company_url", type: "text", tabindex: "-1", autocomplete: "off" }));
     f.appendChild(hp);
+    handCheck = el("div", { class: "ask-check", hidden: "" });
+    f.appendChild(handCheck);
     var row = el("div", { class: "ask-row" });
     row.appendChild(el("button", { type: "submit", class: "cta" }, "Send to support"));
     var back = el("button", { type: "button", class: "cta quiet" }, "Back to questions");
@@ -108,17 +115,49 @@
     return f;
   }
 
+  /* Loads the Turnstile script at most once, how many widgets ever need it. */
+  function whenTurnstileReady(fn) {
+    if (window.turnstile) { fn(); return; }
+    tsQueue.push(fn);
+    if (tsRequested) return;
+    tsRequested = true;
+    window.MFSAskTurnstileLoaded = function () {
+      tsReady = true;
+      var q = tsQueue; tsQueue = [];
+      q.forEach(function (f) { f(); });
+    };
+    var s = el("script", { src: TURNSTILE + "&onload=MFSAskTurnstileLoaded", async: "" });
+    document.head.appendChild(s);
+  }
+
   function loadTurnstile() {
     check.hidden = false;
-    window.MFSAskTurnstile = function () {
+    whenTurnstileReady(function () {
       tsWidget = window.turnstile.render(check, {
         sitekey: tsKey, size: "flexible", appearance: "interaction-only",
         callback: function (t) { tsToken = t; },
         "expired-callback": function () { tsToken = ""; },
       });
-    };
-    var s = el("script", { src: TURNSTILE + "&onload=MFSAskTurnstile", async: "" });
-    document.head.appendChild(s);
+    });
+  }
+
+  /* Only rendered once "Talk to a person" is opened, so nothing of it loads before then (LRS-7946). */
+  function ensureHandoffTurnstile() {
+    if (handWidget !== null) return;
+    handCheck.hidden = false;
+    whenTurnstileReady(function () {
+      if (handWidget !== null) return;
+      handWidget = window.turnstile.render(handCheck, {
+        sitekey: CONTACT_SITE_KEY, action: "contact", size: "flexible", appearance: "interaction-only",
+        callback: function (t) { handToken = t; },
+        "expired-callback": function () { handToken = ""; },
+      });
+    });
+  }
+
+  function resetHandoffCheck() {
+    handToken = "";
+    if (handWidget !== null && window.turnstile) window.turnstile.reset(handWidget);
   }
 
   function focusables() {
@@ -217,6 +256,7 @@
     if (!(Date.now() - Number(hand.dataset.started) < 90 * 60 * 1000)) hand.dataset.started = String(Date.now());
     hand.hidden = false;
     form.hidden = true;
+    ensureHandoffTurnstile();
     hand.querySelector("input").focus();
   }
 
@@ -241,10 +281,12 @@
 
   function sendHandoff(e) {
     e.preventDefault();
+    if (!handToken) { sent.textContent = "The check that you're a person hasn't finished yet. Give it a few seconds, then press Send again."; return; }
     var btn = hand.querySelector("button[type=submit]");
     btn.disabled = true;
     sent.textContent = "Sending…";
     var email = hand.querySelector("#ask-email").value.trim();
+    var token = handToken;
     fetch(CONTACT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -255,6 +297,7 @@
         message: message(),
         company_url: hand.querySelector("input[name=company_url]").value,
         started: Number(hand.dataset.started),
+        turnstile: token,
       }),
     }).then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (res) {
@@ -266,7 +309,7 @@
         }
       })
       .catch(function () { sent.textContent = "That didn't send. Write to support@mediaflowswift.com instead."; })
-      .then(function () { btn.disabled = false; });
+      .then(function () { btn.disabled = false; resetHandoffCheck(); });
   }
 
   window.MFSAsk = {
