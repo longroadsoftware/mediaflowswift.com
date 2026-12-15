@@ -168,7 +168,7 @@ on(async (m) => {
     // The contact Worker, run here from its source, never the deployed one (so nothing reaches the desk).
     // Turnstile is switched on (TURNSTILE_SECRET), the same as production since LRS-7882: the request is
     // refused unless it carries a token that passes the faked siteverify above.
-    const r = await contactWorker.fetch(new Request(CONTACT, { method: rq.method, headers: rq.headers, body: rq.postData }), { SMTP_USER: "u", SMTP_PASSWORD: "***", TURNSTILE_SECRET });
+    const r = await contactWorker.fetch(new Request(CONTACT, { method: rq.method, headers: rq.headers, body: rq.postData }), { SMTP_USER: "u", SMTP_PASSWORD: "p", TURNSTILE_SECRET, ALLOW_LOCALHOST: "1" });
     if (rq.method === "POST") contactBodies.push(JSON.parse(rq.postData));
     const body = Buffer.from(await r.text()).toString("base64");
     await page("Fetch.fulfillRequest", { requestId: m.params.requestId, responseCode: r.status,
