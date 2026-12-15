@@ -3,3 +3,6 @@ _site/
 .wrangler/
 vendor/
 .bundle/
+# Built by tools/build-ask-index.py on every deploy (wrangler build command); never committed.
+cloudflare/ask-index.js
+__pycache__/
