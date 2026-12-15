@@ -224,11 +224,12 @@ page = checkoutPage({ listeners });
 page.fire("checkout.completed", Object.assign(completed(), { transaction_id: undefined, id: undefined }));
 ok("purchase: a completed event with no transaction or checkout id is not reported (can't promise once)", purchasesOf(t).length === 0);
 
-/* A checkout link with ?email=: the email leaves the address before analytics.js runs, and still fills Paddle. */
-page = checkoutPage({ search: "?email=sam%40example.com&discount=SPRING26" });
-ok("email link: the email is taken out of the page address at once, other parameters kept",
-  JSON.stringify(page.log.filter(l => l[0] === "address")) === JSON.stringify([["address", "/?discount=SPRING26#plans"]]) &&
-  !/email|sam/.test(page.loc.search));
+/* A checkout link with ?email= and ?discount=: both leave the address before analytics.js runs, and still fill Paddle. */
+page = checkoutPage({ search: "?sandbox=1&email=sam%40example.com&discount=SPRING26" });
+const addresses = page.log.filter(l => l[0] === "address");
+ok("email link: the email and the discount code are taken out of the page address at once, other parameters kept",
+  addresses.length === 2 && addresses[0][1] === "/?sandbox=1&discount=SPRING26#plans" && addresses[1][1] === "/?sandbox=1#plans" &&
+  !/email|sam|SPRING/.test(page.loc.search));
 page.buy();
 const opened = (page.log.find(l => l[0] === "checkout") || [])[1] || {};
 ok("email link: Paddle's checkout is still filled in with it, and the discount still applies",
