@@ -1,0 +1,72 @@
+// node --test cloudflare/worker.test.mjs   (from the repo root; no install)
+// The alias redirects for guessable 404 addresses (LRS-8338): /pricing, /downloads and friends should
+// 301 to the real page instead of 404.html. The rest of the Worker (file serving, counting, the
+// "Ask a question" helper) is walked against the real Cloudflare runtime by tools/worker-pages-test.mjs.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import worker from "./worker.js";
+
+const ORIGIN = "https://mediaflowswift.com";
+const ctx = { waitUntil() {} };
+
+function env(files = []) {
+  const present = new Set(files);
+  return {
+    ASSETS: {
+      async fetch(request) {
+        const path = new URL(request.url).pathname;
+        return present.has(path) ? new Response("ok", { status: 200 }) : new Response("not found", { status: 404 });
+      },
+    },
+  };
+}
+
+const get = (path, files) => worker.fetch(new Request(ORIGIN + path), env(files), ctx);
+
+test("/pricing, /prices, /plans and their trailing slash all 301 to the plans section", async () => {
+  for (const path of ["/pricing", "/pricing/", "/prices", "/plans"]) {
+    const res = await get(path, []);
+    assert.equal(res.status, 301, path);
+    const loc = new URL(res.headers.get("Location"));
+    assert.equal(loc.pathname, "/", path);
+    assert.equal(loc.hash, "#plans", path);
+  }
+});
+
+test("/downloads, /download and their trailing slash all 301 to the download page", async () => {
+  for (const path of ["/downloads", "/downloads/", "/download", "/download/"]) {
+    const res = await get(path, []);
+    assert.equal(res.status, 301, path);
+    assert.equal(new URL(res.headers.get("Location")).pathname, "/download.html", path);
+  }
+});
+
+test("the query string (src/utm tags) survives the redirect, before any hash", async () => {
+  const res = await get("/pricing?utm_source=newsletter&utm_campaign=dec", []);
+  const loc = new URL(res.headers.get("Location"));
+  assert.equal(loc.search, "?utm_source=newsletter&utm_campaign=dec");
+  assert.equal(loc.hash, "#plans");
+  const res2 = await get("/downloads?src=reddit", []);
+  assert.equal(new URL(res2.headers.get("Location")).search, "?src=reddit");
+});
+
+test("/faq/, /privacy/, /terms/, /support/ 301 only once their target page exists", async () => {
+  const files = ["/faq.html", "/privacy.html", "/terms.html"];
+  for (const [path, to] of [["/faq/", "/faq.html"], ["/privacy/", "/privacy.html"], ["/terms/", "/terms.html"]]) {
+    const res = await get(path, files);
+    assert.equal(res.status, 301, path);
+    assert.equal(new URL(res.headers.get("Location")).pathname, to, path);
+  }
+  // support.html isn't in this fake file set, so /support/ must not redirect (no redirect loop to a missing page).
+  const res = await get("/support/", files);
+  assert.notEqual(res.status, 301);
+});
+
+test("exact paths only: the zip, latest.json and CHANGELOG under /downloads/ keep working as before", async () => {
+  const files = ["/downloads/latest.json", "/downloads/CHANGELOG.md"];
+  for (const path of files) {
+    const res = await get(path, files);
+    assert.notEqual(res.status, 301, path);
+    assert.equal(res.status, 200, path);
+  }
+});

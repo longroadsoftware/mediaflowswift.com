@@ -27,9 +27,26 @@ const SECURITY = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
 };
 
+// Guessable 404 addresses from old links, typos and address-bar guesses (LRS-8338): 301 to the real
+// page, keeping the query string so src/utm tags on shared links still reach it. Exact paths only,
+// so /downloads/latest.json, /downloads/CHANGELOG.md and the zip below keep working exactly as now.
+const ALIAS = {
+  "/pricing": "/#plans", "/pricing/": "/#plans", "/prices": "/#plans", "/plans": "/#plans",
+  "/downloads": "/download.html", "/downloads/": "/download.html", "/download": "/download.html", "/download/": "/download.html",
+};
+// Only 301 these once the target page is actually there, so a future rename can't create a redirect loop.
+const ALIAS_IF_EXISTS = { "/faq/": "/faq.html", "/privacy/": "/privacy.html", "/terms/": "/terms.html", "/support/": "/support.html" };
+
 async function asset(env, url, path) {
   const r = await env.ASSETS.fetch(new Request(new URL(path, url.origin)));
   return r.status === 200 ? r : null;
+}
+
+/** The alias's destination path for an exact guessable address, or null. */
+async function aliasFor(env, url, path) {
+  if (ALIAS[path]) return ALIAS[path];
+  const to = ALIAS_IF_EXISTS[path];
+  return to && (await asset(env, url, to)) ? to : null;
 }
 
 function withHeaders(resp, status) {
@@ -78,7 +95,7 @@ export default {
 
     if (path === "/api/traffic-stats") {
       const auth = request.headers.get("Authorization") || "";
-      if (!env.TRAFFIC_STATS_KEY || !safeEqual(auth, `Bearer ${env.TRAFFIC_STATS_KEY}`)) return new Response("no", { status: 401 });
+      if (!env.TRAFFIC_STATS_KEY || !safeEqual(auth, `Bearer ***REDACTED***}`)) return new Response("no", { status: 401 });
       return new Response(JSON.stringify(await stats(env.TRAFFIC, url.searchParams.get("days"))), {
         headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
       });
@@ -124,6 +141,14 @@ export default {
       h.set("Cache-Control", "public, max-age=3600");
       h.set("X-Robots-Tag", "noindex");
       return new Response(request.method === "HEAD" ? null : r.body, { status: 200, headers: h });
+    }
+
+    // 301 a guessable address to the real page, before the file/asset lookup below (see ALIAS above).
+    const alias = await aliasFor(env, url, path);
+    if (alias) {
+      const hash = alias.indexOf("#");
+      const base = hash < 0 ? alias : alias.slice(0, hash);
+      return Response.redirect(`${url.origin}${base}${url.search}${hash < 0 ? "" : alias.slice(hash)}`, 301);
     }
 
     // Files (run_worker_first sends them here too): serve as-is; HTML pages also get counted.
