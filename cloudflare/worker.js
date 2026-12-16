@@ -95,7 +95,7 @@ export default {
 
     if (path === "/api/traffic-stats") {
       const auth = request.headers.get("Authorization") || "";
-      if (!env.TRAFFIC_STATS_KEY || !safeEqual(auth, `Bearer ***REDACTED***}`)) return new Response("no", { status: 401 });
+      if (!env.TRAFFIC_STATS_KEY || !safeEqual(auth, `Bearer ${env.TRAFFIC_STATS_KEY}`)) return new Response("no", { status: 401 });
       return new Response(JSON.stringify(await stats(env.TRAFFIC, url.searchParams.get("days"))), {
         headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
       });
