@@ -2,6 +2,7 @@
 // Static files come from Jekyll's _site. Exact file paths are served by Cloudflare directly;
 // this script only runs for paths that are not a file, and copies GitHub Pages' rules so that
 // every existing address keeps working exactly as before:
+//   /pricing, /downloads, /faq/ etc. -> 301 to the real page, query kept (ALIAS below, LRS-8338)
 //   /folder/      -> folder/index.html
 //   /page         -> page.html (200), or 301 to /page/ when page/index.html exists
 //   /a .. /z, /0 .. /9  -> 302 to /?utm_source=heycatch&utm_campaign=<x> (old campaign short links,
