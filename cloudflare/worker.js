@@ -2,6 +2,7 @@
 // Static files come from Jekyll's _site. Exact file paths are served by Cloudflare directly;
 // this script only runs for paths that are not a file, and copies GitHub Pages' rules so that
 // every existing address keeps working exactly as before:
+//   /pricing, /downloads, /faq/ etc. -> 301 to the real page, query kept (ALIAS below, LRS-8338)
 //   /folder/      -> folder/index.html
 //   /page         -> page.html (200), or 301 to /page/ when page/index.html exists
 //   /a .. /z, /0 .. /9  -> 302 to /?utm_source=heycatch&utm_campaign=<x> (old campaign short links,
@@ -27,9 +28,26 @@ const SECURITY = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
 };
 
+// Guessable 404 addresses from old links, typos and address-bar guesses (LRS-8338): 301 to the real
+// page, keeping the query string so src/utm tags on shared links still reach it. Exact paths only,
+// so /downloads/latest.json, /downloads/CHANGELOG.md and the zip below keep working exactly as now.
+const ALIAS = {
+  "/pricing": "/#plans", "/pricing/": "/#plans", "/prices": "/#plans", "/plans": "/#plans",
+  "/downloads": "/download.html", "/downloads/": "/download.html", "/download": "/download.html", "/download/": "/download.html",
+};
+// Only 301 these once the target page is actually there, so a future rename can't create a redirect loop.
+const ALIAS_IF_EXISTS = { "/faq/": "/faq.html", "/privacy/": "/privacy.html", "/terms/": "/terms.html", "/support/": "/support.html" };
+
 async function asset(env, url, path) {
   const r = await env.ASSETS.fetch(new Request(new URL(path, url.origin)));
   return r.status === 200 ? r : null;
+}
+
+/** The alias's destination path for an exact guessable address, or null. */
+async function aliasFor(env, url, path) {
+  if (ALIAS[path]) return ALIAS[path];
+  const to = ALIAS_IF_EXISTS[path];
+  return to && (await asset(env, url, to)) ? to : null;
 }
 
 function withHeaders(resp, status) {
@@ -124,6 +142,14 @@ export default {
       h.set("Cache-Control", "public, max-age=3600");
       h.set("X-Robots-Tag", "noindex");
       return new Response(request.method === "HEAD" ? null : r.body, { status: 200, headers: h });
+    }
+
+    // 301 a guessable address to the real page, before the file/asset lookup below (see ALIAS above).
+    const alias = await aliasFor(env, url, path);
+    if (alias) {
+      const hash = alias.indexOf("#");
+      const base = hash < 0 ? alias : alias.slice(0, hash);
+      return Response.redirect(`${url.origin}${base}${url.search}${hash < 0 ? "" : alias.slice(hash)}`, 301);
     }
 
     // Files (run_worker_first sends them here too): serve as-is; HTML pages also get counted.

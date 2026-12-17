@@ -43,6 +43,7 @@ function assets(request) {
 }
 
 const { Miniflare } = await loadMiniflare();
+const zipFetches = [];
 const mf = new Miniflare({
   modules: true,
   scriptPath: "cloudflare/worker.js",
@@ -52,6 +53,11 @@ const mf = new Miniflare({
   compatibilityDate: "2026-08-01",
   serviceBindings: { ASSETS: assets },
   bindings: { TURNSTILE_SITE_KEY: "", EXCLUDE_IPS: "" },
+  // The Worker streams the app zip from the GitHub Release; answer that here so the test runs offline.
+  outboundService: (request) => {
+    zipFetches.push(request.url);
+    return new Response("zip", { status: 200, headers: { "Content-Length": "3" } });
+  },
 });
 
 /** Every footer link, in order, as "href|text" (the ?src= tag the Worker adds to internal links is left out). */
@@ -59,6 +65,40 @@ const footerLinks = (html) => {
   const footer = (html.match(/<footer[\s\S]*?<\/footer>/) || [""])[0];
   return [...footer.matchAll(/<a\s([^>]*)>([^<]*)<\/a>/g)].map((m) => `${(m[1].match(/href="([^"?#]*)/) || [])[1]}|${m[2].trim()}`);
 };
+
+/** The guessable addresses (LRS-8338): each one 301s, keeps ?src=test, and its Location is a real 200 HTML page. */
+async function aliasChecks() {
+  const site = "https://mediaflowswift.com";
+  const aliases = [
+    ...["/pricing", "/pricing/", "/prices", "/plans"].map((p) => [p, "/#plans"]),
+    ...["/downloads", "/downloads/", "/download", "/download/"].map((p) => [p, "/download.html"]),
+    ["/faq/", "/faq.html"], ["/privacy/", "/privacy.html"], ["/terms/", "/terms.html"], ["/support/", "/support.html"],
+  ];
+  for (const [from, to] of aliases) {
+    // terms.html is a Jekyll page; without _site there is no target, so the Worker must not redirect at all.
+    if (!fs.existsSync(path.join(ROOT, to.replace(/#.*/, "").replace(/^\/$/, "/index.html")))) {
+      const r = await mf.dispatchFetch(site + from + "?src=test", { redirect: "manual" });
+      ok(`${from}: no redirect while ${to} isn't built`, r.status !== 301, String(r.status));
+      continue;
+    }
+    const r = await mf.dispatchFetch(site + from + "?src=test", { redirect: "manual" });
+    const loc = new URL(r.headers.get("Location") || "/none", site);
+    ok(`${from}: 301`, r.status === 301, String(r.status));
+    ok(`${from}: Location ${to}`, loc.pathname + loc.hash === to, loc.href);
+    ok(`${from}: ?src=test kept`, loc.search === "?src=test", loc.href);
+    const land = await mf.dispatchFetch(loc.href, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0 worker-pages-test" } });
+    const html = await land.text();
+    ok(`${from} -> ${loc.pathname}: 200 HTML`, land.status === 200 && (land.headers.get("Content-Type") || "").startsWith("text/html"), String(land.status));
+    if (loc.hash === "#plans") ok(`${from} -> /: has the plans section`, html.includes('<section id="plans">'));
+  }
+  // The real files under /downloads/ are exact files, not aliases: 200, no redirect.
+  const { version } = JSON.parse(fs.readFileSync("downloads/latest.json", "utf8"));
+  for (const p of ["/downloads/latest.json", "/downloads/CHANGELOG.md", `/downloads/MediaFlowswift-${version}.zip`]) {
+    const r = await mf.dispatchFetch(site + p, { method: p.endsWith(".zip") ? "HEAD" : "GET", redirect: "manual" });
+    ok(`${p}: 200, no redirect`, r.status === 200 && !r.headers.get("Location"), String(r.status));
+  }
+  ok("zip streamed from its GitHub Release", zipFetches.some((u) => u.endsWith(`/v${version}/MediaFlowswift-${version}.zip`)), JSON.stringify(zipFetches));
+}
 
 try {
   // Every page with the shared footer (the rule keys on its Support link), plus the two checkout pages.
@@ -90,6 +130,7 @@ try {
     const html = await (await mf.dispatchFetch("https://mediaflowswift.com" + p)).text();
     ok(`${p}: no Ask a question`, !html.includes("data-ask-open"));
   }
+  await aliasChecks();
 } finally {
   await mf.dispose();
 }
