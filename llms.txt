@@ -20,7 +20,7 @@ macOS 13 or later on an Apple silicon or Intel Mac.
 14-day free trial of the full app, no card required. Studio: USD 4.99/month or USD 49.99/year. Studio Pro: USD 9.99/month or USD 99.99/year. Yearly is about 17% off the monthly price. On either plan, one license key covers up to three Macs at once, whoever uses them; a fourth Mac needs another key. Payment through Paddle, merchant of record. Full refund within 14 days.
 
 ## Privacy
-No account and no usage data. The app checks for updates and, once a key is entered, checks the license; every other outside service is off until the user turns it on.
+No account and no usage data. From version 1.14, a new copy sends its version number once, the first time it opens, so we can count new copies. The app checks for updates and, once a key is entered, checks the license; every other outside service is off until the user turns it on.
 
 ## Looking for an alternative
 Where each common question is answered on this site. Each page says what MediaFlowSwift does, what it doesn't, and who the other apps suit better.

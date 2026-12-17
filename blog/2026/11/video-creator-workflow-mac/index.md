@@ -2,7 +2,7 @@
 layout: post
 permalink: /blog/2026/11/video-creator-workflow-mac/
 published: "2026-11-24"
-updated: "2026-12-09"
+updated: "2026-12-16"
 og_image: "/images/blog/video-creator-workflow-mac.png"
 title: "Video Creator Workflow on a Mac: From Memory Card to YouTube to Archive"
 seo_title: "Video Creator Workflow on a Mac: Card to YouTube to Archive"
@@ -25,7 +25,7 @@ faq:
   - q: "Does MediaFlowSwift upload my video to YouTube?"
     a: "It can. Since version 1.12.1 the Upload tab sends your finished video to your channel with the visibility and publish time you choose. It is part of Studio Pro and needs Sending to YouTube turned on in Settings › Privacy; MediaFlowSwift's own Google sign-in needs no setup. The usual way is still to upload in YouTube Studio, then let MediaFlowSwift apply the title, description, chapters, tags and thumbnail, or paste them in."
   - q: "Does my footage leave my Mac?"
-    a: "No. MediaFlowSwift has no account and collects no usage data without asking you first. Your media and projects stay on your Mac and your own network, in ordinary folders. A few optional features use a service run by another company, such as a paid model that writes YouTube text. Each one is off until you turn it on in Settings, under Privacy."
+    a: "No. MediaFlowSwift has no account, and it collects no usage data beyond what our privacy page lists. Your media and projects stay on your Mac and your own network, in ordinary folders. A few optional features use a service run by another company, such as a paid model that writes YouTube text. Each one is off until you turn it on in Settings, under Privacy."
   - q: "Can I try the workflow without my own footage?"
     a: "Yes. The app includes a demo project, a made-up shoot called Bakery Opening Day, with six clips, what was said in them, and a YouTube draft. Its clips are words only, so nothing plays, but you can rate clips, search by what was said and read the draft. It is kept apart from your own projects."
 sources:
@@ -172,6 +172,6 @@ Crews that move many cards to many drives, or that owe a client an MHL file, are
 
 The demo project lets you try the review, search and YouTube steps with no footage of your own. It is a made-up shoot called Demo: Bakery Opening Day, with six clips, what was said in them, and a YouTube draft. Its clips are words only, so nothing plays. It is kept apart from your own projects.
 
-Your own cards are the better test. The [download page](/download.html) has a 14-day trial with no card needed, and [plans](/#plans) lists what each plan includes. MediaFlowSwift has no account and collects no usage data without asking you first. Your footage stays in ordinary folders on your own drives.
+Your own cards are the better test. The [download page](/download.html) has a 14-day trial with no card needed, and [plans](/#plans) lists what each plan includes. MediaFlowSwift has no account, and it collects no usage data beyond what the [privacy page](/privacy.html) lists. Your footage stays in ordinary folders on your own drives.
 
 Whatever tools you use, the order is the part worth keeping: copy and check, sort, review, file, hand off, publish, then clear and archive.
