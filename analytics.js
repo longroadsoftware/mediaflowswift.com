@@ -284,8 +284,14 @@
     if (!el) return;
     var href = el.getAttribute("href") || "";
     var name = null, props = {};
-    /* download.html adds ?src=...&med=...&cmp=... to /get when the visitor's source was carried in. */
-    var downloading = href === "/get" || href.indexOf("/get?") === 0 || href.indexOf("lrs-downloads") !== -1;
+    /* Where the link goes, not how it is spelled: a link set from a script can
+       be written out in full (https://mediaflowswift.com/get?src=...), and
+       download.html adds ?src=...&med=...&cmp=... when the visitor's source
+       was carried in. */
+    var to = null;
+    try { to = href ? new URL(href, location.href) : null; } catch (e) { /* not a link we count */ }
+    var downloading = (!!to && to.origin === location.origin && to.pathname === "/get") ||
+      href.indexOf("lrs-downloads") !== -1;
     if (el.hasAttribute("data-buy")) {
       name = "checkout_opened"; props.plan = el.getAttribute("data-buy");
     } else if (downloading) {

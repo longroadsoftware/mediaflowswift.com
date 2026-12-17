@@ -482,6 +482,41 @@ ol.steps li { margin: 0.4rem 0; }
 /* On a phone the version and its size wrap to two lines once they load; keep that room so the page below doesn't jump. */
 @media (max-width: 40rem) { #release .key { min-height: 4.1rem; } }
 
+/* Download card, spaced on the golden ratio (phi = 1.618): steps of 0.382, 0.618, 1, 1.618 and 2.618rem,
+   prose at line-height 1.618, the version title at 1.618rem. The fingerprint is one quiet line, not key-sized. */
+#release { padding: 1.618rem; }
+@media (min-width: 48rem) { #release { padding: 2.618rem 2.618rem 2.618rem; } }
+#release .key { margin: 0.618rem 0 1rem; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.618rem; row-gap: 0.236rem; }
+#release .key strong { font-size: 1.618rem; line-height: 1.236; }
+#release .key .note { font-size: 1rem; }
+#release .cta { margin-top: 0; }
+#release .verify { margin-top: 2.618rem; padding: 1.618rem 0 0; border-top: 1px solid var(--line); max-width: 46rem; line-height: 1.618; }
+#release .verify h2 { font-size: 1.236rem; margin: 0; }
+#release .verify h3 { font-family: var(--display); font-size: 1rem; font-weight: 600; color: var(--ink); margin: 0 0 0.382rem; }
+#release .verify p { margin: 0; max-width: none; color: var(--ink-2); }
+#release .verify p.verify-intro { margin-top: 0.382rem; font-size: 0.95rem; }
+#release .verify-ways { display: grid; gap: 1rem 1.618rem; margin-top: 1.618rem; }
+@media (min-width: 40rem) { #release .verify-ways { grid-template-columns: 1fr 1fr; } }
+#release .verify-ways > div { padding: 1rem 1.236rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+#release .verify kbd { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; padding: 0.06em 0.382em; border-radius: 4px; background: var(--paper-3); color: var(--ink); white-space: nowrap; }
+#release .verify p.verify-match { margin-top: 1.618rem; }
+#release code.fingerprint { display: block; margin-top: 0.618rem; padding: 0.618rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--paper);
+  font-family: ui-monospace, Menlo, monospace; font-size: 0.875rem; letter-spacing: 0.02em; line-height: 1.618; color: var(--ink); word-break: break-all; user-select: all; -webkit-user-select: all; }
+#release .verify p.verify-foot { margin-top: 1rem; font-size: 0.9rem; }
+/* On a phone the card leads with "Send the link to my Mac" (send-to-mac.js opens the share sheet, else a mailto);
+   the zip download drops to a small text link and the Mac-only checking steps are left for the Mac. */
+#release .phone-send { display: none; }
+@media (max-width: 40rem) {
+  #release .phone-send { display: block; margin-bottom: 1rem; }
+  #release .phone-send p { margin: 0 0 1rem; color: var(--ink-2); line-height: 1.618; }
+  #release .phone-send .cta { display: flex; width: 100%; }
+  #release #get { display: inline; padding: 0; background: none; box-shadow: none; border-radius: 0; color: var(--accent); font-weight: 600; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 0.15em; }
+  #release #get:hover { transform: none; box-shadow: none; }
+  #release .verify { display: none; }
+}
+/* Phone: two even lines of 32 characters instead of two and a stray end. */
+@media (max-width: 30rem) { #release code.fingerprint { font-size: 0.8rem; letter-spacing: 0; } }
+
 /* Analytics notice — asked once, before anything is loaded from Google.
    Both buttons are the same size and the same colour: saying no is one
    click, exactly like saying yes. */
