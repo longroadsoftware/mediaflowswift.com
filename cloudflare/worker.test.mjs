@@ -4,7 +4,11 @@
 // "Ask a question" helper) is walked against the real Cloudflare runtime by tools/worker-pages-test.mjs.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker from "./worker.js";
+import { execFileSync } from "node:child_process";
+
+// worker.js imports ask.js -> ask-search.js -> ask-index.js, which is built, not committed (see .gitignore).
+execFileSync("python3", ["tools/build-ask-index.py"], { stdio: "pipe" });
+const { default: worker } = await import("./worker.js");
 
 const ORIGIN = "https://mediaflowswift.com";
 const ctx = { waitUntil() {} };
