@@ -36,7 +36,7 @@ function run({ stored = "yes", listeners = {} } = {}) {
   const fakeFunction = function (...a) { made.push(a); return () => Promise.resolve(); };
   const win = {
     localStorage: { getItem: () => stored, setItem() {} },
-    location: { hostname: "mediaflowswift.com", pathname: "/download.html", href: "" },
+    location: { hostname: "mediaflowswift.com", pathname: "/download.html", origin: "https://mediaflowswift.com", href: "https://mediaflowswift.com/download.html" },
     addEventListener() {}, removeEventListener() {}, setTimeout: (f, ms) => setTimeout(f, ms),
   };
   const doc = {
@@ -102,6 +102,14 @@ ok("with a source: not held", ev.prevented === false);
 t = run(); await tick();
 t.click(link("/getting-started.html"));
 ok("a page whose name starts with get: nothing sent", t.sent.length === 0);
+// A link set from a script can carry the full address (LRS-8417: download.html wrote it out that way).
+const full = (href) => { const a = link(""); a.setAttribute("href", href); a.href = href; return a; };
+t = run(); await tick();
+t.click(full("https://mediaflowswift.com/get?src=reddit&med=ad"));
+ok("full address of /get: sent", names(t, "ga") === "download_clicked");
+t = run(); await tick();
+t.click(full("https://example.com/get"));
+ok("another site's /get: nothing sent", t.sent.length === 0);
 
 // 7 two presses are two downloads, each counted, neither held
 t = run(); await tick();
