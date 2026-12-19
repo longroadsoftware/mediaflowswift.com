@@ -44,9 +44,13 @@ const profile = fs.mkdtempSync(path.join(os.tmpdir(), "privacy-test-"));
 const chrome = spawn(chromePath, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
   "--no-first-run", "--no-default-browser-check", "--window-size=1280,800",
   "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1", "about:blank"], { stdio: "ignore" });
-function finish(code) {
+/* Chrome may still be writing its profile as it quits: wait for it to exit, then remove the folder with retries. */
+async function finish(code) {
+  const exited = chrome.exitCode !== null ? Promise.resolve() : new Promise(r => chrome.once("exit", r));
   chrome.kill(); server.close();
-  fs.rmSync(profile, { recursive: true, force: true });
+  await Promise.race([exited, sleep(3000)]);
+  try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
+  catch (e) { console.log(`note: could not remove ${profile}: ${e.code}`); }
   process.exit(code);
 }
 
@@ -56,7 +60,7 @@ for (let i = 0; i < 100 && !port; i++) {
   await sleep(100);
   try { port = fs.readFileSync(path.join(profile, "DevToolsActivePort"), "utf8").split("\n")[0]; } catch {}
 }
-if (!port) { console.log("FAIL: Chrome did not start"); finish(1); }
+if (!port) { console.log("FAIL: Chrome did not start"); await finish(1); }
 const target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === "page");
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((r, e) => { ws.onopen = r; ws.onerror = e; });
@@ -92,6 +96,22 @@ try {
   ok("both \"Joining the email list\" rows render (services table and what-is-sent table)", rows.length === 2 && rows.every(r => r.visible));
   ok("both rows mention Register (1.14) and link to Signing up from the app", rows.length === 2 && rows.every(r => r.register && r.link));
 
+  /* LRS-7906: the box and Register go through the same relay, so the page tells one story about the internet address
+     it holds (Hermes's read of the relay, LRS-7654): held up to 24 hours for misuse counts, never passed to Kit. */
+  const held = await js(`(() => {
+    const says = t => /internet address/.test(t) && /24 hours/.test(t) && /never pass/.test(t);
+    const box = document.getElementById("email-list-app"), reg = document.getElementById("email-list-register");
+    const paras = (from, to) => { const out = []; for (let e = from.nextElementSibling; e && e !== to && !/^H[1-4]$/.test(e.tagName); e = e.nextElementSibling) out.push(e.textContent); return out.join(" "); };
+    const row = document.getElementById("sending-to-support").nextElementSibling;   // the what-is-sent row for the list
+    return { box: says(paras(box, reg)), register: says(paras(reg, null)),
+      row: /^Joining the email list/.test(row.cells[0].textContent) && says(row.textContent),
+      noLogClaim: !/keeps no log of internet addresses/.test(document.body.textContent) };
+  })()`);
+  ok("the box section says the relay holds the internet address up to 24 hours, never to Kit", held.box);
+  ok("the Register section says the same", held.register);
+  ok("the what-is-sent row says the same", held.row);
+  ok("no line says the relay keeps no log of internet addresses", held.noLogClaim);
+
   /* Every in-page link, clicked with the mouse from where it sits on the page. */
   const links = await js(`[...document.querySelectorAll('main a[href^="#"]')].map((a, i) => {
     a.dataset.testLink = i;
@@ -106,15 +126,16 @@ try {
     await js(`history.replaceState(null, "", location.pathname); document.querySelector('[data-test-link="${l.i}"]').scrollIntoView({ block: "center", behavior: "instant" })`);
     const at = await js(`(() => { const r = document.querySelector('[data-test-link="${l.i}"]').getBoundingClientRect(); return { x: r.left + Math.min(r.width / 2, 20), y: r.top + r.height / 2 }; })()`);
     for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: at.x, y: at.y, button: "left", clickCount: 1 });
-    let landed = null;
-    for (let i = 0; i < 30; i++) {   // smooth scrolling takes a moment; wait until the target stops moving
+    let landed = null, still = 0;
+    for (let i = 0; i < 100; i++) {   // smooth scrolling takes a moment: wait for the hash, then for 4 still readings
       await sleep(50);
       const now = await js(`(() => { const t = document.getElementById(${JSON.stringify(l.href.slice(1))});
         const head = document.querySelector("header.top");
         return { hash: location.hash, found: !!t, top: t ? Math.round(t.getBoundingClientRect().top) : null,
           headerBottom: head ? head.getBoundingClientRect().bottom : 0, height: innerHeight }; })()`);
-      if (landed && landed.hash === now.hash && landed.top === now.top) break;
+      still = landed && now.hash === l.href && landed.hash === now.hash && landed.top === now.top ? still + 1 : 0;
       landed = now;
+      if (still >= 4) break;
     }
     ok(`"${l.text}" in ${l.where} opens ${l.href} below the header (top ${landed.top}px)`,
       landed.hash === l.href && landed.found && landed.top >= landed.headerBottom - 1 && landed.top < landed.height - 40);
@@ -123,4 +144,4 @@ try {
   fail++; console.log("FAIL:", e.message);
 }
 console.log(`${pass} passed, ${fail} failed`);
-finish(fail ? 1 : 0);
+await finish(fail ? 1 : 0);
