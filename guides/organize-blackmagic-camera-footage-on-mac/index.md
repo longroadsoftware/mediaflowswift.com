@@ -86,7 +86,7 @@ Clear Card can't help with a Blackmagic card, and it's worth knowing why. MediaF
 
 A Blackmagic card has no DCIM folder at all. So Clear Card's review has nothing on this card to offer you, checked or not, and nothing is deleted. Formatting is your call, from the camera's own storage menu, and what you can lean on depends on what you shot.
 
-If you shot ProRes and imported the card, check that every clip organized and checked out in MediaFlowSwift, then look over the card in Finder, as the manual asks, to be sure nothing you want was left behind.
+If you shot ProRes and imported the card, check that every clip organized and checked out in MediaFlowSwift, then look over the card in Finder to be sure nothing you want was left behind.
 
 If you shot BRAW, MediaFlowSwift has no copy of the card at all. It never copied the `.braw` originals or their `.sidecar` files, only the ProRes files you rendered from them, and its checks cover only those. Before you format, copy the card's BRAW folders to a drive yourself and check that copy. DaVinci Resolve's Clone tool can do that: it copies a card to one or more drives and checks every file with the checksum you pick (choose MD5 or stronger, not File Size).
 
@@ -112,7 +112,7 @@ If you shot BRAW, MediaFlowSwift has no copy of the card at all. It never copied
 
 ## Organize your own Blackmagic footage
 
-Checked imports, Category and Camera folders, and a clear answer on what Clear Card can and can't reach on a given card are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+Checked imports, Category and Camera folders, and a clear answer on what Clear Card can and can't reach on a given card are built into MediaFlowSwift. It comes with a 14-day free trial of the full app, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

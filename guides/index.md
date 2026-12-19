@@ -27,6 +27,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Fix clips that show as missing after a drive change | [Footage Missing After a Move](/guides/footage-missing-after-moving-to-external-drive/) |
 | Stop sorting folders by hand | [Automate File Organization](/guides/automate-video-file-organization-on-mac/) |
 | Get iPhone videos off the phone without Photos, dates and places intact | [Organize iPhone Video](/guides/organize-iphone-video-on-mac/) |
+| Get a holiday week of video off several family phones and onto one Mac | [Family Holiday Videos from Several Phones](/guides/family-holiday-videos-from-several-phones-on-mac/) |
 | Sort GoPro clips and keep long recordings together | [Organize GoPro Footage](/guides/organize-gopro-footage-on-mac/) |
 | Sort drone clips and find them by date and place | [Organize Drone Footage](/guides/organize-drone-footage-on-mac/) |
 | Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
@@ -96,6 +97,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize iPhone Video on a Mac (HEVC, ProRes and Cinematic)](/guides/organize-iphone-video-on-mac/)**
   Copy iPhone videos to a folder or drive without Apple Photos, keep the phone's original files with their dates and places, and check every copy before you delete from the phone.
+
+- **[How to Put Family Holiday Videos from Several Phones onto One Mac](/guides/family-holiday-videos-from-several-phones-on-mac/)**
+  One project, one phone at a time, a name for each phone. Then find any day of the week with one search, and keep a second copy before anyone clears their phone.
 
 - **[How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/)**
   Import a GoPro card with every copy checked, keep a long recording's chapters together, and file the clips by category and camera.
