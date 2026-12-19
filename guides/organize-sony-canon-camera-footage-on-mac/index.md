@@ -123,6 +123,7 @@ Clips in DCIM are deleted only when their organized copy has been read back in f
 - [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — importing several Sony and Canon bodies from the same day without mixing up their cards.
 - [How to Organize Insta360 and 360° Camera Footage on a Mac](/guides/organize-insta360-footage-on-mac/) — the same checked-import routine for a 360° camera riding alongside a mirrorless body.
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-import a card without copying clips already in the project.
+- [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — a Sony or Canon body as the main camera, kept apart from a GoPro's or drone's footage, then lined up with Audio Sync.
 
 [All guides](/guides/) — the full list.
 
