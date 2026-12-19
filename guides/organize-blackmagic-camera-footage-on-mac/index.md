@@ -6,7 +6,7 @@ published: "2026-12-19"
 permalink: /guides/organize-blackmagic-camera-footage-on-mac/
 faq:
   - q: "Does MediaFlowSwift import Blackmagic RAW (.braw) footage?"
-    a: "Not yet. Blackmagic RAW files, and the small .sidecar files that ride beside them, are left out of the import along with MXF and R3D, and counted at the bottom of the Import sheet. Convert BRAW to ProRes in DaVinci Resolve first, then import the ProRes files."
+    a: "Not yet. Blackmagic RAW files are left out of the import along with MXF and R3D, and counted at the bottom of the Import sheet. The small .sidecar files that ride beside them aren't imported either. Convert BRAW to ProRes in DaVinci Resolve first, then import the ProRes files."
   - q: "Why doesn't Clear Card offer to erase my Blackmagic card?"
     a: "Clear Card only scans a card's DCIM folder, unless it finds the camera's own clip list, as on a Sony, Canon XF, Panasonic P2 or AVCHD card. Blackmagic cameras keep no such list and don't use DCIM: ProRes clips sit at the card's root and BRAW clips in folders. So Clear Card has nothing there to check, and you check your copies yourself before you format the card in the camera. If you shoot BRAW, MediaFlowSwift never copied the .braw and .sidecar files, only the ProRes you rendered from them, so copy those originals to a drive yourself and check that copy first."
   - q: "Does the A001_08151512_C001.mov filename matter for importing?"
@@ -36,7 +36,7 @@ Not yet. MediaFlowSwift's import takes files by extension, and BRAW is one of th
 
 > Every other file is left out of the list, and the sheet says so … Left out are camera raw stills other than DNG (CR3, CR2, ARW, NEF, RAF and GoPro's GPR), AVCHD recordings (MTS, M2TS), Insta360 recordings (INSV, INSP), MXF, BRAW and R3D, and TIFF.
 
-A `.braw` file's `.sidecar` companion is left out the same way, since it isn't one of the types import recognizes either. BRAW files never show up in the Import sheet's list of files. The sheet counts them, by type, on a line at the bottom, so you can see at a glance what still needs converting. If you shoot Blackmagic RAW, open the card in DaVinci Resolve, render the clips to ProRes (422 or 422 HQ keeps the most detail), then import the rendered files into MediaFlowSwift as you would any other footage.
+A `.braw` file's `.sidecar` companion isn't imported either, since it isn't one of the types import takes. BRAW files never show up in the Import sheet's list of files. The sheet counts them, by type, on a line at the bottom, so you can see at a glance what still needs converting. If you shoot Blackmagic RAW, open the card in DaVinci Resolve, render the clips to ProRes (422 or 422 HQ keeps the most detail), then import the rendered files into MediaFlowSwift as you would any other footage.
 
 Shoot ProRes in the camera to begin with, and there's nothing to convert: MediaFlowSwift takes `.mov` files directly from the card.
 
@@ -88,7 +88,7 @@ A Blackmagic card has no DCIM folder at all. So Clear Card's review has nothing 
 
 If you shot ProRes and imported the card, check that every clip organized and checked out in MediaFlowSwift, then look over the card in Finder, as the manual asks, to be sure nothing you want was left behind.
 
-If you shot BRAW, MediaFlowSwift has no copy of the card at all. It never copied the `.braw` originals or their `.sidecar` files, only the ProRes files you rendered from them, and its checks cover only those. Before you format, copy the card's BRAW folders to a drive yourself and check that copy. DaVinci Resolve's Clone tool does that for you: it copies a card to one or more drives and checks every file with a checksum.
+If you shot BRAW, MediaFlowSwift has no copy of the card at all. It never copied the `.braw` originals or their `.sidecar` files, only the ProRes files you rendered from them, and its checks cover only those. Before you format, copy the card's BRAW folders to a drive yourself and check that copy. DaVinci Resolve's Clone tool can do that: it copies a card to one or more drives and checks every file with the checksum you pick (choose MD5 or stronger, not File Size).
 
 [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) covers what the organize-time check proves, so you know what you're relying on before you do.
 
