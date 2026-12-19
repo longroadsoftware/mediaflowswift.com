@@ -1,12 +1,12 @@
 ---
 layout: guide
-title: "How to Find Where Each Clip in Your Project Was Filmed"
+title: "Find Where a Video Clip Was Filmed on Mac (Shoot Map)"
 description: "The Shoot Map pins every clip with GPS data by location, clustered and clickable. Once Maps is on, showing the map sends the area you're viewing to Apple."
 published: "2026-10-13"
 updated: "2026-12-19"
 permalink: /guides/find-where-footage-was-filmed-shoot-map/
 ---
-# How to Find Where Each Clip in Your Project Was Filmed
+# Find Where a Video Clip Was Filmed on Mac (Shoot Map)
 
 Open the Shoot Map (Workflow → Plan & Deliver → Shoot Map, or Cmd+Opt+M) and every clip with GPS data shows up as a pin, with clips shot close together grouped into one numbered pin. Click a pin and its clips get selected in the media list. Only clips that carry GPS data can land on the map at all, which in practice means footage from a phone or a drone — a dedicated camera usually doesn't record it.
 
@@ -17,6 +17,10 @@ Below: what the map needs to work, the privacy setting that turns it on, and whe
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
+
+## How do I see where my footage was filmed?
+
+Open the Shoot Map — Workflow → Plan & Deliver → Shoot Map, or Cmd+Opt+M. Every clip that carries GPS data shows up as a pin, and clips shot close together share one numbered pin. Click a pin and its clips are selected in the media list. Only clips with GPS data can land on the map, which in practice means clips from a phone or a drone; a dedicated camera usually doesn't record it.
 
 ## What does the map show?
 
@@ -74,6 +78,7 @@ NLE Template Export for Final Cut Pro puts the place name and GPS coordinates on
 
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — narrowing to a location's clips is one more way to focus a review session.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — the map shows where clips were shot; Organize Media files them into Category and Camera folders.
+- [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — drone clips are one of the main sources of GPS data the map works from.
 
 [All guides](/guides/) — the full list.
 
