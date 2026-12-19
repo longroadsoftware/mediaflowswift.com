@@ -8,7 +8,7 @@ permalink: /guides/find-where-footage-was-filmed-shoot-map/
 ---
 # Find Where a Video Clip Was Filmed on Mac (Shoot Map)
 
-Open the Shoot Map (Workflow → Plan & Deliver → Shoot Map, or Cmd+Opt+M) and every clip with GPS data shows up as a pin, with clips shot close together grouped into one numbered pin. Click a pin and its clips get selected in the media list. Only clips that carry GPS data can land on the map at all, which in practice means footage from a phone or a drone — a dedicated camera usually doesn't record it.
+The Shoot Map puts your clips on a map by where they were filmed, using the GPS data saved in each file. Only clips that carry GPS data can land on the map at all, which in practice means footage from a phone or a drone. A dedicated camera usually doesn't record it.
 
 Below: what the map needs to work, the privacy setting that turns it on, and where the map's usefulness runs out.
 
@@ -20,7 +20,9 @@ Below: what the map needs to work, the privacy setting that turns it on, and whe
 
 ## How do I see where my footage was filmed?
 
-Open the Shoot Map — Workflow → Plan & Deliver → Shoot Map, or Cmd+Opt+M. Every clip that carries GPS data shows up as a pin, and clips shot close together share one numbered pin. Click a pin and its clips are selected in the media list. Only clips with GPS data can land on the map, which in practice means clips from a phone or a drone; a dedicated camera usually doesn't record it.
+Open the Shoot Map with Cmd+Opt+M, or choose Workflow → Plan & Deliver → Shoot Map. The map itself stays off until you turn on Maps in Settings › Privacy, or click the Turn On Maps button, because showing a map sends the area you're viewing to Apple. Until then the app only counts the locations, with no map and no pins.
+
+Once Maps is on, every clip that carries GPS data shows up as a pin, and clips shot close together share one numbered pin. Click a pin to see its clips and select them in the media list.
 
 ## What does the map show?
 

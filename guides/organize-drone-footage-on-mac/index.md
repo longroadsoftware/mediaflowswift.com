@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize DJI Drone Footage on a Mac"
 description: "Import a DJI or other drone card with every copy checked, file the clips by category and camera, and find them later by date, place or tag."
 published: "2026-12-05"
+updated: "2026-12-19"
 permalink: /guides/organize-drone-footage-on-mac/
 faq:
   - q: "Does MediaFlowSwift import a DJI drone's LRF and SRT files?"
