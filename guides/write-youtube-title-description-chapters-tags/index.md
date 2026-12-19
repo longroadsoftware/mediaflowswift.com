@@ -1,12 +1,12 @@
 ---
 layout: guide
-title: "How to Write Your YouTube Title, Chapters and Tags"
+title: "How to Write a YouTube Title, Description, Chapters and Tags"
 description: "MediaFlowSwift transcribes your finished video and drafts a title, description, chapters and tags from it. You edit the draft before anything goes live."
 published: "2026-10-13"
 updated: "2026-12-12"
 permalink: /guides/write-youtube-title-description-chapters-tags/
 ---
-# How to Write Your YouTube Title, Chapters and Tags
+# How to Write a YouTube Title, Description, Chapters and Tags
 
 To write a YouTube title, description, chapters and tags in MediaFlowSwift, choose Workflow → Prepare for YouTube…, pick your exported video, and click Transcribe. Then click Write with the SEO Agent. The agent drafts five titles, a description, chapters and tags from the transcript and a short brief you fill in.
 
