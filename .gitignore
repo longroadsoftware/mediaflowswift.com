@@ -6,3 +6,4 @@ vendor/
 # Built by tools/build-ask-index.py on every deploy (wrangler build command); never committed.
 cloudflare/ask-index.js
 __pycache__/
+cloudflare/ask-index.js.*.tmp
