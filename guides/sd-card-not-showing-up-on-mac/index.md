@@ -27,7 +27,7 @@ The steps below need nothing but your Mac. MediaFlowSwift comes in once the card
 
 ## Why is my SD card not showing up on my Mac at all?
 
-It's one of two things: the Mac can't reach the card at all, which is usually the port, the reader or the cable, or it can reach the card but can't read what's on it, which is a card problem. Step 1 below rules out the reader and port. Step 2 checks whether the Mac can see the card, and whether it can read it.
+Either the Mac can't reach the card (port, reader or cable), or it reaches it but can't read it (the card). Step 1 rules out the first. Step 2 tells you which one you have.
 
 ## Before you try anything: don't reformat the card
 

@@ -20,7 +20,7 @@ Below: what the map needs to work, the privacy setting that turns it on, and whe
 
 ## How do I see where my footage was filmed?
 
-Open the Shoot Map with Cmd+Opt+M, or choose Workflow → Plan & Deliver → Shoot Map. The map itself stays off until you turn on Maps in Settings › Privacy, or click the Turn On Maps button, because showing a map sends the area you're viewing to Apple. Until then the app only counts the locations, with no map and no pins.
+Open the Shoot Map with Cmd+Opt+M, or choose Workflow → Plan & Deliver → Shoot Map. The map itself stays off until you turn on Maps in Settings › Privacy, or click the Turn On Maps button, because showing a map sends the area you're viewing to Apple. Until then the app counts and lists the locations, with no map and no pins.
 
 Once Maps is on, every clip that carries GPS data shows up as a pin, and clips shot close together share one numbered pin. Click a pin to see its clips and select them in the media list.
 
