@@ -86,10 +86,14 @@ test("the Windows installer is streamed from its windows-v Release, never redire
       "https://github.com/longroadsoftware/mediaflowswift.com/releases/download/windows-v1.16/MediaFlowSwift-1.16.msi",
       "https://github.com/longroadsoftware/mediaflowswift.com/releases/download/windows-v1.17/MediaFlowSwift-1.17.msi",
     ]);
-    // Anything else under downloads/windows/ (the FFmpeg source, a made-up name) is a plain file, not a Release fetch.
+    // Anything else under downloads/windows/ (the FFmpeg source, a made-up name) is a plain file, not a Release fetch:
+    // a file that is there is served, a made-up name is a 404, and neither goes to GitHub.
     asked.length = 0;
-    await get("/downloads/windows/MediaFlowSwift-1.16.msi.exe", []);
-    await get("/downloads/windows/ffmpeg-source-autobuild-2026-10-31-12-59.tar.xz", []);
+    const source = "/downloads/windows/ffmpeg-source-autobuild-2026-10-31-12-59.tar.xz";
+    assert.equal((await get("/downloads/windows/MediaFlowSwift-1.16.msi.exe", [source])).status, 404);
+    assert.equal((await get(source, [source])).status, 200);
+    // A version with no dot is not an installer address (publish-windows-release.sh refuses one too).
+    assert.equal((await get("/downloads/windows/MediaFlowSwift-2.msi", [source])).status, 404);
     assert.deepEqual(asked, []);
   } finally {
     globalThis.fetch = real;

@@ -7,7 +7,7 @@
 # VideoProductionManager) and the download page's Windows card shows: link, size and the installer's SHA-256. Windows
 # 1.0 is not code-signed yet (LRS-574), so that SHA-256 on mediaflowswift.com is the only way a person can tell our
 # installer from a repacked one. It is worked out here from the very file that is published, and checked again
-# against the copy GitHub serves, so the page can never show a hash for a different file.
+# against the copies GitHub and mediaflowswift.com serve, so the page can never show a hash for a different file.
 #
 # The installer is over Cloudflare's 25 MiB asset limit, so it goes only on the GitHub Release windows-v<version>
 # (tag kept apart from the Mac's v<version>) and the Worker streams it at /downloads/windows/<name>, never in git
@@ -21,8 +21,18 @@ SITE="$(cd "$(dirname "$0")/.." && pwd)"
 REPO="longroadsoftware/mediaflowswift.com"
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
+command -v python3 >/dev/null || { echo "python3 not found (in Git Bash on Windows, install Python and make python3 work)"; exit 1; }
+# Prints a file's SHA-256, read in 1 MiB pieces so a big installer is not loaded whole.
+sha256_of() {
+  python3 -c 'import hashlib,sys
+h = hashlib.sha256()
+with open(sys.argv[1], "rb") as f:
+    for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
+print(h.hexdigest())' "$1"
+}
 
-[[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,3}$ ]] || { echo "version '$VERSION' is not digits and dots"; exit 1; }
+# At least one dot: the Worker only streams MediaFlowSwift-<n.n...>.msi (cloudflare/worker.js), so "2" would be a 404.
+[[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,3}$ ]] || { echo "version '$VERSION' must be digits with 1 to 3 dots, e.g. 1.16"; exit 1; }
 [[ "$BUILD" =~ ^[1-9][0-9]*$ ]] || { echo "build '$BUILD' is not a whole number above 0"; exit 1; }
 NAME="MediaFlowSwift-$VERSION.msi"
 [[ -f "$MSI" ]] || { echo "no installer at $MSI"; exit 1; }
@@ -39,7 +49,7 @@ else
   echo "the live latest-windows.json answered $CODE, so the build could not be compared"; exit 1
 fi
 
-read -r SIZE SHA < <(python3 -c 'import hashlib,os,sys; p=sys.argv[1]; print(os.path.getsize(p), hashlib.sha256(open(p,"rb").read()).hexdigest())' "$MSI") \
+SIZE=$(python3 -c 'import os,sys; print(os.path.getsize(sys.argv[1]))' "$MSI") && SHA=$(sha256_of "$MSI") \
   || { echo "could not read $MSI"; exit 1; }
 # The app refuses a download over 300 MiB (UpdateManifest.MaximumDownloadBytes); say so now, not on customers' PCs.
 (( SIZE > 0 && SIZE <= 314572800 )) || { echo "$NAME is $SIZE bytes; the app takes 1 byte to 300 MiB"; exit 1; }
@@ -50,12 +60,20 @@ ASSET="https://github.com/$REPO/releases/download/$TAG/$NAME"
 # The only copy anyone downloads. A release that already exists is left alone, and then must hold this very file.
 if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
   gh release create "$TAG" "$MSI" --repo "$REPO" --title "MediaFlowSwift for Windows $VERSION" \
-    --notes "Build $BUILD. SHA-256 $SHA. Download it only from https://mediaflowswift.com/download.html." \
+    --notes "Build $BUILD. SHA-256 $SHA. Download it from $URL and check that its SHA-256 matches before you run it." \
     || { echo "the GitHub Release could not be made; nothing was published"; exit 1; }
 fi
 curl -fsSL --max-time 600 "$ASSET" -o "$WORK/served.msi" || { echo "could not download $ASSET back to check it"; exit 1; }
-SERVED=$(python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$WORK/served.msi")
+SERVED=$(sha256_of "$WORK/served.msi") || { echo "could not hash the downloaded $ASSET"; exit 1; }
 [[ "$SERVED" == "$SHA" ]] || { echo "the Release $TAG holds a different $NAME ($SERVED, not $SHA); nothing was published"; exit 1; }
+
+# Then the address the manifest names, the one customers and the app's updater use: it must answer 200 itself (the
+# updater refuses redirects) with these very bytes, or the manifest would point every Windows customer at a 404.
+CODE=$(curl -sS --max-time 600 --max-redirs 0 -o "$WORK/site.msi" -w '%{http_code}' "$URL") \
+  || { echo "could not download $URL; nothing was published"; exit 1; }
+[[ "$CODE" == 200 ]] || { echo "$URL answered $CODE, not 200 (is the Worker route deployed?); nothing was published"; exit 1; }
+SITE_SHA=$(sha256_of "$WORK/site.msi") || { echo "could not hash the download from $URL"; exit 1; }
+[[ "$SITE_SHA" == "$SHA" ]] || { echo "$URL serves a different file ($SITE_SHA, not $SHA); nothing was published"; exit 1; }
 
 cat > "$SITE/downloads/latest-windows.json" <<EOF
 {"version":"$VERSION","build":$BUILD,"url":"$URL","size":$SIZE,"sha256":"$SHA","published":"$(date -u +%Y-%m-%d)","download":"$ASSET"}
