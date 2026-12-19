@@ -47,6 +47,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Get from 300 clips to your best 30 | [Review and Pick Selects](/guides/review-and-pick-selects-on-a-mac/) |
 | Find the clip where someone said a phrase | [Search by What Was Said](/guides/search-video-by-what-was-said/) |
 | Line up a field recorder with your camera, without timecode | [Sync a Recorder with Your Camera Footage](/guides/sync-audio-recorder-with-camera-footage-mac/) |
+| Plan shots before you shoot, then check you got every angle | [Digital Shot List and Scene Log](/guides/digital-shot-list-and-scene-log-on-mac/) |
 | Send a director a day's report, or an editor a file | [Dailies Report and Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) |
 | See where each clip was shot | [Find Where Footage Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) |
 | Write a YouTube title, description and chapters | [YouTube Title, Chapters and Tags](/guides/write-youtube-title-description-chapters-tags/) |
@@ -156,6 +157,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Sync a Separate Audio Recorder with Your Camera Footage on a Mac](/guides/sync-audio-recorder-with-camera-footage-mac/)**
   Line up a Zoom, Tascam or other field recorder's file with your camera clips by comparing their sound, no timecode or clapperboard needed.
+
+- **[How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/)**
+  Plan shots before you shoot, log scene, shot type, take and camera angle as you capture, then run the Continuity pass to see what's still missing before you leave.
 
 - **[How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/)**
   A by-day report for a director to read, and a separate export for your editor's software.
