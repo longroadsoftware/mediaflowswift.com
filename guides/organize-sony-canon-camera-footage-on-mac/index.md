@@ -38,7 +38,7 @@ A Canon EOS camera keeps its photos in DCIM, in folders named with a three-digit
 
 Both makers keep their own bookkeeping on the card, beside the clips. Sony's guide says not to delete movies on the memory card from the computer, and not to edit movie files or folders from it. The MediaFlowSwift manual explains why:
 
-> Deleting single files from such a card on a Mac leaves that list wrong, and the camera may then ask to repair the card (Sony’s cameras offer Recover Image DB) or show clips that are gone.
+> Deleting single files from such a card on a Mac leaves that list wrong, and the camera may then ask to repair the card (Sony's cameras offer Recover Image DB) or show clips that are gone.
 
 The XML beside a Sony clip matters too. It holds the clip's timecode, and MediaFlowSwift reads it when you import the clip from the card. So import straight from the card rather than from loose MP4 files dragged out of CLIP. If you also want a copy of the card exactly as the camera wrote it, folders and all, copy the whole card in Finder as well. MediaFlowSwift copies and checks the clips, not a mirror of the card.
 
@@ -48,7 +48,7 @@ Import scans the card, including its subfolders, so it finds clips in DCIM, in P
 
 The camera's own files are skipped without being counted:
 
-> Two kinds are left out without being counted: hidden files, and the small files a camera or phone writes for its own use beside the clips, because they are the card’s bookkeeping rather than footage: … the XML, BIN and index files Sony, Canon, Nikon and AVCHD cameras keep …
+> Two kinds are left out without being counted: hidden files, and the small files a camera or phone writes for its own use beside the clips, because they are the card's bookkeeping rather than footage: … the XML, BIN and index files Sony, Canon, Nikon and AVCHD cameras keep …
 
 Some formats aren't imported yet: raw stills other than DNG (Sony's ARW, Canon's CR3 and CR2), Canon RAW movies, MXF and AVCHD recordings (MTS, M2TS). A line at the bottom of the Import sheet counts what was passed over by type, for example "12 files left out: 12 .CR3". Copy or convert those yourself before you format the card.
 
@@ -65,7 +65,7 @@ Put the card in a reader, or the Mac's SD slot, and follow these steps from the 
 
 Each file is checked as it's copied:
 
-> As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac’s memory, and compares the two.
+> As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two.
 
 Importing never deletes anything from the card. If you shoot with two bodies, import each card with its own camera name, so their clips stay apart. To have a second checked copy from the start, turn on Also copy to on the Import sheet. [How to Keep Two Checked Copies of a Memory Card](/guides/two-checked-copies-of-a-card-on-a-mac/) shows how. Re-importing the same card later, say after a dailies check, doesn't double your footage either: [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) explains exactly what counts as a match.
 
@@ -102,7 +102,7 @@ Use Clear Card, not Finder. What it does depends on the card.
 
 **A Canon card** is cleared clip by clip, but only inside DCIM:
 
-> Only the card’s DCIM folder is scanned. Nothing else on the card is read or touched.
+> Only the card's DCIM folder is scanned. Nothing else on the card is read or touched.
 
 Clips in DCIM are deleted only when their organized copy has been read back in full and found to match. Anything outside DCIM is left alone, so if your camera keeps its movies in a folder outside DCIM, Clear Card won't delete them. For those, and for files MediaFlowSwift doesn't import, check your copies yourself before you format the card in the camera. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) explains what each check proves.
 
@@ -118,6 +118,7 @@ Clips in DCIM are deleted only when their organized copy has been read back in f
 ## Other guides
 
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second checked copy before the card goes back in the camera.
+- [How to Organize Panasonic Lumix Footage on a Mac](/guides/organize-panasonic-lumix-footage-on-mac/) — a mirrorless card too, but a plain DCIM one, not a camera-owned index like this one.
 - [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) — the same routine for a GoPro card, with long recordings kept together.
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — the same routine for a drone card, with clips found by date and place.
 - [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — importing several Sony and Canon bodies from the same day without mixing up their cards.
