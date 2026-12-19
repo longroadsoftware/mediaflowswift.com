@@ -13,34 +13,12 @@
    Exit 0 = all passed. */
 import fs from "node:fs";
 import { ROOT, SITE, startSiteWorker } from "./site-worker.mjs";
+import { followLinks, lander, linksOf, pathOf } from "./path-walk.mjs";
 
 let pass = 0, fail = 0;
 const ok = (name, cond, more = "") => { if (cond) pass++; else { fail++; console.log("FAIL:", name, more); } };
-const UA = { "User-Agent": "Mozilla/5.0 guide-path-test" };  // a person, so the Worker tags links with ?src= as it does live
 const { mf } = await startSiteWorker({ markdown: true });
-
-/** Follows redirects like a browser. Returns { status, url, html, hops }. Answers are cached by address. */
-const cache = new Map();
-async function land(href) {
-  const start = new URL(href, SITE);
-  start.hash = "";
-  if (cache.has(start.href)) return cache.get(start.href);
-  let url = start, r, hops = 0;
-  for (;;) {
-    r = await mf.dispatchFetch(url.href, { redirect: "manual", headers: UA });
-    if (![301, 302, 303, 307, 308].includes(r.status) || hops === 5) break;
-    url = new URL(r.headers.get("Location"), url);
-    hops++;
-  }
-  const isHtml = (r.headers.get("Content-Type") || "").startsWith("text/html");
-  const out = { status: r.status, url, hops, html: isHtml ? await r.text() : (await r.arrayBuffer(), "") };
-  cache.set(start.href, out);
-  return out;
-}
-const linksOf = (html) => [...html.matchAll(/<a\s[^>]*?href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)]
-  .map((m) => ({ href: m[1].replace(/&amp;/g, "&"), text: m[2].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim() }));
-const pathOf = (href) => new URL(href, SITE).pathname;
-const internal = (href) => href && !/^(mailto|tel|javascript|data):/.test(href) && new URL(href, SITE).origin === SITE;
+const land = lander(mf, "guide-path-test");
 
 const index = await land("/guides/");
 ok("/guides/ loads", index.status === 200, String(index.status));
@@ -59,14 +37,8 @@ try {
     ok(`${where}: in the sitemap`, sitemap.includes(`<loc>${SITE}${where}</loc>`));
     const guide = await land(entry ? entry.href : where);
     ok(`${where}: loads`, guide.status === 200 && guide.url.pathname === where, `${guide.status} ${guide.url.pathname}`);
-    const links = linksOf(guide.html).filter((l) => internal(l.href) && pathOf(l.href) !== "/get");
     // 2. Every link on the page to its final answer, and to the heading it names.
-    for (const { href } of links) {
-      const to = await land(href);
-      ok(`${where} -> ${href}: 200`, to.status === 200, `${to.status} at ${to.url.pathname}`);
-      const id = decodeURIComponent(new URL(href, SITE).hash.slice(1));
-      if (id && to.html) ok(`${where} -> ${href}: lands on #${id}`, to.html.includes(`id="${id}"`));
-    }
+    const links = await followLinks(where, guide.html, land, ok);
     // 3. The download button (Download the free trial), one before the first section heading: the download page,
     //    its manifest, the app zip.
     const top = guide.html.slice(guide.html.indexOf("<h1")).split(/<h2[\s>]/)[0];  // after the menu, before the first section

@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize DJI Drone Footage on a Mac"
 description: "Import a DJI or other drone card with every copy checked, file the clips by category and camera, and find them later by date, place or tag."
 published: "2026-12-05"
+updated: "2026-12-19"
 permalink: /guides/organize-drone-footage-on-mac/
 faq:
   - q: "Does MediaFlowSwift import a DJI drone's LRF and SRT files?"
@@ -82,7 +83,7 @@ Use the toolbar search field (Cmd+F). Search chips narrow the list to exactly wh
 
 Chips of different kinds must all match, so `camera:drone place:gatlinburg` finds only the drone clips from Gatlinburg.
 
-To see the flights on a map, open the Shoot Map with Cmd+Opt+M, or choose Workflow → Plan & Deliver → Shoot Map. Clips shot within 50 m of each other share one numbered pin. Click a pin to see its clips and select them in the list. The map is off until you turn on Maps in Settings › Privacy, because showing a map sends the area you are looking at to Apple. [How to Find Where Each Clip in Your Project Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) covers the map in full.
+To see the flights on a map, open the Shoot Map with Cmd+Opt+M, or choose Workflow → Plan & Deliver → Shoot Map. Clips shot within 50 m of each other share one numbered pin. Click a pin to see its clips and select them in the list. The map is off until you turn on Maps in Settings › Privacy, because showing a map sends the area you are looking at to Apple. [Find Where a Video Clip Was Filmed on Mac (Shoot Map)](/guides/find-where-footage-was-filmed-shoot-map/) covers the map in full.
 
 ## Can I erase the drone card once the clips are organized?
 

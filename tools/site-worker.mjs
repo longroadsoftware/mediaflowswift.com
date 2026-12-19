@@ -1,5 +1,6 @@
 /* The site Worker (cloudflare/worker.js) in Cloudflare's own runtime (workerd, through Miniflare), serving this
-   repo's pages, for the tests that walk a customer's path through it (worker-pages-test.mjs, guide-path-test.mjs).
+   repo's pages, for the tests that walk a customer's path through it (worker-pages-test.mjs, guide-path-test.mjs,
+   page-path-test.mjs).
    Pages come from _site when Jekyll has built it, otherwise from the repo root.
 
    Without _site, startSiteWorker({ markdown: true }) also answers each Jekyll page (Markdown or HTML with front
@@ -37,8 +38,12 @@ export function kramdownId(text) {
   return text.replace(/[ \t]+#+$/, "").toLowerCase().replace(/[^\p{L}\p{M}\p{Nd}\p{Pc}\- \t]/gu, "").replace(/[ \t]/g, "-");
 }
 
-/** File Jekyll would write (/guides/index.html) -> stand-in HTML for every Jekyll page in the repo (see the note at the top). */
-function jekyllStandIns() {
+const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+/** File Jekyll would write (/guides/index.html) -> { file, fields, h1, html } for every Jekyll page in the repo: its
+    source file, front matter, the text of its own "# " heading (null if the layout makes the H1), and its stand-in
+    HTML (see the note at the top; {{ page.x }} is filled in from the front matter, other Liquid is dropped). */
+export function jekyllPages() {
   const pages = new Map();
   const skip = new Set(["node_modules", "tools", "cloudflare", "docs"]);
   const walk = (dir) => {
@@ -53,16 +58,20 @@ function jekyllStandIns() {
       const fields = Object.fromEntries(text.slice(4, end).split("\n").map((l) => l.match(/^(\w+):\s*"?(.*?)"?\s*$/)).filter(Boolean).map((m) => [m[1], m[2]]));
       const url = fields.permalink || "/" + rel.replace(/\\/g, "/").replace(/(^|\/)index\.(md|html)$/, "$1").replace(/\.md$/, ".html");
       const seen = {};
+      let h1 = null;
       const body = text.slice(end + 5).split("\n").map((line) => {
         const h = line.match(/^(#{1,6})[ \t]+(.*?)[ \t]*$/);
         if (!h) return line;
+        if (h[1] === "#" && h1 === null) h1 = h[2];
         const base = kramdownId(h[2]), n = seen[base] = (seen[base] ?? -1) + 1;
         return `<h${h[1].length} id="${n ? `${base}-${n}` : base}">${h[2]}</h${h[1].length}>`;
       }).join("\n").replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
       const layoutFile = path.join("_layouts", (fields.layout || "") + ".html");
       const layout = fields.layout && fs.existsSync(layoutFile) ? fs.readFileSync(layoutFile, "utf8") : "{{ content }}";
-      pages.set(url.endsWith("/") ? url + "index.html" : url, layout.replace("{{ content }}", () => body).replace(/{{ site\.url }}{{ page\.url }}/g, SITE + url)
-        .replace(/{%[\s\S]*?%}|{{[\s\S]*?}}/g, ""));
+      const html = layout.replace("{{ content }}", () => body).replace(/{{ site\.url }}{{ page\.url }}/g, SITE + url)
+        .replace(/{{\s*page\.(\w+)(?:\s*\|\s*escape)?\s*}}/g, (_, k) => escapeHtml(fields[k] ?? ""))
+        .replace(/{%[\s\S]*?%}|{{[\s\S]*?}}/g, "");
+      pages.set(url.endsWith("/") ? url + "index.html" : url, { file: rel, fields, h1, html });
     }
   };
   walk(".");
@@ -71,11 +80,11 @@ function jekyllStandIns() {
 
 /** Starts the Worker. Returns { mf, zipFetches }; call mf.dispose() when done. */
 export async function startSiteWorker({ markdown = false } = {}) {
-  const standIns = markdown && ROOT === "." ? jekyllStandIns() : new Map();
+  const standIns = markdown && ROOT === "." ? jekyllPages() : new Map();
   /** Stand-in for the static-assets binding: the site's files, 404 for anything else (as Cloudflare does). */
   const assets = (request) => {
     const urlPath = decodeURIComponent(new URL(request.url).pathname);
-    if (standIns.has(urlPath)) return new Response(standIns.get(urlPath), { headers: { "Content-Type": TYPES[".html"] } });
+    if (standIns.has(urlPath)) return new Response(standIns.get(urlPath).html, { headers: { "Content-Type": TYPES[".html"] } });
     const file = path.resolve(ROOT, urlPath.replace(/^\/+/, ""));
     if (!file.startsWith(path.resolve(ROOT)) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return new Response("", { status: 404 });
     return new Response(fs.readFileSync(file), { headers: { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" } });
