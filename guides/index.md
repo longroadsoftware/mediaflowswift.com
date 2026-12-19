@@ -22,7 +22,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Clear space on a travel Mac without risking footage | [Back Up RV Trip Footage](/guides/back-up-rv-footage-without-losing-mac-storage/) |
 | Offload and check cards with no signal, or a slow one | [Organize Footage With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) |
 | Get back clips deleted or erased from a card before they were copied | [Recover Deleted Footage from an SD Card](/guides/recover-deleted-video-footage-from-sd-card-mac/) |
-| Get a card that won't show up to mount, without reformatting it | [SD Card Not Showing Up on Your Mac?](/guides/sd-card-not-showing-up-on-mac/) |
+| Get a card that won't show up to mount, without reformatting it | [SD Card Not Showing Up on Mac?](/guides/sd-card-not-showing-up-on-mac/) |
 | Spot the warning signs a card is starting to fail, before a clip is lost | [Is Your Memory Card Failing?](/guides/is-your-memory-card-failing/) |
 | Fix clips that show as missing after a drive change | [Footage Missing After a Move](/guides/footage-missing-after-moving-to-external-drive/) |
 | Stop sorting folders by hand | [Automate File Organization](/guides/automate-video-file-organization-on-mac/) |
@@ -78,7 +78,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[How to Recover Deleted Video Footage from an SD Card on Mac](/guides/recover-deleted-video-footage-from-sd-card-mac/)**
   Stop using the card, check the Trash, then try a recovery app. What recovery can and can't do, and how to never need it again.
 
-- **[SD Card Not Showing Up on Your Mac? Here's How to Fix It](/guides/sd-card-not-showing-up-on-mac/)**
+- **[SD Card Not Showing Up on Mac? Here's the Fix](/guides/sd-card-not-showing-up-on-mac/)**
   Tell a reader problem from a card problem, copy the footage off the moment it mounts, and know when to stop before reformatting costs you footage.
 
 - **[How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/)**
@@ -168,7 +168,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/)**
   A by-day report for a director to read, and a separate export for your editor's software.
 
-- **[How to Find Where Each Clip in Your Project Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/)**
+- **[Find Where a Video Clip Was Filmed on Mac (Shoot Map)](/guides/find-where-footage-was-filmed-shoot-map/)**
   The Shoot Map pins every clip with GPS data by location, clustered and clickable. It also covers which clips have GPS data, and what the map sends to Apple.
 
 ## Publishing to YouTube
