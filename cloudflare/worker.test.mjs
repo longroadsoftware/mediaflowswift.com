@@ -66,6 +66,40 @@ test("/faq/, /privacy/, /terms/, /support/ 301 only once their target page exist
   assert.notEqual(res.status, 301);
 });
 
+test("the Windows installer is streamed from its windows-v Release, never redirected (LRS-8707)", async () => {
+  const real = globalThis.fetch;
+  const asked = [];
+  globalThis.fetch = async (url) => {
+    asked.push(String(url));
+    return String(url).endsWith("/windows-v1.16/MediaFlowSwift-1.16.msi")
+      ? new Response("msi bytes", { status: 200, headers: { "Content-Length": "9" } })
+      : new Response("missing", { status: 404 });
+  };
+  try {
+    const res = await get("/downloads/windows/MediaFlowSwift-1.16.msi", []);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("Location"), null);
+    assert.equal(res.headers.get("Content-Type"), "application/x-msi");
+    assert.equal(await res.text(), "msi bytes");
+    assert.equal((await get("/downloads/windows/MediaFlowSwift-1.17.msi", [])).status, 404);
+    assert.deepEqual(asked, [
+      "https://github.com/longroadsoftware/mediaflowswift.com/releases/download/windows-v1.16/MediaFlowSwift-1.16.msi",
+      "https://github.com/longroadsoftware/mediaflowswift.com/releases/download/windows-v1.17/MediaFlowSwift-1.17.msi",
+    ]);
+    // Anything else under downloads/windows/ (the FFmpeg source, a made-up name) is a plain file, not a Release fetch:
+    // a file that is there is served, a made-up name is a 404, and neither goes to GitHub.
+    asked.length = 0;
+    const source = "/downloads/windows/ffmpeg-source-autobuild-2026-10-31-12-59.tar.xz";
+    assert.equal((await get("/downloads/windows/MediaFlowSwift-1.16.msi.exe", [source])).status, 404);
+    assert.equal((await get(source, [source])).status, 200);
+    // A version with no dot is not an installer address (publish-windows-release.sh refuses one too).
+    assert.equal((await get("/downloads/windows/MediaFlowSwift-2.msi", [source])).status, 404);
+    assert.deepEqual(asked, []);
+  } finally {
+    globalThis.fetch = real;
+  }
+});
+
 test("exact paths only: the zip, latest.json and CHANGELOG under /downloads/ keep working as before", async () => {
   const files = ["/downloads/latest.json", "/downloads/CHANGELOG.md"];
   for (const path of files) {
