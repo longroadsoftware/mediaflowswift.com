@@ -240,6 +240,9 @@ if __name__ == "__main__":
             sys.exit(1)
         print(f"ask index ok ({n} passages)")
         sys.exit(0)
-    with open(OUT, "w", encoding="utf-8") as f:
+    # Write then rename, so a test file running in parallel never imports a half-written index.
+    tmp = f"{OUT}.{os.getpid()}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         f.write(out)
+    os.replace(tmp, OUT)
     print(f"wrote cloudflare/ask-index.js ({n} passages, {len(out.encode()) // 1024} KB)")
