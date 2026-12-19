@@ -34,6 +34,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
 | Import a Sony or Canon card without breaking its folders | [Organize Sony and Canon Footage](/guides/organize-sony-canon-camera-footage-on-mac/) |
 | Import ProRes or converted BRAW footage from a Blackmagic camera | [Organize Blackmagic Camera Footage](/guides/organize-blackmagic-camera-footage-on-mac/) |
+| Import a Lumix card without mixing it up with an older Panasonic P2 one | [Organize Panasonic Lumix Footage](/guides/organize-panasonic-lumix-footage-on-mac/) |
 | Copy an Insta360 card safely and file its 360° clips | [Organize Insta360 Footage](/guides/organize-insta360-footage-on-mac/) |
 | Keep one camera's dives apart with tags, since there's no GPS underwater | [Organize Scuba Diving and Underwater Footage](/guides/organize-underwater-scuba-diving-footage-on-mac/) |
 | Keep a wedding or event shoot's cameras and parts of the day apart | [Organize Wedding and Event Footage](/guides/organize-wedding-event-footage-on-mac/) |
@@ -116,6 +117,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize Blackmagic Camera Footage on a Mac](/guides/organize-blackmagic-camera-footage-on-mac/)**
   ProRes clips import straight from the card; Blackmagic RAW needs converting first. Why Clear Card finds nothing to clear on a Blackmagic card either way.
+
+- **[How to Organize Panasonic Lumix Footage on a Mac](/guides/organize-panasonic-lumix-footage-on-mac/)**
+  A Lumix card is a plain DCIM card, not the older Panasonic P2 format. Import, file by camera and clear the card once every clip checks out.
 
 - **[How to Organize Insta360 and 360° Camera Footage on a Mac](/guides/organize-insta360-footage-on-mac/)**
   Copy an Insta360 card with every file checked, export 360° clips to MP4, then file and find them by date, place or tag.
