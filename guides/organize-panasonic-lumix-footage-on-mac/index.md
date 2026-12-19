@@ -6,7 +6,7 @@ published: "2026-12-19"
 permalink: /guides/organize-panasonic-lumix-footage-on-mac/
 faq:
   - q: "Is a Panasonic Lumix card the same as a Panasonic P2 card?"
-    a: "No. Panasonic P2 is the older professional camcorder format, which writes clips into a CONTENTS folder and keeps the camera's own list of them, like a Sony or Canon XF card. A Lumix card (GH6, GH7, S5, S5II and the like) is a consumer mirrorless card: it writes clips into a plain DCIM folder, not into any of the folders Clear Card treats as a camera's own clip list. Clear Card treats the two differently, so check which one you have before you format."
+    a: "No. Panasonic P2 is a professional camcorder format, which writes clips into a CONTENTS folder and keeps the camera's own list of them, like a Sony or Canon XF card. A Lumix card (GH6, GH7, S5, S5II and the like) is a mirrorless camera card: it writes clips into a plain DCIM folder, not into any of the folders Clear Card treats as a camera's own clip list. Clear Card treats the two differently, so check which one you have before you format."
   - q: "Does MediaFlowSwift import Panasonic Lumix V-Log footage?"
     a: "Yes. V-Log is a flat picture profile baked into the clip when you record it, not a separate file type. The clip is still an ordinary MOV or MP4, and MediaFlowSwift imports it the same as any other video from the card."
   - q: "Does Clear Card erase my Lumix card after import?"
@@ -16,7 +16,7 @@ faq:
 ---
 # How to Organize Panasonic Lumix Footage on a Mac
 
-To organize Panasonic Lumix footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card. A Lumix card is a plain DCIM card, like a GoPro's or a phone's, not the older Panasonic P2 format the manual mentions, so it gets the ordinary Clear Card rule rather than the camera-owned one.
+To organize Panasonic Lumix footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card. A Lumix card is a plain DCIM card, like a GoPro's or a phone's, not the Panasonic P2 format the manual mentions, so it gets the ordinary Clear Card rule rather than the camera-owned one.
 
 Next: what's on a Lumix card, how it differs from P2, how to import and file the clips, and when the card is safe to format.
 
@@ -32,7 +32,7 @@ One exception: if your camera records AVCHD, those clips go into an AVCHD folder
 
 ## Is a Panasonic Lumix card the same as a Panasonic P2 card?
 
-No, and the shared name is exactly why it's worth asking. Panasonic also made P2, a professional camcorder format that the manual mentions: it writes clips into a CONTENTS folder and keeps the camera's own list of them, so Clear Card treats a P2 card like a Sony or Canon XF card. It checks every clip on the card, deletes nothing, and tells you when it's safe to format the card in the camera.
+No, and the shared Panasonic brand is why it's worth asking. Panasonic also made P2, a professional camcorder format that the manual mentions: it writes clips into a CONTENTS folder and keeps the camera's own list of them, so Clear Card treats a P2 card like a Sony or Canon XF card. It checks every clip on the card, deletes nothing, and tells you when it's safe to format the card in the camera.
 
 A Lumix GH, G9 or S body isn't that. It's a mirrorless camera line, not a camcorder, and when it records MOV or MP4 its card is laid out like a GoPro's or a phone's: the clips sit in DCIM, and none of the clip-list folders Clear Card looks for are there. So Clear Card gives a Lumix card the plain DCIM rule, covered below, not the P2 one. If you shoot both a P2 camcorder and a Lumix body on the same project, don't assume they clear the same way.
 
@@ -96,7 +96,7 @@ Formatting the card in the camera after that is your call. Before you do, make s
 
 ## Other guides
 
-- [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — a mirrorless card that does keep its own file index, and gets Clear Card's camera-owned rule instead.
+- [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — a Sony mirrorless card keeps its own clip list (PRIVATE/M4ROOT) and gets Clear Card's camera-owned rule, while a Canon mirrorless card is cleared inside DCIM, like a Lumix one.
 - [How to Organize Blackmagic Camera Footage on a Mac](/guides/organize-blackmagic-camera-footage-on-mac/) — a card with no DCIM folder at all, so Clear Card can't help there, and a raw format MediaFlowSwift doesn't import yet.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second checked copy before the card goes back in the camera.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in.
