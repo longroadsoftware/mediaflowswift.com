@@ -6,59 +6,16 @@
 
      node tools/worker-pages-test.mjs       (from the repo root)
 
-   Needs Miniflare (free, from npm). Found in this order: MINIFLARE=/path/to/node_modules/miniflare, an installed
-   "miniflare" package, or a one-time `npm install` into the system temp folder. Exit 0 = all passed. */
+   Needs Miniflare (free, from npm); tools/site-worker.mjs says where it is found. Exit 0 = all passed. */
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { pathToFileURL } from "node:url";
+import { ROOT, startSiteWorker } from "./site-worker.mjs";
 
 let pass = 0, fail = 0;
 const ok = (name, cond, more = "") => { if (cond) pass++; else { fail++; console.log("FAIL:", name, more); } };
 
-async function loadMiniflare() {
-  if (process.env.MINIFLARE) return import(pathToFileURL(path.join(process.env.MINIFLARE, "dist/src/index.js")).href);
-  try { return await import("miniflare"); } catch { /* not installed here */ }
-  const dir = path.join(os.tmpdir(), "lrs-miniflare");
-  const main = path.join(dir, "node_modules/miniflare/dist/src/index.js");
-  if (!fs.existsSync(main)) {
-    console.log(`Installing Miniflare into ${dir} (once)...`);
-    execFileSync("npm", ["install", "--prefix", dir, "--no-audit", "--no-fund", "miniflare@4"], { stdio: "inherit" });
-  }
-  return import(pathToFileURL(main).href);
-}
-
-// The Worker imports the search index, which Wrangler builds before each deploy.
-execFileSync("python3", ["tools/build-ask-index.py"], { stdio: "pipe" });
-const ROOT = fs.existsSync("_site/index.html") ? "_site" : ".";
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript" };
-
-/** Stand-in for the static-assets binding: this repo's files, 404 for anything else (as Cloudflare does). */
-function assets(request) {
-  const rel = decodeURIComponent(new URL(request.url).pathname).replace(/^\/+/, "");
-  const file = path.resolve(ROOT, rel);
-  if (!file.startsWith(path.resolve(ROOT)) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return new Response("", { status: 404 });
-  return new Response(fs.readFileSync(file), { headers: { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" } });
-}
-
-const { Miniflare } = await loadMiniflare();
-const zipFetches = [];
-const mf = new Miniflare({
-  modules: true,
-  scriptPath: "cloudflare/worker.js",
-  modulesRoot: ".",
-  modulesRules: [{ type: "ESModule", include: ["**/*.js"] }],
-  // The newest date the last Miniflare 4 runtime supports; wrangler.jsonc has 2026-11-01. HTMLRewriter is the same.
-  compatibilityDate: "2026-08-01",
-  serviceBindings: { ASSETS: assets },
-  bindings: { TURNSTILE_SITE_KEY: "", EXCLUDE_IPS: "" },
-  // The Worker streams the app zip from the GitHub Release; answer that here so the test runs offline.
-  outboundService: (request) => {
-    zipFetches.push(request.url);
-    return new Response("zip", { status: 200, headers: { "Content-Length": "3" } });
-  },
-});
+const { mf, zipFetches } = await startSiteWorker();
 
 /** Every footer link, in order, as "href|text" (the ?src= tag the Worker adds to internal links is left out). */
 const footerLinks = (html) => {

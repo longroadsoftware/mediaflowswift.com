@@ -8,7 +8,7 @@ faq:
   - q: "Does MediaFlowSwift import Blackmagic RAW (.braw) footage?"
     a: "Not yet. Blackmagic RAW files, and the small .sidecar files that ride beside them, are left out of the import along with MXF and R3D, and counted at the bottom of the Import sheet. Convert BRAW to ProRes in DaVinci Resolve first, then import the ProRes files."
   - q: "Why doesn't Clear Card offer to erase my Blackmagic card?"
-    a: "Clear Card only scans a card's DCIM folder, unless it recognizes the camera's own file index, such as Sony's or Canon's. Blackmagic cameras keep no such index and write their clips as a flat list at the card's root, not inside DCIM, so Clear Card has nothing there to check. Verify your copies yourself before you format the card in the camera."
+    a: "Clear Card only scans a card's DCIM folder, unless it finds the camera's own clip list, as on a Sony, Canon XF, Panasonic P2 or AVCHD card. Blackmagic cameras keep no such list and don't use DCIM: ProRes clips sit at the card's root and BRAW clips in folders. So Clear Card has nothing there to check, and you check your copies yourself before you format the card in the camera. If you shoot BRAW, MediaFlowSwift never copied the .braw and .sidecar files, only the ProRes you rendered from them, so copy those originals to a drive yourself and check that copy first."
   - q: "Does the A001_08151512_C001.mov filename matter for importing?"
     a: "No. Import goes by file extension, so a ProRes .mov from a Blackmagic camera comes in like any other MOV file, whatever camera index, reel number or clip number is in its name."
   - q: "Can I keep shooting Blackmagic RAW and still use MediaFlowSwift?"
@@ -16,7 +16,7 @@ faq:
 ---
 # How to Organize Blackmagic Camera Footage on a Mac
 
-To organize Blackmagic camera footage on a Mac, shoot or convert to ProRes, then import the card in MediaFlowSwift with the Camera picker set to the camera body and run Organize Media. Every ProRes clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card. Blackmagic RAW (.braw) isn't imported yet, so convert it to ProRes first, and check your own copies before formatting the card, since Clear Card won't find clips sitting at the card's root.
+To organize Blackmagic camera footage on a Mac, shoot or convert to ProRes, then import the card in MediaFlowSwift with the Camera picker set to the camera body and run Organize Media. Every ProRes clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card. Blackmagic RAW (.braw) isn't imported yet, so convert it to ProRes first, and check your own copies before formatting the card, since Clear Card doesn't look where a Blackmagic camera puts its clips.
 
 Next: what's on a Blackmagic card in each format, what MediaFlowSwift takes from it, how to import and file the clips, and why formatting needs an extra look.
 
@@ -36,7 +36,7 @@ Not yet. MediaFlowSwift's import takes files by extension, and BRAW is one of th
 
 > Every other file is left out of the list, and the sheet says so … Left out are camera raw stills other than DNG (CR3, CR2, ARW, NEF, RAF and GoPro's GPR), AVCHD recordings (MTS, M2TS), Insta360 recordings (INSV, INSP), MXF, BRAW and R3D, and TIFF.
 
-A `.braw` file's `.sidecar` companion is left out the same way, since it isn't one of the types import recognizes either. The Import sheet counts what it skipped at the bottom, for example "40 files left out: 40 .BRAW", so you can see at a glance what still needs converting. If you shoot Blackmagic RAW, open the card in DaVinci Resolve, render the clips to ProRes (422 or 422 HQ keeps the most detail), then import the rendered files into MediaFlowSwift as you would any other footage.
+A `.braw` file's `.sidecar` companion is left out the same way, since it isn't one of the types import recognizes either. BRAW files never show up in the Import sheet's list of files. The sheet counts them, by type, on a line at the bottom, so you can see at a glance what still needs converting. If you shoot Blackmagic RAW, open the card in DaVinci Resolve, render the clips to ProRes (422 or 422 HQ keeps the most detail), then import the rendered files into MediaFlowSwift as you would any other footage.
 
 Shoot ProRes in the camera to begin with, and there's nothing to convert: MediaFlowSwift takes `.mov` files directly from the card.
 
@@ -47,7 +47,7 @@ Put the card in a reader, or plug in the USB-C drive, and follow these steps fro
 1. Choose File → Import…
 2. Under Source, pick Cards & drives. A single connected card is picked for you
 3. MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files
-4. Review the file list and untick anything you don't want, such as BRAW files it can't take yet
+4. Review the file list and untick anything you don't want. BRAW files aren't in the list at all; they're only counted on the line at the bottom of the sheet
 5. Set the Camera picker to the camera body. If it isn't listed, click New camera… and name it, for example "Pocket 6K" or "B-cam URSA"
 6. Click Import Selected
 
@@ -65,7 +65,7 @@ Then choose Workflow → Organize Media… and confirm. Every clip is copied int
 
 > The layout is Destination / Category / Camera / Filename.
 
-A B-roll clip from the Pocket 6K on a commercial shoot ends up in a path like `Harbor Ad/B-roll/Pocket 6K/A001_08151512_C001.MOV`. The camera's own filenames are kept, reel numbers and all. Give each shoot its own project, with a destination folder named for the shoot, and that shoot's clips stay together on the drive.
+A B-roll clip from the Pocket 6K on a commercial shoot ends up in a path like `Harbor Ad/B-roll/Pocket 6K/A001_08151512_C001.mov`. The camera's own filenames are kept, reel numbers and all. Give each shoot its own project, with a destination folder named for the shoot, and that shoot's clips stay together on the drive.
 
 ## How do I find the clips later?
 
@@ -73,18 +73,24 @@ Use the toolbar search field (Cmd+F). Search chips narrow the list to exactly wh
 
 - `camera:pocket` finds every camera whose name holds "pocket", so name your bodies so they're easy to search for
 - `shot:2026-10-01..2026-10-31` finds clips shot in those days
-- `cat:b-roll`, `tag:wide` and `scene:"Scene 4"` find a whole category, tag or scene
+- `cat:broll` (it finds B-roll), `tag:wide` and `scene:"Scene 4"` find a whole category, tag or scene
 - `rating:4` finds clips rated four stars and up
 
 Chips of different kinds must all match, so `camera:pocket cat:interview` finds only the interviews shot on that camera.
 
 ## When is the card safe to format?
 
-Use Clear Card, not the camera's own format command, but know what it checks first. MediaFlowSwift treats a Sony, Canon, Panasonic or AVCHD card specially, because those cameras keep their own list of the card's clips beside the footage, and deleting single files would leave that list wrong. Blackmagic cameras keep no such list, so a Blackmagic card isn't one of the special cases. That means Clear Card falls back to its ordinary rule:
+Clear Card can't help with a Blackmagic card, and it's worth knowing why. MediaFlowSwift treats a Sony, Canon XF, Panasonic P2 or AVCHD card specially, because those cameras keep their own list of the card's clips beside the footage, and deleting single files would leave that list wrong. Blackmagic cameras keep no such list, so a Blackmagic card isn't one of the special cases. That means Clear Card falls back to its ordinary rule:
 
 > Only the card's DCIM folder is scanned. Nothing else on the card is read or touched.
 
-A Blackmagic card shooting ProRes has no DCIM folder at all; its clips sit at the root. So Clear Card's review has nothing on this card to offer you, checked or not, and nothing is deleted. Once you've confirmed in MediaFlowSwift that every clip organized and checked out, format the card from the camera's own storage menu. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) covers what the organize-time check proves, so you know what you're relying on before you do.
+A Blackmagic card has no DCIM folder at all. So Clear Card's review has nothing on this card to offer you, checked or not, and nothing is deleted. Formatting is your call, from the camera's own storage menu, and what you can lean on depends on what you shot.
+
+If you shot ProRes and imported the card, check that every clip organized and checked out in MediaFlowSwift, then look over the card in Finder, as the manual asks, to be sure nothing you want was left behind.
+
+If you shot BRAW, MediaFlowSwift has no copy of the card at all. It never copied the `.braw` originals or their `.sidecar` files, only the ProRes files you rendered from them, and its checks cover only those. Before you format, copy the card's BRAW folders to a drive yourself and check that copy. DaVinci Resolve's Clone tool does that for you: it copies a card to one or more drives and checks every file with a checksum.
+
+[Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) covers what the organize-time check proves, so you know what you're relying on before you do.
 
 ## Read more
 
