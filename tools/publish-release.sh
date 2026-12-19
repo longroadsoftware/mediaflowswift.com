@@ -16,6 +16,12 @@
 # Before that it also refuses an app not signed to the Developer ID requirement, one whose licence keys are not the
 # live ones, one without this change log inside it, and one whose build is not above the live latest.json's
 # (the same version and build again is a re-run, and is allowed).
+# latest.json is signed with the update key (VideoProductionManager LRS-8733): the release worktree's
+# scripts/update_manifest_key.swift writes downloads/latest.json.sig after the last change to latest.json, and from
+# 1.14 the app refuses a latest.json whose signature does not match. The key file is UPDATE_SIGNING_KEY, or
+# ~/.config/lrs-update-signing/update-main.json on Mike's Mac; without it nothing is published. A worktree older than
+# the signing tool (1.13 and before) publishes unsigned, unless a signature is already live: then pass a newer tool in
+# UPDATE_SIGNER, because a Mac that has seen a signed latest.json refuses an unsigned one.
 # Run it AFTER stapling.
 set -u
 APP="${1:?the stapled .app}"
@@ -41,6 +47,17 @@ codesign --verify --deep --strict -R="$REQUIREMENT" "$APP" 2>/dev/null \
   || { echo "$APP is not signed with the Developer ID the updater accepts"; exit 1; }
 EXE=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$PLIST") || { echo "no executable in $PLIST"; exit 1; }
 python3 "$KEYS" "$APP/Contents/MacOS/$EXE" || { echo "the licence keys in $APP are not the live ones"; exit 1; }
+SIGNER="${UPDATE_SIGNER:-$TREE/MediaFlowSwift/scripts/update_manifest_key.swift}"
+SIGNING_KEY="${UPDATE_SIGNING_KEY:-$HOME/.config/lrs-update-signing/update-main.json}"
+if [[ -f "$SIGNER" ]]; then
+  [[ -f "$SIGNING_KEY" ]] || { echo "no update signing key at $SIGNING_KEY; set UPDATE_SIGNING_KEY. Nothing was published"; exit 1; }
+elif [[ -f "$SITE/downloads/latest.json.sig" ]]; then
+  echo "$TREE has no update_manifest_key.swift, but latest.json is already signed; set UPDATE_SIGNER to a newer worktree's copy"
+  exit 1
+else
+  SIGNER=""
+  echo "note: $TREE predates update signing (LRS-8733); latest.json is published unsigned"
+fi
 cmp -s "$APP/Contents/Resources/CHANGELOG.md" "$LOG" \
   || { echo "the CHANGELOG.md inside $APP is missing or is not $LOG"; exit 1; }
 curl -fsS --max-time 30 https://mediaflowswift.com/downloads/latest.json -o "$WORK/live.json" \
@@ -85,6 +102,12 @@ assert hashlib.sha256(open(sys.argv[2], "rb").read()).hexdigest() == m["sha256"]
 assert "download" not in m or m["download"].startswith("https://github.com/longroadsoftware/mediaflowswift.com/releases/download/"), m
 print("manifest ok:", m["version"], m["build"], m["size"], "bytes")
 PY
+# Signed last, so no later edit can leave the signature describing other bytes.
+if [[ -n "$SIGNER" ]]; then
+  rm -f "$SITE/downloads/latest.json.sig"
+  swift "$SIGNER" sign "$SIGNING_KEY" "$SITE/downloads/latest.json" && [[ -s "$SITE/downloads/latest.json.sig" ]] \
+    || { echo "signing latest.json failed; nothing was pushed to the website"; exit 1; }
+fi
 
 cd "$SITE" || exit 1
 git add -A downloads changes sitemap.xml || exit 1
