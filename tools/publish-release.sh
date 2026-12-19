@@ -16,6 +16,7 @@
 # Before that it also refuses an app not signed to the Developer ID requirement, one whose licence keys are not the
 # live ones, one without this change log inside it, and one whose build is not above the live latest.json's
 # (the same version and build again is a re-run, and is allowed).
+# latest.json is signed with the update key after its last change (tools/update-signing.sh says when, and when not).
 # Run it AFTER stapling.
 set -u
 APP="${1:?the stapled .app}"
@@ -41,6 +42,8 @@ codesign --verify --deep --strict -R="$REQUIREMENT" "$APP" 2>/dev/null \
   || { echo "$APP is not signed with the Developer ID the updater accepts"; exit 1; }
 EXE=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$PLIST") || { echo "no executable in $PLIST"; exit 1; }
 python3 "$KEYS" "$APP/Contents/MacOS/$EXE" || { echo "the licence keys in $APP are not the live ones"; exit 1; }
+source "$SITE/tools/update-signing.sh" || exit 1
+update_signing_check "$SITE" "$TREE" || exit 1
 cmp -s "$APP/Contents/Resources/CHANGELOG.md" "$LOG" \
   || { echo "the CHANGELOG.md inside $APP is missing or is not $LOG"; exit 1; }
 curl -fsS --max-time 30 https://mediaflowswift.com/downloads/latest.json -o "$WORK/live.json" \
@@ -85,6 +88,7 @@ assert hashlib.sha256(open(sys.argv[2], "rb").read()).hexdigest() == m["sha256"]
 assert "download" not in m or m["download"].startswith("https://github.com/longroadsoftware/mediaflowswift.com/releases/download/"), m
 print("manifest ok:", m["version"], m["build"], m["size"], "bytes")
 PY
+update_signing_sign "$SITE" || exit 1
 
 cd "$SITE" || exit 1
 git add -A downloads changes sitemap.xml || exit 1
