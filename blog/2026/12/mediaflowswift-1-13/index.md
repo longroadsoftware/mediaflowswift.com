@@ -4,7 +4,7 @@ title: "What's New in MediaFlowSwift 1.13"
 seo_title: "What's New in MediaFlowSwift 1.13"
 description: "What MediaFlowSwift 1.13 brings: transcript editing for YouTube prep, search filter chips, file-type choices on import, shot-type categories and drive checkups."
 published: "2026-12-11"
-updated: "2026-12-12"
+updated: "2026-12-19"
 permalink: /blog/2026/12/mediaflowswift-1-13/
 category: "workflow"
 tags: ["release-notes", "mediaflowswift", "youtube", "search", "import"]
@@ -22,11 +22,11 @@ Instead of typing a query, you can now click a chip for category, camera or medi
 
 ## Pick what comes off the card
 
-Import now has checkboxes for video, photos and audio, so a card with a bit of everything on it doesn't have to come in as everything.
+Import now has checkboxes for video, photos and audio, so a card with a bit of everything on it doesn't have to come in as everything. See [Importing from a Card, Drive or Folder](/manual/importing-media/#importing-from-a-card-drive-or-folder) in the manual.
 
 ## Standard shot types and ready-made edit notes
 
-New projects start with shot-type categories like Close-Up, Insert and Reaction already in place. Older projects can add them too, with one click on Add Standard Shot Types in Manage Categories. Edit notes such as J Cut, L Cut and Dissolve are ready-made tags, so you can mark what a clip is and leave yourself a note for the edit in the same pass through the footage.
+New projects start with shot-type categories like Close-Up, Insert and Reaction already in place. Older projects can add them too, with one click on Add Standard Shot Types in Manage Categories. Edit notes such as J Cut, L Cut and Dissolve are ready-made tags, so you can mark what a clip is and leave yourself a note for the edit in the same pass through the footage. See [Adding, Renaming, Retiring and Removing Categories](/manual/tags-categories/#adding-renaming-retiring-and-removing-categories) in the manual.
 
 ## Use a clip from another project without re-importing it
 
