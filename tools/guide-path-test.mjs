@@ -1,8 +1,8 @@
 /* Customer-path check for the guides (LRS-8620, review of #300), through the site Worker in Cloudflare's own
    runtime (tools/site-worker.mjs). For each guide: open /guides/ the way a browser does, click through to the
    guide, then follow every link on it to its final answer (redirects followed, a 200, and the heading a #link
-   names), the Download the free trial button to the download page, its manifest and the app zip, and See the
-   plans to the plans section on the home page. Also checks the sitemap lists the guide.
+   names), the Download the free trial button to the download page, its manifest and the app zip, and any link to
+   /#plans to the plans section on the home page. Also checks the sitemap lists the guide.
 
      node tools/guide-path-test.mjs                                  every guide linked from /guides/
      node tools/guide-path-test.mjs organize-blackmagic-camera-footage-on-mac [...]   just these
@@ -17,7 +17,6 @@ import { ROOT, SITE, startSiteWorker } from "./site-worker.mjs";
 let pass = 0, fail = 0;
 const ok = (name, cond, more = "") => { if (cond) pass++; else { fail++; console.log("FAIL:", name, more); } };
 const UA = { "User-Agent": "Mozilla/5.0 guide-path-test" };  // a person, so the Worker tags links with ?src= as it does live
-
 const { mf } = await startSiteWorker({ markdown: true });
 
 /** Follows redirects like a browser. Returns { status, url, html, hops }. Answers are cached by address. */
@@ -83,8 +82,8 @@ try {
       const zip = await land(`/downloads/MediaFlowswift-${version}.zip`);
       ok(`${where}: download manifest and app ${version} zip answer 200`, manifest.status === 200 && zip.status === 200, `${manifest.status} ${zip.status}`);
     }
-    // 4. See the plans, where a guide has it: the home page's plans section.
-    for (const { href } of links.filter((l) => l.text === "See the plans")) {
+    // 4. Any link to the plans (See the plans, however it is worded): the home page's plans section.
+    for (const { href } of links.filter((l) => pathOf(l.href) === "/" && new URL(l.href, SITE).hash === "#plans")) {
       const home = await land(href);
       ok(`${where} -> ${href}: the plans section`, home.status === 200 && home.url.pathname === "/" && home.html.includes('id="plans"'));
     }
