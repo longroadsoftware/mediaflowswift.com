@@ -3,7 +3,7 @@
    Serves this folder on a local port, loads each page the way a browser asks for it, follows its
    links into the privacy page to their final answer (a 200 and the named section), checks the places
    the pages say we ask first in match mustAsk() in cloudflare/traffic.js, and checks the
-   Send to Support wording matches the privacy page. */
+   Send to Support wording matches the privacy page, and that the first-launch count reads the same everywhere. */
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
