@@ -1,9 +1,9 @@
 ---
 layout: guide
-title: "How to Organize Wedding and Event Videography Footage on a Mac"
-description: "Import footage from several cameras at a wedding or event with every copy checked, keep each camera and each part of the day apart, and get clips in front of the couple or a client fast."
+title: "How to Organize Wedding and Event Footage on a Mac"
+description: "Import footage from several cameras at a wedding or event with every copy checked, keep each camera and part of the day apart, and get clips ready fast."
 published: "2026-12-05"
-updated: "2026-12-12"
+updated: "2026-12-20"
 permalink: /guides/organize-wedding-event-footage-on-mac/
 faq:
   - q: "Can I keep the ceremony camera, the reception camera and a drone apart in the same project?"
@@ -15,7 +15,7 @@ faq:
   - q: "Can I erase a wedding's cards once the footage is organized?"
     a: "Use Clear Card. On a card with a DCIM folder, such as a GoPro's or a drone's, it deletes only clips whose organized copy it has read back in full and found to match. On a card where the camera keeps its own list of clips, such as a Sony A7III's or FX3's, it deletes nothing: it checks every clip, and when all of them have a matching organized copy it says \"Safe to format this card in the camera\"."
 ---
-# How to Organize Wedding and Event Videography Footage on a Mac
+# How to Organize Wedding and Event Footage on a Mac
 
 To organize wedding or event footage on a Mac, import every card from the day in MediaFlowSwift with the Camera picker set to the camera that shot it, then run Organize Media. Each camera's clips are copied into a folder for their category and a folder for their camera, and every copy is checked against the card, so the ceremony camera's footage never lands in the same folder as the reception camera's, the drone's, or a second shooter's.
 
