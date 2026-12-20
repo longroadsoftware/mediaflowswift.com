@@ -26,7 +26,7 @@ Hedge says OffShoot "[performs verified transfers using checksums to and from an
 
 ## What does OffShoot do better?
 
-OffShoot is built to move a lot of footage at once. Point it at three cards and two drives, and one click sets up all six transfers. That suits a set with a dedicated DIT station. Its Pro edition adds S3 transfers, scripting, APIs and copy engines built for specific cameras like the Alexa 35. Connect, a free browser companion, lets someone watch a transfer remotely from a browser. And OffShoot runs on Windows as well as Mac, while MediaFlowSwift is Mac only.
+OffShoot is built to move a lot of footage at once. Point it at three cards and two drives, and one click sets up all six transfers. That suits a set with a dedicated DIT station. Its Pro edition adds S3 transfers, scripting, APIs and copy engines built for specific cameras like the Alexa 35. Connect, a free companion app, lets someone watch a transfer remotely from a browser. And OffShoot runs on Windows as well as Mac, while MediaFlowSwift is Mac only.
 
 ## What does MediaFlowSwift do better?
 
