@@ -42,14 +42,14 @@ MediaFlowSwift proves every copy with SHA-256, then keeps going. It gives each c
 ShotPut Pro, from Imagine Products, makes verified offloads with your choice of checksum, ASC MHL and PDF reports with thumbnails. It runs on Intel and Apple silicon Macs and on Windows.
 
 - **Not for you if:** you want to review, sort or archive clips in the same app.
-- **Price:** $169 for a perpetual licence. Extended update coverage is $59 a year, and a 30-day rental is $60. The demo allows 10 offloads within 30 days ([imagineproducts.com](https://imagineproducts.com/product/shotput-pro/mac)).
+- **Price:** $169 for a perpetual license. Extended update coverage is $59 a year, and a 30-day rental is $60. The demo allows 10 offloads within 30 days ([imagineproducts.com](https://imagineproducts.com/product/shotput-pro/mac)).
 - **More:** [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/)
 
 ## 3. Pomfort Offload Manager: on-set offloads with reports
 
 Offload Manager copies to several destinations at once with xxHash, MD5 or SHA-1, runs jobs in parallel, writes ASC MHL and makes offload reports with one click.
 
-- **Not for you if:** you'd rather not pay again when the licence ends. Every licence is for a set time.
+- **Not for you if:** you'd rather not pay again when the license ends. Every license is for a set time.
 - **Price:** $49 for 14 days, $75 for a month or $199 for a year, before tax. There is a free 10-day trial ([pomfort.com](https://pomfort.com/store/offloadmanager/licenses/)).
 - **More:** [MediaFlowSwift vs Offload Manager](/vs/offload-manager/)
 
@@ -74,7 +74,7 @@ Kyno backs up with checksum verification and MHL, to several destinations. It al
 habitat flow checks every copy with xxHash64, writes an ASC MHL report with every offload, and has a free iPhone app that shows the offload live.
 
 - **Not for you if:** you need more than offloading. It does not review, archive or publish.
-- **Price:** free for up to 150 GB a week. Pro is $69 a year, or $149 once for a licence with no expiry and a year of updates. Prices are per user ([habitat-flow.com](https://habitat-flow.com)).
+- **Price:** free for up to 150 GB a week. Pro is $69 a year, or $149 once for a license with no expiry and a year of updates. Prices are per user ([habitat-flow.com](https://habitat-flow.com)).
 - **More:** [MediaFlowSwift vs habitat flow](/vs/habitat-flow/)
 
 ## And the free way: Finder and a checklist
@@ -111,8 +111,8 @@ For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro.
 <ul class="vs-sources">
   <li><a href="https://hedge.co/products/offshoot">OffShoot product and pricing page, hedge.co</a></li>
   <li><a href="https://imagineproducts.com/product/shotput-pro/mac">ShotPut Pro for Mac, imagineproducts.com</a></li>
-  <li><a href="https://pomfort.com/offloadmanager/">Offload Manager, pomfort.com</a> and <a href="https://pomfort.com/store/offloadmanager/licenses/">its licences</a></li>
-  <li><a href="https://pomfort.com/silverstack/">Silverstack XT, pomfort.com</a> and <a href="https://pomfort.com/store/silverstack/licenses/">its licences</a></li>
+  <li><a href="https://pomfort.com/offloadmanager/">Offload Manager, pomfort.com</a> and <a href="https://pomfort.com/store/offloadmanager/licenses/">its licenses</a></li>
+  <li><a href="https://pomfort.com/silverstack/">Silverstack XT, pomfort.com</a> and <a href="https://pomfort.com/store/silverstack/licenses/">its licenses</a></li>
   <li><a href="https://lesspain.software/kyno/features/">Kyno features</a> and <a href="https://lesspain.software/kyno/pricing/">pricing, lesspain.software</a></li>
   <li><a href="https://habitat-flow.com">habitat flow, habitat-flow.com</a></li>
 </ul>

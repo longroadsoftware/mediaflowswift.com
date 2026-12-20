@@ -24,7 +24,7 @@
 {% assign published_date = manual_dates.published %}
 {% assign updated_date = manual_dates.updated %}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://longroadsoftware.com/#organization","name":"Long Road Software LLC","url":"https://longroadsoftware.com/","email":"support@mediaflowswift.com","sameAs":["https://github.com/longroadsoftware","https://www.youtube.com/@LongRoadSoftware","https://www.facebook.com/longroadsoftware"]},{"@type":"WebSite","@id":"https://mediaflowswift.com/#website","name":"MediaFlowSwift","url":"https://mediaflowswift.com/","publisher":{"@id":"https://longroadsoftware.com/#organization"}},{"@type":"TechArticle","@id":"{{ site.url }}{{ page.url }}","url":"{{ site.url }}{{ page.url }}","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"image":"https://mediaflowswift.com/images/og-image.png","datePublished":{{ published_date | jsonify }},"dateModified":{{ updated_date | jsonify }},"mainEntityOfPage":{"@type":"WebPage","@id":"{{ site.url }}{{ page.url }}"},"isPartOf":{"@id":"https://mediaflowswift.com/#website"},"publisher":{"@id":"https://longroadsoftware.com/#organization"},"author":{"@id":"https://longroadsoftware.com/#organization"},"about":{"@type":"SoftwareApplication","name":"MediaFlowSwift","url":"https://mediaflowswift.com/"}}{% if page.faq %},
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://longroadsoftware.com/#organization","name":"Long Road Software LLC","url":"https://longroadsoftware.com/","email":"support@mediaflowswift.com","sameAs":["https://github.com/longroadsoftware","https://www.youtube.com/@LongRoadSoftware","https://www.facebook.com/longroadsoftware","https://www.reddit.com/r/MediaFlowSwift/"]},{"@type":"WebSite","@id":"https://mediaflowswift.com/#website","name":"MediaFlowSwift","url":"https://mediaflowswift.com/","publisher":{"@id":"https://longroadsoftware.com/#organization"}},{"@type":"TechArticle","@id":"{{ site.url }}{{ page.url }}","url":"{{ site.url }}{{ page.url }}","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"image":"https://mediaflowswift.com/images/og-image.png","datePublished":{{ published_date | jsonify }},"dateModified":{{ updated_date | jsonify }},"mainEntityOfPage":{"@type":"WebPage","@id":"{{ site.url }}{{ page.url }}"},"isPartOf":{"@id":"https://mediaflowswift.com/#website"},"publisher":{"@id":"https://longroadsoftware.com/#organization"},"author":{"@id":"https://longroadsoftware.com/#organization"},"about":{"@type":"SoftwareApplication","name":"MediaFlowSwift","url":"https://mediaflowswift.com/"}}{% if page.faq %},
 {"@type":"FAQPage","@id":"{{ site.url }}{{ page.url }}#faq","mainEntity":[{% for f in page.faq %}{"@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}{% endif %}
 ]}
 </script>
@@ -79,13 +79,15 @@
     {% endfor %}
   </section>
   {% endif %}
+  <p>Can't find it? <a href="/contact.html" data-ask-open>Ask a question</a>: an AI helper answers from this manual and links to the section it used, and a person on the support team is one click away.</p>
+  <p>Ask the community: other users share questions, tips and workflows in <a href="https://www.reddit.com/r/MediaFlowSwift/">the r/MediaFlowSwift community</a> on Reddit.</p>
 </article>
 </main>
 
 <footer>
   <div class="wrap">
     <span>&copy; 2026 <a href="https://longroadsoftware.com/">Long Road Software LLC</a> &middot; MediaFlowSwift</span>
-    <nav aria-label="Legal"><a href="/about/">About</a><a href="/contact.html">Contact</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms of service</a><a href="/refunds.html">Refund policy</a><a href="mailto:support@mediaflowswift.com">support@mediaflowswift.com</a></nav>
+    <nav aria-label="Legal"><a href="/about/">About</a><a href="/press/">Press</a><a href="/contact.html">Contact</a><a href="/support.html">Support</a><a href="https://www.reddit.com/r/MediaFlowSwift/">Community: r/MediaFlowSwift</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms of service</a><a href="/refunds.html">Refund policy</a><a href="mailto:support@mediaflowswift.com">support@mediaflowswift.com</a></nav>
   </div>
 </footer>
 </body>
