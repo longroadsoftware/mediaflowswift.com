@@ -1,6 +1,6 @@
 # Release zips out of git history (proposal, #141)
 
-Status: proposal only. Nothing here changes `tools/publish-release.sh`; 1.13 (Dec 21) ships with the current script.
+Status: option B is done in `tools/publish-release.sh` (LRS-8850), steps 1 to 5 below. Step 2's one-time delete of the zip still in `downloads/` waits for Mike's OK.
 
 ## Where we are (2026-12-05)
 
@@ -31,7 +31,7 @@ Re-run the first two checks after the first release made by the changed script (
 
 ## Recommendation: B
 
-Option B is already how the zip reaches users; the copy in git does nothing. The follow-up change to `tools/publish-release.sh`, after 1.13, would be:
+Option B is already how the zip reaches users; the copy in git does nothing. The change to `tools/publish-release.sh` (made in LRS-8850):
 
 1. Make the GitHub Release required: if `gh release create` fails or the asset isn't there, stop before writing `latest.json`. (Today the script falls back to "the site copy", which on Cloudflare does not exist, so a failed Release would break both the updater and the Download button.)
 2. Stop copying the zip into `downloads/`, and stop deleting old ones there. Delete the current `downloads/MediaFlowswift-1.12.3.zip` from the tree once, with Mike's OK (deleting files needs it).
