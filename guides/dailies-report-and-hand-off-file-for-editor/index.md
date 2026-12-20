@@ -3,7 +3,7 @@ layout: guide
 title: "How to Create a Dailies Report and a Hand-Off File"
 description: "Generate Dailies builds a by-day report for a director to read. A separate export hands your organization to an editor's software."
 published: "2026-10-13"
-updated: "2026-12-20"
+updated: "2026-12-21"
 permalink: /guides/dailies-report-and-hand-off-file-for-editor/
 faq:
   - q: "How do I create the dailies report?"
@@ -50,7 +50,7 @@ For a quick end-of-day wrap-up to paste into a text or an email, use Workflow �
 A dailies report is for reading. A hand-off file is for an editor's software to open. MediaFlowSwift writes hand-off files from three different commands, and which one to use depends on the editor:
 
 - **Final Cut Pro** — NLE Template Export with the Final Cut Pro target. It's the richest file: a library, events and keyword collections built from fields you choose, plus markers, notes, ratings and a timeline of all clips (you can switch it off). The file follows Apple's own [FCPXML interchange format](https://developer.apple.com/library/archive/documentation/Miscellaneous/Conceptual/LegacyDTDsFinalCutPro/FCPXMLDTDv1.5/FCPXMLDTDv1.5.html).
-- **DaVinci Resolve** — Resolve imports FCPXML through File → Import → Timeline: it gets a timeline with every clip end to end, and the clips, linked to their files. With the Final Cut Pro target, leave Create timeline of all clips on. The DaVinci Resolve target writes an edit decision list (.edl) instead, which carries much less.
+- **DaVinci Resolve** — Resolve imports FCPXML through File → Import → Timeline and gets a timeline with every clip end to end, linked to their files. Use the Final Cut Pro target and leave Create timeline of all clips on. The DaVinci Resolve target writes an edit decision list (.edl) instead, which carries much less.
 - **Adobe Premiere Pro** — there is no Premiere Pro target yet. Premiere Pro can't open a Final Cut Pro .fcpxml file directly. Adobe's own help says to convert the file first with a tool such as XtoCC ([Importing XML files from Final Cut Pro X, Adobe Help Center](https://helpx.adobe.com/premiere/desktop/organize-media/import-files/migrate-from-final-cut-pro-x.html)), then import the converted XML. What survives that conversion is up to the converter, not MediaFlowSwift.
 - **Any other tool, or a spreadsheet** — NLE Template Export with the CSV (Universal) target, or Report → CSV or EDL CSV.
 
