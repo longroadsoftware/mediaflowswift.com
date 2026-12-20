@@ -49,6 +49,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Know which shelf drive holds an old project | [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/) |
 | Bring a drive you filled by hand into MediaFlow | [Bring Your Existing Archive Drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/) |
 | Get from 300 clips to your best 30 | [Review and Pick Selects](/guides/review-and-pick-selects-on-a-mac/) |
+| Stop 4K footage from stuttering when it plays off a NAS | [Play Footage Smoothly From a Network Drive](/guides/play-footage-smoothly-from-network-drive-mac/) |
 | Find the clip where someone said a phrase | [Search by What Was Said](/guides/search-video-by-what-was-said/) |
 | Line up a field recorder with your camera, without timecode | [Sync a Recorder with Your Camera Footage](/guides/sync-audio-recorder-with-camera-footage-mac/) |
 | Plan shots before you shoot, then check you got every angle | [Digital Shot List and Scene Log](/guides/digital-shot-list-and-scene-log-on-mac/) |
@@ -167,6 +168,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/)**
   Review plays, rates and rejects clips by keyboard. Smart Selects scores each one first, so you review in quality order.
+
+- **[How to Play Footage Smoothly From a NAS or Network Drive on a Mac](/guides/play-footage-smoothly-from-network-drive-mac/)**
+  A clip on a network share can stutter as it plays. Make a proxy, a small fast copy kept on your Mac, and review stops depending on the network.
 
 - **[How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/)**
   Transcribe your footage on-device, then search every transcript at once for a word or phrase.
