@@ -35,8 +35,8 @@ Option B is already how the zip reaches users; the copy in git does nothing. The
 
 1. Make the GitHub Release required: if `gh release create` fails or the asset isn't there, stop before writing `latest.json`. (Today the script falls back to "the site copy", which on Cloudflare does not exist, so a failed Release would break both the updater and the Download button.)
 2. Stop copying the zip into `downloads/`, and stop deleting old ones there. Delete the current `downloads/MediaFlowswift-1.12.3.zip` from the tree once, with Mike's OK (deleting files needs it).
-3. Check the size and sha256 against the uploaded asset (`gh release download`) instead of the local copy, so `latest.json` still describes exactly the bytes the Worker will stream.
-4. After the push, fetch `https://mediaflowswift.com/downloads/MediaFlowswift-<v>.zip` once and confirm status 200, no redirect, and the same sha256.
+3. Check the size and sha256 against the uploaded asset (downloaded back from its Release address) instead of the local copy, so `latest.json` still describes exactly the bytes the Worker will stream.
+4. Before `latest.json` is written, fetch `https://mediaflowswift.com/downloads/MediaFlowswift-<v>.zip` once and confirm status 200, no redirect, and the same sha256. Steps 1, 3 and 4 are `tools/release-zip.sh`, tested by `bash tools/release-zip-tests.sh`.
 5. Update the README's `downloads/` line and the script's header comment.
 
 If depending on GitHub Releases ever becomes a problem, the same Worker route could read from Cloudflare R2 instead. That needs a billing account on Cloudflare, so it isn't zero-cost to set up and would need Mike's approval.
