@@ -12,7 +12,7 @@ permalink: /vs/hedge/
 
 # Hedge Alternative for Mac: MediaFlowSwift vs Hedge (OffShoot)
 
-<p class="vs-answer">Hedge is the company; OffShoot is the app it sells for copying and verifying camera cards, and a lot of people just call it "Hedge." People ask me how MediaFlowSwift compares, so here's a straight answer. Both OffShoot and MediaFlowSwift prove a copy is good with a checksum before you trust it. OffShoot is built to move a lot of footage fast, from many sources to many drives at once. MediaFlowSwift copies and checks too, then keeps going: it sorts the clips, lets you review them, archives them, and helps you publish the video.</p>
+<p class="vs-answer">Hedge is the company; OffShoot is the app it sells for copying and verifying camera cards, and a lot of people just call it "Hedge." Both OffShoot and MediaFlowSwift prove a copy is good with a checksum before you trust it. OffShoot is built to move a lot of footage fast, from many sources to many drives at once. MediaFlowSwift copies and checks too, then keeps going: it sorts the clips, lets you review them, archives them, and helps you publish the video.</p>
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -30,7 +30,7 @@ OffShoot is built to move a lot of footage at once. Point it at three cards and 
 
 ## What does MediaFlowSwift do better?
 
-OffShoot's own pages are about moving and checking files. Its presets can rename and sort into folders, but review, speech search and archiving all live outside it. I built MediaFlowSwift to handle that in one app:
+OffShoot's own pages are about moving and checking files. Its presets can rename and sort into folders, but review, speech search and archiving all live outside it. We built MediaFlowSwift to handle that in one app:
 
 - **Categorize and review.** It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
 - **Free up space only after a proved copy.** Clear Card and Free Up Space delete nothing until every clip is proved copied. See [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/).
