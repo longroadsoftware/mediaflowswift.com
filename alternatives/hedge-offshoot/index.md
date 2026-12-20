@@ -22,19 +22,19 @@ itemlist:
 ---
 # 6 OffShoot (Hedge) Alternatives for Mac in 2026
 
-<p class="vs-answer">OffShoot is the copy app from Hedge; a lot of people still just call it "Hedge." Every app below proves a card copy with a checksum, not just a finished drag in Finder. They're built for different people: a DIT on a film set, an assistant editor, or someone who shoots and edits their own footage. I make MediaFlowSwift, so it's listed first, but I've tried to be fair to the rest — you should pick whichever one actually fits how you work, even if that's not mine.</p>
+<p class="vs-answer">OffShoot is the copy app from Hedge; a lot of people still just call it "Hedge." Every app below proves a card copy with a checksum, not just a finished drag in Finder. They're built for different people: a DIT on a film set, an assistant editor, or someone who shoots and edits their own footage. We make MediaFlowSwift, so it's listed first, but we've tried to be fair to the rest. You should pick whichever one actually fits how you work, even if that's not ours.</p>
 
 All prices below are in US dollars, as listed on each app's own site on 5 November 2026.
 
 ## Why look for an OffShoot alternative?
 
-OffShoot is a fast, well-made offload tool. It copies many sources to many destinations in one job, writes ASC MHL in its Pro edition, and runs on Mac and Windows. OffShoot is $169 and OffShoot Pro is $249 per activation, each with a year of updates, after a 10-day trial ([hedge.co](https://hedge.co/products/offshoot)). People look elsewhere when they want something cheaper or free, a subscription instead of a one-time price, or help with the work that comes after the copy. My [MediaFlowSwift vs OffShoot](/vs/offshoot/) page goes into more detail.
+OffShoot is a fast, well-made offload tool. It copies many sources to many destinations in one job, writes ASC MHL in its Pro edition, and runs on Mac and Windows. OffShoot is $169 and OffShoot Pro is $249 per activation, each with a year of updates, after a 10-day trial ([hedge.co](https://hedge.co/products/offshoot)). People look elsewhere when they want something cheaper or free, a subscription instead of a one-time price, or help with the work that comes after the copy. Our [MediaFlowSwift vs OffShoot](/vs/offshoot/) page goes into more detail.
 
 ## 1. MediaFlowSwift: for people who shoot and edit their own footage
 
-This is mine, so you should weigh that. MediaFlowSwift proves every copy with SHA-256, then keeps going. It gives each clip a category, files it into Category and Camera folders, and lets you review clips with star ratings and tags. It frees up space only after every clip is proved copied ([how every copy is proved](/proof/)). You can search clips by what was said in them, and it archives to numbered drives with a record of what went where. Studio Pro drafts YouTube titles, descriptions, chapters and tags.
+This one's ours, so weigh that. MediaFlowSwift proves every copy with SHA-256, then keeps going. It gives each clip a category, files it into Category and Camera folders, and lets you review clips with star ratings and tags. It frees up space only after every clip is proved copied ([how every copy is proved](/proof/)). You can search clips by what was said in them, and it archives to numbered drives with a record of what went where. Studio Pro drafts YouTube titles, descriptions, chapters and tags.
 
-- **Not for you if:** you need an MHL file or a DIT-style transfer report, or you work on Windows — that version isn't out yet. It also copies a card to at most two places per import, with Also copy to, not many sources to many drives in one job. A second copy can come later, when you archive.
+- **Not for you if:** you need an MHL file or a DIT-style transfer report, or you work on Windows. That version isn't out yet. It also copies a card to at most two places per import, with Also copy to, not many sources to many drives in one job. A second copy can come later, when you archive.
 - **Price:** Studio is $49.99 a year and Studio Pro is $99.99 a year, or $4.99 and $9.99 a month. There's a 14-day free trial with no card, and one key covers up to three Macs.
 
 ## 2. ShotPut Pro: a long-standing offload tool for Mac and Windows
