@@ -88,7 +88,7 @@ Either way, nothing is applied to a clip automatically. Suggestions arrive as pr
 
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — numbered drives, and a record of what went where.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what the checksum check proves before you format.
-- [How to Organize Dash Cam and RV Backup Camera Footage on a Mac](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) — the same Category and Camera folders, automated around a card that loops and overwrites if you don't pull it first.
+- [How to Organize Dash Cam and RV Backup Camera Footage on a Mac](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) — the same Category and Camera folders, for a card that loops and overwrites if you don't pull it off first.
 
 [All guides](/guides/) — the full list.
 
