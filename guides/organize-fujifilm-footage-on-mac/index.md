@@ -26,9 +26,9 @@ Next: what's on a Fujifilm card, how to import and file the clips, and when the 
 
 ## What's on a Fujifilm card?
 
-A Fujifilm X-T5, X-H2S or GFX body writes its photos and video into a DCIM folder on the card, in a numbered folder such as 100_FUJI. Video is saved as MOV or MP4 depending on the recording format you chose in the camera's menu, and F-Log or F-Log2, if you shot it, is just the picture profile recorded into that file, not a different one, the same as Panasonic Lumix's V-Log. There's no separate "not imported yet" video format to watch for here. Raw stills are a separate matter: Fujifilm's RAF files aren't imported, the same as other camera raw stills except DNG. A line at the bottom of the Import sheet counts them, and they stay on the card, so copy them yourself.
+A Fujifilm X-T5, X-H2S or GFX body writes its photos and video into a DCIM folder on the card, in a numbered folder such as 100_FUJI. Video is saved as MOV or MP4, depending on the recording format you chose in the camera's menu. F-Log and F-Log2 are picture profiles recorded into that file, not a different file type, the same as Panasonic Lumix's V-Log. There's no separate "not imported yet" video format to watch for here. Raw stills are a separate matter: Fujifilm's RAF files aren't imported, the same as other camera raw stills except DNG. A line at the bottom of the Import sheet counts them, and they stay on the card, so copy them yourself.
 
-Fujifilm cards also carry an FFDB folder, which the camera keeps for itself, not footage. MediaFlowSwift doesn't copy it on import, and Clear Card leaves it alone, since it only ever deletes verified clips inside DCIM. Formatting the card in the camera builds a fresh one, so there's nothing you need to do with it.
+Fujifilm cards also carry an FFDB folder, which the camera keeps for itself, not footage. MediaFlowSwift doesn't import it. If any of its files show up in the left-out count at the bottom of the Import sheet, that's expected. Clear Card leaves it alone, since it only ever deletes verified clips inside DCIM. Formatting the card in the camera builds a fresh one, so there's nothing you need to do with it.
 
 ## How do I import a Fujifilm card?
 
