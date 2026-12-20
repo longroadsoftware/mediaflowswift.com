@@ -3,8 +3,19 @@ layout: guide
 title: "Bring Your Existing Archive Drives into MediaFlow"
 description: "Catalog a drive you filled by hand so Search finds its clips and MediaFlow says which drive to pull off the shelf. Nothing on the drive is changed."
 published: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-20"
 permalink: /guides/bring-existing-archive-drives-into-mediaflow/
+faq:
+  - q: "What does Catalog Archive Drive actually do?"
+    a: "It records what's already on a drive without changing anything on it. Connect the drive, choose File → Catalog Archive Drive…, and MediaFlow looks at names, sizes and dates to work out which folders should become projects. Nothing is written until you confirm, and even then nothing already on the drive is moved, renamed, changed or deleted — MediaFlow only writes a record of what it found, so Search can find those clips afterward and the app can tell you which drive to pull off the shelf."
+  - q: "Does it check against Proof Copy receipts?"
+    a: "Yes, if checksums are on. With \"Take checksums now\" turned on, MediaFlow compares the receipt at the top of a project's folder with the clips it just read and says if anything doesn't match, is missing, or couldn't be checked. With checksums off, receipts aren't read at all. With checksums and the marker both on, a project folder with no receipt gets one once every clip in it has been read."
+  - q: "What if I catalog the same drive twice?"
+    a: "Nothing changes. A drive is cataloged once; pick it again and MediaFlow says it's already cataloged, by its marker or by its own identity, and leaves it alone. If cataloging stopped partway through, picking the drive up again finishes the rest under the same number, without reading the already-recorded folders a second time."
+  - q: "What happens with a clip I already have?"
+    a: "It's recorded once, not duplicated. MediaFlow keeps the clip once, with every drive and project it's found on listed against it, so Search can show each place it lives. Without checksums, clips are matched by name, size and date, and older drive formats can be off by whole hours, so a clip may get recorded again — taking checksums on a backup drive avoids that."
+  - q: "Can I get a project back off the drive afterward?"
+    a: "Usually, yes. Right-click a cataloged project and choose Restore from Archive…; MediaFlow copies the clips the catalog recorded into a folder you pick and checks each one as it comes back. It only works from the drive it actually recognizes as the one it cataloged, and a project whose folder holds copies of clips MediaFlow already keeps elsewhere doesn't come back this way."
 ---
 # Bring Your Existing Archive Drives into MediaFlow
 
