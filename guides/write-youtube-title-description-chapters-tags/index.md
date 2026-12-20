@@ -5,6 +5,17 @@ description: "MediaFlowSwift transcribes your finished video and drafts a title,
 published: "2026-10-13"
 updated: "2026-12-12"
 permalink: /guides/write-youtube-title-description-chapters-tags/
+faq:
+  - q: "What does Prepare for YouTube work on?"
+    a: "It works on the finished video you exported from your editor, not on the project's clips. MediaFlowSwift reads the file, transcribes what is said in it, and an SEO agent writes the title, description, chapters and tags that go with it. You edit them before anything is applied."
+  - q: "What does the agent actually do?"
+    a: "The SEO agent reads the transcript and works out what the video is, who it's for, and the main phrase someone would most likely type to find it. It then drafts five titles that take different approaches, a description, chapters at the points where the subject changes, tags, and three thumbnail-text suggestions. It checks the draft against the checklist, revises at least once, and again if something that must be fixed remains; a revision that makes the draft worse is never used. Anything still wrong when it's done shows up in the checklist for you to fix yourself."
+  - q: "Where does the transcript go while it's writing?"
+    a: "Writing the draft is off until you turn it on in Settings › Privacy. With the model that runs on this Mac, the transcript never leaves the Mac, unless you've pointed that local model at another computer on your network, in which case the transcript, video length and your brief go only as far as that computer. A paid provider (Claude, ChatGPT or Gemini, with your own API key) receives the transcript, video length, your brief, and the agent's own drafts for revision. The video itself, and its file name, never go anywhere."
+  - q: "What has to be true before YouTube will show it?"
+    a: "The checklist's red items match what YouTube enforces: the title isn't empty and is no more than 100 characters, the description isn't empty and is no more than 5,000 characters, the characters < and > aren't used, every line under Must include appears in the description word for word, chapters start at 0:00 with at least three chapters each 10 seconds or longer and none starting after the video ends, and tags total no more than 500 characters counted the way YouTube counts them. If any chapter rule fails, YouTube shows no chapters at all."
+  - q: "How do I get the words onto the video?"
+    a: "You upload the video yourself in YouTube Studio, with the visibility you choose there. Once it's up, Apply to the Video I Uploaded… finds it on your channel and sets the title, the description with chapters at its end, and the tags; you can also choose to set the thumbnail and the transcript as captions. Apply reads the video first, so nothing else on it changes, and it's off until you turn on Sending to YouTube in Settings › Privacy and sign in with Google."
 ---
 # How to Write a YouTube Title, Description, Chapters and Tags
 
