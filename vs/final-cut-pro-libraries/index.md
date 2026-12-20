@@ -79,7 +79,7 @@ A dash means the feature is not offered, or is not described in that app's own g
 
 ## Which one should you pick?
 
-You don't have to pick. Final Cut Pro is where you edit, and its library is a good place to organize the footage for that edit. If you shoot a few cards a month and finished projects rarely come back, Final Cut alone may be all you need. Add MediaFlowSwift if you want a checked copy before you erase a card, footage in plain camera and category folders on your drives, and an archive you can search years later without opening old libraries. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see whether it fits around how you edit.
+You don't have to pick. Final Cut Pro is where you edit, and its library is a good place to organize the footage for that edit. If you shoot a few cards a month and finished projects rarely come back, Final Cut alone may be all you need. Add MediaFlowSwift if you want a checked copy before you erase a card, footage in plain camera and category folders on your drives, and an archive you can search years later without opening old libraries. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see whether it fits around how you edit. If you edit in iMovie rather than Final Cut Pro, see [MediaFlowSwift vs iMovie](/vs/imovie/).
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -101,4 +101,4 @@ You don't have to pick. Final Cut Pro is where you edit, and its library is a go
 
 <p>Comparing more ways to keep a video library? See <a href="/blog/2026/11/best-mac-video-library-app/">the best Mac video library app, compared by kind</a>.</p>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs keeping videos in Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing footage in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs DaVinci Resolve's Clone tool](/vs/davinci-resolve-clone-tool/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs iMovie](/vs/imovie/) &middot; [MediaFlowSwift vs keeping videos in Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing footage in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs DaVinci Resolve's Clone tool](/vs/davinci-resolve-clone-tool/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/)

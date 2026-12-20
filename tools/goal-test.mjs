@@ -36,7 +36,7 @@ function run({ stored = "yes", listeners = {} } = {}) {
   const fakeFunction = function (...a) { made.push(a); return () => Promise.resolve(); };
   const win = {
     localStorage: { getItem: () => stored, setItem() {} },
-    location: { hostname: "mediaflowswift.com", pathname: "/download.html", href: "" },
+    location: { hostname: "mediaflowswift.com", pathname: "/download.html", origin: "https://mediaflowswift.com", href: "https://mediaflowswift.com/download.html" },
     addEventListener() {}, removeEventListener() {}, setTimeout: (f, ms) => setTimeout(f, ms),
   };
   const doc = {
@@ -102,6 +102,14 @@ ok("with a source: not held", ev.prevented === false);
 t = run(); await tick();
 t.click(link("/getting-started.html"));
 ok("a page whose name starts with get: nothing sent", t.sent.length === 0);
+// A link set from a script can carry the full address (LRS-8417: download.html wrote it out that way).
+const full = (href) => { const a = link(""); a.setAttribute("href", href); a.href = href; return a; };
+t = run(); await tick();
+t.click(full("https://mediaflowswift.com/get?src=reddit&med=ad"));
+ok("full address of /get: sent", names(t, "ga") === "download_clicked");
+t = run(); await tick();
+t.click(full("https://example.com/get"));
+ok("another site's /get: nothing sent", t.sent.length === 0);
 
 // 7 two presses are two downloads, each counted, neither held
 t = run(); await tick();
@@ -133,7 +141,7 @@ ok("reddit: nothing at all after a no", !t.win.rdt);
 
 // Reddit Purchase: pricing.js reports a finished Paddle checkout, analytics.js sends it
 const pricingSrc = fs.readFileSync("pricing.js", "utf8");
-const cfgSrc = fs.readFileSync("paddle-config.js", "utf8");
+const cfgSrc = ["url-params.js", "key-lookup.js", "paddle-config.js"].map(f => fs.readFileSync(f, "utf8")).join("\n");
 /* Runs paddle-config.js + pricing.js with a fake Paddle and hands back its eventCallback.
    listeners is shared with an analytics.js run, so a dispatched mfs:purchase reaches it. */
 function checkoutPage({ search = "", listeners = {}, log = [] } = {}) {
@@ -141,7 +149,9 @@ function checkoutPage({ search = "", listeners = {}, log = [] } = {}) {
   const el = () => ({ textContent: "", hidden: true, disabled: false, getAttribute: () => "pro", setAttribute() {}, addEventListener() {} });
   const loc = { search, pathname: "/", hash: "#plans", origin: "https://mediaflowswift.com", set href(v) { log.push(["redirect", v]); }, get href() { return ""; } };
   const history = { state: null, replaceState(st, t, u) { log.push(["address", u]); const q = u.indexOf("?"); loc.search = q < 0 ? "" : u.slice(q, u.indexOf("#") < 0 ? undefined : u.indexOf("#")); } };
-  const win = { location: loc, history, matchMedia: () => ({ matches: false }) };
+  const stored = new Map();
+  const win = { location: loc, history, matchMedia: () => ({ matches: false }),
+    sessionStorage: { getItem: k => stored.get(k) ?? null, setItem: (k, v) => stored.set(k, v) } };
   new Function("window", cfgSrc)(win);
   let callback = null;
   const Paddle = {
@@ -160,7 +170,7 @@ function checkoutPage({ search = "", listeners = {}, log = [] } = {}) {
   const laters = [];
   new Function("window", "document", "Paddle", "CustomEvent", "setTimeout", "console", pricingSrc)(
     win, doc, Paddle, FakeCustomEvent, (f) => laters.push(f), { error() {}, warn() {} });
-  return { fire: (name, data) => callback({ name, data }), log, loc, buy: () => buyButton.listeners.forEach(f => f()), runLaters: () => laters.splice(0).forEach(f => f()) };
+  return { fire: (name, data) => callback({ name, data }), log, loc, win, stored, buy: () => buyButton.listeners.forEach(f => f()), runLaters: () => laters.splice(0).forEach(f => f()) };
 }
 /* checkout.completed as Paddle.js v2 sends it (shape from developer.paddle.com, checkout-completed). */
 const completed = (total = 32.66) => ({
@@ -178,6 +188,8 @@ page.fire("checkout.loaded", {}); page.fire("checkout.customer.created", complet
 page.fire("checkout.payment.selected", completed()); page.fire("checkout.closed", completed());
 ok("purchase: no other Paddle event sends a Purchase", purchasesOf(t).length === 0 && !page.log.some(l => l[0] === "dispatch"));
 page.fire("checkout.completed", completed());
+ok("purchase: the buyer's email is kept for this tab's thank-you page (LON-7267), never in the address",
+  page.win.MediaFlowKey.recall("txn_01k9ppwf885xk7azx0xgnp6kp1") === "sam@example.com" && !page.log.some(l => l[0] === "address" && /@/.test(l[1])));
 let pq = purchasesOf(t);
 ok("purchase: checkout.completed with a yes sends one Purchase", pq.length === 1);
 ok("purchase: Reddit gets exactly Paddle's total paid and its currency, nothing else",
@@ -220,11 +232,12 @@ page = checkoutPage({ listeners });
 page.fire("checkout.completed", Object.assign(completed(), { transaction_id: undefined, id: undefined }));
 ok("purchase: a completed event with no transaction or checkout id is not reported (can't promise once)", purchasesOf(t).length === 0);
 
-/* A checkout link with ?email=: the email leaves the address before analytics.js runs, and still fills Paddle. */
-page = checkoutPage({ search: "?email=sam%40example.com&discount=SPRING26" });
-ok("email link: the email is taken out of the page address at once, other parameters kept",
-  JSON.stringify(page.log.filter(l => l[0] === "address")) === JSON.stringify([["address", "/?discount=SPRING26#plans"]]) &&
-  !/email|sam/.test(page.loc.search));
+/* A checkout link with ?email= and ?discount=: both leave the address before analytics.js runs, and still fill Paddle. */
+page = checkoutPage({ search: "?sandbox=1&email=sam%40example.com&discount=SPRING26" });
+const addresses = page.log.filter(l => l[0] === "address");
+ok("email link: the email and the discount code are taken out of the page address at once, other parameters kept",
+  addresses.length === 2 && addresses[0][1] === "/?sandbox=1&discount=SPRING26#plans" && addresses[1][1] === "/?sandbox=1#plans" &&
+  !/email|sam|SPRING/.test(page.loc.search));
 page.buy();
 const opened = (page.log.find(l => l[0] === "checkout") || [])[1] || {};
 ok("email link: Paddle's checkout is still filled in with it, and the discount still applies",

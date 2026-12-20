@@ -3,8 +3,17 @@ layout: guide
 title: "How to Create a Dailies Report and a Hand-Off File"
 description: "Generate Dailies builds a by-day report for a director to read. A separate export hands your organization to an editor's software."
 published: "2026-10-13"
-updated: "2026-12-08"
+updated: "2026-12-20"
 permalink: /guides/dailies-report-and-hand-off-file-for-editor/
+faq:
+  - q: "How do I create the dailies report?"
+    a: "Open a project with media clips, then choose Workflow → Plan & Deliver → Generate Dailies. Turn grouping by scene and camera, circle takes, ratings, timecodes and notes on or off as you want them, then pick HTML, CSV or plain text. Click Generate Dailies and choose where to save it. For the most useful report, rate and tag clips first, or run them through Review, before you generate it."
+  - q: "Need a shorter version for a quick message?"
+    a: "Use Workflow → Plan & Deliver → Day Summary… instead of a full dailies report. Pick a date, and it covers every clip imported that day: clip count, total duration and size, cameras, categories, how many clips are favorited or marked Hero, and any flagged Clipping, Low, Silent or Missing. Click Copy to put a plain-text version on the clipboard."
+  - q: "How do I create the hand-off file for an editor?"
+    a: "A dailies report is for reading; a hand-off file is for an editor's software to open. For Final Cut Pro, use NLE Template Export with the Final Cut Pro target. For DaVinci Resolve, try that same target first, since Resolve's FCPXML support can lag behind what MediaFlowSwift writes, or use the EDL target for less detail. There's no Adobe Premiere Pro target yet; Adobe's own help says to convert a Final Cut Pro file with a tool such as XtoCC first. For any other tool or a spreadsheet, use the CSV target, or Report → CSV or EDL CSV."
+  - q: "How do I run NLE Template Export?"
+    a: "Open a project with imported media, then choose Workflow → Plan & Deliver → NLE Template Export. Select your target — Final Cut Pro, DaVinci Resolve, or CSV — then set the organization, clip filter and metadata options. Click Preview to see the file MediaFlowSwift would write, then click Export… and choose where to save."
 ---
 # How to Create a Dailies Report and a Hand-Off File
 

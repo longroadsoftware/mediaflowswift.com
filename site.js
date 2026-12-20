@@ -5,10 +5,34 @@
    - on the home page, the menu link for the section on screen is lit
    - [data-reveal] blocks and the seven-step timeline animate in (motion allowed only)
    - feature cards get a light that follows the pointer
-   - the hero's REC timecode runs, and the screenshot tilts flat as you scroll */
+   - seasonal [data-until] lines are removed once their date has passed
+   - the hero's REC timecode runs, and the screenshot tilts flat as you scroll
+   - an [data-ask-open] link opens the "Ask a question" helper: ask.js loads only on that click (without
+     JavaScript the link goes to the contact page) */
 (function () {
   var root = document.documentElement;
   root.classList.add("js");
+  // Seasonal lines ([data-until="YYYY-MM-DD"]) disappear after that day, local time
+  var today = new Date();
+  var ymd = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) + "-" + ("0" + today.getDate()).slice(-2);
+  document.querySelectorAll("[data-until]").forEach(function (el) {
+    if (ymd > el.getAttribute("data-until")) el.remove();
+  });
+
+  // "Ask a question" (LRS-7798): nothing of the helper loads until someone asks for it.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-ask-open]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (window.MFSAsk) return window.MFSAsk.open(a);
+    window.MFSAskOpener = a;
+    if (document.getElementById("ask-js")) return;
+    var s = document.createElement("script");
+    s.id = "ask-js";
+    s.src = "/ask.js";
+    document.head.appendChild(s);
+  });
+
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Header: shadow and progress line
