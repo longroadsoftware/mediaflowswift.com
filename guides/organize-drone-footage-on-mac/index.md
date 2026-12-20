@@ -6,14 +6,20 @@ published: "2026-12-05"
 updated: "2026-12-19"
 permalink: /guides/organize-drone-footage-on-mac/
 faq:
-  - q: "Does MediaFlowSwift import a DJI drone's LRF and SRT files?"
-    a: "No. LRF and SRT are small files a DJI drone writes beside each clip for its own use, so import leaves them out without counting them. If you want an SRT file's flight data, copy it yourself before you clear the card."
-  - q: "Does MediaFlowSwift rename DJI clips by date or place?"
-    a: "No. Organize Media keeps each file's own name and files it in a Category folder and a Camera folder. You find clips by date and place with the search field instead, for example shot:2026-10-01..2026-10-31 or place:gatlinburg."
-  - q: "Can I see where each drone clip was filmed?"
-    a: "Yes, for clips that carry GPS data. The Shoot Map (Cmd+Opt+M) pins them by location once you turn on Maps in Settings › Privacy. Showing the map sends the area you are looking at to Apple."
+  - q: "What's on a DJI drone card?"
+    a: "A DJI drone keeps its footage in the card's DCIM folder, in a subfolder such as 100MEDIA or DJI_001, with file names starting with DJI_. Beside each video it usually writes an .LRF low-resolution preview and an .SRT flight log, which MediaFlowSwift's import leaves out without counting them, since they're the drone's own bookkeeping, not footage. So the list you review is just your .MP4 or .MOV clips and JPG or DNG photos."
+  - q: "Does MediaFlowSwift keep the .SRT file paired with its clip?"
+    a: "No. The .SRT beside a DJI clip is a subtitle-style log of GPS coordinates, altitude and speed for that flight. MediaFlowSwift leaves it on the card the same way it leaves the .LRF preview file, and nothing in MediaFlowSwift pairs an .SRT with its clip afterward. If you want the flight log, copy the .SRT file yourself from the card before you clear it."
+  - q: "How do I import a drone card?"
+    a: "Put the card in a reader or the Mac's SD slot, choose File → Import…, pick Cards & drives under Source, review the file list, set the Camera picker to your drone (or add a new camera name), then click Import Selected. Each file is checked as it's copied: MediaFlowSwift computes its SHA-256 checksum from the card, writes the copy, then reads the whole copy back and compares the two. A file already in the project with the same name and size is marked Duplicate and skipped, so re-importing a card after another flight doesn't copy the first flight twice."
+  - q: "How do I sort the drone clips into folders?"
+    a: "After import, MediaFlowSwift proposes a category, camera and scene for each clip and you click a cell to accept the proposal. Then choose Workflow → Organize Media… and confirm: each clip is copied into Destination / Category / Camera / Filename, and every copy is checked. MediaFlowSwift keeps the drone's own file names; it doesn't rename clips by date or place."
+  - q: "How do I tag drone clips by place and date?"
+    a: "Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names to give each clip a readable place name; this sends each clip's rounded coordinates to Apple. Workflow → Analyze… → GPS Scenes groups clips shot near the same spot into suggested scenes you can accept, rename or reject. You can also select clips and add a tag, such as sunset or lake, from the Edit tab. The shot date comes from the file itself, so there's nothing to type for it."
+  - q: "How do I find the drone clips again later?"
+    a: "Use the toolbar search field (Cmd+F) with chips such as camera:drone, a shot date range, a place name or a tag. Chips of different kinds must all match, so camera:drone with a place chip finds only the drone clips from that place. The Shoot Map (Cmd+Opt+M) pins clips with GPS data by location once Maps is turned on in Settings › Privacy."
   - q: "Can I erase the drone card once the clips are organized?"
-    a: "Use Clear Card. It deletes only clips whose organized copy it has read back in full and found to match. Files no project imported are kept."
+    a: "Use Clear Card, not Finder. It looks only in the card's DCIM folder and deletes only the clips whose organized copy it has read back in full and found to match. A file no project imported is kept."
 ---
 # How to Organize DJI Drone Footage on a Mac
 
