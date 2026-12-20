@@ -7,11 +7,11 @@ updated: "2026-12-20"
 permalink: /guides/organize-footage-traveling-no-internet-mac/
 faq:
   - q: "Can I import and organize footage with no internet connection at all?"
-    a: "Yes. Import, checking a copy, Organize, review and Free Up Space never leave your Mac. Each file's SHA-256 checksum is computed from the card, the copy is written to a drive, then read all the way back from that drive and compared, all on this Mac. No account, login or cloud service is part of any of that, so you can do the whole job offline for up to two weeks at a stretch."
+    a: "Yes. Import, checking a copy, Organize, review and Free Up Space run entirely on your Mac. Each file's SHA-256 checksum is computed from the card, the copy is written to a drive, then read all the way back from that drive and compared, all on this Mac. No account, login or cloud service is part of any of that, so you can do the whole job offline for up to two weeks at a stretch."
   - q: "What happens to my license check if I have no signal for weeks?"
     a: "Without a connection, the last answer MediaFlowSwift got holds for two weeks, so a trip of up to two weeks with no signal does not pause your plan. After two weeks with no answer, importing, Organize, proxies, writing and publishing pause until it can check again; your projects still open and nothing you made is taken away."
   - q: "Can I get a second checked copy of my footage without an internet connection?"
-    a: "Yes. Turn on Also copy to in the Import sheet and choose a second drive, such as a rugged USB SSD, and each card import writes and checks both copies as it goes. Archive to USB does the same checksum-verified copy later, on your own schedule, if you'd rather make the second copy after the fact."
+    a: "Yes. Turn on Also copy to in the Import sheet and choose a second drive, such as a rugged USB SSD, and each card import writes and checks both copies as it goes. If you'd rather make the second copy later, Archive to USB copies the whole project folder to a removable drive and checks it, on your own schedule. Media organized outside the project folder isn't included."
   - q: "What should I do once I'm back online after a trip with no signal?"
     a: "Let the license check run, or click Check now in Settings › Plan, so it doesn't have to rely on the two-week grace period again right away. Then choose Check for Updates… if you want the latest version, turn Maps or place names on if you want to see the trip plotted out, and publish anything that's ready to YouTube. None of it is urgent, and nothing you did offline needs to be redone."
 ---
@@ -25,7 +25,7 @@ Importing a card, checking the copy, organizing it into folders and reviewing it
 
 ## What works with no signal at all
 
-Import, checking a copy, Organize, review and Free Up Space never leave your Mac. Each file's SHA-256 checksum is computed from the card, the copy is written to a drive, then read all the way back from that drive and compared, all on this Mac. No account, login or cloud service is part of any of that, so none of it needs a connection, slow or otherwise. The same goes for rating and tagging clips, Rapid Review, and archiving a project to a second drive. If your trip is a card, a Mac and a drive, you can do the whole job offline for up to two weeks at a stretch; the license check below says why, and what to do on a longer trip.
+Import, checking a copy, Organize, review and Free Up Space run entirely on your Mac. Each file's SHA-256 checksum is computed from the card, the copy is written to a drive, then read all the way back from that drive and compared, all on this Mac. No account, login or cloud service is part of any of that, so none of it needs a connection, slow or otherwise. The same goes for rating and tagging clips, Rapid Review, and archiving a project to a second drive. If your trip is a card, a Mac and a drive, you can do the whole job offline for up to two weeks at a stretch; the license check below says why, and what to do on a longer trip.
 
 ## What asks for a connection, and what doesn't stop you without one
 
@@ -55,13 +55,13 @@ Import each card with Also copy to on, so every clip gets a second checked copy 
 ## Questions people ask
 
 **Can I import and organize footage with no internet connection at all?**
-Yes. Import, checking a copy, Organize, review and Free Up Space never leave your Mac. Each file's SHA-256 checksum is computed from the card, the copy is written to a drive, then read all the way back from that drive and compared, all on this Mac. No account, login or cloud service is part of any of that, so you can do the whole job offline for up to two weeks at a stretch.
+Yes. Import, checking a copy, Organize, review and Free Up Space run entirely on your Mac. Each file's SHA-256 checksum is computed from the card, the copy is written to a drive, then read all the way back from that drive and compared, all on this Mac. No account, login or cloud service is part of any of that, so you can do the whole job offline for up to two weeks at a stretch.
 
 **What happens to my license check if I have no signal for weeks?**
 Without a connection, the last answer MediaFlowSwift got holds for two weeks, so a trip of up to two weeks with no signal does not pause your plan. After two weeks with no answer, importing, Organize, proxies, writing and publishing pause until it can check again; your projects still open and nothing you made is taken away.
 
 **Can I get a second checked copy of my footage without an internet connection?**
-Yes. Turn on Also copy to in the Import sheet and choose a second drive, such as a rugged USB SSD, and each card import writes and checks both copies as it goes. Archive to USB does the same checksum-verified copy later, on your own schedule, if you'd rather make the second copy after the fact.
+Yes. Turn on Also copy to in the Import sheet and choose a second drive, such as a rugged USB SSD, and each card import writes and checks both copies as it goes. If you'd rather make the second copy later, Archive to USB copies the whole project folder to a removable drive and checks it, on your own schedule. Media organized outside the project folder isn't included.
 
 **What should I do once I'm back online after a trip with no signal?**
 Let the license check run, or click Check now in Settings › Plan, so it doesn't have to rely on the two-week grace period again right away. Then choose Check for Updates… if you want the latest version, turn Maps or place names on if you want to see the trip plotted out, and publish anything that's ready to YouTube. None of it is urgent, and nothing you did offline needs to be redone.

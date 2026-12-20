@@ -3,7 +3,6 @@ layout: guide
 title: "How to Organize RV Trip Footage on a Mac"
 description: "Import footage from every camera on a road trip with its copy checked, file it by category and camera, then find one stop's clips again by place, date or tag."
 published: "2026-12-05"
-updated: "2026-12-20"
 permalink: /guides/organize-rv-trip-footage-on-mac/
 faq:
   - q: "I shoot with a phone, a GoPro and a drone on the same trip. Do I import them separately?"
