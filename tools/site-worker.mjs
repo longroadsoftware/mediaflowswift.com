@@ -5,15 +5,17 @@
 
    Without _site, startSiteWorker({ markdown: true }) also answers each Jekyll page (Markdown or HTML with front
    matter) with a stand-in: its layout around its body, Markdown links made into <a href> and headings given the
-   ids kramdown gives them (as tools/check-links.py reads them). Enough to follow links and land on headings; not
-   the real look of the page.
+   ids kramdown gives them (as tools/check-links.py reads them). The layout is rendered by a real Liquid engine
+   (liquidjs) with the page's front matter, site.data from _data and Jekyll's filters, so what a layout adds (such as
+   the Other camera guides list in _layouts/guide.html) is on the page; Liquid inside the page's own text is dropped,
+   and site.pages is empty. Enough to follow links and land on headings; not the real look of the page.
 
-   Needs Miniflare (free, from npm). Found in this order: MINIFLARE=/path/to/node_modules/miniflare, an installed
-   "miniflare" package, or a one-time `npm install` into the system temp folder. */
+   Needs Miniflare, liquidjs and yaml (free, from npm); see loadPackage below. */
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
 export const SITE = "https://mediaflowswift.com";
@@ -21,16 +23,33 @@ export const ROOT = fs.existsSync("_site/index.html") ? "_site" : ".";
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
   ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp" };
 
-async function loadMiniflare() {
-  if (process.env.MINIFLARE) return import(pathToFileURL(path.join(process.env.MINIFLARE, "dist/src/index.js")).href);
-  try { return await import("miniflare"); } catch { /* not installed here */ }
+// The npm packages these tests use (all free). Found in this order: an installed package, or a one-time
+// `npm install` into the system temp folder (Miniflare can also come from MINIFLARE=/path/to/node_modules/miniflare).
+const PACKAGES = { miniflare: "miniflare@4", liquidjs: "liquidjs@10", yaml: "yaml@2" };
+async function loadPackage(name) {
+  if (name === "miniflare" && process.env.MINIFLARE) return import(pathToFileURL(path.join(process.env.MINIFLARE, "dist/src/index.js")).href);
+  try { return await import(name); } catch { /* not installed here */ }
   const dir = path.join(os.tmpdir(), "lrs-miniflare");
-  const main = path.join(dir, "node_modules/miniflare/dist/src/index.js");
-  if (!fs.existsSync(main)) {
-    console.log(`Installing Miniflare into ${dir} (once)...`);
-    execFileSync("npm", ["install", "--prefix", dir, "--no-audit", "--no-fund", "miniflare@4"], { stdio: "inherit" });
+  const missing = Object.keys(PACKAGES).filter((n) => !fs.existsSync(path.join(dir, "node_modules", n, "package.json")));
+  if (missing.length) {
+    console.log(`Installing ${missing.join(", ")} into ${dir} (once)...`);
+    execFileSync("npm", ["install", "--prefix", dir, "--no-audit", "--no-fund", ...missing.map((n) => PACKAGES[n])], { stdio: "inherit" });
   }
-  return import(pathToFileURL(main).href);
+  const mod = await import(pathToFileURL(createRequire(path.join(dir, "package.json")).resolve(name)).href);
+  return { ...mod.default, ...mod };
+}
+
+/** Liquid (liquidjs) set up like Jekyll's for the layouts: dates in UTC as GitHub Pages builds them, and Jekyll's own
+    filters (jsonify, number_of_words; markdownify passes text through). Also the site's _data files, parsed. */
+export async function jekyllLiquid() {
+  const [{ Liquid }, YAML] = await Promise.all([loadPackage("liquidjs"), loadPackage("yaml")]);
+  const engine = new Liquid({ timezoneOffset: 0 });
+  engine.registerFilter("jsonify", (v) => JSON.stringify(v ?? null));
+  engine.registerFilter("number_of_words", (v) => String(v ?? "").split(/\s+/).filter(Boolean).length);
+  engine.registerFilter("markdownify", (v) => v);
+  const data = Object.fromEntries(fs.readdirSync("_data").filter((f) => /\.(ya?ml|json)$/.test(f))
+    .map((f) => [f.replace(/\.\w+$/, ""), YAML.parse(fs.readFileSync(path.join("_data", f), "utf8"))]));
+  return { engine, yaml: YAML, data };
 }
 
 /** The id kramdown gives a heading (same rule as kramdown_ids in tools/check-links.py). */
@@ -38,12 +57,14 @@ export function kramdownId(text) {
   return text.replace(/[ \t]+#+$/, "").toLowerCase().replace(/[^\p{L}\p{M}\p{Nd}\p{Pc}\- \t]/gu, "").replace(/[ \t]/g, "-");
 }
 
+const LIQUID = /{%[\s\S]*?%}|{{[\s\S]*?}}/g;
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 /** File Jekyll would write (/guides/index.html) -> { file, fields, h1, html } for every Jekyll page in the repo: its
     source file, front matter, the text of its own "# " heading (null if the layout makes the H1), and its stand-in
-    HTML (see the note at the top; {{ page.x }} is filled in from the front matter, other Liquid is dropped). */
-export function jekyllPages() {
+    HTML (see the note at the top). Without `liquid` (from jekyllLiquid()) the stand-in HTML is rougher: {{ page.x }}
+    is filled in from the front matter and other Liquid is dropped. */
+export function jekyllPages(liquid = null) {
   const pages = new Map();
   const skip = new Set(["node_modules", "tools", "cloudflare", "docs"]);
   const walk = (dir) => {
@@ -68,9 +89,11 @@ export function jekyllPages() {
       }).join("\n").replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
       const layoutFile = path.join("_layouts", (fields.layout || "") + ".html");
       const layout = fields.layout && fs.existsSync(layoutFile) ? fs.readFileSync(layoutFile, "utf8") : "{{ content }}";
-      const html = layout.replace("{{ content }}", () => body).replace(/{{ site\.url }}{{ page\.url }}/g, SITE + url)
-        .replace(/{{\s*page\.(\w+)(?:\s*\|\s*escape)?\s*}}/g, (_, k) => escapeHtml(fields[k] ?? ""))
-        .replace(/{%[\s\S]*?%}|{{[\s\S]*?}}/g, "");
+      const html = liquid
+        ? liquid.engine.parseAndRenderSync(layout, { content: body.replace(LIQUID, ""), site: { url: SITE, data: liquid.data, pages: [] },
+          page: { ...liquid.yaml.parse(text.slice(4, end)), url } })
+        : layout.replace("{{ content }}", () => body).replace(/{{ site\.url }}{{ page\.url }}/g, SITE + url)
+          .replace(/{{\s*page\.(\w+)(?:\s*\|\s*escape)?\s*}}/g, (_, k) => escapeHtml(fields[k] ?? "")).replace(LIQUID, "");
       pages.set(url.endsWith("/") ? url + "index.html" : url, { file: rel, fields, h1, html });
     }
   };
@@ -80,7 +103,7 @@ export function jekyllPages() {
 
 /** Starts the Worker. Returns { mf, zipFetches }; call mf.dispose() when done. */
 export async function startSiteWorker({ markdown = false } = {}) {
-  const standIns = markdown && ROOT === "." ? jekyllPages() : new Map();
+  const standIns = markdown && ROOT === "." ? jekyllPages(await jekyllLiquid()) : new Map();
   /** Stand-in for the static-assets binding: the site's files, 404 for anything else (as Cloudflare does). */
   const assets = (request) => {
     const urlPath = decodeURIComponent(new URL(request.url).pathname);
@@ -91,7 +114,7 @@ export async function startSiteWorker({ markdown = false } = {}) {
   };
   // The Worker imports the search index, which Wrangler builds before each deploy.
   execFileSync("python3", ["tools/build-ask-index.py"], { stdio: "pipe" });
-  const { Miniflare } = await loadMiniflare();
+  const { Miniflare } = await loadPackage("miniflare");
   const zipFetches = [];
   const mf = new Miniflare({
     modules: true,

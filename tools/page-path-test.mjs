@@ -4,7 +4,9 @@
    (redirects followed, a 200, and the heading a #link names). -v also prints each link's words next to the H1 of the
    page it lands on, so a reworded link can be read against where it goes.
 
-     node tools/page-path-test.mjs [-v]                       every page whose source this branch changed (vs origin/main)
+     node tools/page-path-test.mjs [-v]                       every page this branch changed (vs origin/main): its
+                                                              source or its layout; every page if _data, _includes or
+                                                              the stand-in code (site-worker, path-walk) changed
      node tools/page-path-test.mjs [-v] /guides/ /blog/...    just these
 
    Guides also have tools/guide-path-test.mjs (download button, plans link, sitemap). Without a Jekyll build (_site)
@@ -22,7 +24,9 @@ let paths = args.filter((a) => a !== "-v");
 if (!paths.length) {
   const base = execFileSync("git", ["merge-base", "origin/main", "HEAD"], { encoding: "utf8" }).trim();
   const changed = new Set(execFileSync("git", ["diff", "--name-only", base], { encoding: "utf8" }).split("\n"));
-  paths = [...pages].filter(([, p]) => changed.has(p.file)).map(([key]) => urlOf(key));
+  const layouts = new Set([...changed].map((f) => f.match(/^_layouts\/(.+)\.html$/)?.[1]).filter(Boolean));
+  const shared = [...changed].some((f) => /^(_data|_includes)\/|^tools\/(site-worker|path-walk)\.mjs$/.test(f));
+  paths = [...pages].filter(([, p]) => shared || changed.has(p.file) || layouts.has(p.fields.layout)).map(([key]) => urlOf(key));
 }
 
 let pass = 0, fail = 0;

@@ -1,0 +1,22 @@
+# The camera guides. _layouts/guide.html shows the others, and the download page, at the end of each one.
+# Add a new camera guide here when you add it to the site.
+- name: "Blackmagic"
+  url: /guides/organize-blackmagic-camera-footage-on-mac/
+- name: "GoPro"
+  url: /guides/organize-gopro-footage-on-mac/
+- name: "Insta360 and 360° cameras"
+  url: /guides/organize-insta360-footage-on-mac/
+- name: "DJI drones"
+  url: /guides/organize-drone-footage-on-mac/
+- name: "DJI Osmo Pocket and Osmo Action"
+  url: /guides/organize-dji-osmo-pocket-action-footage-on-mac/
+- name: "Sony and Canon mirrorless"
+  url: /guides/organize-sony-canon-camera-footage-on-mac/
+- name: "Sony FX3 and FX30"
+  url: /guides/organize-sony-fx3-fx30-footage-on-mac/
+- name: "Panasonic Lumix"
+  url: /guides/organize-panasonic-lumix-footage-on-mac/
+- name: "Fujifilm"
+  url: /guides/organize-fujifilm-footage-on-mac/
+- name: "Nikon Z"
+  url: /guides/organize-nikon-z-camera-footage-on-mac/
