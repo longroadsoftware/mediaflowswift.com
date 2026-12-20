@@ -18,7 +18,7 @@ Prepare for YouTube drafts a title, description and tags from your footage's tra
 
 ## Filter chips for search
 
-Instead of typing a query, you can now click a chip for category, camera or media type, and stack a few together to narrow things down faster. The manual has the details under [Search Chips](/manual/managing-clips/#search-chips).
+Instead of typing a query, you can now click a chip for category, camera or media type, and stack a few together to narrow things down. The manual has the details under [Search Chips](/manual/managing-clips/#search-chips).
 
 ## Pick what comes off the card
 
@@ -34,7 +34,7 @@ Search All Projects can now move, copy or link a clip straight into the project 
 
 ## One window for questions, ideas and problem reports
 
-Support & Feedback used to send you down a different path depending on what you wanted to say. Now it's one guided window, whatever the message is.
+Support & Feedback used to send you down a different path depending on what you wanted to say. Now it's one window, whatever you want to say.
 
 ## Sign up for release emails without leaving the app
 
@@ -42,6 +42,6 @@ You can now join the release mailing list right from the app, no trip to the web
 
 ## Drive Checkup
 
-Mike's footage used to live on numbered USB sticks, tracked in a paper notepad, which works fine right up until the one sheet with the numbers on it goes missing. Manage Archive Volumes now does that bookkeeping for you. It shows when each archive drive was last checked, and Check This Drive reads every file again and compares it with the fingerprint MediaFlowSwift took when you archived it. A year after the last check, the drive shows Checkup Due, so a drive sitting quietly on a shelf is less likely to fail without anyone noticing.
+Mike's footage used to live on numbered USB sticks, tracked in a paper notepad, which works fine right up until the one sheet with the numbers on it goes missing. Manage Archive Volumes now does that bookkeeping for you. It shows when each archive drive was last checked, and Check This Drive reads every file again and compares it with the fingerprint MediaFlowSwift took when you archived it. A year after the last check, the drive shows Checkup Due, so a drive sitting on a shelf is less likely to fail without anyone noticing.
 
 MediaFlowSwift is free to try for 14 days, no account and no card. [Download it here](/download.html). Settings &rsaquo; Privacy still controls what, if anything, leaves your Mac.
