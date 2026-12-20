@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize Wedding and Event Videography Footage on a Mac"
 description: "Import footage from several cameras at a wedding or event with every copy checked, keep each camera and each part of the day apart, and get clips in front of the couple or a client fast."
 published: "2026-12-05"
+updated: "2026-12-12"
 permalink: /guides/organize-wedding-event-footage-on-mac/
 faq:
   - q: "Can I keep the ceremony camera, the reception camera and a drone apart in the same project?"
@@ -116,6 +117,7 @@ Any file no project imported, such as a clip you left out of the import, reads "
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — what's on the camera bodies' own cards, and why Clear Card treats them differently.
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — the same import and folder routine for the venue drone's card.
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-import a second shooter's card without doubling up on clips already in the project.
+- [How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/) — the same category-and-tag routine for interviews and B-roll, plus finding any answer by what was said.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — the camera-by-camera import and folder routine for any multi-camera event, not just weddings.
 
 [All guides](/guides/) — the full list.

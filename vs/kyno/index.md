@@ -74,7 +74,7 @@ In US dollars, as listed on [Kyno's pricing page](https://lesspain.software/kyno
 
 ## Which one should you pick?
 
-Pick Kyno if you want to browse, log and convert footage where it sits, need MHL or transcoding, or work on Windows. Pick MediaFlowSwift if you want each card to become a project that is proved copied, sorted, reviewed, archived and ready to publish on a Mac. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick Kyno if you want to browse, log and convert footage where it sits, need MHL or transcoding, or work on Windows. Pick MediaFlowSwift if you want each card to become a project that is proved copied, sorted, reviewed, archived and ready to publish on a Mac. For more ways to browse footage you already have, see [the best Mac video library app](/blog/2026/11/best-mac-video-library-app/). [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
 
 ## Sources
 
@@ -85,4 +85,4 @@ Pick Kyno if you want to browse, log and convert footage where it sits, need MHL
   <li><a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow verifies copies, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/) &middot; [MediaFlowSwift vs Hailo](/vs/hailo/)
+[All guides](/guides/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/) &middot; [MediaFlowSwift vs Hailo](/vs/hailo/) &middot; [MediaFlowSwift vs Photo Mechanic](/vs/photo-mechanic/)
