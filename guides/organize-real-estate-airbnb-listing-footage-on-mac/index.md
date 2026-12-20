@@ -1,8 +1,9 @@
 ---
 layout: guide
-title: "How to Organize Real Estate and Airbnb Listing Video Footage on a Mac"
-description: "Import drone, gimbal and phone footage from a listing shoot with every copy checked, keep each room and each property apart, and get a walkthrough ready for MLS or Airbnb fast."
+title: "How to Organize Real Estate and Airbnb Footage on a Mac"
+description: "Import drone, gimbal and phone footage from a listing shoot with every copy checked, keep each room and property apart, and get a walkthrough ready to cut fast."
 published: "2026-12-06"
+updated: "2026-12-20"
 permalink: /guides/organize-real-estate-airbnb-listing-footage-on-mac/
 faq:
   - q: "Can I keep the drone exteriors, the gimbal walkthrough and an audio recorder apart in the same project?"
@@ -14,7 +15,7 @@ faq:
   - q: "Can I erase a listing's cards once the footage is organized?"
     a: "Use Clear Card. On a card with a DCIM folder, such as a drone's or an action camera's, it deletes only clips whose organized copy it has read back in full and found to match. On a card where the camera keeps its own list of clips, such as a Sony XAVC camera's card with a PRIVATE/M4ROOT folder, it deletes nothing: it checks every clip, and when all of them have a matching organized copy it says \"Safe to format this card in the camera\"."
 ---
-# How to Organize Real Estate and Airbnb Listing Video Footage on a Mac
+# How to Organize Real Estate and Airbnb Footage on a Mac
 
 To organize real estate or Airbnb listing footage on a Mac, import every card from the shoot in MediaFlowSwift with the Camera picker set to the gear that shot it, then run Organize Media. Each camera's clips are copied into a folder for their category and a folder for their camera, and every copy is checked against the card, so a drone's exteriors never land in the same folder as the gimbal's interior walkthrough, a phone's quick b-roll, or a second listing shot the same day.
 
@@ -117,6 +118,9 @@ Any file no project imported, such as a clip you left out of the import, reads "
 
 - [How to Find Where Each Clip in Your Project Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) — the Shoot Map pins clips by location, handy for telling two listings shot the same day apart.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in, in quality order.
+- [How to Sync a Separate Audio Recorder with Your Camera Footage on a Mac](/guides/sync-audio-recorder-with-camera-footage-mac/) — Audio Sync's offsets, confidence bands and what to do when it can't find a match, in full.
+- [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — the same checked-import routine for the exterior drone's own card.
+- [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-import a card from a second visit without copying the same clips twice.
 
 [All guides](/guides/) — the full list.
 
