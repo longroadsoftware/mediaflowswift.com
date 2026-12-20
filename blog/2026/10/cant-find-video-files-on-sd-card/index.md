@@ -2,7 +2,7 @@
 layout: post
 permalink: /blog/2026/10/cant-find-video-files-on-sd-card/
 published: "2026-10-25"
-updated: "2026-12-11"
+updated: "2026-12-19"
 og_image: "/images/blog/cant-find-video-files-on-sd-card.png"
 title: "Can't Find Video Files on SD Card? Why Footage Hides and Where to Look"
 seo_title: "Can't Find Videos on SD Card? Sony, Canon, GoPro Folders"
@@ -75,6 +75,8 @@ Work through these causes in order, cheapest check first:
 3. **Reader, port or cable.** A failing reader can mount a card and still list it wrongly. Try another reader before you blame the card.
 4. **Damaged file system.** The card reports used space but shows nothing, or shows files of 0 KB. Stop writing to it and read the recovery section below.
 5. **Incomplete copy.** An interrupted copy left clips behind, so the folder on your drive is missing files the card still holds.
+
+This is a different problem from a card that won't show up on your Mac at all. If Finder or Disk Utility doesn't list the card, see [SD Card Not Showing Up on Mac? Here's the Fix](/guides/sd-card-not-showing-up-on-mac/) instead.
 
 <figure class="guide-figure"><img src="/images/blog/cant-find-video-files-on-sd-card.svg" width="720" height="128" style="max-width:100%;height:auto" alt="Five causes checked in order: wrong folder, where the camera saved video outside DCIM; hidden items, which the Mac or PC can hide by default; a failing card reader, port or cable; a damaged file system, where the card shows used space but no files; and an incomplete copy that left clips behind." loading="lazy"><figcaption>Work through these causes in order, cheapest check first.</figcaption></figure>
 

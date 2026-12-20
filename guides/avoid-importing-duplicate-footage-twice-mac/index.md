@@ -1,9 +1,9 @@
 ---
 layout: guide
 title: "How to Avoid Importing the Same Footage Twice on a Mac"
-description: "MediaFlowSwift marks a card file Duplicate when it matches a clip already in the project by name and size, and skips it. Here's what counts as a match, and what doesn't."
+description: "MediaFlowSwift marks a card file Duplicate when it matches a clip already in the project by name and size, then skips it automatically."
 published: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-20"
 permalink: /guides/avoid-importing-duplicate-footage-twice-mac/
 faq:
   - q: "What makes MediaFlowSwift mark a file as a duplicate?"
@@ -27,7 +27,7 @@ This comes up most on a trip or a shoot with more than one import session: a mul
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
-## What makes MediaFlowSwift call a file a duplicate?
+## What makes MediaFlowSwift mark a file as a duplicate?
 
 A clip already in the project with the same name as the card file and exactly the same size is what gets a card file marked Duplicate. Here's the exact rule, from the manual:
 
@@ -47,7 +47,7 @@ A clip belonging to two projects on purpose covers things like b-roll you shot o
 
 With a shared database, this check looks at every project in the database, not just projects on the Mac you're importing on. That can be a database file, which works with any plan and is used by one Mac at a time, or a database server on Studio Pro, which several Macs use at once. Without a shared database, it only knows about the projects already in this Mac's own projects list.
 
-## Does importing from an iPhone work the same way?
+## Does importing from an iPhone check for duplicates the same way?
 
 Mostly, with one more thing checked. From the manual's iPhone import steps:
 

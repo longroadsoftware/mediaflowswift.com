@@ -2,6 +2,7 @@
 // Static files come from Jekyll's _site. Exact file paths are served by Cloudflare directly;
 // this script only runs for paths that are not a file, and copies GitHub Pages' rules so that
 // every existing address keeps working exactly as before:
+//   /pricing, /downloads, /faq/ etc. -> 301 to the real page, query kept (ALIAS below, LRS-8338)
 //   /folder/      -> folder/index.html
 //   /page         -> page.html (200), or 301 to /page/ when page/index.html exists
 //   /a .. /z, /0 .. /9  -> 302 to /?utm_source=heycatch&utm_campaign=<x> (old campaign short links,
@@ -27,9 +28,26 @@ const SECURITY = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
 };
 
+// Guessable 404 addresses from old links, typos and address-bar guesses (LRS-8338): 301 to the real
+// page, keeping the query string so src/utm tags on shared links still reach it. Exact paths only,
+// so /downloads/latest.json, /downloads/CHANGELOG.md and the zip below keep working exactly as now.
+const ALIAS = {
+  "/pricing": "/#plans", "/pricing/": "/#plans", "/prices": "/#plans", "/plans": "/#plans",
+  "/downloads": "/download.html", "/downloads/": "/download.html", "/download": "/download.html", "/download/": "/download.html",
+};
+// Only 301 these once the target page is actually there, so a future rename can't create a redirect loop.
+const ALIAS_IF_EXISTS = { "/faq/": "/faq.html", "/privacy/": "/privacy.html", "/terms/": "/terms.html", "/support/": "/support.html" };
+
 async function asset(env, url, path) {
   const r = await env.ASSETS.fetch(new Request(new URL(path, url.origin)));
   return r.status === 200 ? r : null;
+}
+
+/** The alias's destination path for an exact guessable address, or null. */
+async function aliasFor(env, url, path) {
+  if (ALIAS[path]) return ALIAS[path];
+  const to = ALIAS_IF_EXISTS[path];
+  return to && (await asset(env, url, to)) ? to : null;
 }
 
 function withHeaders(resp, status) {
@@ -124,6 +142,30 @@ export default {
       h.set("Cache-Control", "public, max-age=3600");
       h.set("X-Robots-Tag", "noindex");
       return new Response(request.method === "HEAD" ? null : r.body, { status: 200, headers: h });
+    }
+
+    // The Windows installer (LRS-8707), the same way: tools/publish-windows-release.sh puts it on the GitHub Release
+    // windows-v<version> and never in git. Same bytes as latest-windows.json's sha256, which the download page shows.
+    const msi = path.match(/^\/downloads\/windows\/(MediaFlowSwift-(\d+(?:\.\d+)+)\.msi)$/);
+    if (msi && (request.method === "GET" || request.method === "HEAD")) {
+      const src = `https://github.com/longroadsoftware/mediaflowswift.com/releases/download/windows-v${msi[2]}/${msi[1]}`;
+      const r = await fetch(src, { method: request.method, redirect: "follow", cf: { cacheEverything: true, cacheTtl: 86400 } });
+      if (r.status !== 200) return new Response("Not found", { status: 404 });
+      const h = new Headers();
+      h.set("Content-Type", "application/x-msi");
+      const len = r.headers.get("Content-Length");
+      if (len) h.set("Content-Length", len);
+      h.set("Cache-Control", "public, max-age=3600");
+      h.set("X-Robots-Tag", "noindex");
+      return new Response(request.method === "HEAD" ? null : r.body, { status: 200, headers: h });
+    }
+
+    // 301 a guessable address to the real page, before the file/asset lookup below (see ALIAS above).
+    const alias = await aliasFor(env, url, path);
+    if (alias) {
+      const hash = alias.indexOf("#");
+      const base = hash < 0 ? alias : alias.slice(0, hash);
+      return Response.redirect(`${url.origin}${base}${url.search}${hash < 0 ? "" : alias.slice(hash)}`, 301);
     }
 
     // Files (run_worker_first sends them here too): serve as-is; HTML pages also get counted.

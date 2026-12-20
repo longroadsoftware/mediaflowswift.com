@@ -1,8 +1,9 @@
 ---
 layout: guide
-title: "SD Card Not Showing Up on Your Mac? Here's How to Fix It"
+title: "SD Card Not Showing Up on Mac? Here's the Fix"
 description: "Your SD card or camera card won't mount, doesn't show up in Finder, or looks unreadable. Here's what to check before you risk reformatting a card that still has footage on it."
 published: "2026-12-08"
+updated: "2026-12-19"
 permalink: /guides/sd-card-not-showing-up-on-mac/
 faq:
   - q: "Why does my SD card show up in Disk Utility but not in Finder?"
@@ -14,7 +15,7 @@ faq:
   - q: "What if the card mounts but Finder shows it as empty?"
     a: "Look before you assume it's empty. Camera clips are often in folders such as DCIM or PRIVATE, and Get Info on the card shows how much of it is used. If Get Info shows space used but you can't see any files, don't format it and don't record on it; copy what you can, or take it to a recovery service."
 ---
-# SD Card Not Showing Up on Your Mac? Here's How to Fix It
+# SD Card Not Showing Up on Mac? Here's the Fix
 
 When an SD card doesn't show up on a Mac, it's usually one of two different problems: the Mac can't reach the card at all (a port, reader or cable problem), or it can reach the card but can't read it (a card problem). Work out which one you have before you try fixes. A card that still has footage on it should never be reformatted just to make it show up, because that is how footage gets lost.
 
@@ -23,6 +24,10 @@ The steps below need nothing but your Mac. MediaFlowSwift comes in once the card
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
+
+## Why is my SD card not showing up on my Mac at all?
+
+Either the Mac can't reach the card (port, reader or cable), or it reaches it but can't read it (the card). Step 1 rules out the first. Step 2 tells you which one you have.
 
 ## Before you try anything: don't reformat the card
 
@@ -47,9 +52,9 @@ Also check that the card is pushed all the way in, and that a microSD card is se
 
 Open Disk Utility (in Applications → Utilities) and choose View → Show All Devices. You're looking for the card in the list on the left.
 
-- **The card is listed, grayed out.** The Mac sees the card, but its volume isn't mounted. Select it and click **Mount**. [Apple's Disk Utility guide](https://support.apple.com/guide/disk-utility/mount-a-volume-thats-been-ejected-dskutl1027/mac) explains this step.
-- **The card is listed, but Mount fails.** The Mac can reach the card, but can't read what's on it. That's a card problem. Try it in the camera that shot it: if the camera can still play the clips, the card isn't empty, and the steps below still apply.
-- **The card isn't listed at all.** The Mac can't reach the card. If Step 1 already ruled out the reader and port, the card itself may have failed.
+- The card is listed, grayed out: the Mac sees the card, but its volume isn't mounted. Select it and click **Mount**. [Apple's Disk Utility guide](https://support.apple.com/guide/disk-utility/mount-a-volume-thats-been-ejected-dskutl1027/mac) explains this step.
+- The card is listed, but Mount fails: the Mac can reach the card, but can't read what's on it. That's a card problem. Try it in the camera that shot it: if the camera can still play the clips, the card isn't empty, and the steps below still apply.
+- The card isn't listed at all: the Mac can't reach the card. If Step 1 already ruled out the reader and port, the card itself may have failed.
 
 If the card is mounted in Disk Utility but you can't see it in Finder, check Finder → Settings. In General and Sidebar, External disks may be turned off.
 
