@@ -9,58 +9,16 @@
    Where /get lands (the lrs-downloads Worker, then the GitHub Release zip) is not in this repo; Hermes's
    live customer-path check follows it after every change. CHROME=/path/to/chrome overrides the browser. */
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
-import { spawn } from "node:child_process";
+import { chrome, sleep } from "./chrome-cdp.mjs";
 
 let pass = 0, fail = 0;
 function ok(name, cond) { if (cond) { pass++; } else { fail++; console.log("FAIL:", name); } }
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SITE = "https://mediaflowswift.com";
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",
   ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp" };
 
-/* ---- a small Chrome DevTools Protocol client (as in ask-path-test.mjs) ---- */
-async function chrome() {
-  const bin = process.env.CHROME || "google-chrome";
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "goal-chrome-"));
-  const proc = spawn(bin, ["--headless=new", "--no-sandbox", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
-    "--remote-debugging-port=0", `--user-data-dir=${dir}`, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-  const wsUrl = await new Promise((resolve, reject) => {
-    let err = "";
-    proc.stderr.on("data", (d) => { err += d; const m = err.match(/DevTools listening on (ws:\S+)/); if (m) resolve(m[1]); });
-    proc.on("exit", () => reject(new Error("Chrome did not start: " + err.slice(0, 300))));
-  });
-  const ws = new WebSocket(wsUrl);
-  await new Promise((r) => ws.addEventListener("open", r));
-  let id = 0;
-  const waiting = new Map(), handlers = [];
-  ws.addEventListener("message", (e) => {
-    const m = JSON.parse(e.data);
-    if (m.id && waiting.has(m.id)) { const [res, rej] = waiting.get(m.id); waiting.delete(m.id); m.error ? rej(new Error(m.error.message)) : res(m.result); }
-    else handlers.forEach((h) => h(m));
-  });
-  const send = (method, params = {}, sessionId) => new Promise((res, rej) => {
-    waiting.set(++id, [res, rej]);
-    ws.send(JSON.stringify({ id, method, params, sessionId }));
-  });
-  const { targetId } = await send("Target.createTarget", { url: "about:blank" });
-  const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
-  const page = (method, params) => send(method, params, sessionId);
-  const close = () => { try { proc.kill(); } catch (e) { /* gone */ } setTimeout(() => fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }), 500); };
-  return { page, on: (h) => handlers.push(h), close };
-}
-
-const { page, on, close } = await chrome();
-const js = async (expr) => {
-  const r = await page("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true });
-  if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || expr);
-  return r.result.value;
-};
-const until = async (expr, ms = 15000) => {
-  for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) if (await js(expr)) return true;
-  return false;
-};
+const { page, on, js, until, close } = await chrome({ name: "goal" });
 async function click(selector) {
   const box = await js(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); e.scrollIntoView({block: "center", behavior: "instant"});
     const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
