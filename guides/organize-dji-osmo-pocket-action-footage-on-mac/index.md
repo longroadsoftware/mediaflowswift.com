@@ -8,7 +8,7 @@ faq:
   - q: "Is an Osmo Pocket or Osmo Action card the same as a DJI drone card?"
     a: "Close, but they're a different product line. Both write into a DCIM folder, so they get the same plain DCIM rule in MediaFlowSwift. See How to Organize DJI Drone Footage on a Mac if you're after the drone line instead."
   - q: "Does MediaFlowSwift import the Osmo 360's .OSV files?"
-    a: "Not yet. .OSV is the Osmo 360's panoramic video container, and it isn't one of the video types MediaFlowSwift takes (MP4, MOV, M4V, AVI), so it's counted at the bottom of the Import sheet and left on the card. Copy it yourself first."
+    a: "No. .OSV is the Osmo 360's panoramic video container, and it isn't one of the video types MediaFlowSwift takes (MP4, MOV, M4V, AVI), so it's counted at the bottom of the Import sheet and left on the card. Copy it yourself first."
   - q: "What about the .LRF file next to each Osmo clip?"
     a: "MediaFlowSwift leaves it on the card without counting it. An .LRF is a low-resolution preview DJI writes for its own app, the same file a DJI drone writes beside its clips, and it's treated as bookkeeping, not footage."
   - q: "Does shooting in D-Log M change what's imported?"
@@ -18,7 +18,7 @@ faq:
 ---
 # How to Organize DJI Osmo Pocket and Osmo Action Footage on a Mac
 
-To organize Osmo Pocket or Osmo Action footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the gimbal or action camera, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card. An Osmo Pocket or Osmo Action card writes into a plain DCIM folder, the same as a GoPro or a phone, so it gets the ordinary Clear Card rule rather than the camera-owned one DJI's drones also use.
+To organize Osmo Pocket or Osmo Action footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the gimbal or action camera, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card. An Osmo Pocket or Osmo Action card writes into a plain DCIM folder, the same as a GoPro or a phone, so it gets the ordinary Clear Card rule, the same as a DJI drone's card.
 
 Next: what's on an Osmo card, the Osmo 360's .OSV and .LRF pair, the D-Log M color profile, how to import and file the clips, and when the card is safe to format.
 
@@ -28,7 +28,7 @@ Next: what's on an Osmo card, the Osmo 360's .OSV and .LRF pair, the D-Log M col
 
 ## What's on an Osmo Pocket or Osmo Action card?
 
-An Osmo Pocket 3, Pocket 4, Action 4, Action 5 Pro or Action 6 writes its clips into a `DCIM/DJI 001`-style folder on the card, the same plain layout as a GoPro or a phone rather than a camera-owned clip list. Ordinary clips are MP4 or MOV, in H.264 or H.265, and come in like any other video file.
+An Osmo Pocket or Osmo Action camera, such as the Pocket 3 or Action 5 Pro, writes its clips into a `DCIM/DJI 001`-style folder on the card, the same plain layout as a GoPro or a phone rather than a camera-owned clip list. Ordinary clips are MP4 or MOV, in H.264 or H.265, and come in like any other video file.
 
 The Osmo 360 is a different case. Its panoramic shots are saved as `.OSV` files, and MediaFlowSwift doesn't import that format yet; it's counted on the line at the bottom of the Import sheet, the same as any format it hasn't added, so copy an .OSV file yourself before you clear the card. Beside every Osmo clip, including the .OSV ones, DJI writes a small `.LRF` file, a low-resolution preview for its own app:
 
@@ -55,7 +55,7 @@ Each file is checked as it's copied:
 
 > As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two.
 
-Importing never deletes anything from the card. DJI's own support documentation notes that some third-party card readers can alter a file's attributes on an Action-series card; if files come in looking off, try a USB data cable straight from the camera instead of a reader. If you're running an Osmo alongside another camera on the same shoot, import each card with its own camera name so their clips stay apart. A file already in the project with the same name and size is marked Duplicate and skipped, so re-importing a card later doesn't copy the same footage twice; see [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/).
+Importing never deletes anything from the card. If you're running an Osmo alongside another camera on the same shoot, import each card with its own camera name so their clips stay apart. A file already in the project with the same name and size is marked Duplicate and skipped, so re-importing a card later doesn't copy the same footage twice; see [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/).
 
 ## How do I file the clips by shoot?
 
