@@ -3,7 +3,7 @@ layout: guide
 title: "How to Keep Two Checked Copies of a Memory Card on a Mac"
 description: "Import a card to two places at once with Also copy to, or archive the project to a second drive later. Two checksum-verified copies either way."
 published: "2026-10-13"
-updated: "2026-12-21"
+updated: "2026-12-20"
 permalink: /guides/two-checked-copies-of-a-card-on-a-mac/
 faq:
   - q: "How do I get two checked copies of a card in one import?"
@@ -25,13 +25,15 @@ Either way, MediaFlowSwift reads each copy back and compares checksums before it
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
-## How do I get two checked copies in one import?
+## How do I get two checked copies of a card in one import?
 
 The Import sheet has a line under where imports go: Also copy to, with a Choose… button and a box to turn it on and off. Pick any second folder or drive, such as a USB drive, a NAS share or a second SSD. The project remembers it for its next imports.
 
 The card is read once. MediaFlowSwift takes each file's SHA-256 checksum from the card as it copies it, and writes the file to both places. Each copy is then read back from its own drive, not from the Mac's memory, and compared with the card. When the import finishes, the completion card says how each place went and how long each took. When every clip has both copies, each place gets a Proof Copy receipt listing every file with its size and checksum. If some clips have no second copy, a receipt is written only where imports go, and the completion card says so.
 
 The second place can't be the card you are importing from, or the same folder as the first place. If both places are on the same drive, the sheet warns that it is not a real second copy, because if that drive fails, both copies are lost with it. It asks before going on.
+
+### What happens if the second copy fails partway through an import?
 
 If the second place fails partway through, for example because the drive was pulled or is full, the first copy carries on. The clips without a second copy are marked, the completion card lists them by name, and Clear Card keeps them on the card. An import from an iPhone makes one copy; Also copy to is for cards, drives and folders.
 
@@ -68,8 +70,6 @@ The project folder matters because your project's destination doesn't have to be
 MediaFlowSwift warns you before archiving goes ahead, with how many clips and how much data are outside the project folder:
 
 > 3 clips (12.4 GB) are organized outside this project's folder and will not be on the archive drive.
-
-Clips you imported but haven't organized yet get their own wording, "were imported and not organized yet". Organize them first, and they go wherever the project's destination is.
 
 If you see that warning and want those clips on the archive drive too, changing the project's destination on its own will not move them:
 
