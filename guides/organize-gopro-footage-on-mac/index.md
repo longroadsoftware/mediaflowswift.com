@@ -2,6 +2,8 @@
 layout: guide
 title: "How to Organize GoPro Footage on a Mac"
 description: "Import a GoPro card with every copy checked, keep a long recording's chapters together, and sort the clips into Category and Camera folders."
+published: "2026-12-05"
+updated: "2026-12-19"
 permalink: /guides/organize-gopro-footage-on-mac/
 faq:
   - q: "Why does one GoPro recording show up as several files?"
