@@ -5,6 +5,17 @@ description: "The Shoot Map pins every clip with GPS data by location, clustered
 published: "2026-10-13"
 updated: "2026-12-19"
 permalink: /guides/find-where-footage-was-filmed-shoot-map/
+faq:
+  - q: "How do I see where my footage was filmed?"
+    a: "Open the Shoot Map with Cmd+Opt+M, or choose Workflow → Plan & Deliver → Shoot Map. The map itself stays off until you turn on Maps in Settings › Privacy, or click Turn On Maps, because showing a map sends the area you're viewing to Apple; until then the app counts and lists the locations with no map and no pins."
+  - q: "What does the map show?"
+    a: "Every clip with GPS data as a pin, with clips shot within 50 m of each other sharing one numbered pin. Click a pin to see its clips and select them in the media list, filter by category or a minimum star rating, and on macOS 14 and later switch the map between Standard, Satellite and Hybrid."
+  - q: "How do I know which clips even have GPS data?"
+    a: "Three places tell you, without digging through file info one clip at a time: the sidebar's Places section, a clip's Full Metadata tab, and Workflow → Analyze…, which counts it for you, for example \"needs GPS — 38 of 212 clips have it.\" Most dedicated cameras don't record GPS; phones and drones usually do."
+  - q: "Why is the map off by default?"
+    a: "Drawing the map sends the area you're viewing to Apple's MapKit mapping service, so it stays off in Settings › Privacy until you turn on Maps or click Turn On Maps. Place names is a separate opt-in that sends each clip's coordinates, rounded to about 110 m, to Apple, so you can see a readable place name instead of raw digits."
+  - q: "Where does the map fall short?"
+    a: "A camera-only project may show nothing at all, since most dedicated cameras don't record GPS. Where data does exist, it marks where the phone or drone was, not what it was pointed at, so a drone shot of a distant ridge gets pinned at the drone's own position, not the ridge. Pins group clips within 50 m of each other; GPS Scene Detection offers radii from 25 m to 250 m instead."
 ---
 # Find Where a Video Clip Was Filmed on Mac (Shoot Map)
 
