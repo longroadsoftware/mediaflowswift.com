@@ -9,7 +9,7 @@ faq:
   - q: "What are the keyboard shortcuts for reviewing footage in MediaFlowSwift?"
     a: "J/K/L shuttle reverse, stop and forward, speeding up each time you press them again. 1–5 sets a star rating and 0 clears it. F toggles Hero, X toggles Reject, C toggles circle take, and A or R accepts or flags the category MediaFlowSwift proposed at import. Press ? inside Review for the full on-screen list."
   - q: "What's the difference between a star rating and a select status?"
-    a: "They're two separate things, and a clip can have either, both or neither. The select status is Hero (green, definitely using), Maybe (orange, worth another look) or Reject (red, not using, stored internally as Kill). Set it with Cmd+Shift+H/M/K, or with X and C inside Review."
+    a: "They're two separate things, and a clip can have either, both or neither. The select status is Hero (green, definitely using), Maybe (orange, worth another look) or Reject (red, not using, stored internally as Kill). Set it with Cmd+Shift+H/M/K. Maybe has no Review key; inside Review, X toggles Reject and C toggles circle take instead."
   - q: "What does Smart Selects do before I open Review?"
     a: "It scores every clip on sharpness, exposure, audio, a rough stability guess and composition, then sorts clips by overall quality so you review best-to-worst instead of import order. It runs on your Mac with no internet connection, and nothing changes until you accept a rating or click Accept All."
   - q: "Can I undo a rating or select-status change?"
@@ -94,10 +94,16 @@ Category, rating and select-status changes in MediaFlowSwift go through Edit →
 J/K/L shuttle reverse, stop and forward, speeding up each time you press them again. 1–5 sets a star rating and 0 clears it. F toggles Hero, X toggles Reject, C toggles circle take, and A or R accepts or flags the category MediaFlowSwift proposed at import. Press `?` inside Review for the full on-screen list.
 
 **What's the difference between a star rating and a select status?**
-They're two separate things, and a clip can have either, both or neither. The select status is Hero (green, definitely using), Maybe (orange, worth another look) or Reject (red, not using, stored internally as Kill). Set it with Cmd+Shift+H/M/K, or with X and C inside Review.
+They're two separate things, and a clip can have either, both or neither. The select status is Hero (green, definitely using), Maybe (orange, worth another look) or Reject (red, not using, stored internally as Kill). Set it with Cmd+Shift+H/M/K. Maybe has no Review key; inside Review, X toggles Reject and C toggles circle take instead.
+
+**What does Smart Selects do before I open Review?**
+It scores every clip on sharpness, exposure, audio, a rough stability guess and composition, then sorts clips by overall quality so you review best-to-worst instead of import order. It runs on your Mac with no internet connection, and nothing changes until you accept a rating or click Accept All.
 
 **Can I undo a rating or select-status change?**
 Yes. Category, rating and select-status changes, including ones made with the Review shortcuts, go through Edit → Undo (Cmd+Z), and each step is named for what it did, such as "Undo Rate ★4 on 12 Clips".
+
+**Why does Smart Selects sometimes score a sharp clip low?**
+Its sharpness check samples a single frame near the start of the clip. A clip that racks focus in its first second can score lower than it deserves, so give one a second look before trusting the number over your own eyes.
 
 ## Read more
 
