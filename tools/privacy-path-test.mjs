@@ -89,6 +89,21 @@ ok("privacy.html says the browser version is never kept", /never the browser.s v
 for (const [where, text] of Object.entries(SEND))
   ok(`${where} does not say downloads keep no browser details`, !/no browser details/i.test(text));
 
+// 5. First-launch count (LRS-7936; Mike, LRS-7639: no switch): from 1.14 it goes without asking. The privacy page
+// row says so, the FAQ (page and JSON-LD) and the comparison page agree, and none still says it waits for a yes.
+const row = (pages["/privacy.html"].html.match(/<tr id="counting-new-copies">[\s\S]*?<\/tr>/) || [""])[0];
+ok("privacy page has the Counting new copies row", row !== "");
+ok("Counting new copies row says without asking", /without asking/.test(visible(row)));
+ok("FAQ links to Counting new copies on the privacy page", pages["/faq.html"].html.includes('href="/privacy.html#counting-new-copies"'));
+const vs = await load("/vs/card-offload/index.md");
+ok("/vs/card-offload/ loads", vs.status === 200);
+const COUNT = { ...texts, "vs/card-offload": vs.html };
+const ASKS = /asks whether it may send us its version number|sends it only if you say yes|only if you say yes when the app asks|no usage data unless you say yes|no usage data collected without asking/i;
+for (const [where, text] of Object.entries(COUNT)) {
+  ok(`${where} does not say the count waits for a yes`, !ASKS.test(text));
+  if (where.startsWith("faq")) ok(`${where} says the count goes without asking first`, (text.match(/doesn[’']t ask first/g) || []).length === 2);
+}
+
 server.close();
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

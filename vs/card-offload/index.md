@@ -3,7 +3,7 @@ layout: guide
 title: "Card Offload Alternative for Mac: MediaFlowSwift vs Card Offload"
 description: "Card Offload is a free-while-in-beta drone-only Mac app. See how it compares to MediaFlowSwift: what each verifies, what each covers, and which fits how you work."
 published: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-20"
 permalink: /vs/card-offload/
 ---
 <script type="application/ld+json">
@@ -26,7 +26,7 @@ Card Offload's own home page describes copying a drone's media to a Mac (optiona
 
 Yes to both. Card Offload's beta sign-up asks for your name, email address and FAA flying status (whether you've passed the TRUST test, hold a Part 107 certificate, or fly outside the US), then emails a beta key you activate in Settings &rsaquo; Account. Its own privacy page says run logs, including which cards and files were offloaded, drone models and serial numbers, mission titles, your Pilot ID, your Mac's name, timings and errors, are shared with Remington Drones by default while the app is in beta; you can switch that off in Settings, General, and it never includes your photos or video.
 
-MediaFlowSwift needs no account at any point, and collects no usage data, apart from one count of new copies from version 1.14 (once per Mac, with only the version number), so there is no setting to find and switch off. Any outside service it talks to, such as Maps for the Shoot Map, is opt-in and listed in Settings &rsaquo; Privacy.
+MediaFlowSwift needs no account at any point, and collects no usage data, apart from one count of new copies from version 1.14 (once per Mac, with only the version number), so there is nothing to sign up for or switch off. Any outside service it talks to, such as Maps for the Shoot Map, is opt-in and listed in Settings &rsaquo; Privacy.
 
 ## Is Card Offload a finished, priced product?
 
