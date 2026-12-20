@@ -12,7 +12,7 @@ permalink: /vs/hedge/
 
 # Hedge Alternative for Mac: MediaFlowSwift vs Hedge (OffShoot)
 
-<p class="vs-answer">Hedge is the company; OffShoot is the app it sells for copying and verifying camera cards, and many people just call it "Hedge". Both OffShoot and MediaFlowSwift prove a copy is good with a checksum before you trust it. OffShoot is built for moving a lot of footage fast, from many sources to many destinations. MediaFlowSwift copies and checks too, then keeps going: it sorts, reviews, archives and helps publish the footage.</p>
+<p class="vs-answer">Hedge is the company; OffShoot is the app it sells for copying and verifying camera cards, and most people just call it "Hedge." People ask me how MediaFlowSwift compares, so here's a straight answer. Both OffShoot and MediaFlowSwift prove a copy is good with a checksum before you trust it. OffShoot is built to move a lot of footage fast, from many cards to many drives at once. MediaFlowSwift copies and checks too, then keeps going: it sorts the clips, lets you review them, archives them, and helps you publish the video.</p>
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -20,28 +20,28 @@ permalink: /vs/hedge/
 
 ## What does each app actually verify?
 
-MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder. It then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch.
+MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder, then reads the whole copy back and compares the two. SHA-256 is the hash function set out in the US government's [Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf). Right before Clear Card deletes anything from the card, it checks again from scratch, so an earlier good result is never the last word.
 
-Hedge says OffShoot "[performs verified transfers using checksums to and from any type of storage medium](https://docs.hedge.video/offshoot/overview)". Its Pro edition can also write an ASC MHL file listing what it checked, in the format kept by the American Society of Cinematographers' [ASC Media Hash List](https://theasc.com/mitc/asc-media-hash-list/) project.
+Hedge says OffShoot "[performs verified transfers using checksums to and from any type of storage medium](https://docs.hedge.video/offshoot/overview)". Its Pro edition can also write an ASC MHL file listing what it checked, in the format the American Society of Cinematographers keeps as its [ASC Media Hash List](https://theasc.com/mitc/asc-media-hash-list/).
 
 ## What does OffShoot do better?
 
-OffShoot multiplies sources by destinations: point it at three cards and two drives, and one click adds all six transfers. That suits a set with a dedicated DIT station. Its Pro edition adds S3 transfers, scripting, APIs and camera-specific copy engines for cameras such as the Alexa 35. Connect, a free browser companion, lets someone watch a transfer remotely. OffShoot also runs on Windows as well as Mac.
+OffShoot wins on raw moving power. Point it at three cards and two drives, and one click sets up all six transfers — that suits a set with a dedicated DIT station. Its Pro edition adds S3 transfers, scripting, APIs and copy engines built for specific cameras like the Alexa 35. Connect, a free browser companion, lets someone watch a transfer from across the room. And OffShoot runs on Windows as well as Mac, which MediaFlowSwift doesn't yet.
 
-## Hedge alternative: what MediaFlowSwift does better
+## Where MediaFlowSwift pulls ahead
 
-OffShoot's own pages center on moving and checking files. Its presets can rename files and sort them into new folders, but review, speech search and archiving live outside it. MediaFlowSwift covers that work in the same app:
+OffShoot's own pages are about moving and checking files. Its presets can rename and sort into folders, but review, speech search and archiving all live outside it. I built MediaFlowSwift to handle that in one app:
 
-- **Categorize and review.** It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
+- **Categorize and review.** It gives each clip a category, files it into Category and Camera folders, and lets you review with star ratings, tags and selects. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
 - **Free up space only after a proved copy.** Clear Card and Free Up Space delete nothing until every clip is proved copied. See [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/).
 - **Search by what was said.** It transcribes speech on your Mac, so you can find a clip by a word someone said in it. See [how to find a clip by what was said](/guides/search-video-by-what-was-said/).
 - **Archive to numbered drives.** It records which clip went to which numbered drive. See [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/).
 - **YouTube drafting.** Studio Pro drafts the title, description, chapters and tags from the finished video. See [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/).
 
-## What are the limits on each side?
+## Where OffShoot still wins
 
-- MediaFlowSwift writes no MHL file. If a client or studio asks for ASC MHL, OffShoot Pro covers it.
-- MediaFlowSwift copies a card to two places in one import, with Also copy to on the Import sheet, not many sources to many destinations in one job. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
+- If a client or studio asks for ASC MHL, OffShoot Pro covers it. MediaFlowSwift writes no MHL file.
+- MediaFlowSwift copies a card to two places in one import, with Also copy to on the Import sheet — not many sources to many destinations in one job. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
 - MediaFlowSwift copies to drives and network shares, not to S3 or other cloud storage.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later. OffShoot runs on both macOS and Windows.
 - OffShoot's own feature list has no clip review with star ratings, no speech search, no numbered archive drive tracking and no YouTube publishing.
@@ -68,9 +68,9 @@ OffShoot's own pages center on moving and checking files. Its presets can rename
 
 A dash means the feature is not offered, or is not listed on that app's own pages.
 
-## Which one should you pick?
+## So which one should you pick?
 
-Pick OffShoot if your job is moving large volumes of footage to several drives or to the cloud at once, or if you need Windows. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick OffShoot if your job is moving large volumes of footage to several drives or to the cloud at once, or if you need Windows. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project. [Try MediaFlowSwift free for 14 days](/download.html), no card, and see which one fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
