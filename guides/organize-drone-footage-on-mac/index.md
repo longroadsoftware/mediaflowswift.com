@@ -33,6 +33,10 @@ A DJI drone keeps its footage in the card's DCIM folder, in a subfolder such as 
 
 So the list you review is just your footage: the .MP4 or .MOV clips and the JPG or DNG photos. If you want the flight log in an SRT file, copy it yourself before you clear the card. Raw stills in other formats are counted on a line at the bottom of the sheet, so you can see what was left out.
 
+## Does MediaFlowSwift keep the .SRT file paired with its clip?
+
+No. The .SRT beside a DJI clip is a subtitle-style log of GPS coordinates, altitude and speed for that flight, frame by frame. MediaFlowSwift leaves it on the card the same way it leaves the .LRF preview file: both are the drone's own bookkeeping, not footage, so import never copies either one, and nothing in MediaFlowSwift pairs an .SRT with its clip after that. If you want the flight log, copy the .SRT file yourself, by hand, from the card before you clear it.
+
 ## How do I import a drone card?
 
 Put the card in a reader, or the Mac's SD slot, and follow these steps from the manual:

@@ -33,6 +33,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
 | Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
 | Import a Sony or Canon card without breaking its folders | [Organize Sony and Canon Footage](/guides/organize-sony-canon-camera-footage-on-mac/) |
+| Spot an FX3 or FX30 proxy file before it lands in your project by mistake | [Organize Sony FX3 and FX30 Footage](/guides/organize-sony-fx3-fx30-footage-on-mac/) |
 | Import ProRes or converted BRAW footage from a Blackmagic camera | [Organize Blackmagic Camera Footage](/guides/organize-blackmagic-camera-footage-on-mac/) |
 | Import a Lumix card without mixing it up with an older Panasonic P2 one | [Organize Panasonic Lumix Footage](/guides/organize-panasonic-lumix-footage-on-mac/) |
 | Copy an Insta360 card safely and file its 360° clips | [Organize Insta360 Footage](/guides/organize-insta360-footage-on-mac/) |
@@ -114,6 +115,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/)**
   Where each maker puts the clips, why the card's folders stay untouched, and when the card is safe to format in the camera.
+
+- **[How to Organize Sony FX3 and FX30 Footage on a Mac](/guides/organize-sony-fx3-fx30-footage-on-mac/)**
+  What a proxy file looks like in the import list when Proxy Recording is on, two-card and S&Q shoots, and when the card is safe to format.
 
 - **[How to Organize Blackmagic Camera Footage on a Mac](/guides/organize-blackmagic-camera-footage-on-mac/)**
   ProRes clips import straight from the card; Blackmagic RAW needs converting first. Why Clear Card finds nothing to clear on a Blackmagic card either way.
