@@ -38,6 +38,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Import a Lumix card without mixing it up with an older Panasonic P2 one | [Organize Panasonic Lumix Footage](/guides/organize-panasonic-lumix-footage-on-mac/) |
 | Import a Nikon Z card and know it doesn't keep a clip list of its own | [Organize Nikon Z Camera Footage](/guides/organize-nikon-z-camera-footage-on-mac/) |
 | Import a Fujifilm X or GFX card and know what to copy yourself before you format | [Organize Fujifilm Footage](/guides/organize-fujifilm-footage-on-mac/) |
+| Import an Osmo Pocket or Osmo Action card and know what's left out | [Organize DJI Osmo Pocket and Osmo Action Footage](/guides/organize-dji-osmo-pocket-action-footage-on-mac/) |
 | Copy an Insta360 card safely and file its 360° clips | [Organize Insta360 Footage](/guides/organize-insta360-footage-on-mac/) |
 | Keep one camera's dives apart with tags, since there's no GPS underwater | [Organize Scuba Diving and Underwater Footage](/guides/organize-underwater-scuba-diving-footage-on-mac/) |
 | Keep a wedding or event shoot's cameras and parts of the day apart | [Organize Wedding and Event Footage](/guides/organize-wedding-event-footage-on-mac/) |
@@ -133,6 +134,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize Fujifilm Footage on a Mac](/guides/organize-fujifilm-footage-on-mac/)**
   A Fujifilm card keeps its clips in plain DCIM. Import with every copy checked, file by camera, and copy the RAF raw stills yourself before you format.
+
+- **[How to Organize DJI Osmo Pocket and Osmo Action Footage on a Mac](/guides/organize-dji-osmo-pocket-action-footage-on-mac/)**
+  A plain DCIM card, like a GoPro's, but the Osmo 360's .OSV and .LRF pair and the D-Log M color profile need their own answer. Import, file by camera and clear the card once every clip checks out.
 
 - **[How to Organize Insta360 and 360° Camera Footage on a Mac](/guides/organize-insta360-footage-on-mac/)**
   Copy an Insta360 card with every file checked, export 360° clips to MP4, then file and find them by date, place or tag.
