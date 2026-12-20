@@ -87,6 +87,15 @@
   <p class="updated">Published <time datetime="{{ published_date }}">{{ published_date | date: "%-d %B %Y" }}</time>{% if updated_date != published_date %} &middot; Updated <time datetime="{{ updated_date }}">{{ updated_date | date: "%-d %B %Y" }}</time>{% endif %} &middot; Written by <strong>Long Road Software LLC</strong>. AI writes this guide and checks it against the app and manual; Mike does not review each one. <a href="/about/#how-we-write-these-guides">How we write these guides</a>.</p>
   {% endunless %}
   {{ content }}
+  {% assign camera_urls = site.data.camera_guides | map: "url" %}{% if camera_urls contains page.url %}
+  <nav class="other-guides" aria-labelledby="other-camera-guides">
+    <h2 id="other-camera-guides">Other camera guides</h2>
+    <ul>
+      {% for g in site.data.camera_guides %}{% unless g.url == page.url %}<li><a href="{{ g.url }}">{{ g.name }}</a></li>
+      {% endunless %}{% endfor %}<li><a href="/download.html">Download MediaFlowSwift</a></li>
+    </ul>
+  </nav>
+  {% endif %}
 </article>
 </main>
 
