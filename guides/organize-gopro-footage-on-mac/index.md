@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize GoPro Footage on a Mac"
 description: "Import a GoPro card with every copy checked, keep a long recording's chapters together, and sort the clips into Category and Camera folders."
 published: "2026-12-05"
+updated: "2026-12-19"
 permalink: /guides/organize-gopro-footage-on-mac/
 faq:
   - q: "Why does one GoPro recording show up as several files?"
@@ -95,6 +96,7 @@ Clear Card only looks in the card's DCIM folder, and a file no project imported,
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders for every camera, and templates that chain the routine.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping a GoPro's clips apart from a main camera and a drone at one event.
+- [How to Organize Scuba Diving and Underwater Footage on a Mac](/guides/organize-underwater-scuba-diving-footage-on-mac/) — the same checked import and chapter handling, in a housing underwater, where tags, not folders, keep one dive separate from the next.
 
 [All guides](/guides/) — the full list.
 
