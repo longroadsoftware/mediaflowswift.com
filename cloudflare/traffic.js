@@ -263,7 +263,13 @@ export async function stats(db, days) {
   const n = Math.min(Math.max(parseInt(days, 10) || 7, 1), 400);
   const since = new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
   const v = await db.prepare(`SELECT day, site, who, source, medium, campaign, landing, country, device, n FROM visits WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all();
-  const d = await db.prepare(`SELECT day, site, who, source, medium, campaign, country, device, n FROM downloads WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all();
+  // Downloads: the old table (no browser/os, "" here) plus downloads_v2 once Hermes has run its migration (LRS-8982).
+  const cols = "day, site, who, source, medium, campaign, country, device";
+  const d = await db.prepare(
+    `SELECT ${cols}, browser, os, n FROM downloads_v2 WHERE day >= ?1
+     UNION ALL SELECT ${cols}, '' AS browser, '' AS os, n FROM downloads WHERE day >= ?1 ORDER BY day, n DESC`
+  ).bind(since).all()
+    .catch(() => db.prepare(`SELECT ${cols}, '' AS browser, '' AS os, n FROM downloads WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all());
   // Until Hermes runs the launches migration on lrs-traffic, the table is missing: report none rather than fail.
   const l = await db.prepare(`SELECT day, who, version, source, n FROM launches WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all()
     .catch(() => ({ results: [] }));
