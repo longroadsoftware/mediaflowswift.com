@@ -3,8 +3,21 @@ layout: guide
 title: "How to Find a Clip by What Was Said in It on a Mac"
 description: "Transcribe your clips on-device, then search every transcript at once for a word or phrase and select the clip it's in."
 published: "2026-10-13"
-updated: "2026-12-12"
+updated: "2026-12-20"
 permalink: /guides/search-video-by-what-was-said/
+faq:
+  - q: "How do I transcribe a clip?"
+    a: "Transcribe turns the speech in your clips into text using Apple's speech recognition, saved with each clip and used by import analysis as one signal toward its category guess. To transcribe a whole project, choose Workflow → Analyze… → Transcribe; to transcribe one clip, open its Transcript tab and click Transcribe This Clip. Audio-only files aren't transcribed."
+  - q: "Where does the audio go?"
+    a: "It stays on your Mac unless you opt in to send it elsewhere. Speech is recognized on this Mac by default using Apple's Speech framework. Apple's online recognition is used only if you turn it on in Settings › Privacy, and only for a language this Mac has no on-device model for — the Transcript tab tells you which case applies before you click Transcribe, so you always know in advance whether audio stays local or goes to Apple."
+  - q: "How do I search across every clip?"
+    a: "The Transcript tab's own Search box, with All clips ticked. Type a word or phrase and it shows only the lines containing it; tick All clips to search every clip's transcript in the project instead of just the open one, then click a result to select that clip."
+  - q: "How do I fix a mishear?"
+    a: "Edit the line in the Transcript tab and press Return — the words change and the line's timing stays as it was. Clear a line and press Return to remove it, for a cough or false start the recognizer heard as a word. Fix names and terms once you're happy with the pass, since Transcribe Again throws out your corrections."
+  - q: "What doesn't the project-wide search field do?"
+    a: "It doesn't read inside a transcript. The toolbar search (Cmd+F) finds a clip by its file name, notes, tags, category, camera and scene — typing a line of dialogue there as plain words won't find the clip. A spoken-word chip will: type said:\"the budget\" and the list shows clips whose transcript has those words in that order."
+  - q: "How do I get a transcript out of MediaFlowSwift?"
+    a: "Use Export in the Transcript tab. It saves the transcript as SubRip (.srt) or WebVTT (.vtt) subtitles, or as plain text with timecodes, and the file is named after the clip."
 ---
 # How to Find a Clip by What Was Said in It on a Mac
 
