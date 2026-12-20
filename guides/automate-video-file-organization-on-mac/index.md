@@ -3,7 +3,7 @@ layout: guide
 title: "How to Automate Video File Organization on Your Mac"
 description: "MediaFlowSwift sorts clips into Category and Camera folders automatically, and Workflow Templates chain that with other steps into one command."
 published: "2026-10-13"
-updated: "2026-11-03"
+updated: "2026-12-19"
 permalink: /guides/automate-video-file-organization-on-mac/
 ---
 # How to Automate Video File Organization on Your Mac
@@ -88,6 +88,7 @@ Either way, nothing is applied to a clip automatically. Suggestions arrive as pr
 
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — numbered drives, and a record of what went where.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what the checksum check proves before you format.
+- [How to Organize Dash Cam and RV Backup Camera Footage on a Mac](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) — the same Category and Camera folders, automated around a card that loops and overwrites if you don't pull it first.
 
 [All guides](/guides/) — the full list.
 
