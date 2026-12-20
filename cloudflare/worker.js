@@ -144,6 +144,22 @@ export default {
       return new Response(request.method === "HEAD" ? null : r.body, { status: 200, headers: h });
     }
 
+    // The Windows installer (LRS-8707), the same way: tools/publish-windows-release.sh puts it on the GitHub Release
+    // windows-v<version> and never in git. Same bytes as latest-windows.json's sha256, which the download page shows.
+    const msi = path.match(/^\/downloads\/windows\/(MediaFlowSwift-(\d+(?:\.\d+)+)\.msi)$/);
+    if (msi && (request.method === "GET" || request.method === "HEAD")) {
+      const src = `https://github.com/longroadsoftware/mediaflowswift.com/releases/download/windows-v${msi[2]}/${msi[1]}`;
+      const r = await fetch(src, { method: request.method, redirect: "follow", cf: { cacheEverything: true, cacheTtl: 86400 } });
+      if (r.status !== 200) return new Response("Not found", { status: 404 });
+      const h = new Headers();
+      h.set("Content-Type", "application/x-msi");
+      const len = r.headers.get("Content-Length");
+      if (len) h.set("Content-Length", len);
+      h.set("Cache-Control", "public, max-age=3600");
+      h.set("X-Robots-Tag", "noindex");
+      return new Response(request.method === "HEAD" ? null : r.body, { status: 200, headers: h });
+    }
+
     // 301 a guessable address to the real page, before the file/asset lookup below (see ALIAS above).
     const alias = await aliasFor(env, url, path);
     if (alias) {

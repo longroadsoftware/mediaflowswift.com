@@ -1,0 +1,41 @@
+# Signs downloads/latest.json with the update key (VideoProductionManager #1124, LRS-8733). Sourced by
+# tools/publish-release.sh; tools/update-signing-tests.sh runs both steps against a fake site and a stub signer.
+#
+# The signer is the release worktree's MediaFlowSwift/scripts/update_manifest_key.swift (release/1.13 and later), or
+# UPDATE_SIGNER. The key is UPDATE_SIGNING_KEY, or ~/.config/lrs-update-signing/update-main.json, which exists on Mike's
+# Mac only: on any other machine a worktree with the signer stops at the key check, never publishing unsigned.
+# A worktree without the signer (1.12 and before) publishes unsigned, unless latest.json.sig is already live: a Mac
+# that has seen a signed latest.json refuses an unsigned one, so then it stops and asks for UPDATE_SIGNER.
+
+# update_signing_check SITE TREE: sets SIGNER (empty = publish unsigned) and SIGNING_KEY, or prints why not and
+# returns 1. Call it before anything is published.
+update_signing_check() {
+  local site="$1" tree="$2"
+  SIGNING_KEY="${UPDATE_SIGNING_KEY:-$HOME/.config/lrs-update-signing/update-main.json}"
+  SIGNER="${UPDATE_SIGNER:-$tree/MediaFlowSwift/scripts/update_manifest_key.swift}"
+  if [[ -n "${UPDATE_SIGNER:-}" && ! -f "$UPDATE_SIGNER" ]]; then
+    echo "UPDATE_SIGNER is $UPDATE_SIGNER, which is not there. Nothing was published"
+    return 1
+  fi
+  if [[ -f "$SIGNER" ]]; then
+    [[ -f "$SIGNING_KEY" ]] || { echo "no update signing key at $SIGNING_KEY; set UPDATE_SIGNING_KEY. Nothing was published"; return 1; }
+  elif [[ -f "$site/downloads/latest.json.sig" ]]; then
+    echo "$tree has no update_manifest_key.swift, but latest.json is already signed; set UPDATE_SIGNER to a newer worktree's copy. Nothing was published"
+    return 1
+  else
+    SIGNER=""
+    echo "note: $tree predates update signing (LRS-8733); latest.json is published unsigned"
+  fi
+}
+
+# update_signing_sign SITE: writes SITE/downloads/latest.json.sig, or returns 1 with no signature left behind.
+# Call it after the last write to latest.json, so no later edit can leave the signature describing other bytes.
+update_signing_sign() {
+  local site="$1"
+  [[ -n "$SIGNER" ]] || return 0
+  rm -f "$site/downloads/latest.json.sig"
+  swift "$SIGNER" sign "$SIGNING_KEY" "$site/downloads/latest.json" && [[ -s "$site/downloads/latest.json.sig" ]] && return 0
+  rm -f "$site/downloads/latest.json.sig"
+  echo "signing latest.json failed; nothing was pushed to the website"
+  return 1
+}
