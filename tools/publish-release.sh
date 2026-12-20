@@ -1,7 +1,7 @@
 #!/bin/bash
 # Publish a MediaFlowSwift release for the app's web updater (VideoProductionManager #560).
 #
-#   tools/publish-release.sh <notarized-and-stapled MediaFlowswift.app> <CHANGELOG.md>
+#   bash tools/publish-release.sh <notarized-and-stapled MediaFlowswift.app> <CHANGELOG.md>
 #
 # The zip lives only on the GitHub Release v<version>, never in git (#141: each committed zip added ~49 MB to the
 # repo's history and was never served). The app's updater downloads the manifest "url" on this site, which the
