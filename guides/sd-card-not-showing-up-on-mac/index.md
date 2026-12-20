@@ -52,9 +52,9 @@ Also check that the card is pushed all the way in, and that a microSD card is se
 
 Open Disk Utility (in Applications → Utilities) and choose View → Show All Devices. You're looking for the card in the list on the left.
 
-- **The card is listed, grayed out.** The Mac sees the card, but its volume isn't mounted. Select it and click **Mount**. [Apple's Disk Utility guide](https://support.apple.com/guide/disk-utility/mount-a-volume-thats-been-ejected-dskutl1027/mac) explains this step.
-- **The card is listed, but Mount fails.** The Mac can reach the card, but can't read what's on it. That's a card problem. Try it in the camera that shot it: if the camera can still play the clips, the card isn't empty, and the steps below still apply.
-- **The card isn't listed at all.** The Mac can't reach the card. If Step 1 already ruled out the reader and port, the card itself may have failed.
+- The card is listed, grayed out: the Mac sees the card, but its volume isn't mounted. Select it and click **Mount**. [Apple's Disk Utility guide](https://support.apple.com/guide/disk-utility/mount-a-volume-thats-been-ejected-dskutl1027/mac) explains this step.
+- The card is listed, but Mount fails: the Mac can reach the card, but can't read what's on it. That's a card problem. Try it in the camera that shot it: if the camera can still play the clips, the card isn't empty, and the steps below still apply.
+- The card isn't listed at all: the Mac can't reach the card. If Step 1 already ruled out the reader and port, the card itself may have failed.
 
 If the card is mounted in Disk Utility but you can't see it in Finder, check Finder → Settings. In General and Sidebar, External disks may be turned off.
 
