@@ -97,7 +97,7 @@ Formatting the card in the camera after that is your call. Before you do, make s
 
 ## Organize your own Fujifilm footage
 
-Checkmarked imports, Category and Camera folders, and a clear answer on whether your card is a plain DCIM card or a camera-owned one are built into MediaFlowSwift. It comes with a 14-day free trial of the full app, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+Checked imports, Category and Camera folders, and a clear answer on whether your card is a plain DCIM card or a camera-owned one are built into MediaFlowSwift. It comes with a 14-day free trial of the full app, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
