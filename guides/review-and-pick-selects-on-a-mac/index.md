@@ -7,7 +7,7 @@ updated: "2026-12-20"
 permalink: /guides/review-and-pick-selects-on-a-mac/
 faq:
   - q: "What are the keyboard shortcuts for reviewing footage in MediaFlowSwift?"
-    a: "J/K/L shuttle reverse, stop and forward, speeding up each time you press them again. 1–5 sets a star rating and 0 clears it. F toggles Hero, X toggles Reject, C toggles circle take, and A or R accepts or flags the category MediaFlowSwift proposed at import. Press ? inside Review for the full on-screen list."
+    a: "J/K/L shuttle reverse, stop and forward, speeding up each time you press them again. 1–5 sets a star rating and 0 clears it. F toggles Hero, X toggles Reject, C toggles circle take, A accepts the category MediaFlowSwift proposed at import, and R marks the clip a reject candidate. Press ? inside Review for the full on-screen list."
   - q: "What's the difference between a star rating and a select status?"
     a: "They're two separate things, and a clip can have either, both or neither. The select status is Hero (green, definitely using), Maybe (orange, worth another look) or Reject (red, not using, stored internally as Kill). Set it with Cmd+Shift+H/M/K. Maybe has no Review key; inside Review, X toggles Reject and C toggles circle take instead."
   - q: "What does Smart Selects do before I open Review?"
@@ -91,7 +91,7 @@ Category, rating and select-status changes in MediaFlowSwift go through Edit →
 ## Questions people ask
 
 **What are the keyboard shortcuts for reviewing footage in MediaFlowSwift?**
-J/K/L shuttle reverse, stop and forward, speeding up each time you press them again. 1–5 sets a star rating and 0 clears it. F toggles Hero, X toggles Reject, C toggles circle take, and A or R accepts or flags the category MediaFlowSwift proposed at import. Press `?` inside Review for the full on-screen list.
+J/K/L shuttle reverse, stop and forward, speeding up each time you press them again. 1–5 sets a star rating and 0 clears it. F toggles Hero, X toggles Reject, C toggles circle take, A accepts the category MediaFlowSwift proposed at import, and R marks the clip a reject candidate. Press `?` inside Review for the full on-screen list.
 
 **What's the difference between a star rating and a select status?**
 They're two separate things, and a clip can have either, both or neither. The select status is Hero (green, definitely using), Maybe (orange, worth another look) or Reject (red, not using, stored internally as Kill). Set it with Cmd+Shift+H/M/K. Maybe has no Review key; inside Review, X toggles Reject and C toggles circle take instead.

@@ -9,7 +9,7 @@ faq:
   - q: "How do I know a drive is about to fill up on an RV trip?"
     a: "Storage Forecast projects, from how much you've imported over the last seven days, the day the destination drive will be full, with a usage ring for Used, Available and Total. Its What-If calculator lets you drag sliders for more shoot days and GB per day, and a Storage Warning notification opens on its own once a drive passes 85% full."
   - q: "How does MediaFlowSwift prove a copy of RV footage is actually safe?"
-    a: "It computes a SHA-256 checksum from the original and reads the copy back from the drive to compare the two, not from memory. That check runs at Import, again when the clip is organized, and once more right before Clear Card deletes anything from the card."
+    a: "It computes a SHA-256 checksum from the original and reads the copy back from the drive to compare the two, not from memory. That check runs at Import, again when the clip is organized (a full read-back by default; you can turn it off in Settings › Storage), and once more right before Clear Card deletes anything from the card."
   - q: "How do I get a second checked copy of a day's footage on the road?"
     a: "Turn on Also copy to in the Import sheet and pick a second drive, such as a rugged USB SSD, so each card import writes and checks both copies at once. Archive to USB does the same checksum-verified copy later, on your own schedule, and numbers the drive the first time you use it."
   - q: "When is it safe to free up space on my Mac during a trip?"
@@ -65,7 +65,7 @@ Check Storage Forecast before a shoot day you can't offload during. Import each 
 Storage Forecast projects, from how much you've imported over the last seven days, the day the destination drive will be full, with a usage ring for Used, Available and Total. Its What-If calculator lets you drag sliders for more shoot days and GB per day, and a Storage Warning notification opens on its own once a drive passes 85% full.
 
 **How does MediaFlowSwift prove a copy of RV footage is actually safe?**
-It computes a SHA-256 checksum from the original and reads the copy back from the drive to compare the two, not from memory. That check runs at Import, again when the clip is organized, and once more right before Clear Card deletes anything from the card.
+It computes a SHA-256 checksum from the original and reads the copy back from the drive to compare the two, not from memory. That check runs at Import, again when the clip is organized (a full read-back by default; you can turn it off in Settings › Storage), and once more right before Clear Card deletes anything from the card.
 
 **How do I get a second checked copy of a day's footage on the road?**
 Turn on Also copy to in the Import sheet and pick a second drive, such as a rugged USB SSD, so each card import writes and checks both copies at once. Archive to USB does the same checksum-verified copy later, on your own schedule, and numbers the drive the first time you use it.
