@@ -263,13 +263,18 @@ export async function stats(db, days) {
   const n = Math.min(Math.max(parseInt(days, 10) || 7, 1), 400);
   const since = new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
   const v = await db.prepare(`SELECT day, site, who, source, medium, campaign, landing, country, device, n FROM visits WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all();
-  // Downloads: the old table (no browser/os, "" here) plus downloads_v2 once Hermes has run its migration (LRS-8982).
+  // Downloads: the old table (no browser/os, "" here) plus downloads_v2 once Hermes has run its migration (LRS-8983).
   const cols = "day, site, who, source, medium, campaign, country, device";
   const d = await db.prepare(
     `SELECT ${cols}, browser, os, n FROM downloads_v2 WHERE day >= ?1
      UNION ALL SELECT ${cols}, '' AS browser, '' AS os, n FROM downloads WHERE day >= ?1 ORDER BY day, n DESC`
   ).bind(since).all()
-    .catch(() => db.prepare(`SELECT ${cols}, '' AS browser, '' AS os, n FROM downloads WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all());
+    // UNION ALL, not GROUP BY: lrs-downloads writes only one of the two tables at a time, so no row is counted twice.
+    // Only a missing downloads_v2 falls back; any other error is real and is passed on.
+    .catch((e) => {
+      if (!/no such table: downloads_v2/.test(String(e && e.message))) throw e;
+      return db.prepare(`SELECT ${cols}, '' AS browser, '' AS os, n FROM downloads WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all();
+    });
   // Until Hermes runs the launches migration on lrs-traffic, the table is missing: report none rather than fail.
   const l = await db.prepare(`SELECT day, who, version, source, n FROM launches WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all()
     .catch(() => ({ results: [] }));

@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS downloads (
   country TEXT NOT NULL, device TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, site, who, source, medium, campaign, country, device)
 );
--- Downloads by source with browser family and OS (LRS-8982): written by lrs-downloads (mediaflowswift.com/get), which
+-- Downloads by source with browser family and OS (LRS-8983): written by lrs-downloads (mediaflowswift.com/get), which
 -- keeps writing the table above until this one exists. browser: safari | chrome | firefox | edge | opera | samsung | other.
 -- os: macos | windows | ios | ipados | android | chromeos | linux | other. One word each, never a version or the user agent.
 CREATE TABLE IF NOT EXISTS downloads_v2 (

@@ -79,6 +79,16 @@ for (const [where, text] of Object.entries(SEND)) {
   ok(`${where} does not say it asks only the first time`, !/first time, the app asks before it sends/i.test(text));
 }
 
+// 4. Downloads (LRS-8983): the privacy page says the counter notes the browser kind and system, one word
+//    each, never the version; no page still says downloads keep no browser details.
+const privacyText = texts["privacy.html"];
+const downloadsPara = (privacyText.match(/For a download it also notes[^.]*\.[^.]*\./) || [""])[0];
+ok("privacy.html says a download notes the browser kind and system", /kind of browser and system/.test(downloadsPara));
+ok("privacy.html names one-word examples (Safari, macOS)", /Safari/.test(downloadsPara) && /macOS/.test(downloadsPara));
+ok("privacy.html says the browser version is never kept", /never the browser.s version/.test(downloadsPara));
+for (const [where, text] of Object.entries(SEND))
+  ok(`${where} does not say downloads keep no browser details`, !/no browser details/i.test(text));
+
 server.close();
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
