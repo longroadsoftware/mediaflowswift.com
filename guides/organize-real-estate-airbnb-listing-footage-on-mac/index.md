@@ -118,7 +118,7 @@ Any file no project imported, such as a clip you left out of the import, reads "
 
 - [How to Find Where Each Clip in Your Project Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) — the Shoot Map pins clips by location, handy for telling two listings shot the same day apart.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in, in quality order.
-- [How to Sync a Separate Audio Recorder with Your Camera Footage on a Mac](/guides/sync-audio-recorder-with-camera-footage-mac/) — Audio Sync's offsets, confidence bands and what to do when it can't find a match, in full.
+- [How to Sync an Audio Recorder with Camera Footage on a Mac](/guides/sync-audio-recorder-with-camera-footage-mac/) — Audio Sync's offsets, confidence bands and what to do when it can't find a match, in full.
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — the same checked-import routine for the exterior drone's own card.
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-import a card from a second visit without copying the same clips twice.
 
