@@ -5,6 +5,17 @@ description: "Build a shot list before you shoot, log each clip's scene, shot ty
 published: "2026-12-19"
 updated: "2026-12-19"
 permalink: /guides/digital-shot-list-and-scene-log-on-mac/
+faq:
+  - q: "What goes in a shot list?"
+    a: "The plan you make before anyone presses record. Choose Workflow → Plan & Deliver → Shot List… and give each item a description, an optional scene, an optional shot type (Wide, Medium, Close-Up, Extreme Close-Up, Over the Shoulder, POV, Aerial, Insert, Establishing, Other) and a Required checkbox. A shot list already planned in a spreadsheet can be pasted in with Import from CSV."
+  - q: "How do I log scene, shot type, take and camera angle as I shoot?"
+    a: "Once a clip is in the project, the Scene Log tab holds its scene, shot type, take, Camera angle and Circle Take, separate from the Edit tab's category, rating and tags. Cmd+Shift+T increments the take number, the field that changes most often as you shoot."
+  - q: "How do I match captured clips back to the plan?"
+    a: "Auto-Match Clips links clips whose Scene Log scene and/or shot type match each uncaptured item and marks it Captured. At the end of a shoot day, Mark Remaining as Missing flips every Pending item to Missing, giving you a plain record of what was shot and what wasn't."
+  - q: "How do I check I got every angle before I leave a location?"
+    a: "Run the Continuity pass: choose Workflow → Analyze… and click Run on the Continuity row. It builds a grid of scenes against cameras from the Scene Log data on your clips and counts the takes in each cell, so a scene with no close-up, or an angle nobody covered, turns up while you can still get it."
+  - q: "Can I find clips by scene later?"
+    a: "Yes. Scene is one more way to filter and search the project, alongside category, camera and tags, and the search field reaches the same data with a scene:\"Scene 4\" chip."
 ---
 # How to Keep a Digital Shot List and Scene Log on a Mac
 
