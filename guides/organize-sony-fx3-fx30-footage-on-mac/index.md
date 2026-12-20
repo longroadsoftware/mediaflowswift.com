@@ -7,7 +7,7 @@ permalink: /guides/organize-sony-fx3-fx30-footage-on-mac/
 faq:
   - q: "Does MediaFlowSwift import Sony FX3 and FX30 proxy files?"
     a: "Yes. Import scans the whole card, so a proxy from the SUB folder comes in alongside its original from the CLIP folder. Sony gives the proxy a filename that isn't identical to the original's, so it isn't caught by the duplicate check and lands in your import list as its own small clip."
-  - q: "Does MediaFlowSwift record a proxy for an S&Q clip?"
+  - q: "Do S&Q clips get a proxy on the FX3 and FX30?"
     a: "That's up to the camera, not the app. Sony's FX3 and FX30 don't record a proxy above about 100p or 120p, so a high-frame-rate S&Q take won't have one even with Proxy Recording on."
   - q: "Can I import both cards from a Simultaneous recording?"
     a: "You can, but you don't need to: both cards hold the same footage. If you do import both, MediaFlowSwift's duplicate check catches the repeat because the files share a name and an exact size."
@@ -16,7 +16,7 @@ faq:
 ---
 # How to Organize Sony FX3 and FX30 Footage on a Mac
 
-To organize Sony FX3 or FX30 footage on a Mac, import straight from the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Import finds the clips in the card's own folders and checks every copy against the card. If you shoot with in-camera proxies on, take a look at the import list first — a proxy comes in as its own small clip, not attached to anything.
+To organize Sony FX3 or FX30 footage on a Mac, import straight from the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Import finds the clips in the card's own folders and checks every copy against the card. If you shoot with in-camera proxies on, take a look at the import list first. A proxy comes in as its own small clip, not attached to anything.
 
 Next: where the FX3 and FX30 put their files, what a proxy file looks like in the import list, shooting on two cards, S&Q clips, and when the card is safe to format.
 
@@ -32,13 +32,13 @@ Like other Sony mirrorless bodies, the FX3 and FX30 keep movies in a folder the 
 
 Turn on Proxy Recording in the FX3 or FX30's menu (Image Quality/Rec → Proxy Settings) and the camera writes a second, smaller copy of each clip into a folder called SUB, next to the CLIP folder that holds your originals. Sony's own help guide for both cameras rules proxy recording out above about 100p or 120p, so a high-frame-rate take won't have one.
 
-Here's the part worth knowing before you import: Sony doesn't give the proxy the exact same filename as its original. It adds characters of its own, so a proxy from C0001.MP4 shows up as something like C0001S03.MP4 rather than a second C0001.MP4 — check your own card, since the exact pattern can vary by firmware and setting. Because the names differ, MediaFlowSwift's import never mistakes one for a duplicate of the other; both simply come into your import list as their own clips. If you don't want the small proxy copies taking up a slot in the project, you can spot them by their size and name and untick them before you click Import Selected.
+Here's the part worth knowing before you import: Sony doesn't give the proxy the exact same filename as its original. It adds characters of its own, so a proxy from C0001.MP4 shows up as something like C0001S03.MP4 rather than a second C0001.MP4. Check your own card, since the exact pattern can vary by firmware and setting. Because the names differ, MediaFlowSwift's import never mistakes one for a duplicate of the other; both simply come into your import list as their own clips. If you don't want the small proxy copies taking up a slot in the project, you can spot them by their size and name and untick them before you click Import Selected.
 
-## How do I import a card with two cards, or in Relay?
+## How do I import when I shoot on two cards?
 
-The FX3 and FX30 both take two cards. Set Rec. Media Settings to Simultaneous and every clip is written to both cards at once; set it to Relay (worded "Sort" in some menus) and recording moves to the second card once the first fills, continuing the clip numbers rather than restarting them.
+The FX3 and FX30 both take two cards. Set Rec. Media Settings to Simultaneous and every clip is written to both cards at once; turn on Auto Switch Media instead and recording moves to the second card once the first fills. (Sort is a different setting: it splits stills and movies between the cards.)
 
-Simultaneous recording already gives you a second card with the same footage on it, so you don't need to import both. If you do import both anyway, MediaFlowSwift's duplicate check catches it for you: a clip with the same name and exactly the same size as one already in the project is marked Duplicate and skipped. A Relay card is a continuation, not a repeat, so both cards import cleanly as one shoot. Set the Camera picker to the same name for both cards so the clips file together. [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) explains exactly what counts as a match.
+Simultaneous recording already gives you a second card with the same footage on it, so you don't need to import both. If you do import both anyway, MediaFlowSwift's duplicate check catches it for you: a clip with the same name and exactly the same size as one already in the project is marked Duplicate and skipped. A card from Auto Switch Media is a continuation, not a repeat, so both cards import cleanly as one shoot. Set the Camera picker to the same name for both cards so the clips file together. [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) explains exactly what counts as a match.
 
 ## Do S&Q (slow and quick motion) clips need anything different?
 
@@ -58,7 +58,7 @@ So a gimbal shot from a shoot called "Harbor Doc" ends up in a path like `Harbor
 
 Use the toolbar search field (Cmd+F). Search chips narrow the list to exactly what you want:
 
-- `camera:fx3` finds every camera whose name holds "fx3" — name your body with the model in it if you plan to search this way
+- `camera:fx3` finds every camera whose name holds "fx3", so name your body with the model in it if you plan to search this way
 - `shot:2026-10-01..2026-10-31` finds clips shot in those days
 - `cat:broll` and `tag:scene4` find a whole category or tag
 
@@ -85,7 +85,7 @@ Use Clear Card, not Finder. An FX3 or FX30 card has the PRIVATE/M4ROOT folder, s
 
 ## Organize your own FX3 or FX30 footage
 
-Checked imports from the card's own folders, Category and Camera folders, and a clear answer on when the card is safe to format are built into MediaFlowSwift. The full app runs free for 14 days and needs an Apple silicon or Intel Mac on macOS 13 or later.
+Checked imports from the card's own folders, Category and Camera folders, and a clear answer on when the card is safe to format are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
