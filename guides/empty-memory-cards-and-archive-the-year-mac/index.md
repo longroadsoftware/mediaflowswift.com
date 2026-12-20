@@ -5,6 +5,17 @@ description: "A year-end routine for a Mac: import what's still on your cards, k
 published: "2026-12-13"
 updated: "2026-12-13"
 permalink: /guides/empty-memory-cards-and-archive-the-year-mac/
+faq:
+  - q: "What happens to clips in formats MediaFlowSwift can't import, like .CR3 or .INSV?"
+    a: "Import leaves them on the card and tells you how many, for example \"15 files left out: 12 .CR3, 3 .INSV\". Nothing happens to them until you copy or convert them yourself. Clear Card won't touch them either, since it only deletes clips it has verified at the destination."
+  - q: "Does Clear Card ever format the card for me?"
+    a: "No. Some cameras, including Sony XAVC and Canon XF, keep their own index of the card, and Clear Card doesn't delete files one by one on those. It checks the whole card instead and tells you when it's safe to format in the camera's own menu. You do that step yourself, from the camera."
+  - q: "What if the drive holding my second copy isn't connected when I try to clear a card?"
+    a: "The clip stays on the card. Clear Card reads back both the organized copy and the second copy before it deletes anything, and if it can't reach the second copy, it says so next to that clip instead of deleting it anyway."
+  - q: "Do I need to clear every card before I archive the project?"
+    a: "No, they're separate steps. Archive to USB copies the finished project folder, whatever is on the cards by then. Clearing cards is about freeing them to reuse. Do them in whichever order suits you, as long as each clip reads \"Verified at destination\" before its card is cleared. Just clear the cards before you choose Delete Original after archiving. Clear Card checks each clip against the organized copy in the project folder, so once that folder is gone the clips read \"Organized, unverifiable\" and stay on the card."
+  - q: "Is one archive drive enough for footage I can't reshoot?"
+    a: "MediaFlowSwift checks every file on the archive drive against the project, but a single drive can still fail sitting on a shelf. For anything you can't shoot again, archive to a second drive too before you delete the original."
 ---
 # How to Empty Your Memory Cards and Archive the Year's Footage on a Mac
 

@@ -5,6 +5,13 @@ description: "MediaFlowSwift numbers every archive drive and keeps a record of w
 published: "2026-10-13"
 updated: "2026-12-21"
 permalink: /guides/label-and-catalog-archive-drives-for-video/
+faq:
+  - q: "When does a drive get numbered?"
+    a: "When you plug it in and choose Workflow → Archive to USB… on a drive that's never been used. Give it an optional label, click Set Up, and MediaFlowSwift assigns the next number and writes it into a hidden marker file on the drive. The number stays with the drive even if you reinstall or move to a new Mac."
+  - q: "Where can I see what's on each drive?"
+    a: "File → Manage Archive Volumes lists every registered drive with its number, label, used space, and whether it's connected. Select a drive to see its capacity, creation date, and every project archived on it with its size, without needing to connect the drive."
+  - q: "What doesn't the catalog cover?"
+    a: "Anything outside the project folder. Archive to USB copies only the project folder, so media organized to a destination outside the project folder, such as a separate network share or RAID, won't be on the numbered drive, even though the project that references it is. The Archive sheet shows a count and size of anything outside the project folder before archiving goes ahead."
 ---
 # How to Label and Catalog Your Archive Drives for Video
 

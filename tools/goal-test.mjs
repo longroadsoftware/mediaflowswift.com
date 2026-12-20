@@ -36,7 +36,7 @@ function run({ stored = "yes", listeners = {} } = {}) {
   const fakeFunction = function (...a) { made.push(a); return () => Promise.resolve(); };
   const win = {
     localStorage: { getItem: () => stored, setItem() {} },
-    location: { hostname: "mediaflowswift.com", pathname: "/download.html", href: "" },
+    location: { hostname: "mediaflowswift.com", pathname: "/download.html", origin: "https://mediaflowswift.com", href: "https://mediaflowswift.com/download.html" },
     addEventListener() {}, removeEventListener() {}, setTimeout: (f, ms) => setTimeout(f, ms),
   };
   const doc = {
@@ -102,6 +102,14 @@ ok("with a source: not held", ev.prevented === false);
 t = run(); await tick();
 t.click(link("/getting-started.html"));
 ok("a page whose name starts with get: nothing sent", t.sent.length === 0);
+// A link set from a script can carry the full address (LRS-8417: download.html wrote it out that way).
+const full = (href) => { const a = link(""); a.setAttribute("href", href); a.href = href; return a; };
+t = run(); await tick();
+t.click(full("https://mediaflowswift.com/get?src=reddit&med=ad"));
+ok("full address of /get: sent", names(t, "ga") === "download_clicked");
+t = run(); await tick();
+t.click(full("https://example.com/get"));
+ok("another site's /get: nothing sent", t.sent.length === 0);
 
 // 7 two presses are two downloads, each counted, neither held
 t = run(); await tick();
@@ -224,11 +232,12 @@ page = checkoutPage({ listeners });
 page.fire("checkout.completed", Object.assign(completed(), { transaction_id: undefined, id: undefined }));
 ok("purchase: a completed event with no transaction or checkout id is not reported (can't promise once)", purchasesOf(t).length === 0);
 
-/* A checkout link with ?email=: the email leaves the address before analytics.js runs, and still fills Paddle. */
-page = checkoutPage({ search: "?email=sam%40example.com&discount=SPRING26" });
-ok("email link: the email is taken out of the page address at once, other parameters kept",
-  JSON.stringify(page.log.filter(l => l[0] === "address")) === JSON.stringify([["address", "/?discount=SPRING26#plans"]]) &&
-  !/email|sam/.test(page.loc.search));
+/* A checkout link with ?email= and ?discount=: both leave the address before analytics.js runs, and still fill Paddle. */
+page = checkoutPage({ search: "?sandbox=1&email=sam%40example.com&discount=SPRING26" });
+const addresses = page.log.filter(l => l[0] === "address");
+ok("email link: the email and the discount code are taken out of the page address at once, other parameters kept",
+  addresses.length === 2 && addresses[0][1] === "/?sandbox=1&discount=SPRING26#plans" && addresses[1][1] === "/?sandbox=1#plans" &&
+  !/email|sam|SPRING/.test(page.loc.search));
 page.buy();
 const opened = (page.log.find(l => l[0] === "checkout") || [])[1] || {};
 ok("email link: Paddle's checkout is still filled in with it, and the discount still applies",

@@ -1,6 +1,9 @@
 // Contact form for mediaflowswift.com.
-// Receives the form, then sends one ordinary email to the address that topic
-// maps to in route.js. Secrets: SMTP_USER, SMTP_PASSWORD (wrangler secret).
+// Receives the form, checks its Turnstile token (guard.js), then sends one
+// ordinary email to the address that topic maps to in route.js.
+// Secrets: SMTP_USER, SMTP_PASSWORD, TURNSTILE_SECRET (wrangler secret). With no
+// TURNSTILE_SECRET every note is refused, so set it before deploying.
+// For wrangler dev, put ALLOW_LOCALHOST=1 in .dev.vars; production never accepts localhost.
 // Deploy: npx wrangler deploy   (from this directory, logged into the
 // mediaflow-licence Cloudflare account). forms@ must be allowed to send as
 // itself in Purelymail Sending Restrictions, or SMTP answers 530.
@@ -8,17 +11,7 @@
 import { connect } from "cloudflare:sockets";
 import { buildMessage } from "./route.js";
 import { createSmtp, messageBytes } from "./smtp.js";
-
-const ALLOWED = new Set([
-  "https://mediaflowswift.com",
-  "https://www.mediaflowswift.com",
-]);
-
-function allowedOrigin(origin) {
-  if (ALLOWED.has(origin)) return origin;
-  if (/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin || "")) return origin;
-  return "";
-}
+import { allowedOrigin, MAX_BODY_BYTES, readCapped, verifyTurnstile } from "./guard.js";
 
 function json(body, status, origin) {
   const headers = {
@@ -71,7 +64,7 @@ async function sendMail(env, mail) {
 
 export default {
   async fetch(request, env) {
-    const origin = allowedOrigin(request.headers.get("origin") || "");
+    const origin = allowedOrigin(request.headers.get("origin"), env);
     if (request.method === "OPTIONS") {
       if (!origin) return new Response(null, { status: 403 });
       return new Response(null, {
@@ -90,16 +83,23 @@ export default {
     if (!origin) return json({ error: "Send it from the contact page." }, 403, "");
 
     const len = Number(request.headers.get("content-length") || 0);
-    if (len > 20000) return json({ error: "That note is too long." }, 413, origin);
+    if (len > MAX_BODY_BYTES) return json({ error: "That note is too long." }, 413, origin);
+    const body = await readCapped(request);
+    if (body === null) return json({ error: "That note is too long." }, 413, origin);
 
     let fields;
     try {
-      fields = await request.json();
+      fields = JSON.parse(body);
     } catch (e) {
       return json({ error: "Send it again from the contact page." }, 400, origin);
     }
     if (!fields || typeof fields !== "object") {
       return json({ error: "Send it again from the contact page." }, 400, origin);
+    }
+
+    const ip = request.headers.get("cf-connecting-ip") || "";
+    if (!(await verifyTurnstile(fields.turnstile, env, ip))) {
+      return json({ error: "We could not check this came from a person. Reload the page and try again, or write to support@mediaflowswift.com." }, 403, origin);
     }
 
     const built = buildMessage(fields);
