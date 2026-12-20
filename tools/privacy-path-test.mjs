@@ -79,6 +79,17 @@ for (const [where, text] of Object.entries(SEND)) {
   ok(`${where} does not say it asks only the first time`, !/first time, the app asks before it sends/i.test(text));
 }
 
+// 4. Checking for a new version: from 1.13 the request names the app's version (User-Agent
+//    MediaFlowSwift/<version>, app develop WebUpdateSource.userAgent), and nothing else about you.
+const row = (pages["/privacy.html"].html.match(/<tr><td>Checking for a new version<\/td>[\s\S]*?<\/tr>/) || [""])[0];
+ok("privacy.html has the Checking for a new version row", row !== "");
+const UPDATE = { "privacy.html row": visible(row), "faq.html": texts["faq.html"], "faq.html JSON-LD": texts["faq.html JSON-LD"] };
+for (const [where, text] of Object.entries(UPDATE)) {
+  ok(`${where} says the update check names your version from 1.13`,
+    /from version 1\.13,? (the|that) request also names the version of MediaFlowSwift you have/i.test(text));
+  ok(`${where} still says nothing else about you or your Mac goes with it`, /nothing else about you or your Mac|Apart from that, only your internet address/i.test(text));
+}
+
 server.close();
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
