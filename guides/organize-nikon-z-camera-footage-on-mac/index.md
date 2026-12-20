@@ -6,13 +6,13 @@ published: "2026-12-20"
 permalink: /guides/organize-nikon-z-camera-footage-on-mac/
 faq:
   - q: "Does a Nikon Z card keep its own clip list, the way a Sony or Canon XF card does?"
-    a: "No. A Nikon Z card writes everything into a plain DCIM folder, like a GoPro's or a phone's. The camera does keep one hidden file at the root of the card, for its own use in sorting bursts and caching thumbnails, but that file isn't a clip list the way Sony's PRIVATE folder or Canon XF's CONTENTS folder is, and Clear Card doesn't need it. A Nikon Z card gets the plain DCIM rule, covered below."
+    a: "No. A Nikon Z card writes its photos and video into a plain DCIM folder, like a GoPro's or a phone's. There's no clip-list folder like Sony's PRIVATE folder or Canon XF's CONTENTS folder, so a Nikon Z card gets the plain DCIM rule, covered below."
   - q: "Does MediaFlowSwift import Nikon NEF raw photos?"
     a: "No. NEF is Nikon's raw still format, and like other camera raw formats except DNG, it isn't imported yet. A line at the bottom of the Import sheet counts any raw stills found on the card, and they stay there, so copy them yourself."
   - q: "What about N-RAW or ProRes RAW on the Z8 and Z9?"
-    a: "Those are specialty internal raw-video modes, separate from the ordinary H.264 or H.265 video the camera records by default. This guide covers that ordinary video. If you're recording N-RAW or ProRes RAW for an important shoot, check that it imports the way you expect before you rely on it."
+    a: "N-RAW isn't imported yet. It's saved as .NEV files, and like other formats MediaFlowSwift doesn't take, they're counted on a line at the bottom of the Import sheet and stay on the card, so copy them yourself. ProRes RAW is saved as a MOV file, so it's picked up like any other MOV. This guide covers the ordinary H.264 or H.265 video most shoots use."
   - q: "Does Clear Card erase my Nikon Z card after import?"
-    a: "It can, but only inside DCIM. Clear Card scans the card's DCIM folder and deletes a clip only once its organized copy has been read back in full and found to match. The camera's own hidden file at the root of the card is left alone."
+    a: "It can, but only inside DCIM. Clear Card scans the card's DCIM folder and deletes a clip only once its organized copy has been read back in full and found to match. Nothing outside DCIM is read or touched."
 ---
 # How to Organize Nikon Z Camera Footage on a Mac
 
@@ -26,7 +26,7 @@ Next: what's on a Nikon Z card, whether it keeps its own clip list, how to impor
 
 ## What's on a Nikon Z card?
 
-A Z6, Z6II, Z6III, Z7, Z7II, Z8 or Z9 writes its photos and video into a DCIM folder on the card, in a numbered folder such as 100NZ_9. Video is saved as MOV or MP4, in H.264 or H.265, depending on the recording settings you chose in the camera's menu. The Z8 and Z9 can also record N-RAW or ProRes RAW internally, for a flat, high-bitrate raw video file, but that's a separate recording mode from the ordinary video most shoots use, and this guide covers the ordinary one.
+A Z6, Z6II, Z6III, Z7, Z7II, Z8 or Z9 writes its photos and video into a DCIM folder on the card, in a numbered folder such as 100NZ_9. Video is saved as MOV or MP4, in H.264 or H.265, depending on the recording settings you chose in the camera's menu. The Z8 and Z9 can also record N-RAW or ProRes RAW inside the camera. That's a separate recording mode, and this guide covers ordinary video. N-RAW (.NEV files) isn't imported yet and is counted at the bottom of the Import sheet. ProRes RAW is a MOV file, so it comes in like other MOV files.
 
 Raw stills are another matter: Nikon's NEF files aren't imported, the same as other camera raw stills except DNG. A line at the bottom of the Import sheet counts them, and they stay on the card, so copy them yourself.
 
@@ -34,7 +34,7 @@ Raw stills are another matter: Nikon's NEF files aren't imported, the same as ot
 
 No, and that's worth knowing, because some cameras do. A Sony mirrorless card keeps its own list of clips in a PRIVATE folder, and a Canon XF camcorder keeps one in a CONTENTS folder. Clear Card looks for those folders, and when it finds one, it checks every clip on the card, deletes nothing, and tells you when it's safe to format the card in the camera.
 
-A Nikon Z card isn't laid out that way. It does have one small hidden file at the root of the card, which the camera uses to sort bursts and cache thumbnails for its own playback, but it isn't a clip list, and Clear Card doesn't look for it. So a Nikon Z card gets the plain DCIM rule, covered below, the same as a GoPro or a phone.
+A Nikon Z card isn't laid out that way. There's no clip-list folder for Clear Card to find, so a Nikon Z card gets the plain DCIM rule, covered below, the same as a GoPro or a phone.
 
 ## How do I import a Nikon Z card?
 
@@ -72,7 +72,7 @@ Use the toolbar search field (Cmd+F). Search chips narrow the list to exactly wh
 - `cat:broll` (it finds B-roll), `tag:raw` and `scene:"Scene 4"` find a whole category, tag or scene
 - `rating:4` finds clips rated four stars and up
 
-Chips of different kinds must all match, so `camera:z9 cat:interview` finds only the interviews shot on that body.
+Chips of different kinds must all match, so `camera:z8 cat:interview` finds only the interviews shot on that body.
 
 ## When is the card safe to format?
 
@@ -80,7 +80,7 @@ Use Clear Card, not Finder. Because a Nikon Z card isn't one of the cards a came
 
 > Only the card's DCIM folder is scanned. Nothing else on the card is read or touched.
 
-A clip in DCIM is deleted only once its organized copy has been read back in full and found to match. The camera's hidden file at the root of the card is left alone, whether or not it's been checked.
+A clip in DCIM is deleted only once its organized copy has been read back in full and found to match.
 
 You review the list of clips it found, click Delete and confirm. Clear Card reads each organized copy back once more, deletes the verified clips from DCIM, and writes a list of what it cleared to the card. Emptied folders such as 100NZ_9 stay on the card. Then you eject it.
 
