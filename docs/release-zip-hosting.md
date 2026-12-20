@@ -1,6 +1,6 @@
 # Release zips out of git history (proposal, #141)
 
-Status: proposal only. Nothing here changes `tools/publish-release.sh`; 1.13 (Dec 21) ships with the current script.
+Status: option B is done in `tools/publish-release.sh` (LRS-8850), steps 1 to 5 below. Step 2's one-time delete of the zip still in `downloads/` waits for Mike's OK.
 
 ## Where we are (2026-12-05)
 
@@ -31,12 +31,12 @@ Re-run the first two checks after the first release made by the changed script (
 
 ## Recommendation: B
 
-Option B is already how the zip reaches users; the copy in git does nothing. The follow-up change to `tools/publish-release.sh`, after 1.13, would be:
+Option B is already how the zip reaches users; the copy in git does nothing. The change to `tools/publish-release.sh` (made in LRS-8850):
 
 1. Make the GitHub Release required: if `gh release create` fails or the asset isn't there, stop before writing `latest.json`. (Today the script falls back to "the site copy", which on Cloudflare does not exist, so a failed Release would break both the updater and the Download button.)
 2. Stop copying the zip into `downloads/`, and stop deleting old ones there. Delete the current `downloads/MediaFlowswift-1.12.3.zip` from the tree once, with Mike's OK (deleting files needs it).
-3. Check the size and sha256 against the uploaded asset (`gh release download`) instead of the local copy, so `latest.json` still describes exactly the bytes the Worker will stream.
-4. After the push, fetch `https://mediaflowswift.com/downloads/MediaFlowswift-<v>.zip` once and confirm status 200, no redirect, and the same sha256.
+3. Check the size and sha256 against the uploaded asset (downloaded back from its Release address) instead of the local copy, so `latest.json` still describes exactly the bytes the Worker will stream.
+4. Before `latest.json` is written, fetch `https://mediaflowswift.com/downloads/MediaFlowswift-<v>.zip` once and confirm status 200, no redirect, and the same sha256. Steps 1, 3 and 4 are `tools/release-zip.sh`, tested by `bash tools/release-zip-tests.sh`.
 5. Update the README's `downloads/` line and the script's header comment.
 
 If depending on GitHub Releases ever becomes a problem, the same Worker route could read from Cloudflare R2 instead. That needs a billing account on Cloudflare, so it isn't zero-cost to set up and would need Mike's approval.
