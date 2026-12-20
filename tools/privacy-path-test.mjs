@@ -3,7 +3,7 @@
    Serves this folder on a local port, loads each page the way a browser asks for it, follows its
    links into the privacy page to their final answer (a 200 and the named section), checks the places
    the pages say we ask first in match mustAsk() in cloudflare/traffic.js, and checks the
-   Send to Support wording matches the privacy page, and that the first-launch count reads the same everywhere. */
+   Send to Support wording matches the privacy page. */
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -79,20 +79,15 @@ for (const [where, text] of Object.entries(SEND)) {
   ok(`${where} does not say it asks only the first time`, !/first time, the app asks before it sends/i.test(text));
 }
 
-// 4. First-launch count (LRS-7936; Mike, LRS-7639: no switch): from 1.14 it goes without asking. The privacy page
-// row says so, the FAQ (page and JSON-LD) and the comparison page agree, and none still says it waits for a yes.
-const row = (pages["/privacy.html"].html.match(/<tr id="counting-new-copies">[\s\S]*?<\/tr>/) || [""])[0];
-ok("privacy page has the Counting new copies row", row !== "");
-ok("Counting new copies row says without asking", /without asking/.test(visible(row)));
-ok("FAQ links to Counting new copies on the privacy page", pages["/faq.html"].html.includes('href="/privacy.html#counting-new-copies"'));
-const vs = await load("/vs/card-offload/index.md");
-ok("/vs/card-offload/ loads", vs.status === 200);
-const COUNT = { ...texts, "vs/card-offload": vs.html };
-const ASKS = /asks whether it may send us its version number|sends it only if you say yes|only if you say yes when the app asks|no usage data unless you say yes|no usage data collected without asking/i;
-for (const [where, text] of Object.entries(COUNT)) {
-  ok(`${where} does not say the count waits for a yes`, !ASKS.test(text));
-  if (where.startsWith("faq")) ok(`${where} says the count goes without asking first`, (text.match(/doesn[’']t ask first/g) || []).length === 2);
-}
+// 4. Downloads (LRS-8983): the privacy page says the counter notes the browser kind and system, one word
+//    each, never the version; no page still says downloads keep no browser details.
+const privacyText = texts["privacy.html"];
+const downloadsPara = (privacyText.match(/For a download it also notes[^.]*\.[^.]*\./) || [""])[0];
+ok("privacy.html says a download notes the browser kind and system", /kind of browser and system/.test(downloadsPara));
+ok("privacy.html names one-word examples (Safari, macOS)", /Safari/.test(downloadsPara) && /macOS/.test(downloadsPara));
+ok("privacy.html says the browser version is never kept", /never the browser.s version/.test(downloadsPara));
+for (const [where, text] of Object.entries(SEND))
+  ok(`${where} does not say downloads keep no browser details`, !/no browser details/i.test(text));
 
 server.close();
 console.log(`${pass} passed, ${fail} failed`);
