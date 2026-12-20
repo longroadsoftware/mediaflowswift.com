@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Check the structured data (JSON-LD) on the guide and comparison pages.
+"""Check the structured data (JSON-LD) on the guide, comparison and manual pages.
 
     python3 tools/check-jsonld.py [site folder]
 
 Search engines and AI answer tools read each page's <script type="application/ld+json"> blocks. Reads every page
-under /guides/ and /vs/ as GitHub Pages builds it: the page's own blocks plus the ones its layout adds, with the
-layout's Liquid filled in from the page's front matter (title, dates, the faq list). For every page:
+under /guides/, /vs/ and /manual/ as GitHub Pages builds it: the page's own blocks plus the ones its layout adds, with
+the layout's Liquid filled in from the page's front matter (title, dates, the faq list) and, for the manual, the dates
+tools/import-guide.py keeps in _data/manual_dates.json. For every page:
 
 - at least one block, and every block is valid JSON;
 - every item (each object of a block, and each item of an @graph) has @context (https://schema.org) and @type;
 - a FAQPage has at least one Question, each with a non-empty name and an Answer with non-empty text;
-- no more than one FAQPage on a page (the page's own block and the layout's faq list would make two).
+- no more than one FAQPage on a page (the page's own block and the layout's faq list would make two);
+- an Article (or TechArticle, BlogPosting) has datePublished and dateModified as YYYY-MM-DD, modified not before
+  published;
+- a manual page has such an Article (a noindex forward from a renamed chapter is skipped).
 
 Exits 1 if anything is wrong.
 """
@@ -27,7 +31,10 @@ except ImportError:  # PyYAML reads the front matter's faq list
 
 SITE = "https://mediaflowswift.com"
 ROOT = os.path.realpath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
-SECTIONS = ("guides", "vs")
+SECTIONS = ("guides", "vs", "manual")
+ARTICLES = ("Article", "TechArticle", "BlogPosting", "NewsArticle")
+MANUAL_DATES = os.path.join(ROOT, "_data", "manual_dates.json")
+manual_dates = json.load(open(MANUAL_DATES, encoding="utf-8")) if os.path.isfile(MANUAL_DATES) else {}
 SCRIPT = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 problems = []
 
@@ -107,6 +114,20 @@ def check_faq(rel, faq):
             problems.append(f"{rel}: FAQPage question {n} needs an Answer with non-empty text")
 
 
+def check_article(rel, article):
+    days = []
+    for key in ("datePublished", "dateModified"):
+        v = article.get(key)
+        try:
+            days.append(datetime.date.fromisoformat(v) if isinstance(v, str) and len(v) == 10 else None)
+        except ValueError:
+            days.append(None)
+        if not days[-1]:
+            problems.append(f"{rel}: {article['@type']} needs {key} as YYYY-MM-DD, has {v!r}")
+    if all(days) and days[1] < days[0]:
+        problems.append(f"{rel}: {article['@type']} dateModified is before datePublished")
+
+
 checked = blocks_seen = 0
 for section in SECTIONS:
     for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, section)):
@@ -115,6 +136,8 @@ for section in SECTIONS:
                 continue
             rel = os.path.relpath(os.path.join(dirpath, name), ROOT)
             text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+            if section == "manual" and re.search(r'<meta name="robots" content="noindex', text):
+                continue
             if text.startswith("---\n"):
                 end = text.find("\n---\n", 4)
                 fields, body = yaml.safe_load(text[4:end]) or {}, text[end + 5:]
@@ -123,6 +146,9 @@ for section in SECTIONS:
                 published = day(rel, "published", fields.get("published") or "2026-10-13")
                 updated = day(rel, "updated", fields["updated"]) if fields.get("updated") else published
                 ctx = {"page": fields, "site": {"url": SITE}, "published_date": published, "updated_date": updated}
+                if section == "manual":
+                    dates = manual_dates.get(url) or {}
+                    ctx["published_date"], ctx["updated_date"] = dates.get("published"), dates.get("updated")
                 layout = open(os.path.join(ROOT, "_layouts", fields["layout"] + ".html"), encoding="utf-8").read()
                 # The layouts put their JSON-LD in the head; only the head's Liquid is simple enough to fill in here.
                 page = render(layout.split("</head>")[0], ctx) + body
@@ -132,7 +158,7 @@ for section in SECTIONS:
             found = SCRIPT.findall(page)
             if not found:
                 problems.append(f"{rel}: no JSON-LD block")
-            faqs = 0
+            faqs = articles = 0
             for n, raw in enumerate(found, 1):
                 blocks_seen += 1
                 try:
@@ -148,13 +174,18 @@ for section in SECTIONS:
                         problems.append(f"{rel}: JSON-LD block {n} needs @context https://schema.org")
                     if not item.get("@type"):
                         problems.append(f"{rel}: JSON-LD block {n} needs an @type")
+                    if item.get("@type") in ARTICLES:
+                        articles += 1
+                        check_article(rel, item)
                     if item.get("@type") == "FAQPage":
                         faqs += 1
                         check_faq(rel, item)
+            if section == "manual" and not articles:
+                problems.append(f"{rel}: no Article JSON-LD")
             if faqs > 1:
                 problems.append(f"{rel}: {faqs} FAQPage blocks; a page may have only one")
 
-print(f"{checked} guide and comparison pages checked, {blocks_seen} JSON-LD blocks")
+print(f"{checked} guide, comparison and manual pages checked, {blocks_seen} JSON-LD blocks")
 if problems:
     print("\n".join(problems), file=sys.stderr)
     sys.exit(1)

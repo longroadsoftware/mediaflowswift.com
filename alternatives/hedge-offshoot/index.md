@@ -3,8 +3,22 @@ layout: guide
 title: "6 OffShoot (Hedge) Alternatives for Mac in 2026"
 description: "Six Mac apps that verify a card copy with a checksum like OffShoot (Hedge) does — what each costs, who it's for, and what we don't do compared to it."
 published: "2026-11-05"
-updated: "2026-11-24"
+updated: "2026-12-11"
 permalink: /alternatives/hedge-offshoot/
+itemlist:
+  - name: "MediaFlowSwift"
+    url: "https://mediaflowswift.com/"
+    os: "macOS 13 or later"
+  - name: "ShotPut Pro"
+    url: "https://imagineproducts.com/product/shotput-pro/mac"
+  - name: "Pomfort Offload Manager"
+    url: "https://pomfort.com/offloadmanager/"
+  - name: "Pomfort Silverstack XT"
+    url: "https://pomfort.com/silverstack/"
+  - name: "Kyno"
+    url: "https://lesspain.software/kyno/features/"
+  - name: "habitat flow"
+    url: "https://habitat-flow.com"
 ---
 # 6 OffShoot (Hedge) Alternatives for Mac in 2026
 
@@ -18,7 +32,7 @@ OffShoot is a fast, well-made offload tool. It copies many sources to many desti
 
 ## 1. MediaFlowSwift: for people who shoot and edit their own footage
 
-MediaFlowSwift proves every copy with SHA-256, then keeps going. It gives each clip a category, files it into Category and Camera folders, and lets you review clips with star ratings and tags. It frees up space only after every clip is proved copied. You can search clips by what was said in them, and it archives to numbered drives with a record of what went where. Studio Pro drafts YouTube titles, descriptions, chapters and tags.
+MediaFlowSwift proves every copy with SHA-256, then keeps going. It gives each clip a category, files it into Category and Camera folders, and lets you review clips with star ratings and tags. It frees up space only after every clip is proved copied ([how every copy is proved](/proof/)). You can search clips by what was said in them, and it archives to numbered drives with a record of what went where. Studio Pro drafts YouTube titles, descriptions, chapters and tags.
 
 - **Not for you if:** you need an MHL file or a DIT-style transfer report, or you work on Windows. That version is not out yet. It also copies a card to at most two places per import, with Also copy to, not many sources to many drives in one job. A second copy can also come later, when you archive.
 - **Price:** Studio is $49.99 a year and Studio Pro is $99.99 a year, or $4.99 and $9.99 a month. There is a 14-day free trial with no card, and one key covers up to three Macs.
@@ -28,14 +42,14 @@ MediaFlowSwift proves every copy with SHA-256, then keeps going. It gives each c
 ShotPut Pro, from Imagine Products, makes verified offloads with your choice of checksum, ASC MHL and PDF reports with thumbnails. It runs on Intel and Apple silicon Macs and on Windows.
 
 - **Not for you if:** you want to review, sort or archive clips in the same app.
-- **Price:** $169 for a perpetual licence. Extended update coverage is $59 a year, and a 30-day rental is $60. The demo allows 10 offloads within 30 days ([imagineproducts.com](https://imagineproducts.com/product/shotput-pro/mac)).
+- **Price:** $169 for a perpetual license. Extended update coverage is $59 a year, and a 30-day rental is $60. The demo allows 10 offloads within 30 days ([imagineproducts.com](https://imagineproducts.com/product/shotput-pro/mac)).
 - **More:** [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/)
 
 ## 3. Pomfort Offload Manager: on-set offloads with reports
 
 Offload Manager copies to several destinations at once with xxHash, MD5 or SHA-1, runs jobs in parallel, writes ASC MHL and makes offload reports with one click.
 
-- **Not for you if:** you'd rather not pay again when the licence ends. Every licence is for a set time.
+- **Not for you if:** you'd rather not pay again when the license ends. Every license is for a set time.
 - **Price:** $49 for 14 days, $75 for a month or $199 for a year, before tax. There is a free 10-day trial ([pomfort.com](https://pomfort.com/store/offloadmanager/licenses/)).
 - **More:** [MediaFlowSwift vs Offload Manager](/vs/offload-manager/)
 
@@ -60,7 +74,7 @@ Kyno backs up with checksum verification and MHL, to several destinations. It al
 habitat flow checks every copy with xxHash64, writes an ASC MHL report with every offload, and has a free iPhone app that shows the offload live.
 
 - **Not for you if:** you need more than offloading. It does not review, archive or publish.
-- **Price:** free for up to 150 GB a week. Pro is $69 a year, or $149 once for a licence with no expiry and a year of updates. Prices are per user ([habitat-flow.com](https://habitat-flow.com)).
+- **Price:** free for up to 150 GB a week. Pro is $69 a year, or $149 once for a license with no expiry and a year of updates. Prices are per user ([habitat-flow.com](https://habitat-flow.com)).
 - **More:** [MediaFlowSwift vs habitat flow](/vs/habitat-flow/)
 
 ## And the free way: Finder and a checklist
@@ -97,8 +111,8 @@ For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro.
 <ul class="vs-sources">
   <li><a href="https://hedge.co/products/offshoot">OffShoot product and pricing page, hedge.co</a></li>
   <li><a href="https://imagineproducts.com/product/shotput-pro/mac">ShotPut Pro for Mac, imagineproducts.com</a></li>
-  <li><a href="https://pomfort.com/offloadmanager/">Offload Manager, pomfort.com</a> and <a href="https://pomfort.com/store/offloadmanager/licenses/">its licences</a></li>
-  <li><a href="https://pomfort.com/silverstack/">Silverstack XT, pomfort.com</a> and <a href="https://pomfort.com/store/silverstack/licenses/">its licences</a></li>
+  <li><a href="https://pomfort.com/offloadmanager/">Offload Manager, pomfort.com</a> and <a href="https://pomfort.com/store/offloadmanager/licenses/">its licenses</a></li>
+  <li><a href="https://pomfort.com/silverstack/">Silverstack XT, pomfort.com</a> and <a href="https://pomfort.com/store/silverstack/licenses/">its licenses</a></li>
   <li><a href="https://lesspain.software/kyno/features/">Kyno features</a> and <a href="https://lesspain.software/kyno/pricing/">pricing, lesspain.software</a></li>
   <li><a href="https://habitat-flow.com">habitat flow, habitat-flow.com</a></li>
 </ul>

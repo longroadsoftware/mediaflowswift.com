@@ -3,8 +3,19 @@ layout: guide
 title: "How to Back Up RV Trip Footage Without Losing Your Mac's Storage"
 description: "Watch your drive before it fills up on the road, keep two checked copies of every day's footage, then safely clear space on your Mac once an archive proves safe."
 published: "2026-11-27"
-updated: "2026-11-30"
+updated: "2026-12-20"
 permalink: /guides/back-up-rv-footage-without-losing-mac-storage/
+faq:
+  - q: "How do I know a drive is about to fill up on an RV trip?"
+    a: "Storage Forecast projects, from how much you've imported over the last seven days, the day the destination drive will be full, with a usage ring for Used, Available and Total. Its What-If calculator lets you drag sliders for more shoot days and GB per day, and a Storage Warning notification opens on its own once a drive passes 85% full."
+  - q: "How does MediaFlowSwift prove a copy of RV footage is actually safe?"
+    a: "It computes a SHA-256 checksum from the original and reads the copy back from the drive to compare the two, not from memory. That check runs at Import, again when the clip is organized (a full read-back by default; you can turn it off in Settings › Storage), and once more right before Clear Card deletes anything from the card."
+  - q: "How do I get a second checked copy of a day's footage on the road?"
+    a: "Turn on Also copy to in the Import sheet and pick a second drive, such as a rugged USB SSD, so each card import writes and checks both copies at once. Archive to USB does the same checksum-verified copy later, on your own schedule, and numbers the drive the first time you use it."
+  - q: "When is it safe to free up space on my Mac during a trip?"
+    a: "Once a day's footage has an organized copy and a second checked copy. Workflow → Free Up Space lists exactly what it would touch, reads each file back and compares its checksum before moving it to a Cleanup folder, and checks again before anything is actually deleted."
+  - q: "Does Archive to USB back up every clip?"
+    a: "No, only the project folder. Clips that are imported but not yet organized, or organized to a destination outside the project folder, aren't on the archive drive, and the Archive sheet warns you how many clips and how much data are outside it before it goes ahead."
 ---
 # How to Back Up RV Trip Footage Without Losing Your Mac's Storage
 
@@ -48,11 +59,30 @@ Space comes back only when you delete the staged group, in the same run or a lat
 
 Check Storage Forecast before a shoot day you can't offload during. Import each card with Also copy to on, or archive to a second drive as soon as you can, once every clip is inside the project folder. Run Free Up Space once a day's footage has two checked copies, and delete the staged files, to keep your Mac's drive ready for tomorrow. Clear Card only deletes a file from a card once its copies have passed their own check — nothing in this chain asks you to trust a Finder copy or a progress bar.
 
+## Questions people ask
+
+**How do I know a drive is about to fill up on an RV trip?**
+Storage Forecast projects, from how much you've imported over the last seven days, the day the destination drive will be full, with a usage ring for Used, Available and Total. Its What-If calculator lets you drag sliders for more shoot days and GB per day, and a Storage Warning notification opens on its own once a drive passes 85% full.
+
+**How does MediaFlowSwift prove a copy of RV footage is actually safe?**
+It computes a SHA-256 checksum from the original and reads the copy back from the drive to compare the two, not from memory. That check runs at Import, again when the clip is organized (a full read-back by default; you can turn it off in Settings › Storage), and once more right before Clear Card deletes anything from the card.
+
+**How do I get a second checked copy of a day's footage on the road?**
+Turn on Also copy to in the Import sheet and pick a second drive, such as a rugged USB SSD, so each card import writes and checks both copies at once. Archive to USB does the same checksum-verified copy later, on your own schedule, and numbers the drive the first time you use it.
+
+**When is it safe to free up space on my Mac during a trip?**
+Once a day's footage has an organized copy and a second checked copy. Workflow → Free Up Space lists exactly what it would touch, reads each file back and compares its checksum before moving it to a Cleanup folder, and checks again before anything is actually deleted.
+
+**Does Archive to USB back up every clip?**
+No, only the project folder. Clips that are imported but not yet organized, or organized to a destination outside the project folder, aren't on the archive drive, and the Archive sheet warns you how many clips and how much data are outside it before it goes ahead.
+
 ## Read more
 
 - [Storage Forecast](/manual/storage-maintenance/#storage-forecast) — the usage ring, import rate and What-If calculator
 - [Freeing Up Space](/manual/organizing-media/#freeing-up-space) — what Free Up Space checks, stages and deletes
 - [How MediaFlow Verifies Copies](/manual/organizing-media/#how-mediaflow-verifies-copies) — what Organize, Clear Card and Free Up Space each check, and when
+- [How MediaFlowSwift Proves Every Copy](/proof/) — the same checks, laid out in order from card to receipt
+- [MediaFlowSwift vs Carbon Copy Cloner](/vs/carbon-copy-cloner/) — CCC backs up a whole Mac on a schedule; this guide's two-checked-copies routine is built around a card you clear on the road
 
 ## Other guides
 
@@ -60,6 +90,7 @@ Check Storage Forecast before a shoot day you can't offload during. Import each 
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — Also copy to at import, or archiving to a second drive later.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — one sticker per drive, not a spreadsheet, for a shelf of look-alike USB drives.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what has to be true before Clear Card will touch a card.
+- [How to Organize Footage While Traveling With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) — what works with no signal, and the few things that wait for one.
 
 [All guides](/guides/) — the full list.
 

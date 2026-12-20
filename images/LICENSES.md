@@ -12,7 +12,7 @@ og-image.png is not a photograph: it is drawn by `tools/make_og_image.swift` fro
 
 mike-williams-400/800 (.jpg, .webp) is a photograph of Mike Williams, the founder, taken by him and supplied for this site (2026-10-19). Location and camera data were removed. Use it only for the founder on the About page and footer.
 
-demo-video-poster.jpg is a frame of `videos/mediaflowswift-demo.mp4`, the MediaFlowSwift feature demo made by Long Road Software (2026-10-18): a screen recording of the app on a demo project, with On Island Time B-roll that shows no people. The site file includes the voice-over from that same demo. Metadata removed.
+demo-video-poster.jpg is a frame of `videos/mediaflowswift-demo.mp4`, the MediaFlowSwift feature demo made by Long Road Software (2026-10-18; re-rendered 2026-12-10 from the same recordings with a corrected end card): a screen recording of the app on a demo project, with On Island Time B-roll that shows no people. The site file includes the voice-over from that same demo. Metadata removed.
 
 hero-offload.jpg and hero-offload.webp are a crop of hero-card-import.jpg (the laptop screen, which showed another app, is out of frame). Camera data was removed. Same Envato licence. Used on the home page.
 
@@ -55,3 +55,5 @@ The diagrams in `images/blog/` are not photographs or app screenshots. Each is a
 | blog/sd-card-as-backup.svg | Where an SD card fits before footage reaches its lasting copies | /blog/2026/11/sd-card-as-backup/ |
 
 guides/find-where-footage-was-filmed-shoot-map.svg is a process diagram made for this site by Long Road Software (2026-11-03): hand-written SVG drawn with the system font, showing the GPS-clip-to-pin workflow and the Maps privacy opt-in its guide describes. No photographs or app screenshots.
+
+formac-badge.svg is the "Featured on Formac" badge from formac.app, copied unchanged from https://formac.app/badge.svg on 2026-12-13 (Formac publishes it on formac.app/submit for listed apps to show). It is served from this site so visitors' browsers never contact formac.app just by loading the page. Use it only in the home page footer, linked to formac.app.

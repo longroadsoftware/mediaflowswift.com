@@ -12,3 +12,10 @@ CREATE TABLE IF NOT EXISTS downloads (
   country TEXT NOT NULL, device TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, site, who, source, medium, campaign, country, device)
 );
+-- First launches of the app (LRS-7627): one row per day/who/version/source, n = how many. Nothing about the sender.
+-- who: human | us. version: "1.14.0" or "other". source: download source tag, "" until the app sends one.
+-- Migration (Hermes, once): npx wrangler d1 execute lrs-traffic --remote --file cloudflare/traffic-schema.sql
+CREATE TABLE IF NOT EXISTS launches (
+  day TEXT NOT NULL, who TEXT NOT NULL, version TEXT NOT NULL, source TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, who, version, source)
+);

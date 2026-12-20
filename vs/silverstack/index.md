@@ -43,7 +43,7 @@ Silverstack XT can sort, rate, label and search clips too, so the difference her
 - MediaFlowSwift writes no MHL file and no DIT-style transfer report, and it has no SDI playback, scopes or ALE export. If a production needs those, Pomfort covers them.
 - MediaFlowSwift can copy a card to two places in one import, with Also copy to on the Import sheet. It reads the card once and checks each copy against the card. A second copy can also come later, when you archive the project to another drive. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later. A Windows version is not out yet.
-- Pomfort's licences end. After a timed licence or a subscription ends, Pomfort gives you read-only access to your projects.
+- Pomfort's licenses end. After a timed license or a subscription ends, Pomfort gives you read-only access to your projects.
 
 ## How is each one priced?
 
@@ -75,18 +75,18 @@ In US dollars, as listed in Pomfort's store on 5 November 2026, before any tax:
 
 ## Which one should you pick?
 
-Pick Offload Manager or Silverstack XT if you are a DIT, or you hand media to a production that wants ASC MHL, offload reports and a full clip library on set. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick Offload Manager or Silverstack XT if you are a DIT, or you hand media to a production that wants ASC MHL, offload reports and a full clip library on set. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project. For how Silverstack XT compares with Photos, Final Cut Pro and disk catalogers as a library, see [the best Mac video library app](/blog/2026/11/best-mac-video-library-app/). [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
 
 ## Sources
 
 <ul class="vs-sources">
   <li><a href="https://pomfort.com/offloadmanager/">Offload Manager product page, Pomfort</a></li>
   <li><a href="https://pomfort.com/silverstack/">Silverstack XT product page, Pomfort</a></li>
-  <li><a href="https://pomfort.com/store/offloadmanager/licenses/">Offload Manager licences, Pomfort store</a> (prices checked 5 November 2026)</li>
-  <li><a href="https://pomfort.com/store/silverstack/licenses/">Silverstack XT licences, Pomfort store</a> (prices checked 5 November 2026)</li>
+  <li><a href="https://pomfort.com/store/offloadmanager/licenses/">Offload Manager licenses, Pomfort store</a> (prices checked 5 November 2026)</li>
+  <li><a href="https://pomfort.com/store/silverstack/licenses/">Silverstack XT licenses, Pomfort store</a> (prices checked 5 November 2026)</li>
   <li><a href="https://theasc.com/mitc/asc-media-hash-list/">ASC Media Hash List, American Society of Cinematographers</a></li>
   <li><a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">Secure Hash Standard (FIPS 180-4), NIST</a></li>
   <li><a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow verifies copies, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [Silverstack and YoYotta alternatives for Mac](/alternatives/silverstack-yoyotta/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/) &middot; [MediaFlowSwift vs Hailo](/vs/hailo/)
+[All guides](/guides/) &middot; [Silverstack and YoYotta alternatives for Mac](/alternatives/silverstack-yoyotta/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs Carbon Copy Cloner](/vs/carbon-copy-cloner/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/) &middot; [MediaFlowSwift vs Hailo](/vs/hailo/) &middot; [MediaFlowSwift vs Photo Mechanic](/vs/photo-mechanic/)
