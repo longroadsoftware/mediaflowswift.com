@@ -18,7 +18,7 @@ faq:
   - q: "How do I get my clips into Final Cut Pro already organized?"
     a: "In MediaFlowSwift, choose Workflow → Plan & Deliver → NLE Template Export and select the Final Cut Pro target. Pick which field becomes events and which becomes keyword collections, set the clip filter and metadata options, then click Export… and save the .fcpxml file. In Final Cut Pro, choose File → Import → XML and pick that file."
   - q: "What arrives in Final Cut Pro as keywords?"
-    a: "Your tags, the star rating (for example \"★★★★ (4)\"), the select status (Hero, Maybe or Reject), scene, shot and circle take, and the place name worked out from the clip's GPS coordinates. Metadata Options lets you switch off tags, ratings and scene/shot data if you don't want them; the place name always travels."
+    a: "Your tags, the star rating (for example \"★★★★ (4)\"), the select status (Hero, Maybe or Reject), and the place name worked out from the clip's GPS coordinates. Scene, shot and take come across differently, as a marker at the start of the clip. Metadata Options lets you switch off tags, ratings and the scene/shot marker if you don't want them; the place name always travels."
   - q: "Where do camera names end up in Final Cut Pro?"
     a: "Each clip's camera name becomes its Reel metadata. You can also choose Camera as the field for events or keyword collections, so an event or collection holds every clip from one camera."
   - q: "Do rejected clips show as rejected in Final Cut Pro?"
