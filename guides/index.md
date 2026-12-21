@@ -16,6 +16,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 | If you want to… | Read |
 |---|---|
+| Copy video off an SD card and know every file made it | [Copy Video from an SD Card to a Mac](/guides/copy-video-from-sd-card-to-mac/) |
 | Format a card and be sure the footage is safe | [Is It Safe to Erase Your Card?](/guides/verify-footage-copied-before-erasing-card/) |
 | Stop a re-imported card from doubling up your footage | [Avoid Importing the Same Footage Twice](/guides/avoid-importing-duplicate-footage-twice-mac/) |
 | Have a second copy before the card goes back in the camera | [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) |
@@ -65,6 +66,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How MediaFlowSwift Proves Every Copy](/proof/)**
   What gets checksummed, read back and recorded at import, at organize, and right before a delete — in the version you can download today.
+
+- **[How to Copy Video from an SD Card to a Mac (and Check It All Came Across)](/guides/copy-video-from-sd-card-to-mac/)**
+  Finder, Image Capture and Photos all copy a card. What each is good for, what can go wrong, and how to know every file made it.
 
 - **[Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/)**
   Checksums, not playback, prove a copy is safe. What gets checked at import, at organize and before Clear Card, and what never does.
