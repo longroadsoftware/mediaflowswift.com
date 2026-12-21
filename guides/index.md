@@ -34,6 +34,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
 | Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
 | Import a Sony or Canon card without breaking its folders | [Organize Sony and Canon Footage](/guides/organize-sony-canon-camera-footage-on-mac/) |
+| Find the movies on a Canon EOS R or Cinema EOS card, and know which formats to copy yourself | [Organize Canon EOS R and Cinema EOS Footage](/guides/organize-canon-eos-r-footage-on-mac/) |
 | Spot an FX3 or FX30 proxy file before it lands in your project by mistake | [Organize Sony FX3 and FX30 Footage](/guides/organize-sony-fx3-fx30-footage-on-mac/) |
 | Import ProRes or converted BRAW footage from a Blackmagic camera | [Organize Blackmagic Camera Footage](/guides/organize-blackmagic-camera-footage-on-mac/) |
 | Import a Lumix card without mixing it up with an older Panasonic P2 one | [Organize Panasonic Lumix Footage](/guides/organize-panasonic-lumix-footage-on-mac/) |
@@ -125,6 +126,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize Sony FX3 and FX30 Footage on a Mac](/guides/organize-sony-fx3-fx30-footage-on-mac/)**
   What a proxy file looks like in the import list when Proxy Recording is on, two-card and S&Q shoots, and when the card is safe to format.
+
+- **[How to Organize Canon EOS R and Cinema EOS Footage on a Mac](/guides/organize-canon-eos-r-footage-on-mac/)**
+  Canon movies aren't always in DCIM. Import MP4 and MOV with every copy checked, and copy .CRM, MXF and CR3 files yourself before you format.
 
 - **[How to Organize Blackmagic Camera Footage on a Mac](/guides/organize-blackmagic-camera-footage-on-mac/)**
   ProRes clips import straight from the card; Blackmagic RAW needs converting first. Why Clear Card finds nothing to clear on a Blackmagic card either way.
