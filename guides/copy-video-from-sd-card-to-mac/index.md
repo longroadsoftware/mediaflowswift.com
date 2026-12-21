@@ -5,15 +5,12 @@ description: "Finder, Image Capture and Photos can all copy a card. What each on
 published: "2026-12-21"
 updated: "2026-12-21"
 permalink: /guides/copy-video-from-sd-card-to-mac/
-howto_name: "How to copy video from an SD card to a Mac with every file checked"
+howto_name: "How to copy video from an SD card to a Mac with Finder"
 howto_steps:
-  - 'Put the card in the Mac''s SD slot or a card reader and wait for it to show up in Finder'
-  - 'In MediaFlowSwift, open your project and choose File → Import…'
-  - 'Under Cards & drives, choose the card from the Choose Card… menu (a single card is picked for you)'
-  - 'Check the files to bring in and set the Camera picker to the camera that shot them'
-  - 'Click Import Selected and wait for the completion card to say every clip was copied and checked against the card'
-  - 'Copy out by hand, in Finder, any files the sheet lists as left out that you want to keep'
-  - 'Click Eject, and pull the card only once MediaFlowSwift says it is safe to remove'
+  - 'Make a new folder for this card first, on your Mac or on an external drive. Name it something you''ll understand in a year, like the date and the camera.'
+  - 'Open the card in Finder. Select everything at the top level of the card, not just the clips you can see, and drag it into the new folder.'
+  - 'Wait for the copy to finish. If Finder shows an error, don''t skip past it. Something didn''t copy.'
+  - 'Eject the card (the eject arrow next to it in the Finder sidebar) before you pull it out.'
 faq:
   - q: "What's the simplest way to copy video from an SD card to a Mac?"
     a: "Finder. Make a folder on your Mac or an external drive, open the card in Finder, select everything at the top level of the card, and drag it into that folder. Copy the whole card, not just the clips you can see in DCIM or PRIVATE, so the files the camera keeps beside each clip come along too. Then eject the card before you pull it out."
