@@ -173,7 +173,7 @@ MediaFlowSwift is a Mac app that handles the offload, the check and the clearing
 
 On a card laid out by the camera, such as a Sony card with a PRIVATE/M4ROOT folder, Clear Card deletes nothing. It checks every clip instead. Then it says "Safe to format this card in the camera" or "Not safe to format yet," and lists what is missing. Clear Card needs one verified, organized copy, not two. A second checked copy is a separate step, described in [two checked copies of a card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/).
 
-Once a card is cleared, the clips you just organized still need a home on the shelf. [Labeling and cataloging your archive drives](/guides/label-and-catalog-archive-drives-for-video/) covers numbering each drive and keeping a record of what's on it, so the next card you clear has somewhere checked to land.
+Once a card is cleared, the clips you organized still need a long-term home. [Labeling and cataloging your archive drives](/guides/label-and-catalog-archive-drives-for-video/) covers how MediaFlowSwift numbers each drive and keeps a record of which project is on it.
 
 The app also keeps a searchable library of every clip ([Managing Clips](/manual/managing-clips/)). It runs on Apple silicon and Intel Macs. A Windows version is coming. Dedicated offload apps such as [OffShoot](https://hedge.co/products/offshoot) (formerly Hedge) and Pomfort's [Silverstack XT](https://pomfort.com/silverstackxt/) also verify every copy and suit larger crews and on-set data work. Our [OffShoot comparison](/vs/offshoot/) sets out where each one fits.
 
