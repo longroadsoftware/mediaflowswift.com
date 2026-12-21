@@ -4,6 +4,14 @@ title: "How to Recover Deleted Video Footage from an SD Card on Mac"
 description: "Deleted or erased footage before you copied it off the card? Stop using the card, check the Trash, then try a recovery app. What recovery can and can't do, and how to stop it happening again."
 published: "2026-12-08"
 permalink: /guides/recover-deleted-video-footage-from-sd-card-mac/
+howto_name: "How to try to recover deleted footage on a Mac"
+howto_steps:
+  - 'Use a card reader. Put the card in a card reader or your Mac''s SD slot, not in the camera over USB. The camera may write to the card when it powers on.'
+  - 'Pick a recovery app. These scan a card for the remains of deleted files. Well-known names include PhotoRec (free and open source), Disk Drill, and the recovery tools some card makers offer for their own cards. We don''t sell or recommend any one of them, and we can''t say how well any one will do on your card.'
+  - 'Scan the whole card. Choose the card itself, not a folder on it, and let the deep scan finish.'
+  - 'Save everything to a different drive. Never to the card you''re recovering from.'
+  - 'Play each recovered clip all the way through. A clip can open, play a few seconds, and then stop. Check sound as well as picture.'
+  - 'Only then decide about the card. Keep it untouched until you''re sure you''ve got everything you can.'
 faq:
   - q: "Can I still recover a video after formatting the SD card?"
     a: "Sometimes. A quick format, the usual kind in a camera or in Disk Utility, mostly writes a fresh, empty file list and leaves the old clips where they were until new footage lands on top of them. A full or secure format overwrites the card, and after that there is nothing left to find. Stop using the card either way, and try a recovery app before you shoot on it again."

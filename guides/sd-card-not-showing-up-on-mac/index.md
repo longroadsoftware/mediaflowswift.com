@@ -5,6 +5,12 @@ description: "Your SD card or camera card won't mount or show up in Finder. Here
 published: "2026-12-08"
 updated: "2026-12-20"
 permalink: /guides/sd-card-not-showing-up-on-mac/
+howto_name: "How to tell whether an SD card problem is the reader or the card"
+howto_steps:
+  - 'Unplug the reader and plug it straight into a port on the Mac, not a hub, dock or monitor.'
+  - 'Try a different port on the Mac.'
+  - 'Try a different reader, or the Mac''s own SD slot if it has one.'
+  - 'Put a card you know is good into the same reader.'
 faq:
   - q: "Why does my SD card show up in Disk Utility but not in Finder?"
     a: "Disk Utility lists the card itself; Finder only shows a card once its volume is mounted. If the volume is grayed out in Disk Utility, select it and click Mount. Also check Finder → Settings, where External disks can be turned off for the sidebar and the desktop. If Mount fails, the Mac can reach the card but can't read what's on it, and that is a card problem, not a reader problem."
