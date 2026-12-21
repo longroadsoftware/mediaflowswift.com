@@ -3,7 +3,15 @@ layout: guide
 title: "How to Organize Podcast Video Footage on a Mac"
 description: "Keep host, guest and screen-share recordings apart across episodes, line up cameras that weren't synced on set, and find a quote for a highlight clip fast."
 published: "2026-12-12"
+updated: "2026-12-21"
 permalink: /guides/organize-podcast-video-footage-on-mac/
+howto_name: "How to import a podcast's video and audio sources without mixing them up"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives for a camera''s card, or Folder for a recording a call or screen-capture app already saved to disk'
+  - 'Review the file list and untick anything you don''t need'
+  - 'Set the Camera picker to the source that recorded it. If it isn''t listed, click New camera… and name it for the role, for example "Host Cam", "Guest Cam" or "Screen Share"'
+  - 'Click Import Selected'
 faq:
   - q: "Does MediaFlowSwift sync a host camera and a guest camera that were started separately?"
     a: "It doesn't build a multicam timeline, but Audio Sync works out how far apart they started by comparing their sound. Select the clips (or select none to compare every clip with sound in the project), choose Workflow → Analyze… → Audio Sync, and carry the offset it gives into your editing app. Clips need to share at least five seconds of sound, or half the shorter clip if it's under ten seconds, or Audio Sync says it couldn't find a confident match rather than guess."
@@ -63,7 +71,7 @@ A remote guest's camera, or a second camera a host started by hand, rarely start
 
 > Audio Sync finds how far apart in time your clips were started by comparing their sound. Use it to line up several cameras, or a sound recorder's file (a .WAV, for example) with your camera clips, before you set up a multi-camera edit in your NLE.
 
-Select the host and guest clips you want lined up (or select fewer than two clips to compare every clip with sound in the project), then choose Workflow → Analyze… → Audio Sync. Each pair gets an offset, such as "GuestCam.MP4 starts 3.4s after HostCam.MP4", for you to carry into your editing app. Clips need to share at least five seconds of sound, or half the shorter clip if it's under ten seconds; a screen-share recording with no mic of its own won't have anything to match against, so line that one up by eye on a shared moment instead.
+Select the host and guest clips you want lined up (or select fewer than two clips to compare every clip with sound in the project), then choose Workflow → Analyze… → Audio Sync. Each pair gets an offset, such as "GuestCam.MP4 starts 3.4s after HostCam.MP4", for you to carry into your editing app. Clips need to share at least five seconds of sound, or half the shorter clip if it's under ten seconds; a screen-share recording with no mic of its own won't have anything to match against, so line that one up by eye on a shared moment instead. The same approach works for any shoot with several cameras; see how to [organize multi-camera event footage](/guides/multi-camera-event-footage-workflow/).
 
 ## How do I catch a bad guest mic before I build the episode?
 
@@ -79,7 +87,7 @@ Once an episode is transcribed, the toolbar search field (Cmd+F) answers the que
 
 ## How do I hand an episode off to my editor?
 
-NLE Template Export (Workflow → Plan & Deliver → NLE Template Export) carries your organization with the clips. For Final Cut Pro, tags and star ratings travel as keywords, and you choose which fields become events and keyword collections, so a `tag:"ep042"` or a camera name is still there to filter by once the footage is inside Final Cut. For DaVinci Resolve, try the Final Cut Pro target's FCPXML on a small project first: MediaFlow writes version 1.11, which may be newer than your Resolve accepts. The other choice is the DaVinci Resolve target's EDL. An EDL has no file paths, so your editor must already have the clips, and it carries no tags, select status or audio flags; its rating and notes lines are comments that don't import. When the episode's tags need to travel with the clips, use the Final Cut Pro target (or Report → FCPXML), not the EDL.
+NLE Template Export (Workflow → Plan & Deliver → NLE Template Export) carries your organization with the clips. For Final Cut Pro, tags and star ratings travel as keywords, and you choose which fields become events and keyword collections, so a `tag:"ep042"` or a camera name is still there to filter by once the footage is inside Final Cut. For DaVinci Resolve, use the Final Cut Pro target's FCPXML with Create timeline of all clips left on: Resolve's File → Import → Timeline brings in a timeline with every clip, linked to its file. The other choice is the DaVinci Resolve target's EDL. An EDL has no file paths, so your editor must already have the clips, and it carries no tags, select status or audio flags; its rating and notes lines are comments that don't import. When the episode's tags need to travel with the clips, use the Final Cut Pro target (or Report → FCPXML), not the EDL.
 
 ## What about publishing?
 

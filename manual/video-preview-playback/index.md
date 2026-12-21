@@ -15,7 +15,7 @@ generated: tools/import-guide.sh
 
 Select a video clip to load it in the preview panel. The controls appear below the picture:
 
-- Seek slider — Drag to scrub through the clip. A marked in/out range is highlighted on it
+- Seek slider — Drag to scrub through the clip. A marked in/out range is highlighted on it, and a GoPro clip’s HiLights show as yellow ticks. Click a tick to set In and Out round that HiLight
 - Step Back — Move back one frame
 - Play / Pause — Start or stop playback
 - Step Forward — Move forward one frame
@@ -28,7 +28,58 @@ Press Space to play or pause the video in the preview, whatever you clicked last
 
 Making proxies is part of the Studio plan; see Plans and Pricing.
 
-See also: [Pop-Out Video Window](#pop-out-video-window), [Extracting Thumbnails and Subclips](#extracting-thumbnails-and-subclips)
+See also: [Pop-Out Video Window](#pop-out-video-window), [Extracting Thumbnails and Subclips](#extracting-thumbnails-and-subclips), [GoPro HiLights](#gopro-hilights)
+
+## GoPro HiLights
+
+*The moments you marked on a GoPro while filming show on the clip, a click sets In and Out round one, and a filter finds the clips that have them.*
+
+A GoPro marks a moment when you press its button while it records, or say “GoPro, HiLight.” The camera saves the mark inside the video file. MediaFlow reads those marks when it imports the clip. It only reads the file; it never changes it, and nothing is sent anywhere.
+
+- Seek slider — each HiLight is a yellow tick where it was marked. Click a tick to set In and Out round it
+- Inspector — the GoPro Telemetry section lists the part of the clip round each HiLight, for example 0:07–0:17. Click one to set In and Out to it
+- Search — the Marks filter, GoPro HiLights, shows only the clips that have one. Pick it under Filters, or type marks:hilights. A clip you select from what it finds opens with In and Out round its first HiLight
+
+### A HiLight as a Select
+
+Each HiLight stands for the part of the clip round it: from 5 seconds before it to 5 seconds after it, but never past the start or the end of the clip. Clicking a HiLight sets In and Out to that part and moves the playhead to In, so Play plays it, and Create Subclip makes a subclip of it. When two HiLights are so close that their parts overlap, they are one part. In Settings → Cameras, under GoPro HiLights, you can change how many seconds before and after, from 1 to 60 each.
+
+Selecting a clip from the Marks filter’s results sets In and Out only when they are not set yet, so marks you have just set stay. MediaFlow works the part out each time from the HiLight and the seconds in Settings; it does not save it with the clip.
+
+Only the marks you made are read. Newer GoPros also note moments the camera picked by itself; those are left out.
+
+This is for clips from the HERO5 and later. MediaFlow also looks where the HERO4 saves its marks, which should work but has not been tested with HERO4 clips.
+
+> **Tip:** The ticks and the Marks filter use the marks saved with a clip when it was imported. For a clip imported before this version of MediaFlow, the Inspector still lists its HiLights while the file can be reached, because it reads the file itself, but the seek slider shows no ticks and the Marks filter does not find the clip.
+
+See also: [Video Playback Controls](#video-playback-controls), [Filtering and Searching](/manual/managing-clips/#filtering-and-searching)
+
+## Shorts Finder
+
+*Suggests moments of a clip, 15 to 60 seconds long, that could make a Short, a Reel or a TikTok, says why, and lets you mark one as a select.*
+
+Select a video and open the Workflow Tools tab of the Inspector. Under Shorts, MediaFlow lists up to ten moments of the clip that could stand on their own as a short vertical video, the strongest first. Each one is between 15 and 60 seconds long and says why it was picked.
+
+The moments come from what MediaFlow already knows about the clip. Nothing new is read from the file and nothing is sent anywhere:
+
+- HiLights — a moment you marked on a GoPro while filming
+- The transcript — laughter, a reaction such as “wow” or “no way”, a line that ends in an exclamation mark, or a question
+- Your notes — a word of five letters or more from the clip’s notes, said in the clip
+- Selects — a clip you marked Hero, a circle take, or one with four or five stars says so on each of its moments
+
+Each moment starts a few seconds before what was found and runs on after it. It is widened so a line of speech is not cut off at either end, as long as it stays 60 seconds or shorter. Reasons close together make one moment. A clip you marked Reject, or one shorter than 15 seconds, gets no suggestions.
+
+### Trying a Moment and Marking It as a Select
+
+- Click a moment’s times to set In and Out to it and move the playhead to In, so Play plays it. Create Subclip then makes a subclip of it
+- Click the star beside a moment to mark it as a select of the clip. The star fills, and the moment is saved with the clip in the project file. Click it again to unmark it
+- If a later transcript or new notes change the suggested moments, a select you marked stays listed under Your other selects, with its star filled, so you can still try it or unmark it
+
+Marking a select never moves, renames or deletes your footage, and it does not make a new file. Making the vertical video itself is not part of MediaFlow yet. An older version of MediaFlowSwift that saves the project file leaves the selects out of it.
+
+> **Tip:** A clip with no transcript gets suggestions only from its HiLights. Transcribe the clip first (Transcript tab) for suggestions from what is said in it and from its notes.
+
+See also: [GoPro HiLights](#gopro-hilights), [Extracting Thumbnails and Subclips](#extracting-thumbnails-and-subclips), [Video Playback Controls](#video-playback-controls)
 
 ## Pop-Out Video Window
 
@@ -82,7 +133,7 @@ If you remove the clip a subclip was cut from, the subclip stays in the project 
 
 ### Marking In/Out Points
 
-In the Workflow Tools tab, click Mark In (I) or Mark Out (O) to set a mark at the current playback position. You can also press I or O after clicking the preview panel, so that it has keyboard focus. The marked range is highlighted on the seek slider, the In, Out and Duration times are listed in the tab, and the Create Subclip button shows the duration. Click Clear in the Workflow Tools tab to remove both marks.
+In the Workflow Tools tab, click Mark In (I) or Mark Out (O) to set a mark at the current playback position. You can also press I or O after clicking the preview panel, so that it has keyboard focus. On a GoPro clip, clicking a HiLight sets both marks round it; see GoPro HiLights. The marked range is highlighted on the seek slider, the In, Out and Duration times are listed in the tab, and the Create Subclip button shows the duration. Click Clear in the Workflow Tools tab to remove both marks.
 
 See also: [Video Playback Controls](#video-playback-controls), [Table and Grid Views](/manual/managing-clips/#table-and-grid-views), [Processing the Proxy Queue](/manual/batch-operations/#processing-the-proxy-queue)
 

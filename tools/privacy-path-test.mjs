@@ -79,6 +79,16 @@ for (const [where, text] of Object.entries(SEND)) {
   ok(`${where} does not say it asks only the first time`, !/first time, the app asks before it sends/i.test(text));
 }
 
+// 5. Downloads (LRS-8983): the privacy page says the counter notes the browser kind and system, one word
+//    each, never the version; no page still says downloads keep no browser details.
+const privacyText = texts["privacy.html"];
+const downloadsPara = (privacyText.match(/For a download it also notes[^.]*\.[^.]*\./) || [""])[0];
+ok("privacy.html says a download notes the browser kind and system", /kind of browser and system/.test(downloadsPara));
+ok("privacy.html names one-word examples (Safari, macOS)", /Safari/.test(downloadsPara) && /macOS/.test(downloadsPara));
+ok("privacy.html says the browser version is never kept", /never the browser.s version/.test(downloadsPara));
+for (const [where, text] of Object.entries(SEND))
+  ok(`${where} does not say downloads keep no browser details`, !/no browser details/i.test(text));
+
 // 4. Checking for a new version: from 1.13 the request names the app's version (User-Agent
 //    MediaFlowSwift/<version>, app develop WebUpdateSource.userAgent), and nothing else about you.
 const row = (pages["/privacy.html"].html.match(/<tr><td>Checking for a new version<\/td>[\s\S]*?<\/tr>/) || [""])[0];

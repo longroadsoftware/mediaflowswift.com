@@ -3,8 +3,16 @@ layout: guide
 title: "How to Organize Sony and Canon Mirrorless Footage on a Mac"
 description: "What's on a Sony or Canon mirrorless card, why you leave its folders alone, how to import every clip with a checked copy, and how to find the clips later."
 published: "2026-12-05"
-updated: "2026-12-19"
+updated: "2026-12-21"
 permalink: /guides/organize-sony-canon-camera-footage-on-mac/
+howto_name: "How to import a Sony or Canon camera card on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the body. If it isn''t listed, click New camera… and name it, for example "a7 IV" or "R6 B-cam"'
+  - 'Click Import Selected'
 faq:
   - q: "Where are the videos on a Sony mirrorless card?"
     a: "Not in DCIM. Sony puts movies in PRIVATE/M4ROOT/CLIP, with an XML file beside each clip, and keeps only still photos in DCIM. MediaFlowSwift's import scans the card's subfolders, so it finds the clips there."
@@ -118,6 +126,7 @@ Clips in DCIM are deleted only when their organized copy has been read back in f
 
 ## Other guides
 
+- [How to Organize Canon EOS R and Cinema EOS Footage on a Mac](/guides/organize-canon-eos-r-footage-on-mac/) — Canon on its own, including the R5 Mark II's movie folders outside DCIM and Cinema EOS XF-AVC cards.
 - [How to Organize Sony FX3 and FX30 Footage on a Mac](/guides/organize-sony-fx3-fx30-footage-on-mac/) — the same card layout, plus what a proxy file looks like in the import list when Proxy Recording is on.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second checked copy before the card goes back in the camera.
 - [How to Organize Panasonic Lumix Footage on a Mac](/guides/organize-panasonic-lumix-footage-on-mac/) — a mirrorless card too, but a plain DCIM one like a Canon card, not a camera-owned card like Sony's PRIVATE/M4ROOT.

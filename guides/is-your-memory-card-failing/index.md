@@ -28,11 +28,11 @@ The checks below need nothing but your Mac and the card. MediaFlowSwift comes in
 
 Watch for any of these, especially if the same card does it more than once:
 
-- **The camera itself complains.** A write error, a record error, or recording that stops on its own partway through a clip.
-- **Recording slows down.** A camera that drops frames or can't keep up with a high bitrate it handled fine before, on the same settings.
-- **A clip plays back wrong.** Green or pink blocks, frozen frames, or a clip that stops short of where the camera said it ended.
-- **The card disconnects mid-copy.** It needs to be unplugged and reseated, or macOS says a disk "was not ejected properly" for a card that was never manually ejected.
-- **Files that should be there aren't.** A folder that's missing clips the camera's own counter says should exist.
+- The camera itself complains: a write error, a record error, or recording that stops on its own partway through a clip.
+- Recording slows down: a camera that drops frames or can't keep up with a high bitrate it handled fine before, on the same settings.
+- A clip plays back wrong: green or pink blocks, frozen frames, or a clip that stops short of where the camera said it ended.
+- The card disconnects mid-copy: it needs to be unplugged and reseated, or macOS says a disk "was not ejected properly" for a card that was never manually ejected.
+- Files that should be there aren't: a folder that's missing clips the camera's own counter says should exist.
 
 One glitchy clip from a long day of shooting isn't a verdict. The same card showing two of these signs, or one of them twice, is.
 
