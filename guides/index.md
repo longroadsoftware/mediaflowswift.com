@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-20"
+updated: "2026-12-21"
 permalink: /guides/
 ---
 # Guides
@@ -16,6 +16,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 | If you want to… | Read |
 |---|---|
+| Copy video off an SD card and know every file made it | [Copy Video from an SD Card to a Mac](/guides/copy-video-from-sd-card-to-mac/) |
 | Format a card and be sure the footage is safe | [Is It Safe to Erase Your Card?](/guides/verify-footage-copied-before-erasing-card/) |
 | Stop a re-imported card from doubling up your footage | [Avoid Importing the Same Footage Twice](/guides/avoid-importing-duplicate-footage-twice-mac/) |
 | Have a second copy before the card goes back in the camera | [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) |
@@ -26,6 +27,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Spot the warning signs a card is starting to fail, before a clip is lost | [Is Your Memory Card Failing?](/guides/is-your-memory-card-failing/) |
 | Fix clips that show as missing after a drive change | [Footage Missing After a Move](/guides/footage-missing-after-moving-to-external-drive/) |
 | Stop sorting folders by hand | [Automate File Organization](/guides/automate-video-file-organization-on-mac/) |
+| Know what's actually safe to delete when your Mac is full | [Is It Safe to Delete Raw Footage?](/guides/safe-to-delete-raw-footage-mac/) |
 | Get iPhone videos off the phone without Photos, dates and places intact | [Organize iPhone Video](/guides/organize-iphone-video-on-mac/) |
 | Get a holiday week of video off several family phones and onto one Mac | [Family Holiday Videos from Several Phones](/guides/family-holiday-videos-from-several-phones-on-mac/) |
 | Sort GoPro clips and keep long recordings together | [Organize GoPro Footage](/guides/organize-gopro-footage-on-mac/) |
@@ -33,6 +35,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
 | Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
 | Import a Sony or Canon card without breaking its folders | [Organize Sony and Canon Footage](/guides/organize-sony-canon-camera-footage-on-mac/) |
+| Find the movies on a Canon EOS R or Cinema EOS card, and know which formats to copy yourself | [Organize Canon EOS R and Cinema EOS Footage](/guides/organize-canon-eos-r-footage-on-mac/) |
 | Spot an FX3 or FX30 proxy file before it lands in your project by mistake | [Organize Sony FX3 and FX30 Footage](/guides/organize-sony-fx3-fx30-footage-on-mac/) |
 | Import ProRes or converted BRAW footage from a Blackmagic camera | [Organize Blackmagic Camera Footage](/guides/organize-blackmagic-camera-footage-on-mac/) |
 | Import a Lumix card without mixing it up with an older Panasonic P2 one | [Organize Panasonic Lumix Footage](/guides/organize-panasonic-lumix-footage-on-mac/) |
@@ -49,12 +52,14 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Empty this year's cards and put the year on a shelf drive | [Empty Your Cards and Archive the Year](/guides/empty-memory-cards-and-archive-the-year-mac/) |
 | Know which shelf drive holds an old project | [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/) |
 | Bring a drive you filled by hand into MediaFlowSwift | [Bring Existing Archive Drives into MediaFlowSwift on a Mac](/guides/bring-existing-archive-drives-into-mediaflow/) |
+| Check an old archive drive still has every file | [Do Archive Drives Go Bad Sitting on a Shelf?](/guides/do-archive-drives-go-bad-on-a-shelf/) |
 | Get from 300 clips to your best 30 | [Review and Pick Selects](/guides/review-and-pick-selects-on-a-mac/) |
 | Stop 4K footage from stuttering when it plays off a NAS | [Play Footage Smoothly From a Network Drive](/guides/play-footage-smoothly-from-network-drive-mac/) |
 | Find the clip where someone said a phrase | [Search by What Was Said](/guides/search-video-by-what-was-said/) |
 | Line up a field recorder with your camera, without timecode | [Sync a Recorder with Your Camera Footage](/guides/sync-audio-recorder-with-camera-footage-mac/) |
 | Plan shots before you shoot, then check you got every angle | [Digital Shot List and Scene Log](/guides/digital-shot-list-and-scene-log-on-mac/) |
 | Send a director a day's report, or an editor a file | [Dailies Report and Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) |
+| Get organized clips into Final Cut Pro with keywords and camera names | [Import into Final Cut Pro with Keywords](/guides/import-footage-into-final-cut-pro-with-keywords/) |
 | See where each clip was shot | [Find Where Footage Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) |
 | Write a YouTube title, description and chapters | [YouTube Title, Chapters and Tags](/guides/write-youtube-title-description-chapters-tags/) |
 
@@ -62,6 +67,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How MediaFlowSwift Proves Every Copy](/proof/)**
   What gets checksummed, read back and recorded at import, at organize, and right before a delete — in the version you can download today.
+
+- **[How to Copy Video from an SD Card to a Mac (and Check It All Came Across)](/guides/copy-video-from-sd-card-to-mac/)**
+  Finder, Image Capture and Photos all copy a card. What each is good for, what can go wrong, and how to know every file made it.
 
 - **[Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/)**
   Checksums, not playback, prove a copy is safe. What gets checked at import, at organize and before Clear Card, and what never does.
@@ -123,6 +131,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[How to Organize Sony FX3 and FX30 Footage on a Mac](/guides/organize-sony-fx3-fx30-footage-on-mac/)**
   What a proxy file looks like in the import list when Proxy Recording is on, two-card and S&Q shoots, and when the card is safe to format.
 
+- **[How to Organize Canon EOS R and Cinema EOS Footage on a Mac](/guides/organize-canon-eos-r-footage-on-mac/)**
+  Canon movies aren't always in DCIM. Import MP4 and MOV with every copy checked, and copy .CRM, MXF and CR3 files yourself before you format.
+
 - **[How to Organize Blackmagic Camera Footage on a Mac](/guides/organize-blackmagic-camera-footage-on-mac/)**
   ProRes clips import straight from the card; Blackmagic RAW needs converting first. Why Clear Card finds nothing to clear on a Blackmagic card either way.
 
@@ -168,6 +179,12 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[Bring Existing Archive Drives into MediaFlowSwift on a Mac](/guides/bring-existing-archive-drives-into-mediaflow/)**
   Catalog a drive you filled by hand, so Search finds its clips and MediaFlowSwift says which drive to fetch. No footage on it is changed.
 
+- **[Do Archive Drives Go Bad Sitting on a Shelf? How to Check Yours](/guides/do-archive-drives-go-bad-on-a-shelf/)**
+  A drive in a drawer can lose files without telling you. Read every file on it again once a year, and fix what changed while another copy still exists.
+
+- **[Is It Safe to Delete Raw Video Footage on a Mac?](/guides/safe-to-delete-raw-footage-mac/)**
+  Free Up Space clears the card original and the import copy once an organized copy proves it's safe. The organized copy itself waits for Archive to USB.
+
 ## Reviewing, finding and handing off footage
 
 - **[How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/)**
@@ -187,6 +204,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/)**
   A by-day report for a director to read, and a separate export for your editor's software.
+
+- **[How to Import Footage into Final Cut Pro with Keywords on a Mac](/guides/import-footage-into-final-cut-pro-with-keywords/)**
+  NLE Template Export brings your clips into Final Cut sorted into events, with keywords, ratings, notes and camera names already on them.
 
 - **[Find Where a Video Clip Was Filmed on Mac (Shoot Map)](/guides/find-where-footage-was-filmed-shoot-map/)**
   The Shoot Map pins every clip with GPS data by location, clustered and clickable. It also covers which clips have GPS data, and what the map sends to Apple.

@@ -3,8 +3,15 @@ layout: guide
 title: "How to Create a Dailies Report and Hand-Off File on a Mac"
 description: "Generate Dailies builds a by-day report for a director to read on a Mac. A separate export hands your organization to an editor's software."
 published: "2026-10-13"
-updated: "2026-12-20"
+updated: "2026-12-21"
 permalink: /guides/dailies-report-and-hand-off-file-for-editor/
+howto_name: "How to create a dailies report on a Mac"
+howto_steps:
+  - 'Open a project with media clips'
+  - 'Choose Workflow → Plan & Deliver → Generate Dailies'
+  - 'Turn Group by Scene, Group by Camera, Circle Takes, Ratings, Timecodes and Notes on or off, as you want them in the report'
+  - 'Pick HTML (a dark-themed web page, styled for reading on a screen), CSV (for a spreadsheet) or Plain Text (for email or printing)'
+  - 'Click Generate Dailies and choose where to save it'
 faq:
   - q: "How do I create the dailies report?"
     a: "Open a project with media clips, then choose Workflow → Plan & Deliver → Generate Dailies. Turn grouping by scene and camera, circle takes, ratings, timecodes and notes on or off as you want them, then pick HTML, CSV or plain text. Click Generate Dailies and choose where to save it. For the most useful report, rate and tag clips first, or run them through Review, before you generate it."
@@ -82,8 +89,10 @@ The Final Cut Pro export is the one built to carry your organization (categories
 
 ## Other guides
 
+- [How to Import Footage into Final Cut Pro with Keywords on a Mac](/guides/import-footage-into-final-cut-pro-with-keywords/) — the Final Cut Pro hand-off step by step, and what arrives on each clip.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rate and tag clips before you generate a dailies report.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — keep a record of which numbered drive each project's footage is archived to.
+- [How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/) — log scene, shot type and take on set, so a dailies report can tell a director what was actually covered.
 
 [All guides](/guides/) — the full list.
 

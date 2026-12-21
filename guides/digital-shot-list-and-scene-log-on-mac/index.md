@@ -1,7 +1,7 @@
 ---
 layout: guide
 title: "How to Keep a Digital Shot List and Scene Log on a Mac"
-description: "Build a shot list before you shoot, log each clip's scene, shot type, take and camera angle as you capture it, then run the Continuity pass to see what's still missing before you leave."
+description: "Build a shot list before you shoot, log each clip's scene and take as you capture it, then run Continuity to see what's still missing before you leave."
 published: "2026-12-19"
 updated: "2026-12-20"
 permalink: /guides/digital-shot-list-and-scene-log-on-mac/

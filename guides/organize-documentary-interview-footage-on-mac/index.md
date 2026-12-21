@@ -95,6 +95,7 @@ If your subject tags and ratings matter to the edit, use NLE Template Export, no
 - [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — sending a producer a report and an editor a hand-off file.
 - [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — keeping several cameras and parts of a day apart, the same way.
 - [How to Organize Podcast Video Footage on a Mac](/guides/organize-podcast-video-footage-on-mac/) — naming cameras by role instead of tagging by subject, and finding a highlight quote the same way by what was said.
+- [How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/) — logging the scene, take and camera angle for each clip as you shoot, and checking coverage before the subject leaves.
 
 [All guides](/guides/) — the full list.
 

@@ -3,8 +3,13 @@ layout: guide
 title: "How to Keep Two Checked Copies of a Memory Card on a Mac"
 description: "Import a card to two places at once with Also copy to, or archive the project to a second drive later. Two checksum-verified copies either way."
 published: "2026-10-13"
-updated: "2026-12-20"
+updated: "2026-12-21"
 permalink: /guides/two-checked-copies-of-a-card-on-a-mac/
+howto_name: "How to make a second checked copy of a card later, from an existing project"
+howto_steps:
+  - 'In the Finder, copy the organized folders into the project folder, keeping the folder layout they already have. Copy, don''t move. A move would take away your only other copy of those clips before anything has checked the new one.'
+  - 'Choose Workflow → Repair → Change destination folder… and pick the folder you copied them into. MediaFlowSwift looks for each organized clip there, in the same folder it had under the old destination. Then it asks whether to point the project at what it finds.'
+  - 'For any clip it doesn''t find, choose Workflow → Repair → Relink Missing Media…, then Workflow → Repair → Re-check files, and confirm the Where column shows nothing still missing.'
 faq:
   - q: "How do I get two checked copies of a card in one import?"
     a: "Turn on Also copy to on the Import sheet and pick a second folder or drive. MediaFlowSwift reads the card once, writes each clip to both places, then reads each copy back from its own drive and compares it with the card before counting it. The second place can't be the card itself or the same folder as the first copy."
@@ -143,6 +148,7 @@ Once Image Capture has handed a file over, MediaFlowSwift copies it to your impo
 
 ## Other guides
 
+- [How to Copy Video from an SD Card to a Mac (and Check It All Came Across)](/guides/copy-video-from-sd-card-to-mac/) — getting the first copy right, with Finder or a checked import.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what the checksum check proves before you format.
 - [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/) — the warning signs that come before a card gives out, and when to stop using one.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — numbered drives, and a record of what went where.

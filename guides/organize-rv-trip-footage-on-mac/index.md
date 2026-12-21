@@ -121,6 +121,7 @@ A file no project imported reads "Not imported" and is kept. [Is It Safe to Eras
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — the same checked-import routine for a dedicated camera riding along on the trip.
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-import a card after another stop without copying the same clips twice.
 - [How to Find Where Each Clip in Your Project Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) — the Shoot Map's pins, clusters and privacy settings, in full.
+- [How to Play Footage Smoothly From a NAS or Network Drive on a Mac](/guides/play-footage-smoothly-from-network-drive-mac/) — a proxy for footage that stutters once it's archived to a network drive back home.
 
 [All guides](/guides/) — the full list.
 

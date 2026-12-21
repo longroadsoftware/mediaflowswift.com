@@ -4,7 +4,9 @@
    (redirects followed, a 200, and the heading a #link names). A page with `faq` front matter, on a layout that shows
    it (the manual's and the blog's; guides write their questions into the page instead), must show each question
    and answer, in order, under its "Frequently asked questions" heading (#faq), with the same ones in its FAQPage
-   structured data, whose #faq address lands on that heading (LRS-9088, review of #346). -v also prints each link's
+   structured data, whose #faq address lands on that heading (LRS-9088, review of #346). A guide with `howto_steps`
+   must have a HowTo with a name whose steps are, word for word and in order, one whole numbered list a visitor sees
+   on the page; an @id on it must land (LRS-9089, review of #348). -v also prints each link's
    words next to the H1 of the page it lands on, so a reworded link can be read against where it goes.
 
      node tools/page-path-test.mjs [-v]                       every page this branch changed (vs origin/main): its
@@ -40,6 +42,26 @@ const ok = (name, cond, more = "") => { if (cond) pass++; else { fail++; console
 const { mf } = await startSiteWorker({ markdown: true });
 const land = lander(mf, "page-path-test");
 
+/** The page's structured data (JSON-LD) item of this @type, as search engines read it. */
+const structured = (html, type) => [...html.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)]
+  .flatMap((m) => { const d = JSON.parse(m[1]); return d["@graph"] ?? [d]; }).find((n) => n["@type"] === type);
+
+/** The page's HowTo as search engines read it, against the numbered lists (<ol>) a visitor follows on the page:
+    its steps must be exactly one of them, every item in order. */
+async function checkHowto(where, html) {
+  const schema = structured(html, "HowTo");
+  ok(`${where}: HowTo has a name`, !!plainText(String(schema?.name ?? "")), JSON.stringify(schema?.name));
+  const steps = JSON.stringify((schema?.step ?? []).map((s) => plainText(String(s.text ?? ""))));
+  const lists = [...html.matchAll(/<ol[\s>][^]*?<\/ol>/g)]
+    .map((m) => JSON.stringify([...m[0].matchAll(/<li>([^]*?)<\/li>/g)].map((li) => plainText(li[1]))));
+  ok(`${where}: HowTo's steps are one numbered list on the page, in order`, steps !== "[]" && lists.includes(steps),
+    `HowTo ${steps} page lists ${lists.join(" ")}`);
+  ok(`${where}: HowTo steps numbered 1 to n`, (schema?.step ?? []).every((s, i) => s.position === i + 1));
+  if (!schema?.["@id"]) return;
+  const id = new URL(schema["@id"]).hash.slice(1), to = await land(schema["@id"]);
+  ok(`${where}: HowTo ${schema["@id"]} lands`, to?.status === 200 && !!id && to.html.includes(`id="${id}"`));
+}
+
 /** The page's FAQ as a visitor reads it (under #faq) and as search engines read it (FAQPage), against its front matter. */
 async function checkFaq(where, html, faq) {
   const want = JSON.stringify(faq.map((f) => [plainText(f.q), plainText(f.a)]));
@@ -47,9 +69,7 @@ async function checkFaq(where, html, faq) {
   ok(`${where}: FAQ under its heading`, /<h2 id="faq">Frequently asked questions<\/h2>/.test(section));
   const shown = [...section.matchAll(/<h3>([^]*?)<\/h3>\s*<p>([^]*?)<\/p>/g)].map((m) => [plainText(m[1]), plainText(m[2])]);
   ok(`${where}: shows its ${faq.length} FAQ(s)`, JSON.stringify(shown) === want, JSON.stringify(shown));
-  const graph = [...html.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)]
-    .flatMap((m) => { const d = JSON.parse(m[1]); return d["@graph"] ?? [d]; });
-  const schema = graph.find((n) => n["@type"] === "FAQPage");
+  const schema = structured(html, "FAQPage");
   const listed = (schema?.mainEntity ?? []).map((q) => [plainText(q.name), plainText(q.acceptedAnswer.text)]);
   ok(`${where}: FAQPage has the same FAQ(s)`, JSON.stringify(listed) === want, JSON.stringify(listed));
   const to = schema && await land(schema["@id"]);
@@ -70,6 +90,7 @@ try {
       if (served.title || ROOT !== ".") ok(`${where}: <title> has "${title}"`, served.title.includes(title), `got "${served.title}"`);
     }
     if (source?.front?.faq && faqLayouts.has(source.fields.layout)) await checkFaq(where, page.html, source.front.faq);
+    if (source?.front?.howto_steps) await checkHowto(where, page.html);
     if (verbose) console.log(`${where}\n  H1     ${served.h1}\n  title  ${served.title || "(not built without Jekyll)"}`);
     const links = await followLinks(where, page.html, land, ok, (link, to) => {
       if (verbose) console.log(`  ${to.status} ${link.href}\n      "${link.text}" -> ${to.url.pathname} "${h1Of(to.html)}"`);

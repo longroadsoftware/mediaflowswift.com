@@ -1,10 +1,16 @@
 ---
 layout: guide
 title: "SD Card Not Showing Up on Mac? Here's the Fix"
-description: "Your SD card or camera card won't mount, doesn't show up in Finder, or looks unreadable. Here's what to check before you risk reformatting a card that still has footage on it."
+description: "Your SD card or camera card won't mount or show up in Finder. Here's what to check before you risk reformatting a card that still has footage on it."
 published: "2026-12-08"
-updated: "2026-12-19"
+updated: "2026-12-21"
 permalink: /guides/sd-card-not-showing-up-on-mac/
+howto_name: "How to tell whether an SD card problem is the reader or the card"
+howto_steps:
+  - 'Unplug the reader and plug it straight into a port on the Mac, not a hub, dock or monitor.'
+  - 'Try a different port on the Mac.'
+  - 'Try a different reader, or the Mac''s own SD slot if it has one.'
+  - 'Put a card you know is good into the same reader.'
 faq:
   - q: "Why does my SD card show up in Disk Utility but not in Finder?"
     a: "Disk Utility lists the card itself; Finder only shows a card once its volume is mounted. If the volume is grayed out in Disk Utility, select it and click Mount. Also check Finder → Settings, where External disks can be turned off for the sidebar and the desktop. If Mount fails, the Mac can reach the card but can't read what's on it, and that is a card problem, not a reader problem."
@@ -115,10 +121,12 @@ If Get Info shows space used but you can't find any files, don't format the card
 
 ## Other guides
 
+- [How to Copy Video from an SD Card to a Mac (and Check It All Came Across)](/guides/copy-video-from-sd-card-to-mac/) — once the card mounts, how to copy it and know every file came across.
 - [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/) — warning signs to watch for once a card mounts and reads, but still isn't acting right.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — how to know a copy is good before the card is cleared.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second copy before the card goes back in the camera.
 - [Footage Missing on a Mac After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — when the drive shows up fine, but your projects can't find the clips.
+- [How to Empty Memory Cards and Archive the Year on a Mac](/guides/empty-memory-cards-and-archive-the-year-mac/) — clearing a card safely once it's showing up again.
 
 [All guides](/guides/) — the full list.
 

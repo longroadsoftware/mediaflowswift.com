@@ -4,6 +4,14 @@ title: "How to Organize DJI Osmo Pocket and Osmo Action Footage on a Mac"
 description: "What an Osmo Pocket or Osmo Action card writes, including the Osmo 360's .OSV and .LRF pair and the D-Log M color profile, and how to import, file and clear it safely."
 published: "2026-12-20"
 permalink: /guides/organize-dji-osmo-pocket-action-footage-on-mac/
+howto_name: "How to import a DJI Osmo Pocket or Osmo Action card on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the gimbal or action camera. If it isn''t listed, click New camera… and name it, for example "Osmo Pocket 3" or "Osmo Action 5"'
+  - 'Click Import Selected'
 faq:
   - q: "Is an Osmo Pocket or Osmo Action card the same as a DJI drone card?"
     a: "Close, but they're a different product line. Both write into a DCIM folder, so they get the same plain DCIM rule in MediaFlowSwift. See How to Organize DJI Drone Footage on a Mac if you're after the drone line instead."

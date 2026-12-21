@@ -4,6 +4,14 @@ title: "How to Organize Insta360 and 360° Camera Footage on a Mac"
 description: "Copy an Insta360 card with every file checked, export 360° clips to MP4, then file them by camera and find them later by date, place or tag."
 published: "2026-12-05"
 permalink: /guides/organize-insta360-footage-on-mac/
+howto_name: "How to import Insta360 clips on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Folder, then click Choose Folder… and pick the export folder. For single-lens MP4 clips still on the card, pick Cards & drives instead'
+  - 'MediaFlowSwift scans the source, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the camera. If it isn''t listed, click New camera… and name it, for example "Insta360 X4"'
+  - 'Click Import Selected'
 faq:
   - q: "Does MediaFlowSwift import Insta360 INSV files?"
     a: "No. INSV and INSP are not formats MediaFlowSwift imports yet. The Import sheet counts them among the files left out and copies nothing. Export the clips to MP4 in Insta360 Studio first, then import the MP4 files."
@@ -106,6 +114,7 @@ Single-lens MP4 clips you imported from the card can reach that state. The .insv
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — drone clips filed by camera and found by date, place or tag.
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — the same checked-import routine for a mirrorless body shooting alongside the 360° camera.
 - [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — keeping a 360° camera's clips apart from every other device on the same trip.
+- [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping each camera's clips apart at an event, a 360° camera included, then lining them up with Audio Sync.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what each check proves before you format a card.
 
 [All guides](/guides/) — the full list.
