@@ -111,6 +111,7 @@ If you use iCloud Photos, deleting a video on the iPhone deletes it from iCloud 
 - [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — a phone, a GoPro and a drone on the same trip, each in its own folder.
 - [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) — the same import and folder routine for a GoPro card.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in.
+- [How to Put Family Holiday Videos from Several Phones onto One Mac](/guides/family-holiday-videos-from-several-phones-on-mac/) — the same import, for a whole family's phones on one trip instead of just yours.
 
 [All guides](/guides/) — the full list.
 

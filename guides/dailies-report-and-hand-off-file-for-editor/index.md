@@ -91,6 +91,7 @@ The Final Cut Pro export is the one built to carry your organization (categories
 
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rate and tag clips before you generate a dailies report.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — keep a record of which numbered drive each project's footage is archived to.
+- [How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/) — log scene, shot type and take on set, so a dailies report can tell a director what was actually covered.
 
 [All guides](/guides/) — the full list.
 

@@ -1,7 +1,7 @@
 ---
 layout: guide
 title: "How to Put Family Holiday Videos from Several Phones onto One Mac"
-description: "Bring a holiday week of video from three or four family phones into one place on a Mac, keep each phone's clips apart, find any day or moment again, and only then clear the phones."
+description: "Bring a holiday week of video from several family phones onto one Mac, keep each phone's clips apart, and find any day again before anyone clears a phone."
 published: "2026-12-19"
 updated: "2026-12-19"
 permalink: /guides/family-holiday-videos-from-several-phones-on-mac/

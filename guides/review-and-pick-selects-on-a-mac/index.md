@@ -116,6 +116,7 @@ Its sharpness check samples a single frame near the start of the clip. A clip th
 
 - [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — circle takes and ratings, laid out by shooting day.
 - [How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/) — finding a clip by a line in it, not just its filename.
+- [How to Play Footage Smoothly From a NAS or Network Drive on a Mac](/guides/play-footage-smoothly-from-network-drive-mac/) — make a proxy first so Review doesn't stutter on footage that lives on a network drive.
 - [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto stops once a copy is verified; this is the review step MediaFlowSwift adds after it.
 - [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO's pages are about tape archiving; see where frame-accurate review fits in MediaFlowSwift instead.
 - [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/) — Premiere's Ingest copies a card; MediaFlowSwift rates and sorts clips with the keyboard above before you ever open an editor.
