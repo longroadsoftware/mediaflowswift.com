@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize Fujifilm Footage on a Mac"
 description: "Fujifilm X-T5, X-H2S and GFX cards write video as plain DCIM MOV or MP4. MediaFlowSwift imports it with a checksum check, sorts it by camera, and only clears the card once the copy is proved."
 published: "2026-12-20"
+updated: "2026-12-20"
 permalink: /guides/organize-fujifilm-footage-on-mac/
 faq:
   - q: "Is Fujifilm's F-Log or F-Log2 a separate video format?"
@@ -16,9 +17,7 @@ faq:
 ---
 # How to Organize Fujifilm Footage on a Mac
 
-To organize Fujifilm footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card. A Fujifilm card is a plain DCIM card, like a Lumix or Canon mirrorless card, so it gets the ordinary Clear Card rule, not a camera-owned one.
-
-Next: what's on a Fujifilm card, how to import and file the clips, and when the card is safe to format.
+A Fujifilm card is a plain DCIM card, the same layout as a Lumix or Canon mirrorless card, so there's no camera-owned clip list to hunt for before you clear it. Import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media: every clip gets copied into a folder for its category and a folder for its camera, with every copy checked against the card before anything is deleted.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
