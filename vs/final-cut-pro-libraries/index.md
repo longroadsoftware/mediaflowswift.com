@@ -3,7 +3,7 @@ layout: guide
 title: "Organizing Footage in Final Cut Pro Libraries: MediaFlowSwift vs Final Cut Alone"
 description: "Organizing your footage inside Final Cut Pro libraries? What Final Cut does well, where a checked offload and a searchable archive help, and when you need both."
 published: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-21"
 permalink: /vs/final-cut-pro-libraries/
 ---
 <script type="application/ld+json">
@@ -48,7 +48,7 @@ Apple's guide describes searching the library, events or folders you select in t
 
 - MediaFlowSwift is not an editor, and doesn't open or read a Final Cut Pro library. It leaves libraries alone when it catalogs a drive, and keeps a library's shortcuts as shortcuts when it moves or archives the project folder that holds it.
 - Rejected clips don't arrive as rejected in Final Cut Pro. They carry a keyword for their select status, so you can filter on it there.
-- If you also take footage into DaVinci Resolve, the Final Cut Pro file MediaFlowSwift writes may be newer than your version of Resolve accepts, so try it on a small project first.
+- If you also take footage into DaVinci Resolve, it can import the same Final Cut Pro file through File → Import → Timeline, as a timeline with every clip linked to its file.
 - MediaFlowSwift imports MP4, MOV, M4V and AVI video, and JPG, JPEG, PNG, HEIC and DNG stills. It leaves out other formats, such as MTS, MXF, BRAW and R3D.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later.
 - Apple's Final Cut Pro guide describes no checksum check of an import, no camera or category folders on your drives and no record of numbered archive drives.
@@ -101,4 +101,4 @@ You don't have to pick. Final Cut Pro is where you edit, and its library is a go
 
 <p>Comparing more ways to keep a video library? See <a href="/blog/2026/11/best-mac-video-library-app/">the best Mac video library app, compared by kind</a>.</p>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs iMovie](/vs/imovie/) &middot; [MediaFlowSwift vs keeping videos in Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing footage in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs DaVinci Resolve's Clone tool](/vs/davinci-resolve-clone-tool/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs iMovie](/vs/imovie/) &middot; [MediaFlowSwift vs keeping videos in Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing footage in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs keeping videos in Apple Photos](/vs/apple-photos/)
