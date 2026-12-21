@@ -26,7 +26,7 @@ Import now has checkboxes for video, photos and audio, so a card with a bit of e
 
 ## Standard shot types and ready-made edit notes
 
-New projects start with shot-type categories like Close-Up, Insert and Reaction already in place. Older projects can add them too, with one click on Add Standard Shot Types in Manage Categories. Edit notes such as J Cut, L Cut and Dissolve are ready-made tags, so you can mark what a clip is and leave yourself a note for the edit in the same pass through the footage. See [Adding, Renaming, Retiring and Removing Categories](/manual/tags-categories/#adding-renaming-retiring-and-removing-categories) in the manual.
+New projects start with shot-type categories like Close-Up, Insert and Reaction already in place. Older projects can add them too, with one click on Add Standard Shot Types in Settings &rsaquo; Categories. Edit notes such as J Cut, L Cut and Dissolve are ready-made tags, so you can mark what a clip is and leave yourself a note for the edit in the same pass through the footage. See [Adding, Renaming, Retiring and Removing Categories](/manual/tags-categories/#adding-renaming-retiring-and-removing-categories) in the manual.
 
 ## Use a clip from another project without re-importing it
 
@@ -44,4 +44,4 @@ You can now join the release mailing list right from the app, no trip to the web
 
 Mike's footage used to live on numbered USB sticks, tracked in a paper notepad, which works fine right up until the one sheet with the numbers on it goes missing. Manage Archive Volumes now does that bookkeeping for you. It shows when each archive drive was last checked, and Check This Drive reads every file again and compares it with the fingerprint MediaFlowSwift took when you archived it. A year after the last check (you can change how long in Settings), the drive shows Checkup Due, so a drive sitting on a shelf is less likely to fail without anyone noticing.
 
-MediaFlowSwift is free to try for 14 days, with no account to make. [Download it here](/download.html). Settings &rsaquo; Privacy still controls what, if anything, leaves your Mac.
+MediaFlowSwift is free to try for 14 days, with no account to make. [Download it here](/download.html). Settings &rsaquo; Privacy lists everything the app sends, and to whom.
