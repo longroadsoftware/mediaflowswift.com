@@ -4,6 +4,14 @@ title: "How to Organize Multi-Camera Event Footage on a Mac"
 description: "Import footage from a main camera, a GoPro and a drone at one event with every copy checked, keep each camera apart, then line them up for a multicam edit."
 published: "2026-12-06"
 permalink: /guides/multi-camera-event-footage-workflow/
+howto_name: "How to import footage from every camera at an event without mixing them up"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives, then choose the card from the Choose Card… menu. A single connected card is picked for you; Rescan looks again'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the camera that shot this card. If it isn''t listed, click New camera… and name it for the device or its role, for example "Main A7III", "GoPro – Getting Ready" or "Drone"'
+  - 'Click Import Selected'
 faq:
   - q: "Do the GoPro and drone footage need their own project, or can they share one with the main camera?"
     a: "One project is enough. Import each card with the Camera picker set to that camera's own name, such as \"Main A7III\", \"GoPro\" or \"Drone\". Organize Media then files every clip into a folder for its category and a folder for its camera, so the three sources never mix even though they all land in the same project."
