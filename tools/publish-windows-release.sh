@@ -59,18 +59,20 @@ TAG="windows-v$VERSION"
 URL="https://mediaflowswift.com/downloads/windows/$NAME"
 ASSET="https://github.com/$REPO/releases/download/$TAG/$NAME"
 
-# The only copy anyone downloads. A release that already exists is left alone, and then must hold this very file.
+# The only copy anyone downloads. An existing release is not made again; it is finished below and must hold this file.
 if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
   gh release create "$TAG" "$MSI" --repo "$REPO" --title "MediaFlowSwift for Windows $VERSION" \
     --notes "Build $BUILD. SHA-256 $SHA. Download it from $URL and check that its SHA-256 matches before you run it." \
     || { echo "the GitHub Release could not be made; nothing was published"; exit 1; }
 fi
 # gh makes the Release as a draft, uploads, then publishes it, so a failed upload leaves a draft without the
-# installer. A re-run finishes that: it uploads the installer if it is missing and publishes a draft.
-INFO=$(gh release view "$TAG" --repo "$REPO" --json isDraft,assets --jq '(.isDraft | tostring), .assets[].name') \
+# installer, or with a half-uploaded one (state not "uploaded"). A re-run finishes that: it uploads the installer
+# (replacing a broken one) unless a complete one is there, and publishes a draft. Tested in publish-windows-release-tests.sh.
+INFO=$(gh release view "$TAG" --repo "$REPO" --json isDraft,assets \
+  --jq '(.isDraft | tostring), (.assets[] | select(.state == "uploaded") | .name)') \
   || { echo "could not read the GitHub Release $TAG; nothing was published"; exit 1; }
 if ! tail -n +2 <<<"$INFO" | grep -qxF "$NAME"; then
-  gh release upload "$TAG" "$MSI" --repo "$REPO" \
+  gh release upload "$TAG" "$MSI" --repo "$REPO" --clobber \
     || { echo "could not upload $NAME to the GitHub Release $TAG; nothing was published"; exit 1; }
 fi
 if [[ "$(head -n 1 <<<"$INFO")" == true ]]; then

@@ -41,7 +41,9 @@ update_signing_sign() {
     return 0
   fi
   rm -f "$sig"
-  [[ -f "$old" ]] && mv -f "$old" "$sig"
   echo "signing latest.json failed; nothing was pushed to the website"
+  # The old signature describes the old latest.json, not the one just written: say so, so nobody commits the pair.
+  [[ -f "$old" ]] && mv -f "$old" "$sig" \
+    && echo "the old latest.json.sig is back but does not match the new latest.json; do not commit downloads/ by hand"
   return 1
 }
