@@ -112,7 +112,7 @@ Any file no project imported, such as a clip you left out of the import, reads "
 
 ## Other guides
 
-- [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) — a by-day report for a director or planner, and a separate export for your editor's software.
+- [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — a by-day report for a director or planner, and a separate export for your editor's software.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in, in quality order.
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — what's on the camera bodies' own cards, and why Clear Card treats them differently.
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — the same import and folder routine for the venue drone's card.
