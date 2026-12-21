@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize Dash Cam and RV Backup Camera Footage on a Mac"
 description: "Dash cams and RV backup cameras loop and overwrite old footage. MediaFlowSwift copies clips off the card with a checksum, sorts them by camera, and only lets you erase a card once the copy is proved."
 published: "2026-12-06"
+updated: "2026-12-20"
 permalink: /guides/organize-dash-cam-rv-backup-camera-footage-mac/
 faq:
   - q: "Why does dash cam or RV backup camera footage disappear so fast?"
@@ -16,7 +17,7 @@ faq:
 ---
 # How to Organize Dash Cam and RV Backup Camera Footage on a Mac
 
-A dash cam or RV backup camera doesn't wait for you. It keeps recording in short clips until the card is full, then starts overwriting the oldest ones. If something worth keeping happened three days ago and the card has looped past it since, that clip is gone — not deleted, just written over. Pull it off before the loop gets there, and you keep it. Wait, and you don't.
+A dash cam or RV backup camera doesn't wait for you. It keeps recording in short clips until the card is full, then starts overwriting the oldest ones. If something worth keeping happened three days ago and the card has looped past it since, that clip is gone — not deleted, just written over. Pull it off before the loop gets there and you keep it.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

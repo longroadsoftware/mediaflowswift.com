@@ -17,7 +17,7 @@ faq:
 ---
 # How to Sync an Audio Recorder with Camera Footage on a Mac
 
-A recorder and a camera are two separate devices, started by hand a second or two apart, and nothing lines them up for you unless you add timecode gear or a clapperboard. Audio Sync skips that: import the recorder's file into MediaFlowSwift alongside your camera clips, select them together, then choose Workflow → Analyze… → Audio Sync. MediaFlowSwift compares the sound in each file and reports how far apart they started, down to a fraction of a millisecond.
+Audio Sync lines up a separate recorder with your camera by sound, with no timecode or clapperboard: import the recorder's file into MediaFlowSwift alongside your camera clips, select them together, then choose Workflow → Analyze… → Audio Sync. MediaFlowSwift compares the sound in each file and reports how far apart they started, down to a fraction of a millisecond.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
