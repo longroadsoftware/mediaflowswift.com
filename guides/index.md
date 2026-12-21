@@ -50,6 +50,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Empty this year's cards and put the year on a shelf drive | [Empty Your Cards and Archive the Year](/guides/empty-memory-cards-and-archive-the-year-mac/) |
 | Know which shelf drive holds an old project | [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/) |
 | Bring a drive you filled by hand into MediaFlowSwift | [Bring Existing Archive Drives into MediaFlowSwift on a Mac](/guides/bring-existing-archive-drives-into-mediaflow/) |
+| Check an old archive drive still has every file | [Do Archive Drives Go Bad Sitting on a Shelf?](/guides/do-archive-drives-go-bad-on-a-shelf/) |
 | Get from 300 clips to your best 30 | [Review and Pick Selects](/guides/review-and-pick-selects-on-a-mac/) |
 | Stop 4K footage from stuttering when it plays off a NAS | [Play Footage Smoothly From a Network Drive](/guides/play-footage-smoothly-from-network-drive-mac/) |
 | Find the clip where someone said a phrase | [Search by What Was Said](/guides/search-video-by-what-was-said/) |
@@ -168,6 +169,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[Bring Existing Archive Drives into MediaFlowSwift on a Mac](/guides/bring-existing-archive-drives-into-mediaflow/)**
   Catalog a drive you filled by hand, so Search finds its clips and MediaFlowSwift says which drive to fetch. No footage on it is changed.
+
+- **[Do Archive Drives Go Bad Sitting on a Shelf? How to Check Yours](/guides/do-archive-drives-go-bad-on-a-shelf/)**
+  A drive in a drawer can lose files without telling you. Read every file on it again once a year, and fix what changed while another copy still exists.
 
 - **[Is It Safe to Delete Raw Video Footage on a Mac?](/guides/safe-to-delete-raw-footage-mac/)**
   Free Up Space clears the card original and the import copy once an organized copy proves it's safe. The organized copy itself waits for Archive to USB.
