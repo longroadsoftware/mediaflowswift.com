@@ -18,13 +18,13 @@ faq:
   - q: "What's the simplest way to copy video from an SD card to a Mac?"
     a: "Finder. Make a folder on your Mac or an external drive, open the card in Finder, select everything at the top level of the card, and drag it into that folder. Copy the whole card, not just the clips you can see in DCIM or PRIVATE, so the files the camera keeps beside each clip come along too. Then eject the card before you pull it out."
   - q: "Should I import camera video into Photos?"
-    a: "Usually not. Photos keeps the video inside its library, where editing apps and other tools can't easily get at the original files, and it takes up room on your Mac's own disk. If iCloud Photos is on, the full-size files may also be moved off the Mac to save space. It's fine for phone clips you only want to watch. For footage you plan to edit, copy the files to a folder you control."
+    a: "Usually not. Photos keeps the video inside its library, where editing apps and other tools can't easily get at the original files, and it takes up room on your Mac's own disk. If iCloud Photos is on with Optimize Mac Storage, the full-size files can also be moved off the Mac to save space. It's fine for phone clips you only want to watch. For footage you plan to edit, copy the files to a folder you control."
   - q: "Does Finder check that a copy is good?"
     a: "No. Finder tells you the copy finished, or stops with an error if it can't finish. It doesn't compare what landed on the drive with what's on the card. A copy can have the right name and size and still have damaged data inside. Only a checksum comparison proves the two files are the same."
   - q: "How does MediaFlowSwift check a card copy?"
     a: "As each file copies, it takes the file's SHA-256 checksum from the card, writes the copy, then reads the whole copy back from the drive and compares the two. A copy that doesn't match is made once more. If it fails again, the import stops and names the file. Nothing is ever deleted from the card during an import."
   - q: "Does MediaFlowSwift copy every file on the card?"
-    a: "No. It imports video (MP4, MOV, M4V, AVI), images (JPG, JPEG, PNG, HEIC, DNG) and audio (WAV, MP3, AAC, M4A). Other formats, such as AVCHD's MTS and M2TS, MXF, BRAW, R3D, Insta360's INSV and camera raw stills other than DNG, are left out and counted at the bottom of the Import sheet. Copy those yourself in Finder before you format the card."
+    a: "No. It imports video (MP4, MOV, M4V, AVI), images (JPG, JPEG, PNG, HEIC, DNG) and audio (WAV, MP3, AAC, M4A). Other formats, such as AVCHD's MTS and M2TS, MXF, BRAW, R3D, Insta360's INSV and INSP, TIFF and camera raw stills other than DNG, are left out and counted at the bottom of the Import sheet. Copy those yourself in Finder before you format the card."
 ---
 # How to Copy Video from an SD Card to a Mac (and Check It All Came Across)
 
@@ -67,10 +67,10 @@ If you shoot on an iPhone, [How to Organize iPhone Video on a Mac (HEVC, ProRes 
 
 Most copies go fine. When one doesn't, it's usually one of these:
 
-- **A short copy.** The copy stopped partway, the drive filled up, or you cancelled it and didn't notice what got left behind. Comparing the file count and total size of the card with the copy (select both in Finder and choose File → Get Info) catches this one.
-- **A copy that looks right but isn't.** A file can arrive with the right name and the right size and still have damaged data inside. It often still opens and plays for a while. You find out weeks later in the edit, when a clip stutters or goes black. Counts and sizes won't catch this. Only a checksum comparison will.
-- **A card pulled too early.** If the card comes out while the Mac is still writing to it or reading from it, the copy can be incomplete and the card itself can be left in a bad state. Always eject first and wait until the card disappears from Finder.
-- **A clip split across files.** Many cameras split a long recording into several files on the card. Pick out only the first one by hand and the rest of the take stays behind. Copying the whole card avoids this.
+- A short copy: the copy stopped partway, the drive filled up, or you cancelled it and didn't notice what got left behind. Comparing the file count and total size of the card with the copy (select both in Finder and choose File → Get Info) catches this one.
+- A copy that looks right but isn't: a file can arrive with the right name and the right size and still have damaged data inside. It often still opens and plays for a while. You find out weeks later in the edit, when a clip stutters or goes black. Counts and sizes won't catch this. Only a checksum comparison will.
+- A card pulled too early: if the card comes out while the Mac is still writing to it or reading from it, the copy can be incomplete and the card itself can be left in a bad state. Always eject first and wait until the card disappears from Finder.
+- A clip split across files: many cameras split a long recording into several files on the card. Pick out only the first one by hand and the rest of the take stays behind. Copying the whole card avoids this.
 
 If you're comfortable in Terminal, `shasum -a 256` on a file and on its copy gives you a real check: if the two long strings match, the files are identical. It works one file at a time, though, which gets old fast with a full card.
 
@@ -80,12 +80,7 @@ MediaFlowSwift's import does the copy and the checking together. Choose File →
 
 As each file copies, MediaFlowSwift takes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive and compares the two. A copy that doesn't match is made once more. If it fails a second time, the import stops and tells you which file. When the last file is done, it asks the drive to finish writing anything it's still holding in its own memory before the copies count as checked. The card at the end says so, for example "All 24 clips copied and checked against the card."
 
-It also covers a few of the other things on that list:
-
-- **Nothing is deleted from the card** during an import, so if a copy fails the original is still there to try again.
-- **Running out of room.** The sheet checks for space before it starts, and warns about a FAT32 drive that can't hold files over 4 GB.
-- **Cancelling** stops between files and throws away the half-written one, so you don't end up with a partial file that looks complete.
-- **Pulling the card.** The Eject button shows an "Ejecting…" step and then tells you when it's safe to remove the card.
+It also covers a few of the other things on that list. Nothing is deleted from the card during an import, so if a copy fails the original is still there to try again. The sheet checks for space before it starts, and warns about a FAT32 drive that can't hold files over 4 GB. Cancelling stops between files and throws away the half-written one, so you don't end up with a partial file that looks complete. And the Eject button shows an "Ejecting…" step, then tells you when it's safe to remove the card.
 
 What it doesn't do is copy every file on the card. Import takes video (MP4, MOV, M4V, AVI), images (JPG, JPEG, PNG, HEIC, DNG) and audio (WAV, MP3, AAC, M4A). AVCHD's MTS and M2TS, MXF, BRAW, R3D, Insta360's INSV and INSP, TIFF, and camera raw stills other than DNG are left out. The bottom of the Import sheet counts what was left out by type, so you know what to copy by hand in Finder. The small side files cameras write next to each clip are skipped too, since they're the card's own bookkeeping rather than footage.
 
@@ -93,7 +88,7 @@ For a second copy on another drive as you import, see [How to Keep Two Checked C
 
 ## Before you wipe the card
 
-A checked import is the first step, not the last. Once your clips are organized, Clear Card reads each organized copy back in full and checks it against the checksum taken at import, right before it deletes anything from the card. On an ordinary card it only looks in the DCIM folder, and it never covers formats import left out. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) goes through exactly what it checks and what it doesn't.
+A checked import is the first step, not the last. Once your clips are organized, Clear Card reads each organized copy back in full and checks it against the checksum recorded when the clip was organized, right before it deletes anything from the card. On an ordinary card it only looks in the DCIM folder, and it never covers formats import left out. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) goes through exactly what it checks and what it doesn't.
 
 ## Read more
 
