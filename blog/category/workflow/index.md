@@ -5,7 +5,7 @@ title: "Workflow Articles | MediaFlowSwift Blog"
 description: "From the card to the edit to the archive: shoot-day and post-production routines for small teams and solo creators."
 permalink: "/blog/category/workflow/"
 crumbs: [{"name": "MediaFlowSwift", "url": "/"}, {"name": "Blog", "url": "/blog/"}, {"name": "Workflow", "url": "/blog/category/workflow/"}]
-items: [{"title": "Video Creator Workflow on a Mac: From Memory Card to YouTube to Archive", "url": "/blog/2026/11/video-creator-workflow-mac/", "published": "2026-11-24"}, {"title": "Old Archive Footage: Where to Find It and How to License It", "url": "/blog/2026/11/old-archive-footage/", "published": "2026-11-02"}, {"title": "Dailies Workflow: Card Offload to Editor Hand-Off on Mac", "url": "/blog/2026/10/dailies-workflow-mac/", "published": "2026-10-30"}, {"title": "Does rsync Verify Copied Files? What It Checks and What It Misses", "url": "/blog/2026/10/rsync-verify-copied-files/", "published": "2026-10-28"}, {"title": "How to Clear a Memory Card Without Losing Footage", "url": "/blog/2026/10/clear-memory-card-without-losing-footage/", "published": "2026-10-27"}, {"title": "Video Ingest Workflow: When to Erase the Card", "url": "/blog/2026/10/video-ingest-workflow/", "published": "2026-10-26"}, {"title": "Can't Find Video Files on SD Card? Why Footage Hides and Where to Look", "url": "/blog/2026/10/cant-find-video-files-on-sd-card/", "published": "2026-10-25"}, {"title": "Checksum Verification: Prove Your Card Copy Before Erasing", "url": "/blog/2026/10/checksum-verification-before-erasing-card/", "published": "2026-10-22"}]
+items: [{"title": "What's New in MediaFlowSwift 1.13", "url": "/blog/2026/12/mediaflowswift-1-13/", "published": "2026-12-21"}, {"title": "Video Creator Workflow on a Mac: From Memory Card to YouTube to Archive", "url": "/blog/2026/11/video-creator-workflow-mac/", "published": "2026-11-24"}, {"title": "Old Archive Footage: Where to Find It and How to License It", "url": "/blog/2026/11/old-archive-footage/", "published": "2026-11-02"}, {"title": "Dailies Workflow: Card Offload to Editor Hand-Off on Mac", "url": "/blog/2026/10/dailies-workflow-mac/", "published": "2026-10-30"}, {"title": "Does rsync Verify Copied Files? What It Checks and What It Misses", "url": "/blog/2026/10/rsync-verify-copied-files/", "published": "2026-10-28"}, {"title": "How to Clear a Memory Card Without Losing Footage", "url": "/blog/2026/10/clear-memory-card-without-losing-footage/", "published": "2026-10-27"}, {"title": "Video Ingest Workflow: When to Erase the Card", "url": "/blog/2026/10/video-ingest-workflow/", "published": "2026-10-26"}, {"title": "Can't Find Video Files on SD Card? Why Footage Hides and Where to Look", "url": "/blog/2026/10/cant-find-video-files-on-sd-card/", "published": "2026-10-25"}, {"title": "Checksum Verification: Prove Your Card Copy Before Erasing", "url": "/blog/2026/10/checksum-verification-before-erasing-card/", "published": "2026-10-22"}]
 ---
 # Workflow
 
@@ -15,10 +15,15 @@ From the card to the edit to the archive: shoot-day and post-production routines
 <li><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> <span>4</span></li>
 <li><a href="/blog/category/organization/">Footage Organization</a> <span>3</span></li>
 <li><a href="/blog/category/software/">Choosing Software</a> <span>4</span></li>
-<li><a href="/blog/category/workflow/" aria-current="page">Workflow</a> <span>8</span></li>
+<li><a href="/blog/category/workflow/" aria-current="page">Workflow</a> <span>9</span></li>
 </ul>
 
 <div class="post-list">
+<article class="post-card">
+<p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-12-21">December 21, 2026</time> &middot; 3 min read</p>
+<h2><a href="/blog/2026/12/mediaflowswift-1-13/">What&#x27;s New in MediaFlowSwift 1.13</a></h2>
+<p>What MediaFlowSwift 1.13 brings: transcript editing for YouTube prep, search filter chips, file-type choices on import, shot-type categories and drive checkups.</p>
+</article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-11-24">November 24, 2026</time> &middot; 11 min read</p>
 <h2><a href="/blog/2026/11/video-creator-workflow-mac/">Video Creator Workflow on a Mac: From Memory Card to YouTube to Archive</a></h2>
@@ -37,12 +42,12 @@ From the card to the edit to the archive: shoot-day and post-production routines
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-28">October 28, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/rsync-verify-copied-files/">Does rsync Verify Copied Files? What It Checks and What It Misses</a></h2>
-<p>rsync checks the files it copies — but skips unchanged ones and never rereads the copy. Here's what it misses, and the shasum fix for Mac.</p>
+<p>rsync checks the files it copies — but skips unchanged ones and never rereads the copy. Here&#x27;s what it misses, and the shasum fix for Mac.</p>
 </article>
 <article class="post-card">
-<p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-27">October 27, 2026</time> &middot; 9 min read</p>
+<p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-27">October 27, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/clear-memory-card-without-losing-footage/">How to Clear a Memory Card Without Losing Footage</a></h2>
-<p>Copy, verify, then format — the safe order to clear a memory card. In-camera steps for Sony, GoPro and DJI, plus recovery if you format too soon.</p>
+<p>Delete and quick format just hide footage, still recoverable. Copy, verify, then format in-camera with exact steps for Sony, GoPro and DJI drones.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-26">October 26, 2026</time> &middot; 10 min read</p>
@@ -52,7 +57,7 @@ From the card to the edit to the archive: shoot-day and post-production routines
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-25">October 25, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/cant-find-video-files-on-sd-card/">Can&#x27;t Find Video Files on SD Card? Why Footage Hides and Where to Look</a></h2>
-<p>Can&#x27;t find video files on an SD card? See where Sony, Canon, Nikon, GoPro and DJI cameras save clips, how to search a card, and what to do if it&#x27;s damaged.</p>
+<p>Sony hides video in PRIVATE/M4ROOT/CLIP, not DCIM. See the exact folder for Sony, Canon, Nikon, GoPro and DJI, and what to do if a card shows no files.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-22">October 22, 2026</time> &middot; 10 min read</p>

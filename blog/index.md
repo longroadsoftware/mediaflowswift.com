@@ -5,7 +5,7 @@ title: "MediaFlowSwift Blog: Video Storage, Backup and Archiving"
 description: "Articles on storing, organizing and archiving video footage: NAS and drive setups, backups, archive tiers, and choosing the right software for the job."
 permalink: "/blog/"
 crumbs: [{"name": "MediaFlowSwift", "url": "/"}, {"name": "Blog", "url": "/blog/"}]
-items: [{"title": "Video Creator Workflow on a Mac: From Memory Card to YouTube to Archive", "url": "/blog/2026/11/video-creator-workflow-mac/", "published": "2026-11-24"}, {"title": "External Hard Drives for Video Storage: A Mac Buyer's Guide", "url": "/blog/2026/11/external-hard-drives-for-video-mac/", "published": "2026-11-04"}, {"title": "SD Card as Backup for Video Footage: What to Buy, How to Spot Fakes, and How to Verify Copies", "url": "/blog/2026/11/sd-card-as-backup/", "published": "2026-11-03"}, {"title": "Old Archive Footage: Where to Find It and How to License It", "url": "/blog/2026/11/old-archive-footage/", "published": "2026-11-02"}, {"title": "Best Mac Video Library App: Photos, Final Cut, Catalogers and Footage Managers Compared", "url": "/blog/2026/11/best-mac-video-library-app/", "published": "2026-11-01"}, {"title": "How to Find All Video Files on Mac (and Verify Them)", "url": "/blog/2026/10/find-all-video-files-on-mac/", "published": "2026-10-31"}, {"title": "Dailies Workflow: Card Offload to Editor Hand-Off on Mac", "url": "/blog/2026/10/dailies-workflow-mac/", "published": "2026-10-30"}, {"title": "Video Asset Management for Solo Mac Creators: What You Need, What to Skip", "url": "/blog/2026/10/video-asset-management-solo-mac-creators/", "published": "2026-10-29"}, {"title": "Does rsync Verify Copied Files? What It Checks and What It Misses", "url": "/blog/2026/10/rsync-verify-copied-files/", "published": "2026-10-28"}, {"title": "How to Clear a Memory Card Without Losing Footage", "url": "/blog/2026/10/clear-memory-card-without-losing-footage/", "published": "2026-10-27"}, {"title": "Video Ingest Workflow: When to Erase the Card", "url": "/blog/2026/10/video-ingest-workflow/", "published": "2026-10-26"}, {"title": "Can't Find Video Files on SD Card? Why Footage Hides and Where to Look", "url": "/blog/2026/10/cant-find-video-files-on-sd-card/", "published": "2026-10-25"}, {"title": "How to Organize Video Footage: Pick a Model First", "url": "/blog/2026/10/how-to-organize-video-footage/", "published": "2026-10-24"}, {"title": "Digital Asset Management for Video Production: What It Means on a Mac", "url": "/blog/2026/10/digital-asset-management-for-video-production/", "published": "2026-10-23"}, {"title": "Checksum Verification: Prove Your Card Copy Before Erasing", "url": "/blog/2026/10/checksum-verification-before-erasing-card/", "published": "2026-10-22"}, {"title": "Video Archive Storage: LTO vs NAS vs Cloud, With Real Five-Year Costs", "url": "/blog/2026/10/video-archive-storage-lto-vs-nas-vs-cloud/", "published": "2026-10-21"}, {"title": "NAS Video Storage: How to Choose and Structure One", "url": "/blog/2026/10/nas-video-storage-how-to-choose/", "published": "2026-10-21"}, {"title": "External Hard Drive Organization for Video Creators", "url": "/blog/2026/10/external-hard-drive-organization-for-video/", "published": "2026-10-21"}, {"title": "Evaluating Video File Management Software: A Pass/Fail Checklist for Mac", "url": "/blog/2026/10/evaluating-video-file-management-software/", "published": "2026-10-21"}]
+items: [{"title": "What's New in MediaFlowSwift 1.13", "url": "/blog/2026/12/mediaflowswift-1-13/", "published": "2026-12-21"}, {"title": "Video Creator Workflow on a Mac: From Memory Card to YouTube to Archive", "url": "/blog/2026/11/video-creator-workflow-mac/", "published": "2026-11-24"}, {"title": "External Hard Drives for Video Storage: A Mac Buyer's Guide", "url": "/blog/2026/11/external-hard-drives-for-video-mac/", "published": "2026-11-04"}, {"title": "SD Card as Backup for Video Footage: What to Buy, How to Spot Fakes, and How to Verify Copies", "url": "/blog/2026/11/sd-card-as-backup/", "published": "2026-11-03"}, {"title": "Old Archive Footage: Where to Find It and How to License It", "url": "/blog/2026/11/old-archive-footage/", "published": "2026-11-02"}, {"title": "Best Mac Video Library App: Photos, Final Cut, Catalogers and Footage Managers Compared", "url": "/blog/2026/11/best-mac-video-library-app/", "published": "2026-11-01"}, {"title": "How to Find All Video Files on Mac (and Verify Them)", "url": "/blog/2026/10/find-all-video-files-on-mac/", "published": "2026-10-31"}, {"title": "Dailies Workflow: Card Offload to Editor Hand-Off on Mac", "url": "/blog/2026/10/dailies-workflow-mac/", "published": "2026-10-30"}, {"title": "Video Asset Management for Solo Mac Creators: What You Need, What to Skip", "url": "/blog/2026/10/video-asset-management-solo-mac-creators/", "published": "2026-10-29"}, {"title": "Does rsync Verify Copied Files? What It Checks and What It Misses", "url": "/blog/2026/10/rsync-verify-copied-files/", "published": "2026-10-28"}, {"title": "How to Clear a Memory Card Without Losing Footage", "url": "/blog/2026/10/clear-memory-card-without-losing-footage/", "published": "2026-10-27"}, {"title": "Video Ingest Workflow: When to Erase the Card", "url": "/blog/2026/10/video-ingest-workflow/", "published": "2026-10-26"}, {"title": "Can't Find Video Files on SD Card? Why Footage Hides and Where to Look", "url": "/blog/2026/10/cant-find-video-files-on-sd-card/", "published": "2026-10-25"}, {"title": "How to Organize Video Footage: Pick a Model First", "url": "/blog/2026/10/how-to-organize-video-footage/", "published": "2026-10-24"}, {"title": "Digital Asset Management for Video Production: What It Means on a Mac", "url": "/blog/2026/10/digital-asset-management-for-video-production/", "published": "2026-10-23"}, {"title": "Checksum Verification: Prove Your Card Copy Before Erasing", "url": "/blog/2026/10/checksum-verification-before-erasing-card/", "published": "2026-10-22"}, {"title": "Video Archive Storage: LTO vs NAS vs Cloud, With Real Five-Year Costs", "url": "/blog/2026/10/video-archive-storage-lto-vs-nas-vs-cloud/", "published": "2026-10-21"}, {"title": "NAS Video Storage: How to Choose and Structure One", "url": "/blog/2026/10/nas-video-storage-how-to-choose/", "published": "2026-10-21"}, {"title": "External Hard Drive Organization for Video Creators", "url": "/blog/2026/10/external-hard-drive-organization-for-video/", "published": "2026-10-21"}, {"title": "Evaluating Video File Management Software: A Pass/Fail Checklist for Mac", "url": "/blog/2026/10/evaluating-video-file-management-software/", "published": "2026-10-21"}]
 ---
 # The MediaFlowSwift Blog
 
@@ -19,12 +19,17 @@ Looking for step-by-step help with the app itself? The [how-to guides](/guides/)
 <li><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> <span>4</span></li>
 <li><a href="/blog/category/organization/">Footage Organization</a> <span>3</span></li>
 <li><a href="/blog/category/software/">Choosing Software</a> <span>4</span></li>
-<li><a href="/blog/category/workflow/">Workflow</a> <span>8</span></li>
+<li><a href="/blog/category/workflow/">Workflow</a> <span>9</span></li>
 </ul>
 
 ## Latest articles
 
 <div class="post-list">
+<article class="post-card">
+<p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-12-21">December 21, 2026</time> &middot; 3 min read</p>
+<h3><a href="/blog/2026/12/mediaflowswift-1-13/">What&#x27;s New in MediaFlowSwift 1.13</a></h3>
+<p>What MediaFlowSwift 1.13 brings: transcript editing for YouTube prep, search filter chips, file-type choices on import, shot-type categories and drive checkups.</p>
+</article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-11-24">November 24, 2026</time> &middot; 11 min read</p>
 <h3><a href="/blog/2026/11/video-creator-workflow-mac/">Video Creator Workflow on a Mac: From Memory Card to YouTube to Archive</a></h3>
@@ -53,7 +58,7 @@ Looking for step-by-step help with the app itself? The [how-to guides](/guides/)
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/organization/">Footage Organization</a> &middot; <time datetime="2026-10-31">October 31, 2026</time> &middot; 9 min read</p>
 <h3><a href="/blog/2026/10/find-all-video-files-on-mac/">How to Find All Video Files on Mac (and Verify Them)</a></h3>
-<p>Finder misses GoPro, BRAW and drone footage. Find all video files on a Mac with Spotlight and Terminal, then verify copies before deleting anything.</p>
+<p>Finder&#x27;s search misses BRAW, R3D and GoPro .360 files, plus clips inside Photos or Final Cut. Find every video before you delete anything.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-30">October 30, 2026</time> &middot; 10 min read</p>
@@ -68,12 +73,12 @@ Looking for step-by-step help with the app itself? The [how-to guides](/guides/)
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-28">October 28, 2026</time> &middot; 10 min read</p>
 <h3><a href="/blog/2026/10/rsync-verify-copied-files/">Does rsync Verify Copied Files? What It Checks and What It Misses</a></h3>
-<p>rsync checks the files it copies — but skips unchanged ones and never rereads the copy. Here's what it misses, and the shasum fix for Mac.</p>
+<p>rsync checks the files it copies — but skips unchanged ones and never rereads the copy. Here&#x27;s what it misses, and the shasum fix for Mac.</p>
 </article>
 <article class="post-card">
-<p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-27">October 27, 2026</time> &middot; 9 min read</p>
+<p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-27">October 27, 2026</time> &middot; 10 min read</p>
 <h3><a href="/blog/2026/10/clear-memory-card-without-losing-footage/">How to Clear a Memory Card Without Losing Footage</a></h3>
-<p>Copy, verify, then format — the safe order to clear a memory card. In-camera steps for Sony, GoPro and DJI, plus recovery if you format too soon.</p>
+<p>Delete and quick format just hide footage, still recoverable. Copy, verify, then format in-camera with exact steps for Sony, GoPro and DJI drones.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-26">October 26, 2026</time> &middot; 10 min read</p>
@@ -83,7 +88,7 @@ Looking for step-by-step help with the app itself? The [how-to guides](/guides/)
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-25">October 25, 2026</time> &middot; 10 min read</p>
 <h3><a href="/blog/2026/10/cant-find-video-files-on-sd-card/">Can&#x27;t Find Video Files on SD Card? Why Footage Hides and Where to Look</a></h3>
-<p>Can&#x27;t find video files on an SD card? See where Sony, Canon, Nikon, GoPro and DJI cameras save clips, how to search a card, and what to do if it&#x27;s damaged.</p>
+<p>Sony hides video in PRIVATE/M4ROOT/CLIP, not DCIM. See the exact folder for Sony, Canon, Nikon, GoPro and DJI, and what to do if a card shows no files.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/organization/">Footage Organization</a> &middot; <time datetime="2026-10-24">October 24, 2026</time> &middot; 9 min read</p>
@@ -125,7 +130,7 @@ Looking for step-by-step help with the app itself? The [how-to guides](/guides/)
 ## Archive
 
 <ul class="archive-list">
-<li><a href="/blog/2026/">2026</a> (19)<ul><li><a href="/blog/2026/11/">November 2026</a> (5)</li><li><a href="/blog/2026/10/">October 2026</a> (14)</li></ul></li>
+<li><a href="/blog/2026/">2026</a> (20)<ul><li><a href="/blog/2026/12/">December 2026</a> (1)</li><li><a href="/blog/2026/11/">November 2026</a> (5)</li><li><a href="/blog/2026/10/">October 2026</a> (14)</li></ul></li>
 </ul>
 
 ## How are these articles written?
