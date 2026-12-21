@@ -114,14 +114,14 @@ Single-lens MP4 clips you imported from the card can reach that state. The .insv
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — drone clips filed by camera and found by date, place or tag.
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — the same checked-import routine for a mirrorless body shooting alongside the 360° camera.
 - [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — keeping a 360° camera's clips apart from every other device on the same trip.
-- [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping a 360° camera's clips apart from a main camera, a GoPro or a drone at the same event, then lining them up with Audio Sync.
+- [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping each camera's clips apart at an event, a 360° camera included, then lining them up with Audio Sync.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what each check proves before you format a card.
 
 [All guides](/guides/) — the full list.
 
 ## Organize your own Insta360 footage
 
-Checked imports, Category and Camera folders, and search by date, place and tag are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+Checkked imports, Category and Camera folders, and search by date, place and tag are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
