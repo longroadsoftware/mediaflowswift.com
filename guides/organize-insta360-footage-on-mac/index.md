@@ -114,6 +114,7 @@ Single-lens MP4 clips you imported from the card can reach that state. The .insv
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — drone clips filed by camera and found by date, place or tag.
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — the same checked-import routine for a mirrorless body shooting alongside the 360° camera.
 - [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — keeping a 360° camera's clips apart from every other device on the same trip.
+- [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping a 360° camera's clips apart from a main camera, a GoPro or a drone at the same event, then lining them up with Audio Sync.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what each check proves before you format a card.
 
 [All guides](/guides/) — the full list.
