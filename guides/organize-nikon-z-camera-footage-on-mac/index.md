@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize Nikon Z Camera Footage on a Mac"
 description: "What a Nikon Z6, Z7, Z8 or Z9 writes to its card, whether it keeps its own clip list, and how to import, file and clear it safely."
 published: "2026-12-20"
-updated: "2026-12-20"
+updated: "2026-12-21"
 permalink: /guides/organize-nikon-z-camera-footage-on-mac/
 howto_name: "How to import a Nikon Z card on a Mac"
 howto_steps:
@@ -25,7 +25,7 @@ faq:
 ---
 # How to Organize Nikon Z Camera Footage on a Mac
 
-A Nikon Z card writes into a plain DCIM folder, the same layout as a GoPro's or a phone's, with no clip list of its own the way a Sony or Canon XF card keeps. That means Clear Card can delete the copied clips from the card itself, instead of just telling you when it's safe to format. Import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media: every clip gets copied into a folder for its category and a folder for its camera, with every copy checked against the card first.
+A Nikon Z card writes into a plain DCIM folder, the same layout as a GoPro's or a phone's, with no clip list of its own the way a Sony or Canon XF card keeps. That means Clear Card can delete the copied clips from the card itself, instead of just telling you when it's safe to format. Import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media: every clip gets copied into a folder for its category and a folder for its camera, and each copy is checked against the original as it's made. Organize never deletes anything. Clips come off the card only when you run Clear Card, which checks each one again first.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -89,7 +89,7 @@ Use Clear Card, not Finder. Because a Nikon Z card isn't one of the cards a came
 
 A clip in DCIM is deleted only once its organized copy has been read back in full and found to match.
 
-You review the list of clips it found, click Delete and confirm. Clear Card reads each organized copy back once more, deletes the verified clips from DCIM, and writes a list of what it cleared to the card. Emptied folders such as 100NZ_9 stay on the card. Then you eject it.
+You review the list of clips it found and click Delete. The confirmation restates how many clips and files will go, their total size and file types, and the Delete button stays off until you tick its checkbox. Clear Card then reads each organized copy back once more, deletes the verified clips from DCIM, and writes the list of what it cleared to the card's MISC folder, as a file named cleared-files- followed by the date and time. Emptied folders such as 100NZ_9 stay on the card. Then you eject it.
 
 Formatting the card in the camera after that is your call. Before you do, make sure anything Clear Card kept, such as NEF raw stills or N-RAW video, is copied somewhere else.
 

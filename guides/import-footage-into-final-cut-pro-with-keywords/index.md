@@ -18,7 +18,7 @@ faq:
   - q: "How do I get my clips into Final Cut Pro already organized?"
     a: "In MediaFlowSwift, choose Workflow → Plan & Deliver → NLE Template Export and select the Final Cut Pro target. Pick which field becomes events and which becomes keyword collections, set the clip filter and metadata options, then click Export… and save the .fcpxml file. In Final Cut Pro, choose File → Import → XML and pick that file."
   - q: "What arrives in Final Cut Pro as keywords?"
-    a: "Your tags, the star rating (for example \"★★★★ (4)\"), the select status (Hero, Maybe or Reject), and the place name worked out from the clip's GPS coordinates. From the Scene Log, the scene (as \"Scene 12\", say) and the shot each get a keyword, and a circle take gets a Circle Take keyword. The take number and camera angle don't get keywords: they go in one marker at the start of the clip, along with the scene and shot. Metadata Options lets you switch off tags, ratings, audio flags and Scene/Shot (the Scene Log keywords and marker) if you don't want them; the place name always travels."
+    a: "Your tags, the star rating (for example \"★★★★ (4)\"), the select status (Hero, Maybe or Reject), and the place name worked out from the clip's GPS coordinates (once you've turned on place names in Settings › Privacy). From the Scene Log, the scene (as \"Scene 12\", say) and the shot each get a keyword, and a circle take gets a Circle Take keyword. The take number and camera angle don't get keywords: they go in one marker at the start of the clip, along with the scene and shot. Metadata Options lets you switch off tags, ratings, audio flags and Scene/Shot (the Scene Log keywords and marker) if you don't want them; the place name always travels."
   - q: "Where do camera names end up in Final Cut Pro?"
     a: "Each clip's camera name becomes its Reel metadata. You can also choose Camera as the field for events or keyword collections, so an event or collection holds every clip from one camera."
   - q: "Do rejected clips show as rejected in Final Cut Pro?"
@@ -60,6 +60,8 @@ You decide. The export builds a Final Cut library named after your project (you 
 Each clip carries a keyword with its collection's name, so it shows up under that collection while staying in its event. A live preview at the bottom of the Final Cut section shows the Library → Events → Keywords tree before you export, using your project's real clips, so you can try a couple of combinations without opening Final Cut at all.
 
 If your clips have GPS data, which phone and drone footage usually does, Location works at either level. MediaFlowSwift turns the coordinates into place names, so you can get an event per spot you filmed. Clips without GPS land under "Unknown Location".
+
+Place names come from "Place names for GPS coordinates", which stays off until you turn it on in Settings › Privacy. Once it's on, it sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip. While it's off, clips show their coordinates instead of a name.
 
 You can also tick Empty Timeline, which adds an "Edits" event with an empty Final Cut project ready to cut in. Its size and frame rate follow what most of your clips use.
 
