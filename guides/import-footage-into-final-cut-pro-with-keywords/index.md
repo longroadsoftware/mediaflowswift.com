@@ -24,7 +24,7 @@ faq:
   - q: "Do rejected clips show as rejected in Final Cut Pro?"
     a: "No. They arrive with a Reject keyword instead, so you can filter on it in Final Cut. Clips rated 4 or 5 stars, or marked Hero, arrive as Final Cut favorites."
   - q: "Why are some clips missing from the export?"
-    a: "Clips set to Skip (don't copy) are always left out, whichever filter you pick, because they were never copied and Final Cut couldn't find their files. The message after the export says how many were left out. To send one, give it another category first. The clip filter (All Clips, Rated Only, Favorites Only or Selected Only) can leave out others too."
+    a: "Clips set to Skip (don't copy) are always left out, whichever filter you pick, because they were never copied and Final Cut couldn't find their files. The message after the export says how many were left out. To send one, give it another category first. The clip filter (All Clips, Rated Only, Hero Only or Selected Only) can leave out others too."
 ---
 # How to Import Footage into Final Cut Pro with Keywords on a Mac
 
@@ -61,7 +61,7 @@ Each clip carries a keyword with its collection's name, so it shows up under tha
 
 If your clips have GPS data, which phone and drone footage usually does, Location works at either level. MediaFlowSwift turns the coordinates into place names, so you can get an event per spot you filmed. Clips without GPS land under "Unknown Location".
 
-You can also tick Empty Timeline, which adds an "Edits" event with an empty Final Cut project ready to cut in. Its size and frame rate follow what most of your clips use.
+Create timeline of all clips is on unless you switch it off. It adds an "Edits" event with a Final Cut project that holds every clip end to end, in the order they're exported. Its size and frame rate follow what most of your clips use. Leave it on if the same file is going to DaVinci Resolve, which needs that timeline to import it.
 
 ## What comes across on each clip?
 
@@ -82,7 +82,7 @@ Every clip also starts at its camera's own timecode when the camera recorded one
 
 Two settings decide how much goes across.
 
-The clip filter picks which clips go in: All Clips, Rated Only, Favorites Only, or Selected Only (the clips selected in your media list). Favorites Only is the quick way to hand over just the keepers after a [review pass](/guides/review-and-pick-selects-on-a-mac/).
+The clip filter picks which clips go in: All Clips, Rated Only, Hero Only, or Selected Only (the clips selected in your media list). Hero Only sends exactly the clips in the Hero list, however you marked them Hero, so it's the quick way to hand over just the keepers after a [review pass](/guides/review-and-pick-selects-on-a-mac/).
 
 Metadata Options switches each kind of detail on or off: Notes, Scene/Shot, Ratings, Audio Flags and Tags. The place name, camera and GPS coordinates always travel.
 
@@ -90,7 +90,7 @@ Whatever you pick, clips set to Skip (don't copy) are left out. MediaFlowSwift n
 
 ## Is there a quicker version?
 
-Yes. Workflow → Plan & Deliver → Export FCPXML… writes a plainer Final Cut file with no options to set: one event per category, and each clip's keywords, marker, notes and camera. It names the file after your project with _markers on the end, and saves it in the project's folder unless you choose otherwise. Use it when one event per category is all you need. For anything else, NLE Template Export is the one.
+Yes. Workflow → Plan & Deliver → Export FCPXML… writes a plainer Final Cut file with no options to set: one event per category, each clip's keywords, marker, notes and camera, and a timeline of all clips. It names the file after your project with _markers on the end, and saves it in the project's folder unless you choose otherwise. Use it when one event per category is all you need. For anything else, NLE Template Export is the one.
 
 ## Read more
 
