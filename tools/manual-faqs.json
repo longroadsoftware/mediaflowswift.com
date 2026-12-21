@@ -27,6 +27,10 @@
       {
         "q": "Can MediaFlowSwift copy a card to two places at once?",
         "a": "Yes. The Also copy to line on the Import sheet copies each clip to a second folder or drive as well, so you leave a shoot with two checked copies besides the card, not one. The card is read once for both copies; each is then read back from its own drive and checked against the checksum taken from the card."
+      },
+      {
+        "q": "Can I leave photos or audio out of an import and bring in only video?",
+        "a": "Yes. The Bring in: row above the file list has a box for Video, Photos and Audio; untick a kind to leave its files out, and the count at the bottom of the sheet shows how many were left out that way versus how many the app can't take at all. The choice is remembered for the next import, and files of an unticked kind stay on the card untouched."
       }
     ],
     "tags-categories": [
@@ -41,6 +45,10 @@
       {
         "q": "What happens to organized files when I change a clip's category?",
         "a": "The change applies at once, and if MediaFlowSwift already has a record of organizing that clip, it moves the organized copy into the folder for the new category in the background; you don't start or confirm this. If a move fails, the clip keeps its new category but the file stays in the old folder until you run Workflow → Repair → Re-file folders by category."
+      },
+      {
+        "q": "What are the standard shot types MediaFlowSwift starts a project with?",
+        "a": "New projects start with five shot-type categories already in place: Master Shot, Close-Up, Insert, Point of View and Reaction, along with Way Stop for a stop along a trip. A project made before these were added keeps its own category list until you click Add Standard Shot Types in Settings › Categories, which adds whichever of them it's missing and changes nothing else."
       }
     ],
     "getting-started": [
@@ -69,6 +77,10 @@
       {
         "q": "What happens when the same video file ends up in a project twice?",
         "a": "Choose Projects → Find Clips Added Twice… to see each group of duplicate clips side by side, with what differs between them shown in bold. Click Keep This One to keep one copy, or Keep Both to leave the group as it is. The clip you keep picks up the other's rating, category and other details where it has none. Nothing on your disk is ever changed or deleted by this; the other clip is only taken out of the project once you confirm."
+      },
+      {
+        "q": "What is a search chip in MediaFlowSwift?",
+        "a": "A chip asks for one thing exactly, such as Category: Interview, Camera: Sony FX3 or Type: Video, and sits in the search field next to any words you type. Click the Filters button beside the field to tick a value and add its chip, or type the chip directly, such as camera:sony or type:video. Chips of one kind combine (Camera: Sony and Camera: GoPro shows clips from either); chips of different kinds must all match."
       }
     ],
     "batch-operations": [
@@ -83,6 +95,12 @@
       {
         "q": "What happens to a proxy if the original clip can't be reached?",
         "a": "If the original is on a drive that isn't connected, MediaFlowSwift plays the proxy anyway and the badge at the top-left of the player says the original isn't reachable. This is the one way to watch a clip whose drive is on the shelf; the original itself is never changed."
+      }
+    ],
+    "shared-database": [
+      {
+        "q": "Can I use a clip from another project without importing it again?",
+        "a": "Yes. Search All Projects (Cmd+Shift+F) searches every project in the shared database, and Use in This Project… on a clip's row brings the clips you choose into the open project by moving, copying or linking them, so footage already organized in one project doesn't need a second import into another."
       }
     ]
   }
