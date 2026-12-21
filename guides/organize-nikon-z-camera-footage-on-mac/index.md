@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize Nikon Z Camera Footage on a Mac"
 description: "What a Nikon Z6, Z7, Z8 or Z9 writes to its card, whether it keeps its own clip list, and how to import, file and clear it safely."
 published: "2026-12-20"
+updated: "2026-12-20"
 permalink: /guides/organize-nikon-z-camera-footage-on-mac/
 faq:
   - q: "Does a Nikon Z card keep its own clip list, the way a Sony or Canon XF card does?"
@@ -16,9 +17,7 @@ faq:
 ---
 # How to Organize Nikon Z Camera Footage on a Mac
 
-To organize Nikon Z footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card. A Nikon Z card is a plain DCIM card, like a GoPro's or a phone's. It doesn't keep a clip list of its own the way a Sony or Canon XF card does, so it gets the ordinary Clear Card rule rather than the camera-owned one.
-
-Next: what's on a Nikon Z card, whether it keeps its own clip list, how to import and file the clips, and when the card is safe to format.
+A Nikon Z card writes into a plain DCIM folder, the same layout as a GoPro's or a phone's, with no clip list of its own the way a Sony or Canon XF card keeps. That means Clear Card falls back to its ordinary rule instead of the camera-owned one, which is worth knowing before you reach for the format button. Import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media: every clip gets copied into a folder for its category and a folder for its camera, with every copy checked against the card first.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
