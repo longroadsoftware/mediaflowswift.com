@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize Documentary Interview Footage on a Mac"
 description: "Tag interviews by subject, keep A-roll apart from B-roll, and find any answer later by searching what was said, all in MediaFlowSwift."
 published: "2026-12-12"
+updated: "2026-12-21"
 permalink: /guides/organize-documentary-interview-footage-on-mac/
 faq:
   - q: "Does MediaFlowSwift transcribe interviews automatically?"
@@ -74,7 +75,7 @@ Hero marks the strongest answers, Maybe the ones worth a second look, and Reject
 A dailies report is for a producer to read; Workflow → Plan & Deliver → Generate Dailies builds one by shooting day, with ratings and notes included. For your editor's software, the file and the fields it carries depend on the target:
 
 - **Final Cut Pro** — NLE Template Export, Final Cut Pro target. Tags, star ratings and select status travel as keywords, events and keyword collections are built from the fields you choose, such as category for events and camera for keyword collections, and 4-star-and-up or Hero clips arrive as Final Cut favorites, so a subject's name and their best answers are still findable inside Final Cut
-- **DaVinci Resolve** — the same FCPXML (MediaFlow writes version 1.11, which may be newer than your Resolve accepts, so try it on a small project first), or the DaVinci Resolve target's EDL, which carries no tags or select status: "An EDL carries no file paths, so the editor must already have the clips to match the cuts against. Tags, select status and audio flags are not in the file at all"
+- **DaVinci Resolve** — the same FCPXML with Create timeline of all clips left on (Resolve's File → Import → Timeline brings in a timeline with every clip, linked to its file), or the DaVinci Resolve target's EDL, which carries no tags or select status: "An EDL carries no file paths, so the editor must already have the clips to match the cuts against. Tags, select status and audio flags are not in the file at all"
 - **Any other tool** — NLE Template Export's CSV target, or Report → CSV
 
 If your subject tags and ratings matter to the edit, use NLE Template Export, not an EDL.
