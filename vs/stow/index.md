@@ -44,6 +44,7 @@ Stow's own pages describe copying, checking, reporting and nothing past that; re
 - Stow's own download page lists its Mac build for Apple silicon only. MediaFlowSwift runs on Apple silicon and Intel Macs, from [version 1.12](/changes/#v1-12).
 - MediaFlowSwift copies a card to two places in one import, with Also copy to on the Import sheet, not three or more at once the way Stow can. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
 - MediaFlowSwift writes PDF, HTML and CSV reports from inside the app, but no ASC MHL manifest the way Stow does.
+- MediaFlowSwift has no way to re-check an old backup against its checksums months later, the way Stow's Re-check a backup does. Its Re-check files only looks at whether each clip's file is still on disk.
 - MediaFlowSwift needs macOS 13 or later; a Windows version is not out yet. Stow runs on both macOS and Windows today.
 - Stow's own feature list has no clip review with star ratings, no categorizing into folders, no speech search, no numbered archive drive tracking and no YouTube publishing.
 
@@ -98,4 +99,4 @@ Pick Stow if all you need is a free, verified copy of a card and a clear answer 
   <li><a href="/changes/#v1-12">MediaFlowSwift 1.12 release notes</a> (Intel Mac support)</li>
 </ul>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Hedge](/vs/hedge/) &middot; [MediaFlowSwift vs habitat flow](/vs/habitat-flow/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Hedge](/vs/hedge/) &middot; [MediaFlowSwift vs Card Offload](/vs/card-offload/) &middot; [MediaFlowSwift vs Ingesto](/vs/ingesto/) &middot; [MediaFlowSwift vs habitat flow](/vs/habitat-flow/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/)
