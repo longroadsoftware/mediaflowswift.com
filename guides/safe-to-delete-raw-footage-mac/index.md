@@ -7,21 +7,21 @@ updated: "2026-12-21"
 permalink: /guides/safe-to-delete-raw-footage-mac/
 faq:
   - q: "What's actually safe to delete once footage is organized?"
-    a: "The extra copies, not the organized copy itself. Once a clip has an organized copy MediaFlowSwift can check against, Free Up Space can remove the imported copy still sitting in your Imports folder, and the original still on the card or in the source folder. The organized copy — the one at your project's destination — stays. That's the copy everything else is checked against, so it's the one copy Free Up Space never touches."
+    a: "The extra copies, not the organized copy itself. Once a clip has an organized copy MediaFlowSwift can check against, Free Up Space can remove the imported copy still sitting in your Imports folder, and the original still on the card or in the source folder. The organized copy, the one at your project's destination, stays. That's the copy everything else is checked against, so it's the one copy Free Up Space never touches."
   - q: "Does Free Up Space delete footage for good right away?"
-    a: "No. It moves files into a Cleanup folder first, and only deletes them later, when you choose to and confirm a second time. Files sitting in Cleanup can still be brought back with Restore from Cleanup. Once you confirm the delete step, though, they're gone — not moved to the Trash."
+    a: "No. It moves files into a Cleanup folder first, and only deletes them later, when you choose to and confirm a second time. Files sitting in Cleanup can still be brought back with Restore from Cleanup. Once you confirm the delete step, though, they're gone. They aren't moved to the Trash."
   - q: "When can I delete the organized copy, not just the extra copies?"
-    a: "Only after it's archived. Archive to USB copies the finished project to a numbered drive and checks every file. Once that's done, the Archive Complete screen offers Delete Original…, which removes the original project folder after checking, again, that the drive still holds every file, unchanged. Until a project is archived, its organized copy is the only copy you have."
+    a: "Only after it's archived. Archive to USB copies the finished project to a numbered drive and checks every file. Once that's done, the Archive Complete screen offers Delete Original…, which removes the original project folder after checking again that every archived file is still on the drive at the same size. Until a project is archived, don't count on any other copy existing."
   - q: "What if I only have one archive drive?"
-    a: "MediaFlowSwift will still let you delete the original, but a single drive can still fail on a shelf. For footage you can't reshoot, archive to a second drive as well before you delete the original — the app warns you of exactly this on the Archive Complete screen."
+    a: "MediaFlowSwift will still let you delete the original, but a single drive can still fail on a shelf. For footage you can't reshoot, archive to a second drive as well before you delete the original. The user guide's Archiving a Project to USB section warns about exactly this."
   - q: "How long should I keep raw footage before deleting it?"
-    a: "Until it's on at least one checked copy you're not about to delete. For the card original and the import copy, that's as soon as the organized copy exists and Free Up Space's checks pass. For the organized copy itself, that's not until it's archived — and for anything you can't reshoot, not until it's on a second archive drive too."
+    a: "Until it's on at least one checked copy you're not about to delete. For the card original and the import copy, that's as soon as the organized copy exists and Free Up Space's checks pass. For the organized copy itself, that's not until it's archived. For anything you can't reshoot, it's not until it's on a second archive drive too."
 ---
 # Is It Safe to Delete Raw Video Footage on a Mac?
 
-It depends which copy you mean. The card original and the loose import copy are safe to delete as soon as Free Up Space can check them against an organized copy and confirm they match, byte for byte. The organized copy itself — the one at your project's destination — is a different question: it's safe to delete only once it's been copied to an archive drive and checked there too.
+It depends which copy you mean. The card original and the loose import copy are safe to delete as soon as Free Up Space can check them against an organized copy and confirm they match its checksum. The organized copy itself, the one at your project's destination, is a different question: it's safe to delete only once it's been copied to an archive drive and checked there too.
 
-People usually ask this with a full drive in front of them, wanting to know what they can clear out right now without losing anything. Here's exactly what MediaFlowSwift checks before it calls any of that safe, at each stage.
+People usually ask this with a full drive in front of them, wanting to know what they can clear out right now without losing anything. Here's what MediaFlowSwift checks before it calls any of that safe, at each stage.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -43,15 +43,17 @@ Workflow → Free Up Space… scans the open project and lists three groups, eac
 
 Notice what's missing from that list: the organized copy. Free Up Space only ever clears the copies that exist *because* an organized copy already does. It never offers to remove the organized copy itself.
 
-One exception worth knowing: a card the camera laid out itself, like a Sony PRIVATE/M4ROOT card, AVCHD card, or Panasonic P2 card, never shows up in the second group. Taking single files off a card like that leaves the camera's own list of its clips wrong, so MediaFlowSwift leaves it alone and tells you how many files were left out. Format that card in the camera instead, once Clear Card says it's safe. The same card-layout guidance applies to clearing a card as it does here; see [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) for the checks that run at that step specifically.
+One exception worth knowing: a card the camera laid out itself, such as a Sony XAVC (PRIVATE/M4ROOT), XDCAM, Canon XF, Panasonic P2 or AVCHD card, never shows up in the second group. Taking single files off a card like that leaves the camera's own list of its clips wrong, so MediaFlowSwift leaves it alone and tells you how many files were left out. Format that card in the camera instead, once Clear Card says it's safe. The same card-layout guidance applies to clearing a card as it does here; see [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) for the checks that run at that step specifically.
 
 ## What's checked before anything is removed
 
 Two checks, at two different moments:
 
-> To be listed, a file needs an organized copy at the destination that is exactly the same size. Before a listed file is moved, MediaFlowSwift reads it in full and compares its SHA-256 with the organized copy's. They must match each other, and match the checksum recorded when the clip was organized, if there is one. A file that cannot be proven is left exactly where it is.
+> To be listed, a file needs an organized copy at the destination that is exactly the same size.
+>
+> Before a listed file is moved, MediaFlow reads it in full and compares its SHA-256 with the organized copy's. They must match each other, and match the checksum recorded when the clip was organized, if there is one.
 
-That second read happens even if the file was already checked once, when it was organized — Free Up Space asks whether to check again or trust that earlier check, but something always gets compared before a file moves. A file that doesn't match, or can't be reached, stays exactly where it was, and the summary says why.
+The copy being removed is always read in full, even if you choose Use the Earlier Check. That option only skips reading the organized copy again, as long as it's still in the same place, the same size and the same date as when it was checked at organize time. Something always gets compared before a file moves. A file that doesn't match, or can't be reached, stays exactly where it was, and the summary says why.
 
 ## Staged first, deleted only when you say so
 
@@ -59,7 +61,7 @@ Free Up Space works in two stages, not one:
 
 > Free Up Space reclaims space in two stages: first it moves files into a Cleanup folder on this Mac, and only later, when you choose, does it delete them.
 
-The first two groups above only ever move files into a Cleanup folder. Moving a copy into Cleanup on the same disk doesn't free any space by itself — the space comes back once you delete the staged files, which is the third group, in the same run or a later one. If you change your mind, Workflow → Restore from Cleanup puts staged files back where they came from.
+The first two groups above only ever move files into a Cleanup folder. Moving a copy into Cleanup on the same disk doesn't free any space by itself. The space comes back once you delete the staged files, which is the third group, in the same run or a later one. If you change your mind, Workflow → Restore from Cleanup puts staged files back where they came from.
 
 Deleting the staged group is the one irreversible step:
 
@@ -71,9 +73,11 @@ Confirming it asks you to tick a box first, and restates the file count, the tot
 
 The organized copy is the one copy none of the above touches, because it's what everything else gets checked against. Deleting it is a separate, later decision, tied to archiving rather than to Free Up Space:
 
-> "Keep Original" closes the Archive Complete screen and leaves both copies in place. "Delete Original…" removes the original project folder, wherever it is stored. Before it offers, and again at the moment of deleting, MediaFlowSwift checks the folder against what this archive copied.
+> "Keep Original" closes the Archive Complete screen and leaves both copies in place. "Delete Original…" removes the original project folder, wherever it is stored. Before it offers, and again at the moment of deleting, MediaFlow checks the folder against what this archive copied.
 
-So the organized copy becomes safe to delete only once Archive to USB has copied the whole project folder to a numbered drive and verified every file there. Even then, MediaFlowSwift checks a second time, right before deleting, that the drive still holds every file, unchanged. If a file was added, changed, or the drive isn't connected, the original folder is kept and MediaFlowSwift says why.
+So the organized copy becomes safe to delete only once Archive to USB has copied the whole project folder to a numbered drive and verified every file there by checksum. Right before deleting, MediaFlowSwift looks at the drive again: every file the archive copied must still be there, the same size. The files aren't read again then; the full checksum check is the one made as each file was archived. If a file was added to or changed in the project folder, a file is missing from the drive or has changed size, or the drive isn't connected, the original folder is kept and MediaFlowSwift says why.
+
+Delete Original… isn't offered at all if any clip of the project was outside its project folder when it was archived, because the drive doesn't hold the whole project. Those clips stay where they are either way.
 
 > **Warning:** Deleting the original leaves the USB drive as the only copy of the project. Every file on it was compared with its original by checksum, but a single drive can still fail on the shelf; for footage you cannot replace, archive to a second drive as well before you delete.
 
@@ -97,4 +101,4 @@ That's the real answer to "how long should I keep raw footage before deleting it
 
 ## Clear space with the same checks built in
 
-Free Up Space and Archive to USB are both part of MediaFlowSwift, the app this guide describes. [Download it](/download.html) to try the complete app for 14 days — no card up front, on an Apple silicon or Intel Mac running macOS 13 or later.
+Free Up Space and Archive to USB are both part of MediaFlowSwift, the app this guide describes. [Download it](/download.html) to try the complete app for 14 days. No card up front, on an Apple silicon or Intel Mac running macOS 13 or later.
