@@ -1,7 +1,7 @@
 ---
 layout: guide
 title: "Bring Existing Archive Drives into MediaFlowSwift on a Mac"
-description: "Catalog a drive you filled by hand on a Mac so Search finds its clips and MediaFlowSwift says which drive to pull off the shelf. Nothing on the drive is changed."
+description: "On a Mac, catalog a drive you filled by hand so Search finds its clips and MediaFlowSwift says which drive to pull off the shelf. Nothing on the drive is changed."
 published: "2026-12-03"
 updated: "2026-12-20"
 permalink: /guides/bring-existing-archive-drives-into-mediaflow/
@@ -17,7 +17,7 @@ faq:
   - q: "Can I get a project back off the drive afterward?"
     a: "Usually, yes. Right-click a cataloged project and choose Restore from Archive…; MediaFlowSwift copies the clips the catalog recorded into a folder you pick and checks each one as it comes back. It only works from the drive it actually recognizes as the one it cataloged, and a project whose folder holds copies of clips MediaFlowSwift already keeps elsewhere doesn't come back this way."
 ---
-# Bring Your Existing Archive Drives into MediaFlowSwift
+# Bring Existing Archive Drives into MediaFlowSwift on a Mac
 
 Most people who shoot video already have a shelf of drives: a backup made in Finder, an old project copied off a dying laptop, a card dumped onto a drive years ago and never looked at again. Catalog Archive Drive brings one of those drives into MediaFlowSwift without touching a single file on it.
 
@@ -63,7 +63,7 @@ For more than one drive, File → Catalog a Stack of Drives… walks you through
 
 ## Read more
 
-- [Bringing Your Existing Archive Drives into MediaFlowSwift](/manual/project-management/#bringing-your-existing-archive-drives-into-mediaflow) — the full manual section on Catalog Archive Drive.
+- [Bringing Your Existing Archive Drives into MediaFlow](/manual/project-management/#bringing-your-existing-archive-drives-into-mediaflow) — the full manual section on Catalog Archive Drive.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — numbering and tracking drives MediaFlowSwift archived to itself.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — how MediaFlowSwift checks a copy before anything is deleted.
 
