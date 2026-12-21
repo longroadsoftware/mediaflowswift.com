@@ -17,7 +17,7 @@ faq:
   - q: "Does MediaFlowSwift import Canon RAW (.CRM) movies?"
     a: "No, not yet. A .CRM file never shows up in the Import sheet's list. It's counted on the line at the bottom instead, so you know how many are on the card. To work with Canon RAW in MediaFlowSwift, render it to ProRes or MP4 first, for example in DaVinci Resolve, and import those files."
   - q: "My Cinema EOS camera records XF-AVC. Can MediaFlowSwift import it?"
-    a: "Not directly. XF-AVC clips are MXF files, and MXF is one of the formats import passes over. Copy those clips with Canon's own XF Utility, or record MP4 if your camera offers it and that suits the job."
+    a: "Not directly. XF-AVC clips are MXF files, and MXF is one of the formats import passes over. Copy those clips with Canon's own XF Utility, or record MP4 if your camera offers it and that suits the job. Only clips saved as .MXF are left out. If your camera saves XF-AVC S or XF-HEVC S clips as .MP4 files, as EOS R bodies like the R5 Mark II do, those are MP4s and come in like any other."
   - q: "Will Clear Card erase the movies on my EOS R5 Mark II card?"
     a: "No. Clear Card only ever deletes from a card's DCIM folder, and the R5 Mark II keeps its movies in XFVC and CRM folders outside DCIM. Check your copies yourself, then format the card in the camera."
   - q: "Does MediaFlowSwift import Canon CR3 photos?"
@@ -107,7 +107,7 @@ Clear Card is how MediaFlowSwift tells you a card is safe to erase, and on a Can
 
 So it depends on where your camera put things.
 
-**Movies in DCIM**, as on the C70's MP4 clips: Clear Card checks each clip's organized copy, reading it back in full, and deletes a card file only when its copy matches.
+**Movies in DCIM**, as on the C70's MP4 clips: Clear Card checks each clip's organized copy, reading it back in full, and deletes a card file only when its copy matches. If the card also has a CONTENTS folder, say from recording XF-AVC on the same card, the CONTENTS rule below applies instead and nothing is deleted, MP4s included.
 
 **Movies outside DCIM**, as on the R5 Mark II's XFVC and CRM folders: Clear Card won't touch them. It can clear the photos in DCIM, but the movies stay on the card, and checking them is up to you.
 
