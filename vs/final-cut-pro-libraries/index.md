@@ -48,7 +48,7 @@ Apple's guide describes searching the library, events or folders you select in t
 
 - MediaFlowSwift is not an editor, and doesn't open or read a Final Cut Pro library. It leaves libraries alone when it catalogs a drive, and keeps a library's shortcuts as shortcuts when it moves or archives the project folder that holds it.
 - Rejected clips don't arrive as rejected in Final Cut Pro. They carry a keyword for their select status, so you can filter on it there.
-- If you also take footage into DaVinci Resolve, it can import the same Final Cut Pro file through File → Import → Timeline, as a timeline with every clip linked to its file.
+- If you also take footage into DaVinci Resolve, it can import the same Final Cut Pro file through File → Import → Timeline, as a timeline with every clip linked to its file. That needs the file's timeline of all clips, which is on unless you switch it off.
 - MediaFlowSwift imports MP4, MOV, M4V and AVI video, and JPG, JPEG, PNG, HEIC and DNG stills. It leaves out other formats, such as MTS, MXF, BRAW and R3D.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later.
 - Apple's Final Cut Pro guide describes no checksum check of an import, no camera or category folders on your drives and no record of numbered archive drives.
