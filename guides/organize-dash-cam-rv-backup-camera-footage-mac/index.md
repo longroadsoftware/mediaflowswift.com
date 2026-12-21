@@ -1,7 +1,7 @@
 ---
 layout: guide
 title: "How to Organize Dash Cam and RV Backup Camera Footage on a Mac"
-description: "MediaFlowSwift copies dash cam and RV backup camera clips off the card before the loop overwrites them, checks each copy and sorts them by camera."
+description: "MediaFlowSwift copies dash cam and RV backup camera clips off the card so the loop can't overwrite them, checks each copy and sorts them by camera."
 published: "2026-12-06"
 permalink: /guides/organize-dash-cam-rv-backup-camera-footage-mac/
 howto_name: "How to copy and sort a dash cam or RV backup camera card after each drive"

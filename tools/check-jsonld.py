@@ -13,7 +13,8 @@ tools/import-guide.py keeps in _data/manual_dates.json. For every page:
 - a FAQPage has at least one Question, each with a non-empty name and an Answer with non-empty text;
 - no more than one FAQPage on a page (the page's own block and the layout's faq list would make two);
 - a HowTo has a name and at least one HowToStep, and every step's text is on the page itself (a numbered list item
-  word for word), so the structured data never says something a reader can't see;
+  word for word in the page's Markdown source; kramdown's curly quotes on the rendered page aside), so the
+  structured data never says something a reader can't see;
 - an Article (or TechArticle, BlogPosting) has datePublished and dateModified as YYYY-MM-DD, modified not before
   published;
 - a manual page has such an Article (a noindex forward from a renamed chapter is skipped).
