@@ -7,11 +7,11 @@ updated: "2026-12-21"
 permalink: /guides/safe-to-delete-raw-footage-mac/
 faq:
   - q: "What's actually safe to delete once footage is organized?"
-    a: "The extra copies, not the organized copy itself. Once a clip has an organized copy MediaFlowSwift can check against, Free Up Space can remove the imported copy still sitting in your Imports folder, and the original still on the card or in the source folder. The organized copy, the one at your project's destination, stays. That's the copy everything else is checked against, so it's the one copy Free Up Space never touches."
+    a: "The extra copies, not the organized copy itself. Once a clip has an organized copy MediaFlowSwift can check against, Free Up Space can remove the imported copy still sitting in your Imports folder, and the original still on the card or in the source folder. If the clip was imported with Also copy to on, the card original also waits until that second copy has been read back and matches the card's checksum. The organized copy, the one at your project's destination, stays. That's the copy everything else is checked against, so it's the one copy Free Up Space never touches."
   - q: "Does Free Up Space delete footage for good right away?"
     a: "No. It moves files into a Cleanup folder first, and only deletes them later, when you choose to and confirm a second time. Files sitting in Cleanup can still be brought back with Restore from Cleanup. Once you confirm the delete step, though, they're gone. They aren't moved to the Trash."
   - q: "When can I delete the organized copy, not just the extra copies?"
-    a: "Only after it's archived. Archive to USB copies the finished project to a numbered drive and checks every file. Once that's done, the Archive Complete screen offers Delete Original…, which removes the original project folder after checking again that every archived file is still on the drive at the same size. Until a project is archived, don't count on any other copy existing."
+    a: "Only after it's archived. Archive to USB copies the finished project to a numbered drive and checks every file. Once that's done, the Archive Complete screen offers Delete Original…, which removes the original project folder after checking again that every archived file is still on the drive at the same size. It's only offered when every clip was inside the project folder when it was archived, and it stays off until the database has recorded the archive. Until a project is archived, don't count on any other copy existing."
   - q: "What if I only have one archive drive?"
     a: "MediaFlowSwift will still let you delete the original, but a single drive can still fail on a shelf. For footage you can't reshoot, archive to a second drive as well before you delete the original. The user guide's Archiving a Project to USB section warns about exactly this."
   - q: "How long should I keep raw footage before deleting it?"
@@ -19,7 +19,7 @@ faq:
 ---
 # Is It Safe to Delete Raw Video Footage on a Mac?
 
-It depends which copy you mean. The card original and the loose import copy are safe to delete as soon as Free Up Space can check them against an organized copy and confirm they match its checksum. The organized copy itself, the one at your project's destination, is a different question: it's safe to delete only once it's been copied to an archive drive and checked there too.
+It depends which copy you mean. The card original and the loose import copy are safe to delete as soon as Free Up Space can check them against an organized copy and confirm they match its checksum. If you imported with Also copy to on, the card original also waits for that second copy to pass the same read-back. The organized copy itself, the one at your project's destination, is a different question: it's safe to delete only once it's been copied to an archive drive and checked there too.
 
 People usually ask this with a full drive in front of them, wanting to know what they can clear out right now without losing anything. Here's what MediaFlowSwift checks before it calls any of that safe, at each stage.
 
@@ -57,9 +57,7 @@ The copy being removed is always read in full, even if you choose Use the Earlie
 
 ## Staged first, deleted only when you say so
 
-Free Up Space works in two stages, not one:
-
-> Free Up Space reclaims space in two stages: first it moves files into a Cleanup folder on this Mac, and only later, when you choose, does it delete them.
+Free Up Space works in two stages, not one. First it moves files into a Cleanup folder on this Mac. Deleting them is a separate step, and only happens when you choose it.
 
 The first two groups above only ever move files into a Cleanup folder. Moving a copy into Cleanup on the same disk doesn't free any space by itself. The space comes back once you delete the staged files, which is the third group, in the same run or a later one. If you change your mind, Workflow → Restore from Cleanup puts staged files back where they came from.
 
@@ -77,7 +75,7 @@ The organized copy is the one copy none of the above touches, because it's what 
 
 So the organized copy becomes safe to delete only once Archive to USB has copied the whole project folder to a numbered drive and verified every file there by checksum. Right before deleting, MediaFlowSwift looks at the drive again: every file the archive copied must still be there, the same size. The files aren't read again then; the full checksum check is the one made as each file was archived. If a file was added to or changed in the project folder, a file is missing from the drive or has changed size, or the drive isn't connected, the original folder is kept and MediaFlowSwift says why.
 
-Delete Original… isn't offered at all if any clip of the project was outside its project folder when it was archived, because the drive doesn't hold the whole project. Those clips stay where they are either way.
+Delete Original… isn't offered at all if any clip of the project was outside its project folder when it was archived, for example organized to a destination outside it, because the drive doesn't hold the whole project. Those clips stay where they are either way. It's also turned off when the database update was queued instead of saved, so keep the original until the database has recorded the archive.
 
 > **Warning:** Deleting the original leaves the USB drive as the only copy of the project. Every file on it was compared with its original by checksum, but a single drive can still fail on the shelf; for footage you cannot replace, archive to a second drive as well before you delete.
 
