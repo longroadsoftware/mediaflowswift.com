@@ -18,11 +18,11 @@ Search All Projects finds a clip in any of your projects, and Use in This Projec
 
 ## See which footage has only one copy
 
-Workflow &rsaquo; Only One Copy lists every project with footage that lives in just one place, the most footage first, and says where that one copy is. For the project you have open, Make a Second Copy copies that footage to another drive you pick, and reads each copy back to check it matches before it counts.
+Workflow &rsaquo; Only One Copy lists the clips that live on a single drive, grouped by project with the most footage first, and says where that one copy is. For the project you have open, Make a Second Copy copies those clips to another drive you pick, and reads each copy back to check it matches before it counts.
 
 ## Drive Checkup
 
-Mike's footage used to live on numbered USB sticks, tracked in a paper notepad, which works fine right up until the one sheet with the numbers on it goes missing. Manage Archive Volumes now does that bookkeeping for you. It shows when each archive drive was last checked, and Check This Drive reads every file again and compares it with the fingerprint MediaFlowSwift took when you archived it. A year after the last check (you can change how long in Settings), the drive shows Checkup Due, so a drive sitting on a shelf is less likely to fail without anyone noticing.
+Mike's footage used to live on numbered USB sticks, tracked in a paper notepad, which works fine right up until the one sheet with the numbers on it goes missing. Manage Archive Volumes now does that bookkeeping for you. It shows when each archive drive was last checked, and Check This Drive reads every file again and compares it with the fingerprint MediaFlowSwift took when you archived it. A year after the last check (you can change how long in Settings), Checkup Due shows in the toolbar and tells you which drives need a look, so a drive sitting on a shelf is less likely to fail without anyone noticing.
 
 ## Read the transcript before the AI does
 
