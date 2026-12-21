@@ -124,14 +124,19 @@ def md_sections(body, levels):
 
 
 def split_long(text):
-    if len(text) <= MAX_TEXT:
-        return [text]
+    """Passages of at most MAX_TEXT characters, tidied. Whole paragraphs are packed together, so a numbered list
+    (one paragraph in Markdown) stays in one passage with every step; only a paragraph longer than MAX_TEXT is cut
+    between sentences (LRS-9324: a longer step 3 in 1.13 cut the card-import steps in two)."""
+    units = []
+    for para in re.split(r"\n\s*\n", text):
+        para = tidy(para)
+        units += [para] if len(para) <= MAX_TEXT else re.split(r"(?<=[.!?])\s+", para)
     parts, cur = [], ""
-    for sentence in re.split(r"(?<=[.!?])\s+", text):
-        if cur and len(cur) + len(sentence) > MAX_TEXT:
+    for unit in filter(None, units):
+        if cur and len(cur) + len(unit) > MAX_TEXT:
             parts.append(cur)
             cur = ""
-        cur = (cur + " " + sentence).strip()
+        cur = (cur + " " + unit).strip()
     if cur:
         parts.append(cur)
     return parts
@@ -149,7 +154,7 @@ def from_markdown(pattern, url_of, levels, kind):
         for head, anchor, text in md_sections(body, levels):
             if head in SKIP:
                 continue
-            for part in split_long(tidy(clean_md(text))):
+            for part in split_long(clean_md(text)):
                 if len(part) > 40:
                     docs.append({"t": f"{page}: {head}" if head else page, "u": f"{url}#{anchor}" if head else url,
                                  "k": kind, "x": part})
