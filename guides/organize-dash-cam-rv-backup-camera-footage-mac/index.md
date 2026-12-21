@@ -16,9 +16,7 @@ faq:
 ---
 # How to Organize Dash Cam and RV Backup Camera Footage on a Mac
 
-A dash cam or RV backup camera doesn't wait for you. It keeps recording in short clips until the card is full, then starts overwriting the oldest ones. If something worth keeping happened three days ago and the card has looped past it since, that clip is gone — not deleted, just written over.
-
-This guide covers getting clips off that card before the loop reaches them, telling one camera's footage from another's, and knowing when the card is actually safe to put back.
+A dash cam or RV backup camera doesn't wait for you. It keeps recording in short clips until the card is full, then starts overwriting the oldest ones. If something worth keeping happened three days ago and the card has looped past it since, that clip is gone — not deleted, just written over. Pull it off before the loop gets there, and you keep it. Wait, and you don't.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
