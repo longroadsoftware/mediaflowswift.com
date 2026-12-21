@@ -57,6 +57,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Line up a field recorder with your camera, without timecode | [Sync a Recorder with Your Camera Footage](/guides/sync-audio-recorder-with-camera-footage-mac/) |
 | Plan shots before you shoot, then check you got every angle | [Digital Shot List and Scene Log](/guides/digital-shot-list-and-scene-log-on-mac/) |
 | Send a director a day's report, or an editor a file | [Dailies Report and Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) |
+| Get organized clips into Final Cut Pro with keywords and camera names | [Import into Final Cut Pro with Keywords](/guides/import-footage-into-final-cut-pro-with-keywords/) |
 | See where each clip was shot | [Find Where Footage Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) |
 | Write a YouTube title, description and chapters | [YouTube Title, Chapters and Tags](/guides/write-youtube-title-description-chapters-tags/) |
 
@@ -195,6 +196,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/)**
   A by-day report for a director to read, and a separate export for your editor's software.
+
+- **[How to Import Footage into Final Cut Pro with Keywords on a Mac](/guides/import-footage-into-final-cut-pro-with-keywords/)**
+  NLE Template Export brings your clips into Final Cut sorted into events, with keywords, ratings, notes and camera names already on them.
 
 - **[Find Where a Video Clip Was Filmed on Mac (Shoot Map)](/guides/find-where-footage-was-filmed-shoot-map/)**
   The Shoot Map pins every clip with GPS data by location, clustered and clickable. It also covers which clips have GPS data, and what the map sends to Apple.
