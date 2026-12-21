@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize Panasonic Lumix Footage on a Mac"
 description: "What a Lumix GH, G9 or S body writes to its card, why it's not the same as a Panasonic P2 card, and how to import, file and clear it safely."
 published: "2026-12-19"
+updated: "2026-12-20"
 permalink: /guides/organize-panasonic-lumix-footage-on-mac/
 faq:
   - q: "Is a Panasonic Lumix card the same as a Panasonic P2 card?"
@@ -16,9 +17,7 @@ faq:
 ---
 # How to Organize Panasonic Lumix Footage on a Mac
 
-To organize Panasonic Lumix footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card. A Lumix card is a plain DCIM card, like a GoPro's or a phone's, not the Panasonic P2 format the manual mentions, so it gets the ordinary Clear Card rule rather than the camera-owned one.
-
-Next: what's on a Lumix card, how it differs from P2, how to import and file the clips, and when the card is safe to format.
+A Lumix card is a plain DCIM card, the same layout as a GoPro's or a phone's. That's not the same as the Panasonic P2 format the manual also talks about, so don't assume a Lumix card clears the same way as a P2 camcorder card just because they share a brand name. Import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media: every clip gets copied into a folder for its category and a folder for its camera, with every copy checked against the card before anything's deleted.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
