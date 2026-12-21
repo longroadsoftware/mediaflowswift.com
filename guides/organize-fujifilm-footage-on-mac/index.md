@@ -17,7 +17,7 @@ faq:
 ---
 # How to Organize Fujifilm Footage on a Mac
 
-A Fujifilm card is a plain DCIM card, the same layout as a Lumix or Canon mirrorless card, so there's no camera-owned clip list to hunt for before you clear it. Import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media: every clip gets copied into a folder for its category and a folder for its camera, with every copy checked against the card before anything is deleted.
+A Fujifilm card is a plain DCIM card, the same layout as a GoPro's or a phone's, so there's no camera-owned clip list to hunt for before you clear it. Import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media: every clip gets copied into a folder for its category and a folder for its camera, with every copy checked against the card before anything is deleted.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
