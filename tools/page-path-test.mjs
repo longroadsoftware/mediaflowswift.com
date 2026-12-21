@@ -1,8 +1,11 @@
 /* Customer-path check for any page, through the site Worker in Cloudflare's own runtime (tools/site-worker.mjs)
    (LRS-8828, review of #311). For each page: open it the way a browser does, check it answers 200 at its own
    address with the H1 and <title> its source gives it now, then follow every link on it to its final answer
-   (redirects followed, a 200, and the heading a #link names). -v also prints each link's words next to the H1 of the
-   page it lands on, so a reworded link can be read against where it goes.
+   (redirects followed, a 200, and the heading a #link names). A page with `faq` front matter, on a layout that shows
+   it (the manual's and the blog's; guides write their questions into the page instead), must show each question
+   and answer, in order, under its "Frequently asked questions" heading (#faq), with the same ones in its FAQPage
+   structured data, whose #faq address lands on that heading (LRS-9088, review of #346). -v also prints each link's
+   words next to the H1 of the page it lands on, so a reworded link can be read against where it goes.
 
      node tools/page-path-test.mjs [-v]                       every page this branch changed (vs origin/main): its
                                                               source or its layout; every page if _data, _includes or
@@ -12,13 +15,16 @@
    Guides also have tools/guide-path-test.mjs (download button, plans link, sitemap). Without a Jekyll build (_site)
    pages are stand-ins (see tools/site-worker.mjs) and a <title> made by Liquid beyond {{ page.title }} (blog posts)
    is empty, so only the H1 is checked there. Exit 0 = all passed. */
+import fs from "node:fs";
 import { execFileSync } from "node:child_process";
-import { ROOT, jekyllPages, startSiteWorker } from "./site-worker.mjs";
+import { ROOT, jekyllLiquid, jekyllPages, startSiteWorker } from "./site-worker.mjs";
 import { followLinks, h1Of, lander, plainText } from "./path-walk.mjs";
 
 const args = process.argv.slice(2);
 const verbose = args.includes("-v");
-const pages = jekyllPages();
+const pages = jekyllPages(await jekyllLiquid());
+const faqLayouts = new Set(fs.readdirSync("_layouts").filter((f) => fs.readFileSync(`_layouts/${f}`, "utf8").includes('<section class="faq"'))
+  .map((f) => f.replace(/\.html$/, "")));
 const urlOf = (key) => key.replace(/index\.html$/, "");
 let paths = args.filter((a) => a !== "-v");
 if (!paths.length) {
@@ -34,6 +40,22 @@ const ok = (name, cond, more = "") => { if (cond) pass++; else { fail++; console
 const { mf } = await startSiteWorker({ markdown: true });
 const land = lander(mf, "page-path-test");
 
+/** The page's FAQ as a visitor reads it (under #faq) and as search engines read it (FAQPage), against its front matter. */
+async function checkFaq(where, html, faq) {
+  const want = JSON.stringify(faq.map((f) => [plainText(f.q), plainText(f.a)]));
+  const section = (html.match(/<section class="faq"[^>]*>([^]*?)<\/section>/) || ["", ""])[1];
+  ok(`${where}: FAQ under its heading`, /<h2 id="faq">Frequently asked questions<\/h2>/.test(section));
+  const shown = [...section.matchAll(/<h3>([^]*?)<\/h3>\s*<p>([^]*?)<\/p>/g)].map((m) => [plainText(m[1]), plainText(m[2])]);
+  ok(`${where}: shows its ${faq.length} FAQ(s)`, JSON.stringify(shown) === want, JSON.stringify(shown));
+  const graph = [...html.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g)]
+    .flatMap((m) => { const d = JSON.parse(m[1]); return d["@graph"] ?? [d]; });
+  const schema = graph.find((n) => n["@type"] === "FAQPage");
+  const listed = (schema?.mainEntity ?? []).map((q) => [plainText(q.name), plainText(q.acceptedAnswer.text)]);
+  ok(`${where}: FAQPage has the same FAQ(s)`, JSON.stringify(listed) === want, JSON.stringify(listed));
+  const to = schema && await land(schema["@id"]);
+  ok(`${where}: FAQPage ${schema?.["@id"]} lands on #faq`, to?.status === 200 && to.html.includes('id="faq"'));
+}
+
 try {
   for (const where of paths) {
     const before = fail;
@@ -47,6 +69,7 @@ try {
       ok(`${where}: H1 is "${h1}"`, served.h1 === h1, `got "${served.h1}"`);
       if (served.title || ROOT !== ".") ok(`${where}: <title> has "${title}"`, served.title.includes(title), `got "${served.title}"`);
     }
+    if (source?.front?.faq && faqLayouts.has(source.fields.layout)) await checkFaq(where, page.html, source.front.faq);
     if (verbose) console.log(`${where}\n  H1     ${served.h1}\n  title  ${served.title || "(not built without Jekyll)"}`);
     const links = await followLinks(where, page.html, land, ok, (link, to) => {
       if (verbose) console.log(`  ${to.status} ${link.href}\n      "${link.text}" -> ${to.url.pathname} "${h1Of(to.html)}"`);

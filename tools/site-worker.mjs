@@ -60,10 +60,11 @@ export function kramdownId(text) {
 const LIQUID = /{%[\s\S]*?%}|{{[\s\S]*?}}/g;
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-/** File Jekyll would write (/guides/index.html) -> { file, fields, h1, html } for every Jekyll page in the repo: its
-    source file, front matter, the text of its own "# " heading (null if the layout makes the H1), and its stand-in
-    HTML (see the note at the top). Without `liquid` (from jekyllLiquid()) the stand-in HTML is rougher: {{ page.x }}
-    is filled in from the front matter and other Liquid is dropped. */
+/** File Jekyll would write (/guides/index.html) -> { file, fields, front, h1, html } for every Jekyll page in the repo:
+    its source file, front matter (fields: its one-line keys; front: all of it parsed, only with `liquid`), the text
+    of its own "# " heading (null if the layout makes the H1), and its stand-in HTML (see the note at the top).
+    Without `liquid` (from jekyllLiquid()) the stand-in HTML is rougher: {{ page.x }} is filled in from the front
+    matter and other Liquid is dropped. */
 export function jekyllPages(liquid = null) {
   const pages = new Map();
   const skip = new Set(["node_modules", "tools", "cloudflare", "docs"]);
@@ -89,12 +90,13 @@ export function jekyllPages(liquid = null) {
       }).join("\n").replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
       const layoutFile = path.join("_layouts", (fields.layout || "") + ".html");
       const layout = fields.layout && fs.existsSync(layoutFile) ? fs.readFileSync(layoutFile, "utf8") : "{{ content }}";
+      const front = liquid ? liquid.yaml.parse(text.slice(4, end)) : null;
       const html = liquid
         ? liquid.engine.parseAndRenderSync(layout, { content: body.replace(LIQUID, ""), site: { url: SITE, data: liquid.data, pages: [] },
-          page: { ...liquid.yaml.parse(text.slice(4, end)), url } })
+          page: { ...front, url } })
         : layout.replace("{{ content }}", () => body).replace(/{{ site\.url }}{{ page\.url }}/g, SITE + url)
           .replace(/{{\s*page\.(\w+)(?:\s*\|\s*escape)?\s*}}/g, (_, k) => escapeHtml(fields[k] ?? "")).replace(LIQUID, "");
-      pages.set(url.endsWith("/") ? url + "index.html" : url, { file: rel, fields, h1, html });
+      pages.set(url.endsWith("/") ? url + "index.html" : url, { file: rel, fields, front, h1, html });
     }
   };
   walk(".");
