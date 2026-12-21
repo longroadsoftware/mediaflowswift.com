@@ -3,7 +3,7 @@ layout: guide
 title: "How to Create a Dailies Report and Hand-Off File on a Mac"
 description: "Generate Dailies builds a by-day report for a director to read on a Mac. A separate export hands your organization to an editor's software."
 published: "2026-10-13"
-updated: "2026-12-20"
+updated: "2026-12-21"
 permalink: /guides/dailies-report-and-hand-off-file-for-editor/
 howto_name: "How to create a dailies report on a Mac"
 howto_steps:
@@ -89,6 +89,7 @@ The Final Cut Pro export is the one built to carry your organization (categories
 
 ## Other guides
 
+- [How to Import Footage into Final Cut Pro with Keywords on a Mac](/guides/import-footage-into-final-cut-pro-with-keywords/) — the Final Cut Pro hand-off step by step, and what arrives on each clip.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rate and tag clips before you generate a dailies report.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — keep a record of which numbered drive each project's footage is archived to.
 - [How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/) — log scene, shot type and take on set, so a dailies report can tell a director what was actually covered.
