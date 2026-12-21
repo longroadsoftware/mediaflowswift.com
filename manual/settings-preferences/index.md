@@ -27,7 +27,7 @@ Nothing you have made is taken away. Every project opens, every clip shows where
 
 ### Buying a plan
 
-Studio is $4.99 a month or $49.99 a year; Studio Pro is $9.99 a month or $99.99 a year, in US dollars, plus tax where it applies. Plans are also sold once, as Forever: Studio $149 and Studio Pro $299 in US dollars. A Forever licence does not renew. Subscriptions are monthly or yearly only, at these prices: there is no multi-year plan, no paying further ahead, and no other discount. Plans are bought on mediaflowswift.com; the app never asks for a card. The checkout is run by Paddle, who handle payment, tax and invoices, and whose receipt has the link for managing or cancelling a subscription.
+Studio is $4.99 a month or $49.99 a year; Studio Pro is $9.99 a month or $99.99 a year, in US dollars, plus tax where it applies. Subscriptions are monthly or yearly only, at these prices: there is no multi-year plan, no paying further ahead, and no other discount. Plans are bought on mediaflowswift.com; the app never asks for a card. The checkout is run by Paddle, who handle payment, tax and invoices, and whose receipt has the link for managing or cancelling a subscription.
 
 ### Changing your plan
 
