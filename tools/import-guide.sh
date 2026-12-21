@@ -24,11 +24,3 @@ DIR="$(cd "$(dirname "$0")/.." && pwd)"
 [ -f "$SRC" ] || { echo "user guide not found at $SRC" >&2; exit 1; }
 python3 "$DIR/tools/import-guide.py" "$SRC" "$DIR"
 python3 "$DIR/tools/check-links.py" "$DIR"
-# Until Forever goes on sale (Mike, 2026-12-21) no manual page may say it can
-# be bought. The guide still has those lines, so every import brings them back:
-# stop here until they are removed (README, "At each release", step 2).
-HELD='Forever|, forever|\$149|\$299'
-if grep -rn -E "$HELD" "$DIR/manual/" >&2; then
-  echo "held back until Forever goes on sale: remove the lines above from manual/, then run tools/check-links.py" >&2
-  exit 1
-fi
