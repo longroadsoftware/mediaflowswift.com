@@ -30,7 +30,7 @@ New projects start with shot-type categories like Close-Up, Insert and Reaction 
 
 ## Use a clip from another project without re-importing it
 
-Search All Projects can now move, copy or link a clip straight into the project you're working on, so footage you already organized once doesn't need a second import. See [Use in This Project](/manual/shared-database/#use-in-this-project) in the manual.
+Search All Projects can now link, copy or move a clip straight into the project you're working on, so footage you already organized once doesn't need a second import.
 
 ## One window for questions, ideas and problem reports
 
