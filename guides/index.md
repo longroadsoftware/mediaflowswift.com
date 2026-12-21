@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-20"
+updated: "2026-12-21"
 permalink: /guides/
 ---
 # Guides
@@ -26,6 +26,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Spot the warning signs a card is starting to fail, before a clip is lost | [Is Your Memory Card Failing?](/guides/is-your-memory-card-failing/) |
 | Fix clips that show as missing after a drive change | [Footage Missing After a Move](/guides/footage-missing-after-moving-to-external-drive/) |
 | Stop sorting folders by hand | [Automate File Organization](/guides/automate-video-file-organization-on-mac/) |
+| Know what's actually safe to delete when your Mac is full | [Is It Safe to Delete Raw Footage?](/guides/safe-to-delete-raw-footage-mac/) |
 | Get iPhone videos off the phone without Photos, dates and places intact | [Organize iPhone Video](/guides/organize-iphone-video-on-mac/) |
 | Get a holiday week of video off several family phones and onto one Mac | [Family Holiday Videos from Several Phones](/guides/family-holiday-videos-from-several-phones-on-mac/) |
 | Sort GoPro clips and keep long recordings together | [Organize GoPro Footage](/guides/organize-gopro-footage-on-mac/) |
@@ -167,6 +168,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[Bring Existing Archive Drives into MediaFlowSwift on a Mac](/guides/bring-existing-archive-drives-into-mediaflow/)**
   Catalog a drive you filled by hand, so Search finds its clips and MediaFlowSwift says which drive to fetch. No footage on it is changed.
+
+- **[Is It Safe to Delete Raw Video Footage on a Mac?](/guides/safe-to-delete-raw-footage-mac/)**
+  Free Up Space clears the card original and the import copy once an organized copy proves it's safe. The organized copy itself waits for Archive to USB.
 
 ## Reviewing, finding and handing off footage
 
