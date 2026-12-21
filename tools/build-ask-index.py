@@ -133,7 +133,7 @@ def split_long(text):
         units += [para] if len(para) <= MAX_TEXT else re.split(r"(?<=[.!?])\s+", para)
     parts, cur = [], ""
     for unit in filter(None, units):
-        if cur and len(cur) + len(unit) > MAX_TEXT:
+        if cur and len(cur) + 1 + len(unit) > MAX_TEXT:  # + 1 for the joining space
             parts.append(cur)
             cur = ""
         cur = (cur + " " + unit).strip()
