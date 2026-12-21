@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize Sony FX3 and FX30 Footage on a Mac"
 description: "Where the FX3 and FX30 put clips and proxies, what to watch for when Proxy Recording is on, two-card and S&Q shoots, and when the card is safe to format."
 published: "2026-12-19"
+updated: "2026-12-21"
 permalink: /guides/organize-sony-fx3-fx30-footage-on-mac/
 faq:
   - q: "Does MediaFlowSwift import Sony FX3 and FX30 proxy files?"
@@ -78,6 +79,7 @@ Use Clear Card, not Finder. An FX3 or FX30 card has the PRIVATE/M4ROOT folder, s
 ## Other guides
 
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — the same card layout, for a Sony or Canon stills body.
+- [How to Organize Canon EOS R and Cinema EOS Footage on a Mac](/guides/organize-canon-eos-r-footage-on-mac/) — if your second body is a Canon, where its clips end up and which of its formats MediaFlowSwift leaves out.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second checked copy before the card goes back in the camera.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — an FX3 alongside other bodies on the same shoot, lined up for an edit.
 

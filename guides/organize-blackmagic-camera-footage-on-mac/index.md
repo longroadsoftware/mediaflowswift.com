@@ -4,6 +4,14 @@ title: "How to Organize Blackmagic Camera Footage on a Mac"
 description: "What a Blackmagic camera writes to its card in ProRes or Blackmagic RAW, which files MediaFlowSwift imports directly, and why Clear Card needs a closer look before you format."
 published: "2026-12-19"
 permalink: /guides/organize-blackmagic-camera-footage-on-mac/
+howto_name: "How to import a Blackmagic ProRes card on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want. BRAW files aren''t in the list at all; they''re only counted on the line at the bottom of the sheet'
+  - 'Set the Camera picker to the camera body. If it isn''t listed, click New camera… and name it, for example "Pocket 6K" or "B-cam URSA"'
+  - 'Click Import Selected'
 faq:
   - q: "Does MediaFlowSwift import Blackmagic RAW (.braw) footage?"
     a: "Not yet. Blackmagic RAW files are left out of the import along with MXF and R3D, and counted at the bottom of the Import sheet. The small .sidecar files that ride beside them aren't imported either. Convert BRAW to ProRes in DaVinci Resolve first, then import the ProRes files."
@@ -105,7 +113,7 @@ If you shot BRAW, MediaFlowSwift has no copy of the card at all. It never copied
 - [How to Organize Panasonic Lumix Footage on a Mac](/guides/organize-panasonic-lumix-footage-on-mac/) — a card that does use DCIM, so Clear Card can clear it, in a format MediaFlowSwift imports directly.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second checked copy before the card goes back in the camera.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in.
-- [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) — getting a day's ProRes footage to a director or editor.
+- [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — getting a day's ProRes footage to a director or editor.
 
 [All guides](/guides/) — the full list.
 

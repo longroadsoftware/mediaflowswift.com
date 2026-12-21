@@ -11,6 +11,8 @@ faq:
     a: "Import takes only these by file extension: video (MP4, MOV, M4V, AVI), images (JPG, JPEG, PNG, HEIC, DNG) and audio (WAV, MP3, AAC, M4A). Everything else, such as camera raw stills other than DNG, AVCHD and Insta360 recordings, MXF, BRAW, R3D and TIFF, is left out and counted at the bottom of the Import sheet, so convert what you need first."
   - q: "Can MediaFlowSwift copy a card to two places at once?"
     a: "Yes. The Also copy to line on the Import sheet copies each clip to a second folder or drive as well, so you leave a shoot with two checked copies besides the card, not one. The card is read once for both copies; each is then read back from its own drive and checked against the checksum taken from the card."
+  - q: "Can I leave photos or audio out of an import and bring in only video?"
+    a: "Yes. The Bring in: row above the file list has a box for Video, Photos and Audio; untick a kind to leave its files out, and the count at the bottom of the sheet shows how many were left out that way versus how many the app can't take at all. The choice is remembered for the next import, and files of an unticked kind stay on the card untouched."
 ---
 # Importing Media
 

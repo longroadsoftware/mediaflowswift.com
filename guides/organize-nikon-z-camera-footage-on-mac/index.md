@@ -3,7 +3,16 @@ layout: guide
 title: "How to Organize Nikon Z Camera Footage on a Mac"
 description: "What a Nikon Z6, Z7, Z8 or Z9 writes to its card, whether it keeps its own clip list, and how to import, file and clear it safely."
 published: "2026-12-20"
+updated: "2026-12-20"
 permalink: /guides/organize-nikon-z-camera-footage-on-mac/
+howto_name: "How to import a Nikon Z card on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the body. If it isn''t listed, click New camera… and name it, for example "Z8" or "Z6III B-cam"'
+  - 'Click Import Selected'
 faq:
   - q: "Does a Nikon Z card keep its own clip list, the way a Sony or Canon XF card does?"
     a: "No. A Nikon Z card writes its photos and video into a plain DCIM folder, like a GoPro's or a phone's. There's no clip-list folder like Sony's PRIVATE folder or Canon XF's CONTENTS folder, so a Nikon Z card gets the plain DCIM rule, covered below."
@@ -16,9 +25,7 @@ faq:
 ---
 # How to Organize Nikon Z Camera Footage on a Mac
 
-To organize Nikon Z footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card. A Nikon Z card is a plain DCIM card, like a GoPro's or a phone's. It doesn't keep a clip list of its own the way a Sony or Canon XF card does, so it gets the ordinary Clear Card rule rather than the camera-owned one.
-
-Next: what's on a Nikon Z card, whether it keeps its own clip list, how to import and file the clips, and when the card is safe to format.
+A Nikon Z card writes into a plain DCIM folder, the same layout as a GoPro's or a phone's, with no clip list of its own the way a Sony or Canon XF card keeps. That means Clear Card can delete the copied clips from the card itself, instead of just telling you when it's safe to format. Import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media: every clip gets copied into a folder for its category and a folder for its camera, with every copy checked against the card first.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
