@@ -118,7 +118,7 @@ If Get Info shows space used but you can't find any files, don't format the card
 - [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/) — warning signs to watch for once a card mounts and reads, but still isn't acting right.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — how to know a copy is good before the card is cleared.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second copy before the card goes back in the camera.
-- [Footage Missing After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — when the drive shows up fine, but your projects can't find the clips.
+- [Footage Missing on a Mac After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — when the drive shows up fine, but your projects can't find the clips.
 
 [All guides](/guides/) — the full list.
 
