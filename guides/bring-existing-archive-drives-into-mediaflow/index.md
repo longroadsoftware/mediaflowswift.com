@@ -3,7 +3,7 @@ layout: guide
 title: "Bring Existing Archive Drives into MediaFlowSwift on a Mac"
 description: "On a Mac, catalog a drive you filled by hand so Search finds its clips and MediaFlowSwift says which drive to pull off the shelf. Nothing on the drive is changed."
 published: "2026-12-03"
-updated: "2026-12-20"
+updated: "2026-12-21"
 permalink: /guides/bring-existing-archive-drives-into-mediaflow/
 faq:
   - q: "What does Catalog Archive Drive actually do?"
@@ -69,6 +69,7 @@ For more than one drive, File → Catalog a Stack of Drives… walks you through
 
 ## Other guides
 
+- [Do Archive Drives Go Bad Sitting on a Shelf? How to Check Yours](/guides/do-archive-drives-go-bad-on-a-shelf/) — the yearly check that reads every file on a drive again, and what to do if one comes back damaged.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders, sorted the same way every time.
 - [Footage Missing on a Mac After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — why clips show as missing, and the command that repoints them.
 - [MediaFlowSwift vs NeoFinder](/vs/neofinder/) — NeoFinder catalogs an unplugged drive too, across any file type; what checking, sorting and review add before a drive goes on the shelf.
