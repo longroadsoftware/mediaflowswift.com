@@ -28,7 +28,7 @@ Looking for step-by-step help with the app itself? The [how-to guides](/guides/)
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-12-21">December 21, 2026</time> &middot; 3 min read</p>
 <h3><a href="/blog/2026/12/mediaflowswift-1-13/">What&#x27;s New in MediaFlowSwift 1.13</a></h3>
-<p>What MediaFlowSwift 1.13 brings: transcript editing for YouTube prep, search filter chips, file-type choices on import, shot-type categories and drive checkups.</p>
+<p>What&#x27;s in MediaFlowSwift 1.13: link clips between projects, find footage with only one copy, Drive Checkup, transcript editing and GoPro HiLights.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-11-24">November 24, 2026</time> &middot; 11 min read</p>
