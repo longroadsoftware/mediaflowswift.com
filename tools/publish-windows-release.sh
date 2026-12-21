@@ -13,6 +13,8 @@
 # (tag kept apart from the Mac's v<version>) and the Worker streams it at /downloads/windows/<name>, never in git
 # (docs/release-zip-hosting.md, option B). The release is made first, so the manifest never names a file that is not
 # there yet. A re-run is safe. Needs gh, curl and python3; runs on a Mac or in Git Bash on Windows.
+# The app takes any https://mediaflowswift.com address ending in .msi and needs no notesURL (UpdateManifest.Decode,
+# InstallerKind.Of in VideoProductionManager), so the manifest below names neither more nor less.
 set -u
 MSI="${1:?the .msi installer}"
 VERSION="${2:?version, e.g. 1.16}"
@@ -62,6 +64,18 @@ if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
   gh release create "$TAG" "$MSI" --repo "$REPO" --title "MediaFlowSwift for Windows $VERSION" \
     --notes "Build $BUILD. SHA-256 $SHA. Download it from $URL and check that its SHA-256 matches before you run it." \
     || { echo "the GitHub Release could not be made; nothing was published"; exit 1; }
+fi
+# gh makes the Release as a draft, uploads, then publishes it, so a failed upload leaves a draft without the
+# installer. A re-run finishes that: it uploads the installer if it is missing and publishes a draft.
+INFO=$(gh release view "$TAG" --repo "$REPO" --json isDraft,assets --jq '(.isDraft | tostring), .assets[].name') \
+  || { echo "could not read the GitHub Release $TAG; nothing was published"; exit 1; }
+if ! tail -n +2 <<<"$INFO" | grep -qxF "$NAME"; then
+  gh release upload "$TAG" "$MSI" --repo "$REPO" \
+    || { echo "could not upload $NAME to the GitHub Release $TAG; nothing was published"; exit 1; }
+fi
+if [[ "$(head -n 1 <<<"$INFO")" == true ]]; then
+  gh release edit "$TAG" --repo "$REPO" --draft=false \
+    || { echo "the GitHub Release $TAG is still a draft; nothing was published"; exit 1; }
 fi
 curl -fsSL --max-time 600 "$ASSET" -o "$WORK/served.msi" || { echo "could not download $ASSET back to check it"; exit 1; }
 SERVED=$(sha256_of "$WORK/served.msi") || { echo "could not hash the downloaded $ASSET"; exit 1; }

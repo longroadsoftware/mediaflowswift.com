@@ -28,14 +28,20 @@ update_signing_check() {
   fi
 }
 
-# update_signing_sign SITE: writes SITE/downloads/latest.json.sig, or returns 1 with no signature left behind.
+# update_signing_sign SITE: writes SITE/downloads/latest.json.sig, or returns 1 with the old signature put back (or
+# none, if there was none), so a later `git add` cannot ship latest.json with its signature deleted.
 # Call it after the last write to latest.json, so no later edit can leave the signature describing other bytes.
 update_signing_sign() {
-  local site="$1"
+  local site="$1" sig="$1/downloads/latest.json.sig" old
   [[ -n "$SIGNER" ]] || return 0
-  rm -f "$site/downloads/latest.json.sig"
-  swift "$SIGNER" sign "$SIGNING_KEY" "$site/downloads/latest.json" && [[ -s "$site/downloads/latest.json.sig" ]] && return 0
-  rm -f "$site/downloads/latest.json.sig"
+  old=$(mktemp) || { echo "could not make a temporary file; nothing was pushed to the website"; return 1; }
+  if [[ -f "$sig" ]]; then mv -f "$sig" "$old"; else rm -f "$old"; fi
+  if swift "$SIGNER" sign "$SIGNING_KEY" "$site/downloads/latest.json" && [[ -s "$sig" ]]; then
+    rm -f "$old"
+    return 0
+  fi
+  rm -f "$sig"
+  [[ -f "$old" ]] && mv -f "$old" "$sig"
   echo "signing latest.json failed; nothing was pushed to the website"
   return 1
 }
