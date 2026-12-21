@@ -1,9 +1,9 @@
 ---
 layout: guide
-title: "How to Empty Your Memory Cards and Archive the Year's Footage on a Mac"
+title: "How to Empty Memory Cards and Archive the Year on a Mac"
 description: "A year-end routine for a Mac: import what's still on your cards, keep two checked copies, clear each card safely, then archive the year to a numbered drive."
 published: "2026-12-13"
-updated: "2026-12-13"
+updated: "2026-12-20"
 permalink: /guides/empty-memory-cards-and-archive-the-year-mac/
 faq:
   - q: "What happens to clips in formats MediaFlowSwift can't import, like .CR3 or .INSV?"
@@ -17,7 +17,7 @@ faq:
   - q: "Is one archive drive enough for footage I can't reshoot?"
     a: "MediaFlowSwift checks every file on the archive drive against the project, but a single drive can still fail sitting on a shelf. For anything you can't shoot again, archive to a second drive too before you delete the original."
 ---
-# How to Empty Your Memory Cards and Archive the Year's Footage on a Mac
+# How to Empty Memory Cards and Archive the Year on a Mac
 
 To close out the year, go card by card: find what isn't imported yet, import it with a second copy, organize it, and let Clear Card delete only the clips it can prove are safe. Then archive each finished project to a numbered drive and put that drive on the shelf. In MediaFlowSwift every step reads the copy back and checks it before the next step relies on it, so no card gets erased while it still holds the only copy of something.
 
@@ -50,6 +50,13 @@ For the details behind each step, the manual has them:
 - [Archiving a Project to USB](/manual/project-management/#archiving-a-project-to-usb): numbered drives, and when the original can go
 
 And three guides that go deeper on parts of this: [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/), [Is It Safe to Erase Your Card?](/guides/verify-footage-copied-before-erasing-card/) and [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/).
+
+## Other guides
+
+- [SD Card Not Showing Up on Mac? Here's the Fix](/guides/sd-card-not-showing-up-on-mac/) — what to check before you clear a card that won't mount or read.
+- [Bring Your Existing Archive Drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/) — adding drives you archived before MediaFlowSwift to the same numbered record.
+
+[All guides](/guides/) — the full list.
 
 If you'd like to run your own cards through this before the year is out, you can try the full app for 14 days, with no card asked for.
 

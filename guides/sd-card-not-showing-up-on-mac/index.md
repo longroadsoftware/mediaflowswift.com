@@ -1,9 +1,9 @@
 ---
 layout: guide
 title: "SD Card Not Showing Up on Mac? Here's the Fix"
-description: "Your SD card or camera card won't mount, doesn't show up in Finder, or looks unreadable. Here's what to check before you risk reformatting a card that still has footage on it."
+description: "Your SD card or camera card won't mount or show up in Finder. Here's what to check before you risk reformatting a card that still has footage on it."
 published: "2026-12-08"
-updated: "2026-12-19"
+updated: "2026-12-20"
 permalink: /guides/sd-card-not-showing-up-on-mac/
 faq:
   - q: "Why does my SD card show up in Disk Utility but not in Finder?"
@@ -119,6 +119,7 @@ If Get Info shows space used but you can't find any files, don't format the card
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — how to know a copy is good before the card is cleared.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second copy before the card goes back in the camera.
 - [Footage Missing on a Mac After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — when the drive shows up fine, but your projects can't find the clips.
+- [How to Empty Memory Cards and Archive the Year on a Mac](/guides/empty-memory-cards-and-archive-the-year-mac/) — clearing a card safely once it's showing up again.
 
 [All guides](/guides/) — the full list.
 
