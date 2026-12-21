@@ -63,7 +63,7 @@ A remote guest's camera, or a second camera a host started by hand, rarely start
 
 > Audio Sync finds how far apart in time your clips were started by comparing their sound. Use it to line up several cameras, or a sound recorder's file (a .WAV, for example) with your camera clips, before you set up a multi-camera edit in your NLE.
 
-Select the host and guest clips you want lined up (or select fewer than two clips to compare every clip with sound in the project), then choose Workflow → Analyze… → Audio Sync. Each pair gets an offset, such as "GuestCam.MP4 starts 3.4s after HostCam.MP4", for you to carry into your editing app. Clips need to share at least five seconds of sound, or half the shorter clip if it's under ten seconds; a screen-share recording with no mic of its own won't have anything to match against, so line that one up by eye on a shared moment instead.
+Select the host and guest clips you want lined up (or select fewer than two clips to compare every clip with sound in the project), then choose Workflow → Analyze… → Audio Sync. Each pair gets an offset, such as "GuestCam.MP4 starts 3.4s after HostCam.MP4", for you to carry into your editing app. Clips need to share at least five seconds of sound, or half the shorter clip if it's under ten seconds; a screen-share recording with no mic of its own won't have anything to match against, so line that one up by eye on a shared moment instead. The same approach works for any shoot with several cameras; see how to [organize multi-camera event footage](/guides/multi-camera-event-footage-workflow/).
 
 ## How do I catch a bad guest mic before I build the episode?
 

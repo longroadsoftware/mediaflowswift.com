@@ -1,9 +1,17 @@
 ---
 layout: guide
 title: "How to Organize RV Trip Footage on a Mac"
-description: "Import footage from every camera on a road trip with its copy checked, file it by category and camera, then find one stop's clips again by place, date or tag."
+description: "MediaFlowSwift imports footage from every camera on your RV trip, checks each copy, and lets you find one stop's clips again by date, place or tag."
 published: "2026-12-05"
 permalink: /guides/organize-rv-trip-footage-on-mac/
+howto_name: "How to import footage from several cameras on one RV trip"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives'
+  - 'MediaFlowSwift scans the card for video, photo and audio files, including subfolders'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the device this card came from. If it isn''t listed yet, click New camera… and name it, for example "GoPro" or "Drone"'
+  - 'Click Import Selected'
 faq:
   - q: "I shoot with a phone, a GoPro and a drone on the same trip. Do I import them separately?"
     a: "Yes. Give each one its own camera name, for example Phone, GoPro and Drone. For a card, set the Camera picker at import. A phone import has no Camera picker, so afterwards right-click its clips and choose Set Camera. Each clip is filed under its own camera's folder, so the three sources never mix, even though they all land in the same project."

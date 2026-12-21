@@ -1,10 +1,18 @@
 ---
 layout: guide
 title: "How to Organize Dash Cam and RV Backup Camera Footage on a Mac"
-description: "Dash cams and RV backup cameras loop and overwrite old footage. MediaFlowSwift copies clips off the card with a checksum, sorts them by camera, and only lets you erase a card once the copy is proved."
+description: "MediaFlowSwift copies dash cam and RV backup camera clips off the card so the loop can't overwrite them, checks each copy and sorts them by camera."
 published: "2026-12-06"
 updated: "2026-12-20"
 permalink: /guides/organize-dash-cam-rv-backup-camera-footage-mac/
+howto_name: "How to copy and sort a dash cam or RV backup camera card after each drive"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Pick the card under Cards & drives, or use the Folder option and browse to it if it doesn''t show up there'
+  - 'Set the Camera picker to the camera that shot the footage, or click New camera… to add one, such as Front, Rear or Cabin'
+  - 'Click Import Selected. Clips already in the project are marked Duplicate and skipped'
+  - 'Run Organize Media to file each clip into a folder for its category and its camera'
+  - 'Run Clear Card before you reuse the card. If the card has no DCIM folder, check it in Finder yourself before formatting it from the camera''s menu'
 faq:
   - q: "Why does dash cam or RV backup camera footage disappear so fast?"
     a: "Most dash cams and RV backup camera systems record in short clips onto one card and keep going until the card is full, then overwrite the oldest clip first. There's usually no warning when that happens. The only safe copy is one you've already pulled off onto a Mac or a drive before the loop reaches it."
@@ -68,6 +76,15 @@ Pulling clips off the card isn't the same as freeing it up to record again. Medi
 One thing worth checking before you trust this on a dash cam or RV camera card: Clear Card looks inside the card's DCIM folder. Many dash cams and RV systems use a different folder name instead — Movie, Normal, Event or similar. If your card isn't laid out with a DCIM folder, open it in Finder first and confirm where the clips actually live; Import will still find and copy them wherever they are, since it scans every subfolder, but Clear Card's automatic deletion is scoped to DCIM. When in doubt, check the card in Finder yourself before formatting it in the camera.
 
 ## A routine for every trip
+
+Each time you pull the card:
+
+1. Choose File → Import…
+2. Pick the card under Cards & drives, or use the Folder option and browse to it if it doesn't show up there
+3. Set the Camera picker to the camera that shot the footage, or click New camera… to add one, such as Front, Rear or Cabin
+4. Click Import Selected. Clips already in the project are marked Duplicate and skipped
+5. Run Organize Media to file each clip into a folder for its category and its camera
+6. Run Clear Card before you reuse the card. If the card has no DCIM folder, check it in Finder yourself before formatting it from the camera's menu
 
 For a card you pull after every drive, Workflow Templates chain the whole routine into one command instead of running each step by hand:
 

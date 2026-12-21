@@ -64,7 +64,7 @@ MediaFlowSwift doesn't build a multicam timeline, but Audio Sync works out how f
 
 > Use it to line up several cameras, or a sound recorder's file (a .WAV, for example) with your camera clips, before you set up a multi-camera edit in your NLE.
 
-Select the clips from the ceremony cameras and the recorder (or select nothing to compare every clip with sound), then choose Workflow → Analyze… → Audio Sync. Each pair gets an offset, such as "C0001.MOV starts 12.345s after ZOOM0001.WAV", and you use those offsets when you set up the multicam edit in your editing app. Audio Sync only shows offsets; it changes nothing in your project.
+Select the clips from the ceremony cameras and the recorder (or select nothing to compare every clip with sound), then choose Workflow → Analyze… → Audio Sync. Each pair gets an offset, such as "C0001.MOV starts 12.345s after ZOOM0001.WAV", and you use those offsets when you set up the multicam edit in your editing app. Audio Sync only shows offsets; it changes nothing in your project. For the camera-by-camera import routine at any event, see how to [organize multi-camera event footage](/guides/multi-camera-event-footage-workflow/).
 
 ## How do I sort the clips into folders?
 
