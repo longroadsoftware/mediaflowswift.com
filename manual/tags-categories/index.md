@@ -12,7 +12,7 @@ faq:
   - q: "What happens to organized files when I change a clip's category?"
     a: "The change applies at once, and if MediaFlowSwift already has a record of organizing that clip, it moves the organized copy into the folder for the new category in the background; you don't start or confirm this. If a move fails, the clip keeps its new category but the file stays in the old folder until you run Workflow → Repair → Re-file folders by category."
   - q: "What are the standard shot types MediaFlowSwift starts a project with?"
-    a: "Unless you saved your own list for new projects, new projects start with five shot-type categories already in place: Master Shot, Close-Up, Insert, Point of View and Reaction, along with Way Stop for a stop along a trip. A project made before these were added keeps its own category list until you click Add Standard Shot Types in Settings › Categories, which adds whichever of them it's missing and changes nothing else."
+    a: "Unless you saved your own list for new projects, new projects come with shot-type categories already in place, such as Master Shot, Close-Up, Insert, Point of View and Reaction, along with Way Stop for a stop along a trip; Default Categories at the top of this chapter lists the full set. A project made before these were added keeps its own category list until you click Add Standard Shot Types in Settings › Categories, which adds whichever of them it's missing and changes nothing else."
 ---
 # Tags & Categories
 
