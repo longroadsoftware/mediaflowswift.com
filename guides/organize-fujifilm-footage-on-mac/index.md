@@ -3,7 +3,16 @@ layout: guide
 title: "How to Organize Fujifilm Footage on a Mac"
 description: "Fujifilm X-T5, X-H2S and GFX cards write video as plain DCIM MOV or MP4. MediaFlowSwift imports it with a checksum check, sorts it by camera, and only clears the card once the copy is proved."
 published: "2026-12-20"
+updated: "2026-12-20"
 permalink: /guides/organize-fujifilm-footage-on-mac/
+howto_name: "How to import a Fujifilm card on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the body. If it isn''t listed, click New camera… and name it, for example "X-T5" or "X-H2S B-cam"'
+  - 'Click Import Selected'
 faq:
   - q: "Is Fujifilm's F-Log or F-Log2 a separate video format?"
     a: "No. F-Log and F-Log2 are flat picture profiles baked into the clip when you record it, not a separate file type. The clip is still an ordinary MOV or MP4, and MediaFlowSwift imports it the same as any other video from the card."
@@ -16,9 +25,7 @@ faq:
 ---
 # How to Organize Fujifilm Footage on a Mac
 
-To organize Fujifilm footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card. A Fujifilm card is a plain DCIM card, like a Lumix or Canon mirrorless card, so it gets the ordinary Clear Card rule, not a camera-owned one.
-
-Next: what's on a Fujifilm card, how to import and file the clips, and when the card is safe to format.
+A Fujifilm card is a plain DCIM card, the same layout as a GoPro's or a phone's, so there's no camera-owned clip list to hunt for before you clear it. Import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media: every clip gets copied into a folder for its category and a folder for its camera, with every copy checked against the card before anything is deleted.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
