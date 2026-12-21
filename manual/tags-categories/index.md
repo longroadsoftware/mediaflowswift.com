@@ -68,6 +68,10 @@ Tags are free-form labels you can attach to clips. Unlike categories (one per cl
 
 Below the tag field, the Edit tab offers ready-made tags for how a clip will be cut: J Cut (audio lead), L Cut, Dissolve, Cross Cut and Freeze Frame. Click one to add it. Typing “audio lead” or “j cut” gives J Cut (audio lead), so the same note is always spelled the same way. Like every tag, they reach Final Cut as keywords when you export.
 
+### The I-Log Tag
+
+When you import a video that an Insta360 camera recorded in I-Log (its flat colour profile, made to be graded), MediaFlow adds the tag I-Log, so you can find the clips that still need grading. It reads this from the video file itself, on the Mac and on Windows. Remove the tag like any other; like every tag, it reaches Final Cut as a keyword when you export.
+
 ### Removing Tags
 
 Click the X button on any tag chip to remove it.
@@ -82,7 +86,27 @@ With two or more clips selected, the Edit tab shows three tag buttons:
 
 > **Tip:** The search field above the media list matches tags, in this project or, with All Projects chosen, in every project in the shared database.
 
-See also: [Working with Categories](#working-with-categories), [Filtering and Searching](/manual/managing-clips/#filtering-and-searching)
+See also: [Working with Categories](#working-with-categories), [Naming People in Clips](#naming-people-in-clips), [Filtering and Searching](/manual/managing-clips/#filtering-and-searching)
+
+## Naming People in Clips
+
+*Type the name of each person in a clip once, then find every clip they are in, in this project or in all of them.*
+
+Under People in the Edit tab, type the name of someone in the selected clip and press Enter or comma. Add as many people as the clip has. Click the X on a name to take it off the clip. MediaFlow does not recognize anyone by their face: it knows who is in a clip only because you named them.
+
+Each name is kept as one of the clip’s tags, spelled Person: Sam. So it is saved in the project with the other tags, reaches Final Cut as a keyword like every tag, and is listed under People rather than again under Tags. Typing person: Sam in the tag field puts Sam under People too.
+
+### Finding Someone
+
+- Type person:sam in the search field to list the clips Sam is named on. A name with a space goes in quotes: person:“Sam Rivera”. people: and who: work the same way
+- With All Projects chosen, the same search finds their clips in every project in the database
+- Typing just Sam finds their clips too, along with any clip whose name, notes or other tags hold the word
+
+### Where the Names Are Kept
+
+Names are kept where the clip’s tags are: in the project file and, if you use one, in your shared database. MediaFlow sends them nowhere else.
+
+See also: [Working with Tags](#working-with-tags), [Filtering and Searching](/manual/managing-clips/#filtering-and-searching), [Searching All Projects](/manual/shared-database/#searching-all-projects)
 
 ## Adding, Renaming, Retiring and Removing Categories
 
