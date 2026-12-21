@@ -1,7 +1,8 @@
 /* Customer-path check for any page, through the site Worker in Cloudflare's own runtime (tools/site-worker.mjs)
    (LRS-8828, review of #311). For each page: open it the way a browser does, check it answers 200 at its own
    address with the H1 and <title> its source gives it now, then follow every link on it to its final answer
-   (redirects followed, a 200, and the heading a #link names). A page with `faq` front matter, on a layout that shows
+   (redirects followed, a 200, and the heading a #link names), and any link to the download page on to its button,
+   the manifest and the app zip, as a customer downloading goes (LRS-9333). A page with `faq` front matter, on a layout that shows
    it (the manual's and the blog's; guides write their questions into the page instead), must show each question
    and answer, in order, under its "Frequently asked questions" heading (#faq), with the same ones in its FAQPage
    structured data, whose #faq address lands on that heading (LRS-9088, review of #346). A guide with `howto_steps`
@@ -20,7 +21,7 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { ROOT, jekyllLiquid, jekyllPages, startSiteWorker } from "./site-worker.mjs";
-import { followLinks, h1Of, lander, plainText } from "./path-walk.mjs";
+import { followDownloads, followLinks, h1Of, lander, plainText } from "./path-walk.mjs";
 
 const args = process.argv.slice(2);
 const verbose = args.includes("-v");
@@ -95,7 +96,8 @@ try {
     const links = await followLinks(where, page.html, land, ok, (link, to) => {
       if (verbose) console.log(`  ${to.status} ${link.href}\n      "${link.text}" -> ${to.url.pathname} "${h1Of(to.html)}"`);
     });
-    console.log(`${fail === before ? "ok  " : "FAIL"} ${where} (${links.length} links)`);
+    const downloads = await followDownloads(where, links, land, ok);
+    console.log(`${fail === before ? "ok  " : "FAIL"} ${where} (${links.length} links${downloads ? `, ${downloads} to the download page, on to the app zip` : ""})`);
   }
 } finally {
   await mf.dispose();

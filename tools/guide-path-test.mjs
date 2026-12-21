@@ -15,7 +15,7 @@
    Exit 0 = all passed. */
 import fs from "node:fs";
 import { ROOT, SITE, jekyllLiquid, jekyllPages, startSiteWorker } from "./site-worker.mjs";
-import { followLinks, h1Of, lander, linksOf, pathOf, plainText } from "./path-walk.mjs";
+import { followDownloads, followLinks, h1Of, lander, linksOf, pathOf, plainText } from "./path-walk.mjs";
 
 let pass = 0, fail = 0;
 const ok = (name, cond, more = "") => { if (cond) pass++; else { fail++; console.log("FAIL:", name, more); } };
@@ -27,7 +27,6 @@ ok("/guides/ loads", index.status === 200, String(index.status));
 const listed = [...new Set(linksOf(index.html).map((l) => pathOf(l.href)).filter((p) => /^\/guides\/[^/]+\/$/.test(p)))];
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : listed.map((p) => p.split("/")[2]);
 const sitemap = fs.readFileSync("sitemap.xml", "utf8");
-const { version } = JSON.parse(fs.readFileSync("downloads/latest.json", "utf8"));
 const cameras = (await jekyllLiquid()).data.camera_guides;
 const sources = jekyllPages();  // each page's own H1, from its source
 
@@ -46,18 +45,8 @@ try {
     // 3. The download button (Download the free trial), one before the first section heading: the download page,
     //    its manifest, the app zip.
     const top = guide.html.slice(guide.html.indexOf("<h1")).split(/<h2[\s>]/)[0];  // after the menu, before the first section
-    const downloads = links.filter((l) => pathOf(l.href) === "/download.html");  // "Download the free trial" and kin
-    ok(`${where}: a download button`, downloads.length > 0);
+    ok(`${where}: a download button`, await followDownloads(where, links, land, ok) > 0);  // "Download the free trial" and kin
     ok(`${where}: one before the first section`, /<a [^>]*href="\/download\.html["?#]/.test(top));
-    for (const { href } of downloads) {
-      const page = await land(href);
-      ok(`${where} -> ${href}: the download page with its button`, page.url.pathname === "/download.html" && /<a [^>]*id="get"/.test(page.html));
-    }
-    if (downloads.length) {
-      const manifest = await land("/downloads/latest.json");
-      const zip = await land(`/downloads/MediaFlowswift-${version}.zip`);
-      ok(`${where}: download manifest and app ${version} zip answer 200`, manifest.status === 200 && zip.status === 200, `${manifest.status} ${zip.status}`);
-    }
     // 4. Any link to the plans (See the plans, however it is worded): the home page's plans section.
     for (const { href } of links.filter((l) => pathOf(l.href) === "/" && new URL(l.href, SITE).hash === "#plans")) {
       const home = await land(href);

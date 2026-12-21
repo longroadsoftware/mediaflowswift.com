@@ -15,14 +15,14 @@ Folder structures, naming, drive labels and routines that keep footage findable 
 <li><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> <span>4</span></li>
 <li><a href="/blog/category/organization/" aria-current="page">Footage Organization</a> <span>3</span></li>
 <li><a href="/blog/category/software/">Choosing Software</a> <span>4</span></li>
-<li><a href="/blog/category/workflow/">Workflow</a> <span>8</span></li>
+<li><a href="/blog/category/workflow/">Workflow</a> <span>9</span></li>
 </ul>
 
 <div class="post-list">
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/organization/">Footage Organization</a> &middot; <time datetime="2026-10-31">October 31, 2026</time> &middot; 9 min read</p>
 <h2><a href="/blog/2026/10/find-all-video-files-on-mac/">How to Find All Video Files on Mac (and Verify Them)</a></h2>
-<p>Finder misses GoPro, BRAW and drone footage. Find all video files on a Mac with Spotlight and Terminal, then verify copies before deleting anything.</p>
+<p>Finder&#x27;s search misses BRAW, R3D and GoPro .360 files, plus clips inside Photos or Final Cut. Find every video before you delete anything.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/organization/">Footage Organization</a> &middot; <time datetime="2026-10-24">October 24, 2026</time> &middot; 9 min read</p>
