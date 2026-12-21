@@ -1,7 +1,7 @@
 ---
 layout: guide
-title: "How to Create a Dailies Report and a Hand-Off File"
-description: "Generate Dailies builds a by-day report for a director to read. A separate export hands your organization to an editor's software."
+title: "How to Create a Dailies Report and Hand-Off File on a Mac"
+description: "Generate Dailies builds a by-day report for a director to read on a Mac. A separate export hands your organization to an editor's software."
 published: "2026-10-13"
 updated: "2026-12-20"
 permalink: /guides/dailies-report-and-hand-off-file-for-editor/
@@ -15,7 +15,7 @@ faq:
   - q: "How do I run NLE Template Export?"
     a: "Open a project with imported media, then choose Workflow → Plan & Deliver → NLE Template Export. Select your target — Final Cut Pro, DaVinci Resolve, or CSV — then set the organization, clip filter and metadata options. Click Preview to see the file MediaFlowSwift would write, then click Export… and choose where to save."
 ---
-# How to Create a Dailies Report and a Hand-Off File
+# How to Create a Dailies Report and Hand-Off File on a Mac
 
 To create a dailies report in MediaFlowSwift, choose Workflow → Plan & Deliver → Generate Dailies. The report is for a director or producer to read, organized by shooting day, with circle takes, ratings and notes. For a hand-off file your editor's software imports, use Workflow → Plan & Deliver → NLE Template Export or Report instead.
 
