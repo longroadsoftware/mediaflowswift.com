@@ -4,6 +4,13 @@ title: "How to Organize Podcast Video Footage on a Mac"
 description: "Keep host, guest and screen-share recordings apart across episodes, line up cameras that weren't synced on set, and find a quote for a highlight clip fast."
 published: "2026-12-12"
 permalink: /guides/organize-podcast-video-footage-on-mac/
+howto_name: "How to import a podcast's video and audio sources without mixing them up"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives for a camera''s card, or Folder for a recording a call or screen-capture app already saved to disk'
+  - 'Review the file list and untick anything you don''t need'
+  - 'Set the Camera picker to the source that recorded it. If it isn''t listed, click New camera… and name it for the role, for example "Host Cam", "Guest Cam" or "Screen Share"'
+  - 'Click Import Selected'
 faq:
   - q: "Does MediaFlowSwift sync a host camera and a guest camera that were started separately?"
     a: "It doesn't build a multicam timeline, but Audio Sync works out how far apart they started by comparing their sound. Select the clips (or select none to compare every clip with sound in the project), choose Workflow → Analyze… → Audio Sync, and carry the offset it gives into your editing app. Clips need to share at least five seconds of sound, or half the shorter clip if it's under ten seconds, or Audio Sync says it couldn't find a confident match rather than guess."

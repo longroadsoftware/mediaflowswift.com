@@ -5,6 +5,13 @@ description: "Bring a holiday week of video from three or four family phones int
 published: "2026-12-19"
 updated: "2026-12-19"
 permalink: /guides/family-holiday-videos-from-several-phones-on-mac/
+howto_name: "How to get each phone's holiday videos onto a Mac"
+howto_steps:
+  - 'Connect it to the Mac by USB. Unlock it and tap Trust if it asks'
+  - 'Choose File → Import… and choose iPhone in the Source picker'
+  - 'Pick this phone in the Device picker under it'
+  - 'Untick Photos under Bring in: if you only want the videos'
+  - 'Click Import Selected'
 faq:
   - q: "Can I import videos from several iPhones into the same project?"
     a: "Yes. Connect one phone at a time by USB, unlock it and tap Trust, then choose File → Import… and pick iPhone under Source and that phone under Device. Every phone's videos go into the same project, and each copy is read back and checked as it comes across."
