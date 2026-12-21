@@ -25,7 +25,7 @@ faq:
 ---
 # How to Organize Panasonic Lumix Footage on a Mac
 
-A Lumix card recording MOV or MP4 is a plain DCIM card, the same layout as a GoPro's or a phone's. That's not the Panasonic P2 format the manual also talks about, so Clear Card handles it differently from a P2 camcorder card. (If your Lumix records AVCHD, that's the exception, covered below.) Import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media: every clip gets copied into a folder for its category and a folder for its camera, and each copy is checked against the original as it's made. Organize never deletes anything. Clips come off the card only when you run Clear Card, which checks each one again first.
+A Lumix card recording MOV or MP4 is a plain DCIM card, the same layout as a GoPro's or a phone's. That's not the Panasonic P2 format the manual also talks about, so Clear Card handles it differently from a P2 camcorder card. (If your Lumix records AVCHD, that's the exception, covered below.) Import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media: every clip gets copied into a folder for its category and a folder for its camera, and each copy is checked against the original as it's made. Organize never deletes anything from the card. Clips come off the card only when you run Clear Card, or when you tick the card group in Free Up Space, which moves them into a Cleanup folder on your Mac. Both check each copy again first.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -35,7 +35,7 @@ A Lumix card recording MOV or MP4 is a plain DCIM card, the same layout as a GoP
 
 A Lumix GH6, GH7, G9, S5 or S5II writes its photos and video into a DCIM folder on the card, in a numbered folder such as 100_PANA. Video is saved as MOV or MP4 depending on the recording format you chose in the camera's menu, and V-Log, if you shot it, is just the picture profile recorded into that file, not a different one. There's no separate "not imported yet" format to watch for here, the way there is with a Blackmagic camera's raw files: a Lumix card's MOV and MP4 video is already a format MediaFlowSwift takes directly. Raw stills are another matter: Lumix RW2 files aren't imported, the same as other camera raw stills except DNG. A line at the bottom of the Import sheet counts them, and they stay on the card, so copy them yourself.
 
-One exception: if your camera records AVCHD, those clips go into an AVCHD folder on the card. Clear Card treats a card with an AVCHD folder like a P2 card (below), and AVCHD's MTS files aren't imported yet either.
+One exception: if your camera records AVCHD, those clips go into an AVCHD folder on the card. Clear Card treats a card with an AVCHD folder like a P2 card (below), and AVCHD's MTS files aren't imported yet either. Free Up Space never lists files from an AVCHD card, so format it in the camera once Clear Card says it's safe.
 
 ## Is a Panasonic Lumix card the same as a Panasonic P2 card?
 
