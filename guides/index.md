@@ -48,7 +48,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Keep a host, a guest and a screen share apart episode after episode, and find a quote for a highlight | [Organize Podcast Video Footage](/guides/organize-podcast-video-footage-on-mac/) |
 | Empty this year's cards and put the year on a shelf drive | [Empty Your Cards and Archive the Year](/guides/empty-memory-cards-and-archive-the-year-mac/) |
 | Know which shelf drive holds an old project | [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/) |
-| Bring a drive you filled by hand into MediaFlow | [Bring Your Existing Archive Drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/) |
+| Bring a drive you filled by hand into MediaFlowSwift | [Bring Existing Archive Drives into MediaFlowSwift on a Mac](/guides/bring-existing-archive-drives-into-mediaflow/) |
 | Get from 300 clips to your best 30 | [Review and Pick Selects](/guides/review-and-pick-selects-on-a-mac/) |
 | Stop 4K footage from stuttering when it plays off a NAS | [Play Footage Smoothly From a Network Drive](/guides/play-footage-smoothly-from-network-drive-mac/) |
 | Find the clip where someone said a phrase | [Search by What Was Said](/guides/search-video-by-what-was-said/) |
@@ -89,7 +89,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/)**
   The warning signs that come before a card gives out, what to do the moment you see one, and when to stop using the card for good.
 
-- **[Footage Missing After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/)**
+- **[Footage Missing on a Mac After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/)**
   Your clips aren't lost. Library Moved repoints every project, and checks each file before it changes anything. Nothing is copied or deleted.
 
 ## On the road: dash cams and RV cameras
@@ -165,8 +165,8 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/)**
   Every archive drive gets a number, and the app keeps the record of what went where. One sticker per drive, not a spreadsheet.
 
-- **[Bring Your Existing Archive Drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/)**
-  Catalog a drive you filled by hand, so Search finds its clips and MediaFlow says which drive to fetch. No footage on it is changed.
+- **[Bring Existing Archive Drives into MediaFlowSwift on a Mac](/guides/bring-existing-archive-drives-into-mediaflow/)**
+  Catalog a drive you filled by hand, so Search finds its clips and MediaFlowSwift says which drive to fetch. No footage on it is changed.
 
 ## Reviewing, finding and handing off footage
 
@@ -185,7 +185,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/)**
   Plan shots before you shoot, log scene, shot type, take and camera angle as you capture, then run the Continuity pass to see what's still missing before you leave.
 
-- **[How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/)**
+- **[How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/)**
   A by-day report for a director to read, and a separate export for your editor's software.
 
 - **[Find Where a Video Clip Was Filmed on Mac (Shoot Map)](/guides/find-where-footage-was-filmed-shoot-map/)**

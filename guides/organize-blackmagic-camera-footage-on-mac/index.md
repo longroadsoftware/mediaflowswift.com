@@ -105,7 +105,7 @@ If you shot BRAW, MediaFlowSwift has no copy of the card at all. It never copied
 - [How to Organize Panasonic Lumix Footage on a Mac](/guides/organize-panasonic-lumix-footage-on-mac/) — a card that does use DCIM, so Clear Card can clear it, in a format MediaFlowSwift imports directly.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second checked copy before the card goes back in the camera.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in.
-- [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) — getting a day's ProRes footage to a director or editor.
+- [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — getting a day's ProRes footage to a director or editor.
 
 [All guides](/guides/) — the full list.
 

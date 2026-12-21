@@ -86,7 +86,7 @@ Sync needs at least five seconds of shared sound, or half the length of the shor
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — lining up a main camera, a GoPro and a drone the same way, at one event.
 - [How to Organize Podcast Video Footage on a Mac](/guides/organize-podcast-video-footage-on-mac/) — Audio Sync for a host camera, a guest camera and a screen share, episode after episode.
 - [How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/) — keeping a boom-mic'd interview's clips apart from B-roll, and finding any answer later by what was said.
-- [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) — handing an editor a file once your sources are organized and lined up.
+- [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — handing an editor a file once your sources are organized and lined up.
 - [How to Organize Wedding and Event Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — lining up a ceremony camera, a reception camera and a recorder the same way.
 - [How to Organize Real Estate and Airbnb Footage on a Mac](/guides/organize-real-estate-airbnb-listing-footage-on-mac/) — lining up a walkthrough camera with a separate lav recorder on a listing shoot.
 

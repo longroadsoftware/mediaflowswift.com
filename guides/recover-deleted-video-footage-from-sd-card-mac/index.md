@@ -101,7 +101,7 @@ Clear Card only looks in certain places on a card, and import leaves some file f
 - [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/) — warning signs to act on before a card gets to this point.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what has to be true before a card is safe to format.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second checked copy, at import or later.
-- [Footage Missing After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — if the clips aren't deleted, just not where the project expects them.
+- [Footage Missing on a Mac After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — if the clips aren't deleted, just not where the project expects them.
 - [How to Organize Dash Cam and RV Backup Camera Footage on a Mac](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) — cameras that overwrite their own footage, and how to get it off first.
 
 [All guides](/guides/) — the full list.

@@ -125,7 +125,7 @@ A useful dailies report includes:
 
 MediaFlowSwift doesn't write a report automatically during offload. Workflow → Plan & Deliver → [Generate Dailies](/manual/reports/#dailies-report) builds one on demand, organized by shooting date. It can group by scene and camera and include circle takes, ratings, timecodes and notes. It writes HTML, CSV or plain text.
 
-For a quick end-of-day message, [Day Summary](/manual/reports/#day-summary) shows clip count, duration, size, cameras and flagged audio issues, ready to copy. The app writes no MHL file. Its only checksum list is the Proof Copy receipt from an import with Also copy to. When every clip has both copies, each place's import folder gets one. Otherwise a receipt is written only where imports go. For the organized folders, make a list yourself. [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) explains which output to send.
+For a quick end-of-day message, [Day Summary](/manual/reports/#day-summary) shows clip count, duration, size, cameras and flagged audio issues, ready to copy. The app writes no MHL file. Its only checksum list is the Proof Copy receipt from an import with Also copy to. When every clip has both copies, each place's import folder gets one. Otherwise a receipt is written only where imports go. For the organized folders, make a list yourself. [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) explains which output to send.
 
 ## How do you hand off dailies to an editor?
 

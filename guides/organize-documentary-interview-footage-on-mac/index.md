@@ -92,7 +92,7 @@ If your subject tags and ratings matter to the edit, use NLE Template Export, no
 
 - [How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/) — the Transcript tab's search across every clip, in full.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and marking clips with the keyboard.
-- [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) — sending a producer a report and an editor a hand-off file.
+- [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — sending a producer a report and an editor a hand-off file.
 - [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — keeping several cameras and parts of a day apart, the same way.
 - [How to Organize Podcast Video Footage on a Mac](/guides/organize-podcast-video-footage-on-mac/) — naming cameras by role instead of tagging by subject, and finding a highlight quote the same way by what was said.
 

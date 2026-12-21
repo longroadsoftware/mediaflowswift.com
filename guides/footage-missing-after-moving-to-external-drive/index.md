@@ -1,7 +1,7 @@
 ---
 layout: guide
-title: "Footage Missing After Moving to an External Drive?"
-description: "MediaFlowSwift showing clips missing after moving your library to a new drive? Run Library Moved to repoint every project. Nothing is copied or deleted."
+title: "Footage Missing on a Mac After Moving to an External Drive?"
+description: "MediaFlowSwift on a Mac showing clips missing after moving your library to a new drive? Run Library Moved to repoint every project. Nothing is copied or deleted."
 published: "2026-10-13"
 updated: "2026-12-20"
 permalink: /guides/footage-missing-after-moving-to-external-drive/
@@ -13,7 +13,7 @@ faq:
   - q: "What actually changes on disk?"
     a: "Nothing, until a clip passes its check. Nothing is copied, moved or deleted on either drive, and the old project file isn't touched. The project is saved at its new location once its clips are confirmed, and the old project file keeps working too: open it later and MediaFlowSwift offers to switch you to the current one."
 ---
-# Footage Missing After Moving to an External Drive?
+# Footage Missing on a Mac After Moving to an External Drive?
 
 Your clips aren't lost: your MediaFlowSwift projects still point at the old location. Choose Workflow → Repair → Library Moved…, set the old and new folders, and click Check and Point. MediaFlowSwift points every project at the new drive and checks each clip before it changes anything. Nothing is copied, moved or deleted on either drive.
 
