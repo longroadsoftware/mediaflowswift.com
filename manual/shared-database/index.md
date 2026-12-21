@@ -6,7 +6,7 @@ permalink: /manual/shared-database/
 generated: tools/import-guide.sh
 faq:
   - q: "Can I use a clip from another project without importing it again?"
-    a: "Yes. Search All Projects (Cmd+Shift+F) searches every project in the shared database, and Use in This Project… on a clip's row brings the clips you choose into the open project by moving, copying or linking them, so footage already organized in one project doesn't need a second import into another."
+    a: "Yes. Search All Projects (Cmd+Shift+F) searches every project in the shared database, and Use in This Project… on a clip's row brings the clips you choose into the open project by copying or moving them (a clip from an archived project can only be copied), so footage already organized in one project doesn't need a second import into another."
 ---
 # Shared Database
 
