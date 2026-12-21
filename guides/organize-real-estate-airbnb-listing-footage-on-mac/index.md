@@ -5,6 +5,14 @@ description: "Import drone, gimbal and phone footage from a listing shoot with e
 published: "2026-12-06"
 updated: "2026-12-20"
 permalink: /guides/organize-real-estate-airbnb-listing-footage-on-mac/
+howto_name: "How to import footage from several cameras on one real estate or Airbnb listing"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the camera that shot this card. If it isn''t listed, click New camera… and name it for the gear or the role, for example "Drone", "Gimbal", "Walkthrough Camera" or "Audio Recorder"'
+  - 'Click Import Selected'
 faq:
   - q: "Can I keep the drone exteriors, the gimbal walkthrough and an audio recorder apart in the same project?"
     a: "Yes. Import each card with the Camera picker set to that gear's own name, such as \"Drone\", \"Gimbal\" or \"Audio Recorder\". Organize Media then copies each clip into a folder named for its category and a folder named for its camera, so the drone's footage never mixes with the gimbal's or a second agent's phone clips."

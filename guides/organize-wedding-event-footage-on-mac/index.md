@@ -5,6 +5,14 @@ description: "Import footage from several cameras at a wedding or event with eve
 published: "2026-12-05"
 updated: "2026-12-20"
 permalink: /guides/organize-wedding-event-footage-on-mac/
+howto_name: "How to import wedding footage from several cameras on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the camera that shot this card. If it isn''t listed, click New camera… and name it for the shooter or the role, for example "Ceremony A7III", "Reception FX3", "Drone" or "GoPro – Getting Ready"'
+  - 'Click Import Selected'
 faq:
   - q: "Can I keep the ceremony camera, the reception camera and a drone apart in the same project?"
     a: "Yes. Import each card with the Camera picker set to that camera's own name, such as \"Ceremony A7III\" or \"Reception FX3\". Organize Media then copies each clip into a folder named for its category and a folder named for its camera, so the cameras never mix."

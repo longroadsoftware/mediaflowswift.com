@@ -5,6 +5,13 @@ description: "Line up a Zoom, Tascam or other field recorder's file with your ca
 published: "2026-12-13"
 updated: "2026-12-20"
 permalink: /guides/sync-audio-recorder-with-camera-footage-mac/
+howto_name: "How to find the offset between an audio recorder and the camera"
+howto_steps:
+  - 'Select the clips you want lined up (optional — with fewer than two selected, it compares every clip with sound in the project)'
+  - 'Choose Workflow → Analyze… → Audio Sync'
+  - 'Watch its progress in the panel at the bottom-right; click Cancel there to stop it at any time'
+  - 'Review each pair, for example "C0001.MOV starts 12.345s after ZOOM0001.WAV"'
+  - 'Carry the offset into your editing app when you line up the recorder''s track with the camera'
 faq:
   - q: "Do I need timecode or a clapperboard to sync a recorder with my camera?"
     a: "No. Audio Sync compares the sound each file actually recorded, not a timecode track or a clap. A clap or a slate still helps, because it gives Audio Sync something sharp to line up, but it isn't required."

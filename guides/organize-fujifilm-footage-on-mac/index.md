@@ -5,6 +5,14 @@ description: "Fujifilm X-T5, X-H2S and GFX cards write video as plain DCIM MOV o
 published: "2026-12-20"
 updated: "2026-12-20"
 permalink: /guides/organize-fujifilm-footage-on-mac/
+howto_name: "How to import a Fujifilm card on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the body. If it isn''t listed, click New camera… and name it, for example "X-T5" or "X-H2S B-cam"'
+  - 'Click Import Selected'
 faq:
   - q: "Is Fujifilm's F-Log or F-Log2 a separate video format?"
     a: "No. F-Log and F-Log2 are flat picture profiles baked into the clip when you record it, not a separate file type. The clip is still an ordinary MOV or MP4, and MediaFlowSwift imports it the same as any other video from the card."

@@ -5,6 +5,15 @@ description: "MediaFlowSwift transcribes your finished video and drafts a title,
 published: "2026-10-13"
 updated: "2026-12-20"
 permalink: /guides/write-youtube-title-description-chapters-tags/
+howto_name: "How to write a YouTube title, description, chapters and tags with Prepare for YouTube"
+howto_steps:
+  - 'Choose Workflow → Prepare for YouTube…'
+  - 'Click Choose Video… and pick the exported video — the file is only read, never changed or sent anywhere'
+  - 'Click Transcribe. A long video takes a few minutes'
+  - 'Fill in Your brief: who the video is for and the tone you want. Add anything the description must include, one item per line, such as links, credits or a call to action'
+  - 'Click Write with the SEO Agent'
+  - 'Edit anything you like. Click one of the other four titles to use it instead'
+  - 'Upload the video in YouTube Studio, then apply what you wrote to it'
 faq:
   - q: "What does Prepare for YouTube work on?"
     a: "It works on the finished video you exported from your editor, not on the project's clips. MediaFlowSwift reads the file, transcribes what is said in it, and an SEO agent writes the title, description, chapters and tags that go with it. You edit them before anything is applied."

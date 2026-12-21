@@ -5,6 +5,14 @@ description: "What a Nikon Z6, Z7, Z8 or Z9 writes to its card, whether it keeps
 published: "2026-12-20"
 updated: "2026-12-20"
 permalink: /guides/organize-nikon-z-camera-footage-on-mac/
+howto_name: "How to import a Nikon Z card on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the body. If it isn''t listed, click New camera… and name it, for example "Z8" or "Z6III B-cam"'
+  - 'Click Import Selected'
 faq:
   - q: "Does a Nikon Z card keep its own clip list, the way a Sony or Canon XF card does?"
     a: "No. A Nikon Z card writes its photos and video into a plain DCIM folder, like a GoPro's or a phone's. There's no clip-list folder like Sony's PRIVATE folder or Canon XF's CONTENTS folder, so a Nikon Z card gets the plain DCIM rule, covered below."

@@ -4,8 +4,9 @@
    Pages come from _site when Jekyll has built it, otherwise from the repo root.
 
    Without _site, startSiteWorker({ markdown: true }) also answers each Jekyll page (Markdown or HTML with front
-   matter) with a stand-in: its layout around its body, Markdown links made into <a href> and headings given the
-   ids kramdown gives them (as tools/check-links.py reads them). The layout is rendered by a real Liquid engine
+   matter) with a stand-in: its layout around its body, Markdown links made into <a href>, headings given the
+   ids kramdown gives them (as tools/check-links.py reads them), and each run of "1. " lines made into an <ol> of
+   <li>. The layout is rendered by a real Liquid engine
    (liquidjs) with the page's front matter, site.data from _data and Jekyll's filters, so what a layout adds (such as
    the Other camera guides list in _layouts/guide.html) is on the page; Liquid inside the page's own text is dropped,
    and site.pages is empty. Enough to follow links and land on headings; not the real look of the page.
@@ -87,7 +88,9 @@ export function jekyllPages(liquid = null) {
         if (h[1] === "#" && h1 === null) h1 = h[2];
         const base = kramdownId(h[2]), n = seen[base] = (seen[base] ?? -1) + 1;
         return `<h${h[1].length} id="${n ? `${base}-${n}` : base}">${h[2]}</h${h[1].length}>`;
-      }).join("\n").replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+      }).join("\n").replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+        .replace(/(?:^\d+\. .*\n?)+/gm, (list) => `<ol>\n${list.trim().split("\n")
+          .map((l) => `<li>${l.replace(/^\d+\. /, "")}</li>`).join("\n")}\n</ol>\n`);
       const layoutFile = path.join("_layouts", (fields.layout || "") + ".html");
       const layout = fields.layout && fs.existsSync(layoutFile) ? fs.readFileSync(layoutFile, "utf8") : "{{ content }}";
       const front = liquid ? liquid.yaml.parse(text.slice(4, end)) : null;

@@ -5,6 +5,14 @@ description: "What a Lumix GH, G9 or S body writes to its card, why it's not the
 published: "2026-12-19"
 updated: "2026-12-20"
 permalink: /guides/organize-panasonic-lumix-footage-on-mac/
+howto_name: "How to import a Panasonic Lumix card on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the body. If it isn''t listed, click New camera… and name it, for example "GH6" or "S5II B-cam"'
+  - 'Click Import Selected'
 faq:
   - q: "Is a Panasonic Lumix card the same as a Panasonic P2 card?"
     a: "No. Panasonic P2 is a professional camcorder format, which writes clips into a CONTENTS folder and keeps the camera's own list of them, like a Sony or Canon XF card. A Lumix card (GH6, GH7, S5, S5II and the like) is a mirrorless camera card: it writes clips into a plain DCIM folder, not into any of the folders Clear Card treats as a camera's own clip list. Clear Card treats the two differently, so check which one you have before you format."
