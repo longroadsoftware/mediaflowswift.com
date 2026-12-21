@@ -51,7 +51,7 @@ Stow's own pages describe copying, checking, reporting and nothing past that; re
 
 Stow is free on both platforms, with no trial and no paid tier; its FAQ states plainly, "no catch, and no paid version coming." The only thing it asks for is that free Miracue account.
 
-MediaFlowSwift's Studio plan is $4.99 a month or $49.99 a year, and Studio Pro is $9.99 a month or $99.99 a year. The full app runs free for 14 days, with no card needed, and one plan covers up to three Macs.
+MediaFlowSwift's Studio plan is $4.99 a month or $49.99 a year, and Studio Pro is $9.99 a month or $99.99 a year. There's a 14-day free trial of the full app, and one plan covers up to three Macs.
 
 ## Side by side
 
@@ -81,7 +81,7 @@ A dash means the feature is not offered, or is not described on that app's own p
 
 ## Which one should you pick?
 
-Pick Stow if all you need is a free, verified copy of a card and a clear answer on when it's safe to format, especially if you're on Windows. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want that same checked copy to become a sorted, reviewed and archived project, with no account required, and don't mind paying a flat price for the rest of the pipeline. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick Stow if all you need is a free, verified copy of a card and a clear answer on when it's safe to format, especially if you're on Windows. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want that same checked copy to become a sorted, reviewed and archived project, with no account required, and don't mind paying a flat price for the rest of the pipeline. Start the [14-day free trial](/download.html) and see which one fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
