@@ -18,7 +18,7 @@ faq:
   - q: "How do I get my clips into Final Cut Pro already organized?"
     a: "In MediaFlowSwift, choose Workflow → Plan & Deliver → NLE Template Export and select the Final Cut Pro target. Pick which field becomes events and which becomes keyword collections, set the clip filter and metadata options, then click Export… and save the .fcpxml file. In Final Cut Pro, choose File → Import → XML and pick that file."
   - q: "What arrives in Final Cut Pro as keywords?"
-    a: "Your tags, the star rating (for example \"★★★★ (4)\"), the select status (Hero, Maybe or Reject), and the place name worked out from the clip's GPS coordinates. Scene, shot and take come across differently, as a marker at the start of the clip. Metadata Options lets you switch off tags, ratings and the scene/shot marker if you don't want them; the place name always travels."
+    a: "Your tags, the star rating (for example \"★★★★ (4)\"), the select status (Hero, Maybe or Reject), and the place name worked out from the clip's GPS coordinates. From the Scene Log, the scene (as \"Scene 12\", say) and the shot each get a keyword, and a circle take gets a Circle Take keyword. The take number and camera angle don't get keywords: they go in one marker at the start of the clip, along with the scene, shot and circle take. Metadata Options lets you switch off tags, ratings, audio flags and Scene/Shot (the Scene Log keywords and marker) if you don't want them; the place name always travels."
   - q: "Where do camera names end up in Final Cut Pro?"
     a: "Each clip's camera name becomes its Reel metadata. You can also choose Camera as the field for events or keyword collections, so an event or collection holds every clip from one camera."
   - q: "Do rejected clips show as rejected in Final Cut Pro?"
@@ -54,7 +54,7 @@ When the export finishes, a message names the file and stays until you close it,
 
 You decide. The export builds a Final Cut library named after your project (you can change the name), then two levels inside it:
 
-- Events come from the field you pick to split clips up: Category (say A-roll, B-roll, Interview), Scene, Camera, Shooting Day, Tags or Location.
+- Events come from the field you pick to split clips up: Category (say A-roll, B-roll, Interview), Scene, Camera, Camera angle, Shooting Day, Tags or Location.
 - Keyword collections come from a second field, which groups clips inside each event. Category events with Camera collections, for example, gives your A-roll event a collection each for the iPhone, the drone and the GoPro.
 
 Each clip carries a keyword with its collection's name, so it shows up under that collection while staying in its event. A live preview at the bottom of the Final Cut section shows the Library → Events → Keywords tree before you export, using your project's real clips, so you can try a couple of combinations without opening Final Cut at all.
@@ -65,11 +65,14 @@ You can also tick Empty Timeline, which adds an "Edits" event with an empty Fina
 
 ## What comes across on each clip?
 
-Straight from the manual:
+Each clip arrives with:
 
-> notes become FCP comments, camera names become Reel metadata, star ratings become keywords, clips rated 4 or 5 stars or marked Hero become FCP favorites, the select status (Hero, Maybe or Reject) is added as a keyword, scene/shot/take data become markers at clip start, an audio-quality flag (low, clipping or silent) becomes a marker, tags become keywords
-
-The place name comes across as a keyword too, and the GPS coordinates go into the clip's metadata.
+- A keyword for each of its tags, its star rating (like "★★★★ (4)"), its select status and the place name worked out from its GPS coordinates.
+- From the Scene Log, a keyword for the scene and one for the shot, plus a Circle Take keyword on circle takes.
+- One marker at the start of the clip with the scene, shot, take, camera angle and circle take together, so the take number is there even though it has no keyword.
+- A second marker if its sound was flagged low, clipping or silent.
+- Its notes as a Final Cut comment and its camera name as Reel metadata. Clips rated 4 or 5 stars, or marked Hero, become Final Cut favorites.
+- Its GPS coordinates, in the clip's metadata.
 
 One thing that catches people out: a clip you rejected isn't marked rejected in Final Cut. It arrives with a Reject keyword instead, so filter on that keyword if you want those clips out of sight.
 
@@ -99,7 +102,7 @@ Yes. Workflow → Plan & Deliver → Export FCPXML… writes a plainer Final Cut
 
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rate and tag clips first, so the keywords have something to say.
 - [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — a by-day report for a director, and which hand-off file suits Resolve or Premiere instead.
-- [How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/) — log scene, shot and take as you shoot, so they reach Final Cut as markers.
+- [How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/) — log scene, shot and take as you shoot, so they reach Final Cut as keywords and a marker.
 - [MediaFlowSwift vs Organizing in Final Cut Pro Libraries](/vs/final-cut-pro-libraries/) — what Final Cut does well for the edit, and where MediaFlowSwift helps around it.
 
 [All guides](/guides/) — the full list.
