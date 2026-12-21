@@ -13,7 +13,7 @@ faq:
   - q: "Can I build my own workflow template, or only use the three built-in ones?"
     a: "Only the three built-in ones for now: One-click Organize, End of Day Wrap, and Relink & Repair. There's no screen yet for putting together your own sequence of steps. If none of the three fits your routine, run the steps on their own instead, straight from the Workflow menu. Re-check files, Organize Media, Free Up Space and the rest all work by themselves, in whatever order you want."
   - q: "Does Organize Media rename my clip files?"
-    a: "No. It sorts each clip into a folder for its category and a folder for its camera, but the file itself keeps the name your camera gave it, like C0042.MP4. Organize Media only decides where a clip lives, not what it's called."
+    a: "Normally, no. It sorts each clip into a folder for its category and one for its camera, and the copy keeps the name your camera gave it, like C0042.MP4. The one exception is a name clash: if a different file with the same name is already in the target folder (say, an unfinished copy an older version left behind), the new copy gets a number added to its name, like C0042_1.MP4, so the file that was already there is never written over."
 ---
 # How to Automate Video File Organization on Your Mac
 
@@ -99,7 +99,7 @@ No. MediaFlowSwift re-files the clip's copy into the matching folder on its own,
 Only the three built-in ones for now: One-click Organize, End of Day Wrap, and Relink & Repair. There's no screen yet for putting together your own sequence of steps. If none of the three fits your routine, run the steps on their own instead, straight from the Workflow menu. Re-check files, Organize Media, Free Up Space and the rest all work by themselves, in whatever order you want.
 
 **Does Organize Media rename my clip files?**
-No. It sorts each clip into a folder for its category and a folder for its camera, but the file itself keeps the name your camera gave it, like C0042.MP4. Organize Media only decides where a clip lives, not what it's called.
+Normally, no. It sorts each clip into a folder for its category and one for its camera, and the copy keeps the name your camera gave it, like C0042.MP4. The one exception is a name clash: if a different file with the same name is already in the target folder (say, an unfinished copy an older version left behind), the new copy gets a number added to its name, like C0042_1.MP4, so the file that was already there is never written over.
 
 ## Read more
 
