@@ -3,17 +3,17 @@ layout: guide
 title: "Is My Footage Backed Up? How to Find Video That Lives on Only One Drive"
 description: "Find out which of your video projects sit on a single drive, where that one copy is, and make a checked second copy on another drive before a drive fails."
 published: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-21"
 permalink: /guides/is-my-footage-backed-up-only-one-drive-mac/
 faq:
   - q: "How do I know if my video footage is backed up?"
-    a: "In MediaFlowSwift 1.13 or later, choose Workflow → Only One Copy…. It lists every project with clips that MediaFlowSwift knows of in one place only, the most footage first, with how many clips, how much footage, and where that one copy is. A project that isn't on the list has a checked second copy of every clip MediaFlowSwift can find."
+    a: "In MediaFlowSwift 1.13 or later, choose Workflow → Only One Copy…. It lists every project with clips that MediaFlowSwift knows of in one place only, the most footage first, with how many clips, how much footage, and where that one copy is. Clips still only on their memory card, and clips whose file can't be found, aren't on the list, so a project missing from it isn't proof that everything is backed up."
   - q: "What counts as a second copy?"
-    a: "A copy that was read back and matched: one made by Also copy to during an import, by Finish Second Copy, or by Make a Second Copy…. A copy Catalog Archive Drive found on a different drive counts too. A copy that was never checked, another folder on the same drive, and a project folder you kept after archiving don't count."
+    a: "A copy that was read back and matched: one made by Also copy to during an import, by Finish Second Copy, or by Make a Second Copy…. A copy Catalog Archive Drive found on a drive other than the one on record for the clip counts too. If no drive is on record, it has to find the clip on two different drives. A copy that was never checked, another folder on the same drive, and a project folder you kept after archiving don't count."
   - q: "How do I fix a project that has only one copy?"
     a: "Open the project, choose Workflow → Only One Copy…, and click Make a Second Copy… on its row. Pick a folder on a different drive. Each clip is copied, read back and checked against its first copy, and once every clip has its copy a Proof Copy receipt is written in the new folder."
   - q: "Does Only One Copy change or move my files?"
-    a: "No. The list only reads what MediaFlowSwift already knows and asks each connected drive which drive it is. It never reads a clip. Nothing is copied, moved or changed unless you choose Make a Second Copy…, and even then the first copies are only read."
+    a: "No. The list only reads what MediaFlowSwift already knows. Nothing is copied, moved or changed unless you choose Make a Second Copy…, and even then the first copies are only read."
   - q: "Does MediaFlowSwift back up to the cloud?"
     a: "No. The second copy goes to a folder or drive you choose, such as a USB drive, a second SSD or a network share."
 ---
@@ -45,19 +45,15 @@ Choose Workflow → Only One Copy…. The list shows every project with footage 
 
 A copy at the destination that's the wrong size, and a clip with no place on record, are each called out in their own words. Clips that aren't in any project are listed together.
 
-The list only reads what MediaFlowSwift already knows, plus a quick question to each connected drive about which drive it is. It never reads a clip, so it's fast even with a lot of footage. Click Refresh after an import or an archive to count again.
+The list only reads what MediaFlowSwift already knows. Click Refresh after an import or an archive to count again.
 
-A few things aren't on the list: clips whose file can't be found, clips still only on their memory card, and Brand Kit files.
+A few things aren't on the list: clips whose file can't be found, clips still only on their memory card, and Brand Kit files. So import your cards first, and don't read a project's absence from the list as proof that all of it is backed up.
 
 ## What counts as a second copy?
 
-This is stricter than you might expect, on purpose. A clip counts as having a second copy only when that copy was read back and matched:
+This is stricter than you might expect, on purpose. A second copy MediaFlowSwift made counts only when it was read back and matched. That can happen during an import, with Also copy to turned on. If the second drive was unplugged that day, Finish Second Copy makes the missing copies later. Or you can use the Make a Second Copy… button on the Only One Copy list, which is covered below.
 
-- **Also copy to.** An import that writes each clip to a second folder or drive as it imports, and checks both
-- **Finish Second Copy.** Makes the second copies an import couldn't, say because the second drive was unplugged
-- **Make a Second Copy….** The button on the Only One Copy list, below
-
-A copy that Catalog Archive Drive found on a drive other than the one MediaFlowSwift has on record for the clip counts as well. MediaFlowSwift tells drives apart by the drive itself, not by its name, so a backup drive renamed to match one that failed isn't taken for it.
+A copy that Catalog Archive Drive found on a drive other than the one MediaFlowSwift has on record for the clip counts as well. It goes by checksum when both copies have one, and otherwise by name, size and date. MediaFlowSwift only keeps a drive on record for clips on an archive drive. A clip with no drive on record, such as one at the project's destination, stays on the list until the catalog has found it on two different drives. MediaFlowSwift tells drives apart by the drive itself, not by its name, so a backup drive renamed to match one that failed isn't taken for it.
 
 These don't count, because nothing proves they still hold every file: a second copy that was never checked, another folder on the same drive, and a project folder you kept after archiving.
 
@@ -71,7 +67,7 @@ Open the project first. The button only appears on the row of the project that's
 
 MediaFlowSwift makes a new folder there with the project's name and copies each listed clip into it from the clip's own file. Each copy is read back from the new drive and checked against that first copy before it counts. When every clip in the new folder has its copy, a Proof Copy receipt is written there, so the folder can be checked again later.
 
-The summary at the end tells you what happened, including any clip it left out and why. A clip is left out when it's on the same drive as the folder you chose (one failed drive would take both copies), when its file is missing or only a placeholder for a file in the cloud, when the file is a different size from the one on record, or when it can't be read.
+The summary at the end tells you what happened, including any clip it left out and why. A clip is left out when it's on the same drive as the folder you chose (one failed drive would take both copies), when MediaFlowSwift can't tell which drive it's on, when its file is missing or only a placeholder for a file in the cloud, when the file is a different size from the one on record, or when it can't be read.
 
 If you cancel, or the drive drops out partway, that's fine. The clips not copied yet are marked as missing their second copy, and Workflow → Finish Second Copy makes them later. Your first copies are only ever read. Nothing is moved or deleted.
 
