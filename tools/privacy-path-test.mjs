@@ -177,6 +177,21 @@ for (const where of ["privacy.html", "faq.html", "faq.html JSON-LD"]) {
   ok(`${where} gives the four kinds`, /a question, a feature idea, a comment or a problem/.test(texts[where]));
 }
 
+// 8. The support page names the 1.13 Help menu item, keeps the old name for older versions, and its
+//    manual links land on headings that are there (LRS-4897).
+{
+  const s = visible(pages["/support.html"].html);
+  ok("support.html sends questions to Help › Support & Feedback…",
+    /For a question, a feature idea or a comment, choose\s+Help › Support & Feedback(…|&hellip;)/.test(s));
+  ok("support.html gives Contact Support only for versions before 1.13",
+    (s.match(/› Contact Support/g) || []).length === 1 && /In a version before 1\.13, choose\s+Help › Contact Support/.test(s));
+  const manual = fs.readFileSync(path.join(root, "manual/troubleshooting/index.md"), "utf8");
+  const ids = [...manual.matchAll(/^#+ (.+)$/gm)].map(m => m[1].trim().toLowerCase().replace(/[^\w\- ]/g, "").replace(/ /g, "-"));
+  const links = [...pages["/support.html"].html.matchAll(/href="\/manual\/troubleshooting\/#([^"]+)"/g)].map(m => m[1]);
+  ok("support.html links into the manual", links.length >= 2);
+  for (const id of links) ok(`support.html -> manual #${id} is a heading`, ids.includes(id));
+}
+
 server.close();
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
