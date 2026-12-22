@@ -11,7 +11,7 @@ howto_steps:
   - 'Under Source, pick Folder, then click Choose Folder… and pick the export folder. For single-lens MP4 clips still on the card, pick Cards & drives instead'
   - 'MediaFlowSwift scans the source, including its subfolders, for video, photo and audio files'
   - 'Review the file list and untick anything you don''t want'
-  - 'Set the Camera picker to the camera. If it isn''t listed, click New camera… and name it, for example "Insta360 X4"'
+  - 'Set the Camera picker to the camera, for example "Insta360" for an X4. If it isn''t listed, click New camera… and type that name'
   - 'Click Import Selected'
 faq:
   - q: "Does MediaFlowSwift import Insta360 INSV files?"
@@ -68,10 +68,12 @@ Put the MP4 exports in one folder, then follow these steps from the manual:
 2. Under Source, pick Folder, then click Choose Folder… and pick the export folder. For single-lens MP4 clips still on the card, pick Cards & drives instead
 3. MediaFlowSwift scans the source, including its subfolders, for video, photo and audio files
 4. Review the file list and untick anything you don't want
-5. Set the Camera picker to the camera. If it isn't listed, click New camera… and name it, for example "Insta360 X4"
+5. Set the Camera picker to the camera, for example "Insta360" for an X4. If it isn't listed, click New camera… and type that name
 6. Click Import Selected
 
-MediaFlowSwift recognizes Insta360 cameras. A Luna Ultra or an Ace Pro 2 is named after its model, and any other Insta360 is named Insta360. When you import a video an Insta360 camera recorded in I-Log, its flat color profile, MediaFlowSwift adds the tag I-Log, so you can find the clips that still need grading.
+MediaFlowSwift recognizes Insta360 cameras. A Luna Ultra or an Ace Pro 2 is named after its model, and any other Insta360, the X4 included, is named Insta360. Using that same name in step 5 keeps all of that camera's clips in one folder, even if an export from Studio no longer says which camera shot it.
+
+When you import a video an Insta360 camera recorded in I-Log, its flat color profile, MediaFlowSwift adds the tag I-Log, so you can find the clips that still need grading.
 
 Each file is checked as it's copied:
 
@@ -81,7 +83,7 @@ Then choose Workflow → Organize Media… and confirm. Each clip is copied into
 
 > The layout is Destination / Category / Camera / Filename.
 
-So a reframed ride ends up in a path like `Smokies Trip/B-roll/Insta360 X4/VID_20261022_101500_00_004.mp4`. The file name is whatever Studio gave the export; MediaFlowSwift keeps it. It doesn't rename clips by date or place. If you name your exports in Studio, keep the date in the name, so the master .insv file is easy to find again.
+So a reframed ride ends up in a path like `Smokies Trip/B-roll/Insta360/VID_20261022_101500_00_004.mp4`. The file name is whatever Studio gave the export; MediaFlowSwift keeps it. It doesn't rename clips by date or place. If you name your exports in Studio, keep the date in the name, so the master .insv file is easy to find again.
 
 ## How do I tag and find the clips later?
 
