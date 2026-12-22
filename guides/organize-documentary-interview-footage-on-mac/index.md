@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize Documentary Interview Footage on a Mac"
 description: "Tag interviews by subject, keep A-roll apart from B-roll, and find any answer later by searching what was said, all in MediaFlowSwift."
 published: "2026-12-12"
+updated: "2026-12-21"
 permalink: /guides/organize-documentary-interview-footage-on-mac/
 faq:
   - q: "Does MediaFlowSwift transcribe interviews automatically?"
@@ -74,7 +75,7 @@ Hero marks the strongest answers, Maybe the ones worth a second look, and Reject
 A dailies report is for a producer to read; Workflow → Plan & Deliver → Generate Dailies builds one by shooting day, with ratings and notes included. For your editor's software, the file and the fields it carries depend on the target:
 
 - **Final Cut Pro** — NLE Template Export, Final Cut Pro target. Tags, star ratings and select status travel as keywords, events and keyword collections are built from the fields you choose, such as category for events and camera for keyword collections, and 4-star-and-up or Hero clips arrive as Final Cut favorites, so a subject's name and their best answers are still findable inside Final Cut
-- **DaVinci Resolve** — the same FCPXML (MediaFlow writes version 1.11, which may be newer than your Resolve accepts, so try it on a small project first), or the DaVinci Resolve target's EDL, which carries no tags or select status: "An EDL carries no file paths, so the editor must already have the clips to match the cuts against. Tags, select status and audio flags are not in the file at all"
+- **DaVinci Resolve** — the same FCPXML with Create timeline of all clips left on (Resolve's File → Import → Timeline brings in a timeline with every clip, linked to its file), or the DaVinci Resolve target's EDL, which carries no tags or select status: "An EDL carries no file paths, so the editor must already have the clips to match the cuts against. Tags, select status and audio flags are not in the file at all"
 - **Any other tool** — NLE Template Export's CSV target, or Report → CSV
 
 If your subject tags and ratings matter to the edit, use NLE Template Export, not an EDL.
@@ -92,9 +93,10 @@ If your subject tags and ratings matter to the edit, use NLE Template Export, no
 
 - [How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/) — the Transcript tab's search across every clip, in full.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and marking clips with the keyboard.
-- [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) — sending a producer a report and an editor a hand-off file.
+- [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — sending a producer a report and an editor a hand-off file.
 - [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — keeping several cameras and parts of a day apart, the same way.
 - [How to Organize Podcast Video Footage on a Mac](/guides/organize-podcast-video-footage-on-mac/) — naming cameras by role instead of tagging by subject, and finding a highlight quote the same way by what was said.
+- [How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/) — logging the scene, take and camera angle for each clip as you shoot, and checking coverage before the subject leaves.
 
 [All guides](/guides/) — the full list.
 

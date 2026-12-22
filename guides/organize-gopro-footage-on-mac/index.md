@@ -5,6 +5,14 @@ description: "Import a GoPro card with every copy checked, keep a long recording
 published: "2026-12-05"
 updated: "2026-12-19"
 permalink: /guides/organize-gopro-footage-on-mac/
+howto_name: "How to import a GoPro card on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the GoPro. If it isn''t listed, click New camera… and name it, for example "GoPro HERO12" or "Helmet GoPro"'
+  - 'Click Import Selected'
 faq:
   - q: "What does MediaFlowSwift import from a GoPro card?"
     a: "Just your footage: the .MP4 clips and any JPG photos. A GoPro's own LRV preview and THM thumbnail files are left out without being counted, since they're the card's bookkeeping, not footage. GoPro's GPR raw photos aren't imported yet either; the Import sheet counts them on a line at the bottom so you can copy them yourself before you clear the card."
@@ -97,6 +105,7 @@ Clear Card only looks in the card's DCIM folder, and a file no project imported,
 
 ## Other guides
 
+- [How to Organize DJI Osmo Pocket and Osmo Action Footage on a Mac](/guides/organize-dji-osmo-pocket-action-footage-on-mac/) — the closest comparable action camera, with the Osmo 360's .OSV/.LRF pair and D-Log M covered.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders for every camera, and templates that chain the routine.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping a GoPro's clips apart from a main camera and a drone at one event.
