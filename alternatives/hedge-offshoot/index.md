@@ -3,7 +3,7 @@ layout: guide
 title: "6 OffShoot (Hedge) Alternatives for Mac in 2026"
 description: "Six Mac apps that verify a card copy with a checksum like OffShoot (Hedge) does: what each costs, who it's for, and what we don't do compared to it."
 published: "2026-11-05"
-updated: "2026-12-11"
+updated: "2026-12-21"
 permalink: /alternatives/hedge-offshoot/
 itemlist:
   - name: "MediaFlowSwift"
@@ -24,7 +24,7 @@ itemlist:
 
 <p class="vs-answer">OffShoot is the copy app from Hedge; a lot of people still just call it "Hedge." Every app below proves a card copy with a checksum, not just a finished drag in Finder. They're built for different people: a DIT on a film set, an assistant editor, or someone who shoots and edits their own footage. We make MediaFlowSwift, so it's listed first, but we've tried to be fair to the rest. Pick the one that fits how you work.</p>
 
-All prices below are in US dollars, as listed on each app's own site on 5 November 2026.
+All prices below are in US dollars, as listed on each app's own site on 21 December 2026.
 
 ## Why look for an OffShoot alternative?
 
@@ -35,7 +35,7 @@ OffShoot is a fast, well-made offload tool. It copies many sources to many desti
 MediaFlowSwift proves every copy with SHA-256, then keeps going. It gives each clip a category, files it into Category and Camera folders, and lets you review clips with star ratings and tags. It frees up space only after every clip is proved copied ([how every copy is proved](/proof/)). You can search clips by what was said in them, and it archives to numbered drives with a record of what went where. Studio Pro drafts YouTube titles, descriptions, chapters and tags.
 
 - **Not for you if:** you need an MHL file or a DIT-style transfer report, or you work on Windows. MediaFlowSwift is Mac only. It also copies a card to at most two places per import, with Also copy to, not many sources to many drives in one job. A second copy can come later, when you archive.
-- **Price:** Studio is $49.99 a year and Studio Pro is $99.99 a year, or $4.99 and $9.99 a month. There's a 14-day free trial with no card, and one key covers up to three Macs.
+- **Price:** Studio is $49.99 a year and Studio Pro is $99.99 a year, or $4.99 and $9.99 a month. Prefer to pay once? Studio Forever is $149 and Studio Pro Forever is $299. Each is one payment and includes every update we release to the Mac app for that plan. If a Windows version ships, the same key covers it. A refund or a chargeback ends the key. There's a 14-day free trial with no card, and one key covers up to three Macs.
 
 ## 2. ShotPut Pro: a long-standing offload tool for Mac and Windows
 
@@ -86,7 +86,7 @@ You can copy a card in Finder and check it by hand. Finder alone doesn't run a c
 <div class="tablewrap">
 <table class="compare">
   <tr><th>App</th><th>Mac and Windows</th><th>MHL</th><th>Sorts and reviews clips</th><th>Lowest price to keep</th></tr>
-  <tr><td>MediaFlowSwift</td><td>Mac only (Apple silicon and Intel)</td><td>&mdash;</td><td>&#10003;</td><td>$49.99 a year</td></tr>
+  <tr><td>MediaFlowSwift</td><td>Mac only (Apple silicon and Intel)</td><td>&mdash;</td><td>&#10003;</td><td>$49.99 a year, or $149 once</td></tr>
   <tr><td>OffShoot</td><td>&#10003;</td><td>Pro</td><td>&mdash;</td><td>$169 once</td></tr>
   <tr><td>ShotPut Pro</td><td>&#10003;</td><td>&#10003;</td><td>&mdash;</td><td>$169 once</td></tr>
   <tr><td>Offload Manager</td><td>Mac</td><td>&#10003;</td><td>&mdash;</td><td>$199 a year</td></tr>
@@ -116,6 +116,6 @@ For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro.
   <li><a href="https://lesspain.software/kyno/features/">Kyno features</a> and <a href="https://lesspain.software/kyno/pricing/">pricing, lesspain.software</a></li>
   <li><a href="https://habitat-flow.com">habitat flow, habitat-flow.com</a></li>
 </ul>
-<p>All prices checked 5 November 2026.</p>
+<p>All prices checked 21 December 2026.</p>
 
 [All guides](/guides/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/)
