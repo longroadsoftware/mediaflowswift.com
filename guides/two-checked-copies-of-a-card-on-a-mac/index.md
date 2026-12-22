@@ -3,8 +3,13 @@ layout: guide
 title: "How to Keep Two Checked Copies of a Memory Card on a Mac"
 description: "Import a card to two places at once with Also copy to, or archive the project to a second drive later. Two checksum-verified copies either way."
 published: "2026-10-13"
-updated: "2026-12-20"
+updated: "2026-12-21"
 permalink: /guides/two-checked-copies-of-a-card-on-a-mac/
+howto_name: "How to make a second checked copy of a card later, from an existing project"
+howto_steps:
+  - 'In the Finder, copy the organized folders into the project folder, keeping the folder layout they already have. Copy, don''t move. A move would take away your only other copy of those clips before anything has checked the new one.'
+  - 'Choose Workflow → Repair → Change destination folder… and pick the folder you copied them into. MediaFlowSwift looks for each organized clip there, in the same folder it had under the old destination. Then it asks whether to point the project at what it finds.'
+  - 'For any clip it doesn''t find, choose Workflow → Repair → Relink Missing Media…, then Workflow → Repair → Re-check files, and confirm the Where column shows nothing still missing.'
 faq:
   - q: "How do I get two checked copies of a card in one import?"
     a: "Turn on Also copy to on the Import sheet and pick a second folder or drive. MediaFlowSwift reads the card once, writes each clip to both places, then reads each copy back from its own drive and compares it with the card before counting it. The second place can't be the card itself or the same folder as the first copy."
@@ -71,7 +76,13 @@ MediaFlowSwift warns you before archiving goes ahead, with how many clips and ho
 
 > 3 clips (12.4 GB) are organized outside this project's folder and will not be on the archive drive.
 
-If you see that warning and want those clips on the archive drive too, changing the project's destination on its own will not move them:
+Clips you imported but haven't organized yet get their own wording:
+
+> 12 clips (1.13 GB) were imported and not organized yet, so they are outside this project’s folder and will not be on the archive drive.
+
+For those, organize them into a destination inside the project folder first, then archive.
+
+If the clips are already organized somewhere else and you want them on the archive drive too, changing the project's destination on its own will not move them:
 
 > Changing the destination never copies, moves or deletes a file. On its own it changes only where new organizing goes; clips you organized earlier still point at the files in the old folder unless you accept the offer described next.
 
@@ -143,6 +154,7 @@ Once Image Capture has handed a file over, MediaFlowSwift copies it to your impo
 
 ## Other guides
 
+- [How to Copy Video from an SD Card to a Mac (and Check It All Came Across)](/guides/copy-video-from-sd-card-to-mac/) — getting the first copy right, with Finder or a checked import.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what the checksum check proves before you format.
 - [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/) — the warning signs that come before a card gives out, and when to stop using one.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — numbered drives, and a record of what went where.
