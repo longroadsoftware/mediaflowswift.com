@@ -126,4 +126,4 @@ Its sharpness check samples a single frame near the start of the clip. A clip th
 
 ## Run your own review pass
 
-Review and Smart Selects are part of MediaFlowSwift, the app covered here. [Download it](/download.html) for a 14-day trial of the full app, no card needed, on macOS 13 or later on an Apple silicon or Intel Mac.
+Review and Smart Selects are part of MediaFlowSwift, the app covered here. [Download it](/download.html) for a 14-day trial of the full app (cancel before it ends and you pay nothing), on macOS 13 or later on an Apple silicon or Intel Mac.

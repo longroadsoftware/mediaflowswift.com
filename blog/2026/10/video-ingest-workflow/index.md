@@ -143,7 +143,7 @@ Several Mac apps verify offloads with checksums. They differ in hash type, in wh
 | [Silverstack XT](https://pomfort.com/silverstackxt/) | Checksum verification with ASC MHL | Yes, multiple destinations | 10-day trial |
 | [habitat flow](https://habitat-flow.com/) | xxHash64 on every file; ASC MHL report | Yes, in Pro | Free plan up to 150 GB a week |
 | [MediaTools](https://mediatoolspro.com/) | SHA-256 verified ingest | Not stated on that page | Lite is free; macOS and Windows |
-| MediaFlowSwift | SHA-256, copy read back from the drive | Yes, two places with Also copy to | 14-day trial, no card |
+| MediaFlowSwift | SHA-256, copy read back from the drive | Yes, two places with Also copy to | 14-day trial |
 | Finder | No checksum comparison | No | Built in |
 
 Silverstack XT is built for on-set data managers and DITs. OffShoot also suits crews moving many cards to many drives. habitat flow and MediaTools both have free options that cover a lot of small shoots. If a client asks for an [ASC MHL](https://github.com/ascmitc/mhl-specification) file, pick a tool that writes one.

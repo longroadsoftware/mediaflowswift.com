@@ -119,4 +119,4 @@ Normally, no. It sorts each clip into a folder for its category and one for its 
 
 ## Put it to work on your own library
 
-MediaFlowSwift is the app that runs Organize Media and the Workflow Templates described above. [Download it](/download.html) and try the full version for 14 days — no card required, macOS 13 or later on an Apple silicon or Intel Mac.
+MediaFlowSwift is the app that runs Organize Media and the Workflow Templates described above. [Download it](/download.html) and try the full version for 14 days, macOS 13 or later on an Apple silicon or Intel Mac.

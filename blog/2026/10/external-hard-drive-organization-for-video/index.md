@@ -217,4 +217,4 @@ Fragmentation affects the two differently. SSDs are largely unaffected by fragme
 
 TRIM lets an SSD reclaim freed space and keep its write speed up. Apple's internal SSDs trim automatically. External SSDs vary. [The Eclectic Light Company](https://eclecticlight.co/2025/11/13/does-that-ssd-trim-and-why-is-it-important/) reports that SATA-based external SSDs usually don't trim by default. NVMe drives on Thunderbolt or USB4 should trim when formatted as APFS.
 
-Want verified imports, Category and Camera folders, Clear Card and numbered archive drives in one Mac app? [MediaFlowSwift's 14-day Studio Pro trial](/download.html) needs no card. It runs on Apple silicon and Intel Macs with macOS 13 or later; the plans are listed on the [pricing section](/#plans).
+Want verified imports, Category and Camera folders, Clear Card and numbered archive drives in one Mac app? [MediaFlowSwift's 14-day Studio Pro trial](/download.html) runs on Apple silicon and Intel Macs with macOS 13 or later; the plans are listed on the [pricing section](/#plans).

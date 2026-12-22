@@ -61,7 +61,7 @@ For the details behind each step, the manual has them:
 
 And four guides that go deeper on parts of this: [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/), [Is It Safe to Erase Your Card?](/guides/verify-footage-copied-before-erasing-card/), [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/) and [Bring Existing Archive Drives into MediaFlowSwift on a Mac](/guides/bring-existing-archive-drives-into-mediaflow/), for drives you filled before you had MediaFlowSwift. If a card won't show up at all, start with [SD Card Not Showing Up on Mac? Here's the Fix](/guides/sd-card-not-showing-up-on-mac/). The rest are on the [guides page](/guides/).
 
-If you'd like to run your own cards through this before the year is out, you can try the full app for 14 days, with no card asked for.
+If you'd like to run your own cards through this before the year is out, you can try the full app for 14 days.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the 14-day trial <span aria-hidden="true">&rarr;</span></a>

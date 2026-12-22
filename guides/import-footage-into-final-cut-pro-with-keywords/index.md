@@ -111,4 +111,4 @@ Yes. Workflow → Plan & Deliver → Export FCPXML… writes a plainer Final Cut
 
 ## Start your next edit already sorted
 
-NLE Template Export is built into MediaFlowSwift, the app this guide describes. [Download it](/download.html) to try the full app for 14 days. No card needed, on an Apple silicon or Intel Mac running macOS 13 or later.
+NLE Template Export is built into MediaFlowSwift, the app this guide describes. [Download it](/download.html) to try the full app for 14 days, on an Apple silicon or Intel Mac running macOS 13 or later.

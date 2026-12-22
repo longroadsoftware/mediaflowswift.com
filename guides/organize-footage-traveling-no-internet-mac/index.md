@@ -83,4 +83,4 @@ Let the license check run, or click Check now in Settings › Plan, so it doesn'
 
 ## Take your footage pipeline on the road
 
-Import, checksums, Organize and Free Up Space are all built into MediaFlowSwift, and for up to two weeks at a stretch none of them need a connection. [Download it](/download.html) to try the complete app for 14 days — no card required, on an Apple silicon or Intel Mac running macOS 13 or later.
+Import, checksums, Organize and Free Up Space are all built into MediaFlowSwift, and for up to two weeks at a stretch none of them need a connection. [Download it](/download.html) to try the complete app for 14 days, on an Apple silicon or Intel Mac running macOS 13 or later.

@@ -111,4 +111,4 @@ Double-check a scene, take or camera angle before you move to the next clip. The
 
 ## Put it to work on your own shoot
 
-The Shot List, Scene Log and Continuity pass described above are built into MediaFlowSwift. [Download it](/download.html) and try the full version for 14 days — no card required, macOS 13 or later on an Apple silicon or Intel Mac.
+The Shot List, Scene Log and Continuity pass described above are built into MediaFlowSwift. [Download it](/download.html) and try the full version for 14 days, on macOS 13 or later on an Apple silicon or Intel Mac.

@@ -99,4 +99,4 @@ That's the real answer to "how long should I keep raw footage before deleting it
 
 ## Clear space with the same checks built in
 
-Free Up Space and Archive to USB are both part of MediaFlowSwift, the app this guide describes. [Download it](/download.html) to try the complete app for 14 days. No card up front, on an Apple silicon or Intel Mac running macOS 13 or later.
+Free Up Space and Archive to USB are both part of MediaFlowSwift, the app this guide describes. [Download it](/download.html) to try the complete app for 14 days, on an Apple silicon or Intel Mac running macOS 13 or later.
