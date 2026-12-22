@@ -76,7 +76,13 @@ MediaFlowSwift warns you before archiving goes ahead, with how many clips and ho
 
 > 3 clips (12.4 GB) are organized outside this project's folder and will not be on the archive drive.
 
-If you see that warning and want those clips on the archive drive too, changing the project's destination on its own will not move them:
+Clips you imported but haven't organized yet get their own wording:
+
+> 12 clips (1.13 GB) were imported and not organized yet, so they are outside this project’s folder and will not be on the archive drive.
+
+For those, organize them into a destination inside the project folder first, then archive.
+
+If the clips are already organized somewhere else and you want them on the archive drive too, changing the project's destination on its own will not move them:
 
 > Changing the destination never copies, moves or deletes a file. On its own it changes only where new organizing goes; clips you organized earlier still point at the files in the old folder unless you accept the offer described next.
 

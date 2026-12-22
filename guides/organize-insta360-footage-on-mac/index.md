@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize Insta360 and 360° Camera Footage on a Mac"
 description: "Copy an Insta360 card with every file checked, export 360° clips to MP4, then file them by camera and find them later by date, place or tag."
 published: "2026-12-05"
+updated: "2026-12-21"
 permalink: /guides/organize-insta360-footage-on-mac/
 howto_name: "How to import Insta360 clips on a Mac"
 howto_steps:
@@ -69,6 +70,8 @@ Put the MP4 exports in one folder, then follow these steps from the manual:
 4. Review the file list and untick anything you don't want
 5. Set the Camera picker to the camera. If it isn't listed, click New camera… and name it, for example "Insta360 X4"
 6. Click Import Selected
+
+MediaFlowSwift recognizes Insta360 cameras. A Luna Ultra or an Ace Pro 2 is named after its model, and any other Insta360 is named Insta360. When you import a video an Insta360 camera recorded in I-Log, its flat color profile, MediaFlowSwift adds the tag I-Log, so you can find the clips that still need grading.
 
 Each file is checked as it's copied:
 
