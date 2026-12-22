@@ -10,7 +10,7 @@ let pass = 0, fail = 0;
 function ok(name, cond) { if (cond) { pass++; } else { fail++; console.log("FAIL:", name); } }
 const tick = async () => { for (let i = 0; i < 10; i++) await new Promise(r => setTimeout(r, 0)); };
 
-const TOKEN = "0123456789abcdef".repeat(2); // made up: the shape of a claim token, not a real one
+const CLAIM = "a".repeat(32); // made up: 32 hex characters, the shape the app sends
 const TXN = "txn_01k9ppwf885xk7azx0xgnp6kp1";
 const EMAIL = "robin@example.com";
 const configSrc = ["url-params.js", "key-lookup.js", "paddle-config.js"].map(f => fs.readFileSync(f, "utf8")).join("\n");
@@ -70,11 +70,11 @@ function thanks(search) {
 }
 
 // A valid token: the trial price of the plan and period chosen, the token in the custom data, and it leaves the address.
-const valid = plans(`?claim=${TOKEN}`);
+const valid = plans(`?claim=${CLAIM}`);
 ok("valid token: the token leaves the address at once", !/claim|[0-9a-f]{32}/.test(valid.loc.search));
 valid.buy("pro");
 ok("valid token: Studio Pro monthly opens at its trial price with the token",
-  valid.opened.length === 1 && valid.opened[0].items[0].priceId === live.trialPrices.pro.month && valid.opened[0].customData.claim_token === TOKEN);
+  valid.opened.length === 1 && valid.opened[0].items[0].priceId === live.trialPrices.pro.month && valid.opened[0].customData.claim_token === CLAIM);
 valid.complete();
 ok("valid token: the finished checkout says the trial started, not that a payment went through",
   /free trial has started/.test(valid.notice.textContent) && !/Payment complete/.test(valid.notice.textContent));
@@ -99,7 +99,7 @@ for (const bad of ["0123456789ABCDEF0123456789ABCDEF", "0123", "", "<script>"]) 
 
 // A missing trial price for the plan and period chosen: no checkout, a plain message, no throw; the others still open.
 let threw = false, missing;
-try { missing = plans(`?claim=${TOKEN}`, { without: ["pro.month"] }); missing.buy("pro"); } catch (e) { threw = true; }
+try { missing = plans(`?claim=${CLAIM}`, { without: ["pro.month"] }); missing.buy("pro"); } catch (e) { threw = true; }
 ok("missing trial price: nothing throws", !threw);
 ok("missing trial price: no checkout opens, not even at the ordinary price", missing && missing.opened.length === 0);
 ok("missing trial price: a plain message says why", missing && !missing.notice.hidden && /free trial checkout is not available/.test(missing.notice.textContent));
@@ -115,6 +115,10 @@ const madeUp = thanks("?trial=1&_ptxn=txn_nope");
 await tick();
 ok("trial=1 with a malformed transaction: nothing is fetched and neither a trial nor a payment is claimed",
   madeUp.fetched.length === 0 && !/trial|payment went through/i.test(madeUp.els.lead.textContent));
+const noTxn = thanks("");
+await tick();
+ok("no transaction number, trial or not: the page doesn't say a key is on its way",
+  [bare, madeUp, noTxn].every(p => p.els.lead.textContent === "" && /needs the transaction number/.test(p.els.status.textContent)));
 
 // ?trial=1 with the transaction: the trial is said only once the license service has given the key.
 const trial = thanks(`?trial=1&_ptxn=${TXN}`);
