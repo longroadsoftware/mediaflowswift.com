@@ -1,5 +1,6 @@
 /* Following a page's links the way a browser does, through the site Worker (tools/site-worker.mjs), for the tests
    that walk a customer's path (guide-path-test.mjs, page-path-test.mjs). */
+import fs from "node:fs";
 import { SITE } from "./site-worker.mjs";
 
 /** Every <a href> on a page: { href, text } with the text as a person reads it. */
@@ -58,4 +59,24 @@ export async function followLinks(where, html, land, ok, seen = () => {}) {
     seen(link, to);
   }
   return links;
+}
+
+/** Follows each of the page's links to the download page (as followLinks returned them) the way a customer goes on
+    to download: the download page with its button, then the manifest that button reads and the app zip it names
+    (LRS-9333, review of #222; first in guide-path-test.mjs, LRS-8620). Returns how many download links there were. */
+export async function followDownloads(where, links, land, ok) {
+  const downloads = links.filter((l) => pathOf(l.url) === "/download.html");
+  for (const { href, url } of downloads) {
+    const page = await land(url);
+    ok(`${where} -> ${href}: the download page with its button`, page.status === 200 && page.url.pathname === "/download.html"
+      && /<a [^>]*id="get"/.test(page.html), `${page.status} ${page.url.pathname}`);
+  }
+  if (downloads.length) {
+    const { version } = JSON.parse(fs.readFileSync("downloads/latest.json", "utf8"));
+    const manifest = await land("/downloads/latest.json");
+    const zip = await land(`/downloads/MediaFlowswift-${version}.zip`);
+    ok(`${where}: download manifest and app ${version} zip answer 200`, manifest.status === 200 && zip.status === 200,
+      `${manifest.status} ${zip.status}`);
+  }
+  return downloads.length;
 }
