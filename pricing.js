@@ -8,10 +8,28 @@
   var amounts = document.querySelectorAll("[data-price-for]");
   var pers = document.querySelectorAll("[data-per]");
   var choices = document.querySelectorAll(".billing-choice");
-  var period = "year";
+  var period = "month"; // monthly first (Mike, 2026-12-06)
   var per = { month: "a month", year: "a year", forever: "once" };
   var prices = {}; // price id -> Paddle's formatted price before tax
   var ready = false;
+
+  /* A link may carry ?email=... to fill in Paddle's checkout. Read it once, keep it in memory, and take it
+   * out of the address bar now: analytics.js is deferred, so it runs after this, and Google Analytics and
+   * Reddit's pixel both send the page address. Without this they would receive the buyer's email. */
+  var prefillEmail = (function () {
+    var email = window.MediaFlowUrl.takeParams(["email"]).email;
+    return email && window.MediaFlowKey.isEmail(email) ? email : null;
+  })();
+
+  /* A link may carry ?discount=CODE (the /education/ page sends a one-time school code this way) and
+   * ?period=year to start on the yearly prices, which that code is limited to. The code leaves the address
+   * bar for the same reason as the email, and stays in this tab's history entry so a reload keeps it. */
+  var linkDiscount = (function () {
+    var code = window.MediaFlowUrl.takeParams(["discount"], true).discount;
+    return code && /^[A-Za-z0-9]{1,32}$/.test(code) ? code : null;
+  })();
+  var yearOnly = new URLSearchParams(window.location.search).get("period") === "year";
+  if (yearOnly) period = "year";
 
   function say(text) {
     notice.textContent = text;
@@ -49,17 +67,35 @@
     return url.toString();
   }
 
+  /* Tell analytics.js that a checkout finished, before we leave for the thank-you page (which never
+   * loads analytics). It decides whether anything is sent: only with the visitor's analytics yes, and
+   * not for a $0 order. Only the total paid and its currency leave here: never the transaction number,
+   * the customer, their email or address (Mike, 2026-12-11: value/currency only). Each checkout is
+   * reported once, even if Paddle repeats the event. Sandbox checkouts are tests, not sales. */
+  var reported = {};
+  function reportPurchase(data) {
+    if (cfg.isSandbox() || !data) return;
+    var key = data.transaction_id || data.id;
+    if (!key || reported[key]) return; // no id: we can't promise once, so don't report it
+    reported[key] = true;
+    var detail = {
+      total: data.totals && typeof data.totals.total === "number" ? data.totals.total : null,
+      currency: typeof data.currency_code === "string" ? data.currency_code : null
+    };
+    try {
+      document.dispatchEvent(new CustomEvent("mfs:purchase", { detail: detail }));
+    } catch (e) { /* an old browser without CustomEvent: the redirect still happens */ }
+  }
+
   function open(tier) {
     // No successUrl here: Paddle does not add the transaction number to it, and the thank-you page needs it.
     // The checkout.completed event below carries the number, and we go to the thank-you page ourselves.
     var open = { items: [{ priceId: priceId(tier), quantity: 1 }],
       settings: { displayMode: "overlay", variant: "one-page", theme: theme(), showAddDiscounts: true } };
-    var params = new URLSearchParams(window.location.search);
-    var email = params.get("email");
-    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) open.customer = { email: email };
+    if (prefillEmail) open.customer = { email: prefillEmail };
     // A code in the link (?discount=CODE) is applied before the checkout opens; the field stays for typing one.
-    var code = params.get("discount");
-    if (code && /^[A-Za-z0-9]{1,32}$/.test(code)) open.discountCode = code;
+    // A link with ?period=year carries a yearly-only code, so a visitor who switched to monthly checks out without it.
+    if (linkDiscount && (period === "year" || !yearOnly)) open.discountCode = linkDiscount;
     Paddle.Checkout.open(open);
   }
 
@@ -94,9 +130,9 @@
   if (!cfg) return refuse("the plan list is missing");
   var missing = cfg.missing();
   if (missing) return refuse(missing);
-  if (!window.Paddle) return refuse("the payment script did not load");
   // The Forever choice appears only once both one-time prices exist in this environment.
   choices.forEach(function (c) { if (c.getAttribute("data-period") === "forever") c.hidden = !cfg.hasForever(); });
+  if (!window.Paddle) return refuse("the payment script did not load");
 
   if (cfg.isSandbox()) {
     Paddle.Environment.set("sandbox");
@@ -107,7 +143,11 @@
     eventCallback: function (event) {
       if (event.name === "checkout.completed") {
         var txn = event.data && (event.data.transaction_id || event.data.id);
-        say("Payment complete. Fetching your licence key…");
+        reportPurchase(event.data);
+        // The thank-you page sends this email with the number: the number alone no longer gets the key (LON-7267).
+        // Kept in this tab only (key-lookup.js); never in the address.
+        window.MediaFlowKey.remember(txn, event.data && event.data.customer && event.data.customer.email);
+        say("Payment complete. Fetching your license key…");
         setTimeout(function () { window.location.href = thanksUrl(txn); }, 1500);
       }
       if (event.name === "checkout.error" || event.name === "checkout.payment-error") console.warn(event.name, event);

@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/10/find-all-video-files-on-mac/
 published: "2026-10-31"
-updated: "2026-10-31"
+updated: "2026-12-10"
 og_image: "/images/blog/find-all-video-files-on-mac.png"
 title: "How to Find All Video Files on Mac (and Verify Them)"
-seo_title: "How to Find All Video Files on a Mac and Verify Them"
-description: "Find all video files on a Mac with Finder, Spotlight and Terminal, catch camera formats Finder misses, and verify copies before you delete anything."
+seo_title: "Find Every Video File on a Mac (Even BRAW, R3D, GoPro)"
+description: "Finder's search misses BRAW, R3D and GoPro .360 files, plus clips inside Photos or Final Cut. Find every video before you delete anything."
 slug: "find-all-video-files-on-mac"
 category: "organization"
 tags: ["finder", "spotlight", "inventory", "checksums", "folder-structure", "archive"]
@@ -97,6 +97,8 @@ Photos, iMovie and Final Cut Pro keep media inside a library file. Finder shows 
 ### Photos library: originals and Optimize Mac Storage
 
 The Photos library holds your originals in its own internal folders, named in a way that is not meant for people. To get a clip out, select it in Photos and export the unmodified original. If iCloud Photos is on with Optimize Mac Storage, the Mac may keep only smaller versions. Apple's page on [optimizing storage in Photos](https://support.apple.com/guide/photos/optimize-storage-in-photos-on-mac-phta9b4673b4/mac) explains the setting. Choose Download Originals to this Mac before you count the library as a complete copy.
+
+If the video is still on an iPhone rather than in a Mac library, [how to organize iPhone video on a Mac](/guides/organize-iphone-video-on-mac/) covers copying it straight off the phone, with a checked copy, instead of routing it through Photos first.
 
 ### Final Cut Pro and iMovie libraries
 

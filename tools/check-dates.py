@@ -14,7 +14,8 @@ Flags a page when:
   - published is not the date of the file's first commit,
   - updated is older than the last commit that changed the text (including updated == published while the text
     has changed since),
-  - on a /vs/ page, the visible dates and the JSON-LD dates disagree.
+  - on a /vs/ page, the visible dates and the JSON-LD dates disagree,
+  - the page's lastmod in sitemap.xml is older than the last commit that changed the text.
 
 --fix rewrites published/updated in the front matter of Markdown pages from git. /vs/ pages are only reported.
 Exits 1 if anything is flagged.
@@ -109,7 +110,9 @@ def set_front_matter(path, text, published, updated):
 
 pages = sorted(glob(os.path.join(ROOT, "guides", "*", "index.md")) + [os.path.join(ROOT, "guides", "index.md")]
                + [p for p in glob(os.path.join(ROOT, "blog", "*", "*", "*", "index.md"))]
-               + glob(os.path.join(ROOT, "vs", "*", "index.html")))
+               + glob(os.path.join(ROOT, "vs", "*", "index.html")) + glob(os.path.join(ROOT, "vs", "*", "index.md")))
+with open(os.path.join(ROOT, "sitemap.xml")) as f:
+    lastmods = dict(re.findall(r"<loc>https://mediaflowswift\.com/([^<]*)</loc><lastmod>([^<]+)</lastmod>", f.read()))
 flagged = 0
 for path in pages:
     rel = os.path.relpath(path, ROOT)
@@ -131,6 +134,9 @@ for path in pages:
         problems.append("no updated date")
     elif last and updated < last:
         problems.append(f"updated should be {last} (text last changed)")
+    lastmod = lastmods.get(rel[: -len("index.md")] if rel.endswith(".md") else rel[: -len("index.html")])
+    if lastmod and last and lastmod < last:
+        problems.append(f"sitemap.xml lastmod {lastmod} should be {last} (text last changed)")
     if problems and FIX and path.endswith(".md") and first:
         set_front_matter(path, text, first, max(last, updated) if updated else last)
         problems = [p + " [fixed]" for p in problems]

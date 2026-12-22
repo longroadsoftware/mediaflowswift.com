@@ -4,6 +4,13 @@ title: "Batch Operations — MediaFlowSwift Manual"
 description: "Mark clips for thumbnail and proxy generation by adding them to the Proxy queue, and take them out again."
 permalink: /manual/batch-operations/
 generated: tools/import-guide.sh
+faq:
+  - q: "What is the Proxy queue for in MediaFlowSwift?"
+    a: "The Proxy queue is a list of clips marked for thumbnail and proxy generation. You add clips to the queue by right-clicking them and choosing Add to Proxy queue, then process the whole queue at once from the Workflow Tools tab, which can generate thumbnails, proxies, or both."
+  - q: "Where does MediaFlowSwift store proxy files?"
+    a: "Proxies are saved on this Mac in MediaFlow's Application Support folder, in a Proxies folder for each project, named after the clip's own ID so two clips with the same file name from different cards keep separate proxies. Proxies are not stored in the project folder and do not move with the project."
+  - q: "What happens to a proxy if the original clip can't be reached?"
+    a: "If the original is on a drive that isn't connected, MediaFlowSwift plays the proxy anyway and the badge at the top-left of the player says the original isn't reachable. This is the one way to watch a clip whose drive is on the shelf; the original itself is never changed."
 ---
 # Batch Operations
 
@@ -35,6 +42,8 @@ See also: [Processing the Proxy Queue](#processing-the-proxy-queue)
 
 *Generate thumbnails and low-resolution proxy videos for every clip in the Proxy queue, and where they are stored.*
 
+<figure class="guide-figure"><img src="/images/manual/proxy-queue.png" width="2048" height="1370" style="max-width:100%;height:auto" alt="The Proxy queue with several clips in it, and the Workflow Tools tab with the Process Queue (Thumbnails), Process Queue (Proxies) and Process Queue (All) buttons." loading="lazy"><figcaption>Clips in the Proxy queue, ready to process.</figcaption></figure>
+
 With clips in the Proxy queue, use the buttons in the Workflow Tools tab of the metadata panel to process them:
 
 - Process Queue (Thumbnails) — Generate a thumbnail image for each queued clip
@@ -64,6 +73,10 @@ A clip on a network share or another network drive is read across the network as
 - All Clips — Makes a proxy for every video in the project that has none, one after another. Each is kept as it is finished, so you can carry on working, and Cancel in the Workflow Tools tab keeps what was made
 
 Making a proxy reads the whole clip once, so expect roughly a third of the clip’s length over a wireless connection; after that, playback does not depend on the network. The original is never changed. A wired connection to the drive helps playback of the originals themselves, in MediaFlowSwift and in your editor.
+
+### Clips This Mac Decodes Slowly
+
+Some Macs have no video hardware for some kinds of HEVC video, such as the 10-bit HEVC that iPhones and many cameras record for HDR. macOS then decodes such a clip with the processor: it still plays and still gets its thumbnails, analysis and proxy, more slowly, and a large clip may stutter. When the preview is playing such a clip and it has no proxy, the badge at the top-left says Decoded by the processor, with the same Make Proxy and All Clips. A proxy is a small copy on this Mac that plays smoothly; the original is never changed.
 
 See also: [Using the Proxy Queue](#using-the-proxy-queue), [Extracting Thumbnails and Subclips](/manual/video-preview-playback/#extracting-thumbnails-and-subclips)
 
