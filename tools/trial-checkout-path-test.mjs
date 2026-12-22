@@ -1,0 +1,132 @@
+/* Walks the app's trial checkout (MediaFlowSwift 1.14, LON-6795, LRS-9470) in a small fake browser: the plans
+   on the home page opened with ?claim=<32 hex>, Paddle's checkout, and the thank-you page it sends the buyer to.
+   With a token only the trial price is sold, with the token in its custom data; with no token nothing changes;
+   a malformed token or a missing trial price stops with a plain message and opens no checkout; and ?trial=1
+   claims nothing without a transaction number, and says "trial" only once the key is back. No install:
+     node tools/trial-checkout-path-test.mjs            (from the repo root) */
+import fs from "node:fs";
+
+let pass = 0, fail = 0;
+function ok(name, cond) { if (cond) { pass++; } else { fail++; console.log("FAIL:", name); } }
+const tick = async () => { for (let i = 0; i < 10; i++) await new Promise(r => setTimeout(r, 0)); };
+
+const TOKEN = "0123456789abcdef0123456789abcdef";
+const TXN = "txn_01k9ppwf885xk7azx0xgnp6kp1";
+const EMAIL = "robin@example.com";
+const configSrc = ["url-params.js", "key-lookup.js", "paddle-config.js"].map(f => fs.readFileSync(f, "utf8")).join("\n");
+const pricingSrc = fs.readFileSync("pricing.js", "utf8");
+const cfg = {}; new Function("window", fs.readFileSync("paddle-config.js", "utf8"))(Object.assign(cfg, { location: { search: "" } }));
+const live = cfg.MediaFlowPaddle.environment();
+
+/* The plans with this address. without: "tier.period" trial prices taken out of the config first. */
+function plans(search, { without = [] } = {}) {
+  const opened = [], timers = [];
+  let callback = null;
+  const notice = { textContent: "", hidden: true };
+  const buttons = ["studio", "pro"].map(t => ({ listeners: [], getAttribute: () => t, disabled: true, addEventListener(e, f) { this.listeners.push(f); } }));
+  const choices = ["month", "year"].map(pd => ({ listeners: [], attrs: { "data-period": pd }, getAttribute(k) { return this.attrs[k]; },
+    setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(e, f) { this.listeners.push(f); } }));
+  const loc = { search, pathname: "/", hash: "#plans", origin: "https://mediaflowswift.com", href: "" };
+  const history = { state: null, replaceState(st, t, u) { this.state = st; const q = u.indexOf("?"), h = u.indexOf("#");
+    loc.search = q < 0 ? "" : u.slice(q, h < 0 ? undefined : h); } };
+  const storage = new Map();
+  const win = { location: loc, history, matchMedia: () => ({ matches: false }),
+    sessionStorage: { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v) } };
+  const Paddle = { Environment: { set() {} }, Initialize(o) { callback = o.eventCallback; }, PricePreview: () => new Promise(() => {}),
+    Checkout: { open(o) { opened.push(o); } } };
+  win.Paddle = Paddle;
+  const doc = { getElementById: () => notice, querySelectorAll: (s) => (s === "[data-buy]" ? buttons : s === ".billing-choice" ? choices : []) };
+  new Function("window", configSrc)(win);
+  without.forEach(w => { const [t, p] = w.split("."); delete win.MediaFlowPaddle.environment().trialPrices[t][p]; });
+  new Function("window", "document", "Paddle", "setTimeout", "console", "URL", "CustomEvent", pricingSrc)(
+    win, doc, Paddle, (f) => timers.push(f), { error() {}, warn() {} }, URL, class {});
+  return {
+    loc, opened, notice,
+    buy: (t) => buttons.find(b => b.getAttribute() === t).listeners.forEach(f => f()),
+    complete: () => { callback({ name: "checkout.completed", data: { transaction_id: TXN, customer: { email: EMAIL }, totals: { total: 0 }, currency_code: "USD" } }); timers.forEach(f => f()); }
+  };
+}
+
+/* The thank-you page with this address, after a checkout in this tab; the license service gives the key to EMAIL. */
+function thanks(search) {
+  const fetched = [];
+  const els = {};
+  const el = (id) => (els[id] = els[id] || { id, textContent: id === "lead" ? "Your payment went through. Your license key is on its way." : "",
+    value: "", hidden: true, disabled: false, listeners: {}, addEventListener(t, f) { this.listeners[t] = f; } });
+  const loc = { search, pathname: "/thanks.html", hash: "" };
+  const history = { state: null, replaceState(st, t, u) { this.state = st; const q = u.indexOf("?"); loc.search = q < 0 ? "" : u.slice(q); } };
+  const storage = new Map();
+  const fetch = (url, opts = {}) => {
+    fetched.push([url, opts]);
+    return Promise.resolve({ status: 200, json: () => Promise.resolve({ ok: true, key: "MFS-KEY", tier: "pro", status: "active" }) });
+  };
+  const win = { location: loc, history, fetch, sessionStorage: { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v) } };
+  new Function("window", configSrc)(win);
+  win.MediaFlowKey.remember(TXN, EMAIL);
+  const html = fs.readFileSync("thanks.html", "utf8");
+  const inline = html.slice(html.indexOf('<script src="paddle-config.js"></script>')).match(/<script>([\s\S]*?)<\/script>/)[1];
+  new Function("window", "document", "history", "fetch", "navigator", "setTimeout", inline)(win, { getElementById: el }, history, fetch, {}, () => {});
+  return { loc, fetched, els };
+}
+
+// A valid token: the trial price of the plan and period chosen, the token in the custom data, and it leaves the address.
+const valid = plans(`?claim=${TOKEN}`);
+ok("valid token: the token leaves the address at once", !/claim|[0-9a-f]{32}/.test(valid.loc.search));
+valid.buy("pro");
+ok("valid token: Studio Pro monthly opens at its trial price with the token",
+  valid.opened.length === 1 && valid.opened[0].items[0].priceId === live.trialPrices.pro.month && valid.opened[0].customData.claim_token === TOKEN);
+valid.complete();
+ok("valid token: the finished checkout says the trial started, not that a payment went through",
+  /free trial has started/.test(valid.notice.textContent) && !/Payment complete/.test(valid.notice.textContent));
+ok("valid token: the thank-you page is told it was the trial", /[?&]trial=1/.test(valid.loc.href) && valid.loc.href.includes(TXN));
+
+// No token: the ordinary price, no custom data, the ordinary wording.
+const none = plans("");
+none.buy("studio");
+ok("no token: Studio monthly opens at its ordinary price with no custom data",
+  none.opened.length === 1 && none.opened[0].items[0].priceId === live.prices.studio.month && !("customData" in none.opened[0]));
+none.complete();
+ok("no token: the finished checkout says the payment is complete and no trial", /Payment complete/.test(none.notice.textContent) && !/trial=1/.test(none.loc.href));
+
+// A malformed token: no checkout at all, a plain message, and it still leaves the address.
+for (const bad of ["0123456789ABCDEF0123456789ABCDEF", "0123", "", "<script>"]) {
+  const p = plans(`?claim=${encodeURIComponent(bad)}`);
+  p.buy("pro");
+  ok(`malformed token "${bad}": no checkout opens, not even at the ordinary price`, p.opened.length === 0);
+  ok(`malformed token "${bad}": a plain message says why`, !p.notice.hidden && /free trial link is incomplete/.test(p.notice.textContent));
+  ok(`malformed token "${bad}": it leaves the address`, !/claim/.test(p.loc.search));
+}
+
+// A missing trial price for the plan and period chosen: no checkout, a plain message, no throw; the others still open.
+let threw = false, missing;
+try { missing = plans(`?claim=${TOKEN}`, { without: ["pro.month"] }); missing.buy("pro"); } catch (e) { threw = true; }
+ok("missing trial price: nothing throws", !threw);
+ok("missing trial price: no checkout opens, not even at the ordinary price", missing && missing.opened.length === 0);
+ok("missing trial price: a plain message says why", missing && !missing.notice.hidden && /free trial checkout is not available/.test(missing.notice.textContent));
+missing.buy("studio");
+ok("missing trial price: another plan that has one still opens at its trial price", missing.opened.length === 1 && missing.opened[0].items[0].priceId === live.trialPrices.studio.month);
+
+// ?trial=1 without a transaction: no trial claimed, nothing fetched.
+const bare = thanks("?trial=1");
+await tick();
+ok("trial=1 without a transaction: nothing is fetched", bare.fetched.length === 0);
+ok("trial=1 without a transaction: no trial is claimed", !/trial/i.test(bare.els.lead.textContent + bare.els.status.textContent));
+const madeUp = thanks("?trial=1&_ptxn=txn_nope");
+await tick();
+ok("trial=1 with a malformed transaction: nothing is fetched and no trial is claimed",
+  madeUp.fetched.length === 0 && !/trial/i.test(madeUp.els.lead.textContent));
+
+// ?trial=1 with the transaction: the trial is said only once the license service has given the key.
+const trial = thanks(`?trial=1&_ptxn=${TXN}`);
+ok("trial=1 with a transaction: before the key, the lead claims neither a payment nor a trial",
+  trial.els.lead.textContent === "Your license key is on its way.");
+await tick();
+ok("trial=1 with a transaction: the key is shown with the trial wording",
+  trial.els.key.textContent === "MFS-KEY" && /14-day free trial has started/.test(trial.els.lead.textContent) && !/payment went through/.test(trial.els.lead.textContent));
+ok("trial=1 leaves the address with the transaction number", !/trial|txn_/.test(trial.loc.search));
+const paid = thanks(`?_ptxn=${TXN}`);
+await tick();
+ok("no trial=1: the key is shown with the payment wording", paid.els.key.textContent === "MFS-KEY" && /payment went through/.test(paid.els.lead.textContent));
+
+console.log(`${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

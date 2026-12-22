@@ -21,12 +21,16 @@
   })();
 
   /* A link may carry ?discount=CODE (the /education/ page sends a one-time school code this way) and
-   * ?period=year to start on the yearly prices, which that code is limited to. The code leaves the address
-   * bar for the same reason as the email, and stays in this tab's history entry so a reload keeps it. */
-  var linkDiscount = (function () {
-    var code = window.MediaFlowUrl.takeParams(["discount"], true).discount;
-    return code && /^[A-Za-z0-9]{1,32}$/.test(code) ? code : null;
-  })();
+   * ?period=year to start on the yearly prices, which that code is limited to. The app's Start Free Trial
+   * (MediaFlowSwift 1.14, LON-6795) opens this page with ?claim=<32 hex>, a random one-time token: Paddle carries
+   * it to the license service, which hands the app the new key for it. Both leave the address bar for the same
+   * reason as the email, and stay in this tab's history entry so a reload keeps them (taken in one call: each
+   * call replaces what the last one kept). */
+  var linked = window.MediaFlowUrl.takeParams(["discount", "claim"], true);
+  var linkDiscount = linked.discount && /^[A-Za-z0-9]{1,32}$/.test(linked.discount) ? linked.discount : null;
+  // null: an ordinary visit. "": a claim that is not a token, so the trial checkout stops (LRS-9470).
+  var claim = linked.claim === undefined ? null : /^[0-9a-f]{32}$/.test(linked.claim) ? linked.claim : "";
+  var trialCheckout = false; // the last opened checkout was the 14-day card-up-front trial
   var yearOnly = new URLSearchParams(window.location.search).get("period") === "year";
   if (yearOnly) period = "year";
 
@@ -45,6 +49,12 @@
     return cfg.environment().prices[tier][period];
   }
 
+  /** The same plan with the 14-day trial (LON-6793), or null when this environment has none for it. */
+  function trialPriceId(tier) {
+    var trial = cfg.environment().trialPrices;
+    return (trial && trial[tier] && trial[tier][period]) || null;
+  }
+
   function render() {
     amounts.forEach(function (el) {
       var id = priceId(el.getAttribute("data-price-for"));
@@ -59,10 +69,11 @@
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
-  function thanksUrl(transactionId) {
+  function thanksUrl(transactionId, trial) {
     var url = new URL("/thanks.html", window.location.origin);
     if (cfg.isSandbox()) url.searchParams.set("sandbox", "1");
     if (transactionId) url.searchParams.set("_ptxn", transactionId);
+    if (trial) url.searchParams.set("trial", "1"); // a hint only: thanks.html says "trial" once the key is back
     return url.toString();
   }
 
@@ -91,6 +102,15 @@
     // The checkout.completed event below carries the number, and we go to the thank-you page ourselves.
     var open = { items: [{ priceId: priceId(tier), quantity: 1 }],
       settings: { displayMode: "overlay", variant: "one-page", theme: theme(), showAddDiscounts: true } };
+    // With a claim, only the trial is sold: never the no-trial price to someone who came for the trial (LRS-9470).
+    if (claim !== null) {
+      if (!claim) return say("This free trial link is incomplete, so no checkout was opened. Click Start Free Trial in the app again, or email support@mediaflowswift.com.");
+      var trialId = trialPriceId(tier);
+      if (!trialId) return say("The free trial checkout is not available right now, so no checkout was opened. Email support@mediaflowswift.com and we will sort it out.");
+      open.items = [{ priceId: trialId, quantity: 1 }];
+      open.customData = { claim_token: claim };
+    }
+    trialCheckout = claim !== null;
     if (prefillEmail) open.customer = { email: prefillEmail };
     // A code in the link (?discount=CODE) is applied before the checkout opens; the field stays for typing one.
     // A link with ?period=year carries a yearly-only code, so a visitor who switched to monthly checks out without it.
@@ -143,8 +163,8 @@
         // The thank-you page sends this email with the number: the number alone no longer gets the key (LON-7267).
         // Kept in this tab only (key-lookup.js); never in the address.
         window.MediaFlowKey.remember(txn, event.data && event.data.customer && event.data.customer.email);
-        say("Payment complete. Fetching your license key…");
-        setTimeout(function () { window.location.href = thanksUrl(txn); }, 1500);
+        say(trialCheckout ? "Your free trial has started. Fetching your license key…" : "Payment complete. Fetching your license key…");
+        setTimeout(function () { window.location.href = thanksUrl(txn, trialCheckout); }, 1500);
       }
       if (event.name === "checkout.error" || event.name === "checkout.payment-error") console.warn(event.name, event);
     }
