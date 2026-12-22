@@ -108,4 +108,4 @@ One small habit makes every later checkup more useful: check a drive right after
 
 ## Check your own drives
 
-Drive Checkup is part of MediaFlowSwift 1.13. [Download it](/download.html) and run the full app for 14 days, no card required, on macOS 13 or later on an Apple silicon or Intel Mac.
+Drive Checkup is part of MediaFlowSwift 1.13. [Download it](/download.html) and run the full app for 14 days, on macOS 13 or later on an Apple silicon or Intel Mac.

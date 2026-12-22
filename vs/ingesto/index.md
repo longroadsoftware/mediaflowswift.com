@@ -72,11 +72,11 @@ A dash means the feature is not offered, or is not listed on that app's own page
 
 Ingesto is free and open source under the GPL-3.0 license, with no account, no purchase and no subscription, as described on its [GitHub page](https://github.com/noar-justedit/ingesto).
 
-MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
+MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. The full app runs free for 14 days. One key covers up to three Macs.
 
 ## Which one should you pick?
 
-Pick Ingesto if you want a free, open-source copy-and-verify tool that also runs on Windows or Linux, or need an MHL/ASC MHL manifest and PDF report for a production. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project, with every card import checksummed by default. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick Ingesto if you want a free, open-source copy-and-verify tool that also runs on Windows or Linux, or need an MHL/ASC MHL manifest and PDF report for a production. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project, with every card import checksummed by default. [Try MediaFlowSwift free for 14 days](/download.html), and see which one fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

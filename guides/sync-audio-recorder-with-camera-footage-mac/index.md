@@ -101,7 +101,7 @@ Sync needs at least five seconds of shared sound, or half the length of the shor
 
 ## Sync your own camera and recorder footage
 
-Audio Sync, and the checked import a recorder's file goes through to get there, are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+Audio Sync, and the checked import a recorder's file goes through to get there, are built into MediaFlowSwift. The full app runs free for 14 days, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

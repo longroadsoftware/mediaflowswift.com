@@ -111,7 +111,7 @@ Once an episode is cut and exported, [How to Write Your YouTube Title, Chapters 
 
 ## Organize your own podcast footage
 
-Checked imports, Audio Sync's offsets and search across every transcript are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+Checked imports, Audio Sync's offsets and search across every transcript are built into MediaFlowSwift. The full app runs free for 14 days, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

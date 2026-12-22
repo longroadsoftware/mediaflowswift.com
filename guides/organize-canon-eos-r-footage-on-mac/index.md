@@ -134,7 +134,7 @@ Whatever the card, .CRM, .MXF and CR3 files are never covered by MediaFlowSwift'
 
 ## Organize your own Canon footage
 
-Checked imports from wherever your Canon put its clips, Category and Camera folders, and a straight answer on what's still only on the card are all part of MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+Checked imports from wherever your Canon put its clips, Category and Camera folders, and a straight answer on what's still only on the card are all part of MediaFlowSwift. The full app runs free for 14 days, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

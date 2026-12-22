@@ -94,7 +94,7 @@ For drives you've already got on a shelf, [Label and Catalog Archive Drives](/gu
 
 ## Find the footage with nowhere else to go
 
-The Only One Copy list and checked second copies are built into MediaFlowSwift 1.13. The full app runs free for 14 days, no card required (or numbered USB sticks), and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+The Only One Copy list and checked second copies are built into MediaFlowSwift 1.13. The full app runs free for 14 days (no numbered USB sticks required), and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

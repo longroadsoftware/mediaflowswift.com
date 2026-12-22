@@ -36,4 +36,4 @@ Support & Feedback used to send you down a different path depending on what you 
 
 Press the button on a GoPro while it's recording (or say "GoPro, HiLight") and the camera saves a mark in the video file. MediaFlowSwift now reads those marks when it imports the clip. They show as yellow ticks under the video, the GoPro HiLights filter in search finds the clips that have them, and one click marks a HiLight as a select. That means the In and Out marks you'd set by hand: clicking a tick sets them 5 seconds either side of the HiLight (Settings &rsaquo; Cameras changes that), so Play plays just that part and Create Subclip makes a subclip of it. It doesn't change the clip's select status (Hero, Maybe or Reject). It only reads the file. It never changes it, and nothing is sent anywhere.
 
-MediaFlowSwift has a free 14-day trial, with no card needed and no account to make. [Download it here](/download.html). Settings &rsaquo; Privacy lists everything the app sends, and to whom.
+MediaFlowSwift has a free 14-day trial, with no account to make. [Download it here](/download.html). Settings &rsaquo; Privacy lists everything the app sends, and to whom.

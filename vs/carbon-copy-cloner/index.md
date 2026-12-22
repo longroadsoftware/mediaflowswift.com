@@ -76,7 +76,7 @@ A dash means the feature is not offered, or is not listed on that app's own page
 
 ## Which one should you pick?
 
-Pick Carbon Copy Cloner if you want to clone or schedule backups of a whole Mac. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project, with every card import checksummed by default rather than as a setting you have to remember. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick Carbon Copy Cloner if you want to clone or schedule backups of a whole Mac. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project, with every card import checksummed by default rather than as a setting you have to remember. [Try MediaFlowSwift free for 14 days](/download.html), and see which one fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

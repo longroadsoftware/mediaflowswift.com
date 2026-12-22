@@ -119,7 +119,7 @@ MediaFlowSwift never deletes anything from a phone. Deleting is up to each perso
 
 ## Bring the whole family's phones in
 
-Checked imports straight from each phone, a folder for every phone, and one search for any day are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+Checked imports straight from each phone, a folder for every phone, and one search for any day are built into MediaFlowSwift. The full app runs free for 14 days, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

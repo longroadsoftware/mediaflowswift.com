@@ -76,13 +76,13 @@ A dash means the feature is not offered, or is not listed on that app's own page
 
 ## How is each one priced?
 
-MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
+MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. The full app runs free for 14 days. One key covers up to three Macs.
 
 In US dollars, as listed on [ShotPut Studio's Mac page](https://www.imagineproducts.com/product/shotput-studio/mac) on 12 December 2026: a perpetual license is $299.00. Extended update coverage after the first 12 months is $99.00 a year. A 30-day rental is $99.00. No free tier is listed.
 
 ## Which one should you pick?
 
-Pick ShotPut Studio if a production needs copying, transcoding, cloud upload and reporting handled together in one app. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project, with every card import checksummed and read back in full. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick ShotPut Studio if a production needs copying, transcoding, cloud upload and reporting handled together in one app. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project, with every card import checksummed and read back in full. [Try MediaFlowSwift free for 14 days](/download.html), and see which one fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

@@ -105,4 +105,4 @@ A checked import is the first step, not the last. Once your clips are organized,
 
 ## Copy your next card with a check
 
-The checked import is part of MediaFlowSwift, the app this guide describes. [Download it](/download.html) and run the full app for 14 days, no credit card, on macOS 13 or later on an Apple silicon or Intel Mac.
+The checked import is part of MediaFlowSwift, the app this guide describes. [Download it](/download.html) and run the full app for 14 days, on macOS 13 or later on an Apple silicon or Intel Mac.
