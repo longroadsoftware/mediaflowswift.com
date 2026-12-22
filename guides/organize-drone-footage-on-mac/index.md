@@ -5,6 +5,14 @@ description: "Import a DJI or other drone card with every copy checked, file the
 published: "2026-12-05"
 updated: "2026-12-19"
 permalink: /guides/organize-drone-footage-on-mac/
+howto_name: "How to import a drone card on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the drone. If it isn''t listed, click New camera… and name it, for example "Drone" or "Mavic 3"'
+  - 'Click Import Selected'
 faq:
   - q: "What's on a DJI drone card?"
     a: "A DJI drone keeps its footage in the card's DCIM folder, in a subfolder such as 100MEDIA or DJI_001, with file names starting with DJI_. Beside each video it usually writes an .LRF low-resolution preview and an .SRT flight log, which MediaFlowSwift's import leaves out without counting them, since they're the drone's own bookkeeping, not footage. So the list you review is just your .MP4 or .MOV clips and JPG or DNG photos."
@@ -114,6 +122,7 @@ A file no project imported reads "Not imported" and is kept. [Is It Safe to Eras
 
 ## Other guides
 
+- [How to Organize DJI Osmo Pocket and Osmo Action Footage on a Mac](/guides/organize-dji-osmo-pocket-action-footage-on-mac/) — the same DJI brand, but the handheld gimbal and action camera line, not a drone.
 - [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) — the same routine for a GoPro card, with long recordings kept together.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders for every camera, and templates that chain the routine.
 - [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — the same drone-import routine as part of a whole road trip's footage.

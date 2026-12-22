@@ -4,6 +4,13 @@ title: "How to Organize iPhone Video on a Mac (HEVC, ProRes and Cinematic)"
 description: "Copy iPhone videos to your Mac without Apple Photos, keep the phone's original files with their dates and places, and know every copy is checked before you delete anything from the phone."
 published: "2026-12-06"
 permalink: /guides/organize-iphone-video-on-mac/
+howto_name: "How to get videos off an iPhone onto a Mac without Apple Photos"
+howto_steps:
+  - 'Unlock the iPhone and tap Trust if it asks'
+  - 'Choose File → Import… and choose iPhone in the Source picker'
+  - 'Select your phone in the Device picker under it'
+  - 'Tick the items you want. Untick Photos under Bring in: if you only want the videos'
+  - 'Click Import Selected'
 faq:
   - q: "Can I get videos off my iPhone without putting them in Apple Photos?"
     a: "Yes. Connect the iPhone by USB, unlock it and tap Trust, then in MediaFlowSwift choose File → Import… and pick iPhone under Source. The videos are copied from the phone to the folder or drive your imports go to, and each copy is checked. Nothing goes into a Photos library."
@@ -104,6 +111,7 @@ If you use iCloud Photos, deleting a video on the iPhone deletes it from iCloud 
 - [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — a phone, a GoPro and a drone on the same trip, each in its own folder.
 - [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) — the same import and folder routine for a GoPro card.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in.
+- [How to Put Family Holiday Videos from Several Phones onto One Mac](/guides/family-holiday-videos-from-several-phones-on-mac/) — the same import, for a whole family's phones on one trip instead of just yours.
 
 [All guides](/guides/) — the full list.
 

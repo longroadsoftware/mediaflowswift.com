@@ -13,6 +13,8 @@
 # (tag kept apart from the Mac's v<version>) and the Worker streams it at /downloads/windows/<name>, never in git
 # (docs/release-zip-hosting.md, option B). The release is made first, so the manifest never names a file that is not
 # there yet. A re-run is safe. Needs gh, curl and python3; runs on a Mac or in Git Bash on Windows.
+# The app takes any https://mediaflowswift.com address ending in .msi and needs no notesURL (UpdateManifest.Decode,
+# InstallerKind.Of in VideoProductionManager), so the manifest below names neither more nor less.
 set -u
 MSI="${1:?the .msi installer}"
 VERSION="${2:?version, e.g. 1.16}"
@@ -57,11 +59,25 @@ TAG="windows-v$VERSION"
 URL="https://mediaflowswift.com/downloads/windows/$NAME"
 ASSET="https://github.com/$REPO/releases/download/$TAG/$NAME"
 
-# The only copy anyone downloads. A release that already exists is left alone, and then must hold this very file.
+# The only copy anyone downloads. An existing release is not made again; it is finished below and must hold this file.
 if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
   gh release create "$TAG" "$MSI" --repo "$REPO" --title "MediaFlowSwift for Windows $VERSION" \
     --notes "Build $BUILD. SHA-256 $SHA. Download it from $URL and check that its SHA-256 matches before you run it." \
     || { echo "the GitHub Release could not be made; nothing was published"; exit 1; }
+fi
+# gh makes the Release as a draft, uploads, then publishes it, so a failed upload leaves a draft without the
+# installer, or with a half-uploaded one (state not "uploaded"). A re-run finishes that: it uploads the installer
+# (replacing a broken one) unless a complete one is there, and publishes a draft. Tested in publish-windows-release-tests.sh.
+INFO=$(gh release view "$TAG" --repo "$REPO" --json isDraft,assets \
+  --jq '(.isDraft | tostring), (.assets[] | select(.state == "uploaded") | .name)') \
+  || { echo "could not read the GitHub Release $TAG; nothing was published"; exit 1; }
+if ! tail -n +2 <<<"$INFO" | grep -qxF "$NAME"; then
+  gh release upload "$TAG" "$MSI" --repo "$REPO" --clobber \
+    || { echo "could not upload $NAME to the GitHub Release $TAG; nothing was published"; exit 1; }
+fi
+if [[ "$(head -n 1 <<<"$INFO")" == true ]]; then
+  gh release edit "$TAG" --repo "$REPO" --draft=false \
+    || { echo "the GitHub Release $TAG is still a draft; nothing was published"; exit 1; }
 fi
 curl -fsSL --max-time 600 "$ASSET" -o "$WORK/served.msi" || { echo "could not download $ASSET back to check it"; exit 1; }
 SERVED=$(sha256_of "$WORK/served.msi") || { echo "could not hash the downloaded $ASSET"; exit 1; }
