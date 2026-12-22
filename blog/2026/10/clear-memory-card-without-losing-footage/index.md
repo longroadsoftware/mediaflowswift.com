@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/10/clear-memory-card-without-losing-footage/
 published: "2026-10-27"
-updated: "2026-12-07"
+updated: "2026-12-10"
 og_image: "/images/blog/clear-memory-card-without-losing-footage.png"
 title: "How to Clear a Memory Card Without Losing Footage"
-seo_title: "How to Clear a Memory Card Without Losing Any Footage"
-description: "Delete and quick format just hide footage, recoverable until overwritten. Copy, verify, then format in the camera, with recovery steps if you jump the gun."
+seo_title: "How to Clear a Memory Card the Safe Way (Sony, GoPro, DJI)"
+description: "Delete and quick format just hide footage, still recoverable. Copy, verify, then format in-camera with exact steps for Sony, GoPro and DJI drones."
 slug: "clear-memory-card-without-losing-footage"
 category: "workflow"
 tags: ["card-offload", "formatting", "exfat", "data-recovery", "workflow"]
@@ -172,6 +172,8 @@ MediaFlowSwift is a Mac app that handles the offload, the check and the clearing
 [Organize Media](/manual/organizing-media/#organizing-media-to-storage) then files each clip as Destination / Category / Camera / Filename. It checks the organized copy against the checksum taken at import. [Clear Card](/manual/organizing-media/#clear-card) deletes only clips marked "Verified at destination," after reading each organized copy back in full once more. Every other clip stays on the card, with the reason shown.
 
 On a card laid out by the camera, such as a Sony card with a PRIVATE/M4ROOT folder, Clear Card deletes nothing. It checks every clip instead. Then it says "Safe to format this card in the camera" or "Not safe to format yet," and lists what is missing. Clear Card needs one verified, organized copy, not two. A second checked copy is a separate step, described in [two checked copies of a card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/).
+
+Once a card is cleared, the clips you organized still need a long-term home. [Labeling and cataloging your archive drives](/guides/label-and-catalog-archive-drives-for-video/) covers how MediaFlowSwift numbers each drive and keeps a record of which project is on it.
 
 The app also keeps a searchable library of every clip ([Managing Clips](/manual/managing-clips/)). It runs on Apple silicon and Intel Macs. A Windows version is coming. Dedicated offload apps such as [OffShoot](https://hedge.co/products/offshoot) (formerly Hedge) and Pomfort's [Silverstack XT](https://pomfort.com/silverstackxt/) also verify every copy and suit larger crews and on-set data work. Our [OffShoot comparison](/vs/offshoot/) sets out where each one fits.
 

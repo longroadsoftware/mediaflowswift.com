@@ -1,7 +1,7 @@
 // node --test cloudflare/traffic.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mustAsk, sourceOf, mapHost, landingFor, whoIs, isPageLink, tagHref, carryParams, deviceOf } from "./traffic.js";
+import { mustAsk, sourceOf, mapHost, landingFor, whoIs, isPageLink, tagHref, carryParams, deviceOf, launchFor, launchFromRequest, recordLaunch, stats } from "./traffic.js";
 
 const HOME = "50.42.107.18/32,2001:1960:6800:88df::/64";
 const ENV = { EXCLUDE_IPS: HOME };
@@ -26,10 +26,14 @@ test("referrer hosts map to sources", () => {
     "chatgpt.com": "ai-chatgpt", "www.perplexity.ai": "ai-perplexity", "claude.ai": "ai-claude",
     "gemini.google.com": "ai-gemini", "peerpush.com": "peerpush", "longroadsoftware.com": "longroadsoftware",
     "news.ycombinator.com": "hackernews", "alternativeto.net": "alternativeto",
+    "saashub.com": "saashub", "www.uneed.best": "uneed", "sideprojectors.com": "sideprojectors",
+    "comingup.io": "comingup",
     "some-blog.example.org": "some-blog.example.org",
   };
   for (const [host, want] of Object.entries(cases)) assert.equal(mapHost(host).source, want, host);
   assert.equal(mapHost("googleads.g.doubleclick.net").medium, "paid");
+  for (const host of ["saashub.com", "uneed.best", "sideprojectors.com", "comingup.io"])
+    assert.equal(mapHost(host).medium, "referral", host);
 });
 
 test("utm beats referrer; junk utm is cleaned", () => {
@@ -43,6 +47,39 @@ test("utm beats referrer; junk utm is cleaned", () => {
 test("Google Ads click ids count as YouTube paid (the promos carry no utm tag)", () => {
   assert.deepEqual(src("/?gclid=abc"), { source: "youtube", medium: "paid", campaign: "" });
   assert.deepEqual(src("/?gad_source=1&gad_campaignid=2346"), { source: "youtube", medium: "paid", campaign: "2346" });
+});
+
+test("Reddit Ads clicks count as Reddit paid (no referrer from the Reddit apps, no utm on the ad)", () => {
+  const R = (campaign = "reddit-ads") => ({ source: "reddit", medium: "paid", campaign });
+  assert.deepEqual(src("/?rdt_cid=1234567890abcdef"), R());
+  assert.deepEqual(src("/download.html?rdt_cid=x&utm_campaign=MFS%20Campaign"), R("mfscampaign"));
+  for (const m of ["paid", "cpc", "ads", "paid_social", "CPC"])
+    assert.deepEqual(src(`/?utm_source=reddit&utm_medium=${m}`), R(), m);
+  assert.deepEqual(src("/?utm_source=Reddit&utm_medium=paid&utm_campaign=mfs-sales"), R("mfs-sales"));
+  // a click id with no ad referrer still wins over "direct", and over the Reddit forum referrer
+  assert.deepEqual(src("/?rdt_cid=x", "https://www.reddit.com/"), R());
+  assert.deepEqual(src("/", "https://www.reddit.com/"), { source: "reddit", medium: "forum", campaign: "" });
+});
+
+test("explicit utm tags still win over a Reddit click id, as they do over gclid", () => {
+  assert.deepEqual(src("/?rdt_cid=x&utm_source=newsletter&utm_medium=email&utm_campaign=dec"),
+    { source: "newsletter", medium: "email", campaign: "dec" });
+  assert.deepEqual(src("/?utm_source=reddit&utm_medium=social"), { source: "reddit", medium: "social", campaign: "" });
+  assert.deepEqual(src("/?gclid=a&rdt_cid=b").source, "youtube"); // same order as before: Google's id first
+});
+
+test("the Reddit click id value is never stored or carried", () => {
+  const id = "secretclickid123";
+  const r = req(`/?rdt_cid=${id}`, { "User-Agent": PHONE });
+  Object.defineProperty(r, "cf", { value: { country: "US" } });
+  const landing = landingFor(r, ENV, "mediaflowswift.com");
+  assert.deepEqual(landing, { who: "human", source: "reddit", medium: "paid", campaign: "reddit-ads", landing: "/", country: "us", device: "mobile" });
+  assert.equal(JSON.stringify(landing).includes(id), false);
+  const carry = carryParams(new URL(`https://mediaflowswift.com/?rdt_cid=${id}`), landing);
+  assert.equal(carry, "src=reddit&med=paid&cmp=reddit-ads");
+  assert.equal(tagHref("/download.html", carry), "/download.html?src=reddit&med=paid&cmp=reddit-ads");
+  // the next page carries the same source and is not counted again
+  assert.equal(landingFor(req("/download.html?src=reddit&med=paid&cmp=reddit-ads"), ENV, "mediaflowswift.com"), null);
 });
 
 test("no referrer = direct; our own referrer = not a landing", () => {
@@ -94,4 +131,80 @@ test("carry params come from the landing, or are passed on from the link", () =>
 test("the notice is asked in the EU, EEA, UK and Switzerland, and when the country is unknown", () => {
   for (const c of ["DE", "fr", "IE", "GB", "CH", "NO", "IS", "LI", "JE", "GI", "", null, "XX", "T1", "zzz"]) assert.equal(mustAsk(c), true, String(c));
   for (const c of ["US", "CA", "ZA", "AU", "NZ", "MX", "BR", "IN", "JP"]) assert.equal(mustAsk(c), false, c);
+});
+
+// download.html builds its /get link in the page; run that script with a tiny fake page.
+async function downloadHref(search, servedHref) {
+  const fs = await import("node:fs");
+  const html = fs.readFileSync(new URL("../download.html", import.meta.url), "utf8");
+  const script = html.match(/<script>\s*(\/\* The same manifest[^]*?)<\/script>/)[1];
+  const el = (attrs = {}) => ({ attrs, hidden: false, textContent: "", dataset: {},
+    getAttribute(k) { return this.attrs[k]; }, removeAttribute(k) { delete this.attrs[k]; } });
+  const els = { version: el(), meta: el(), get: el({ href: servedHref }), status: el(), sha: el(), check: el() };
+  const document = { getElementById: (id) => els[id] };
+  const location = { search, href: "https://mediaflowswift.com/download.html" + search };
+  const fetch = async () => ({ ok: true, json: async () => ({ version: "1.12.0", url: "https://x/y.zip", size: 1e7 }) });
+  new Function("document", "location", "fetch", "URL", "URLSearchParams", script)(document, location, fetch, URL, URLSearchParams);
+  for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r));
+  return els.get.href;
+}
+
+test("download.html passes the carried source to /get, also for a visitor who landed on it", async () => {
+  assert.equal(await downloadHref("?src=reddit&med=paid&cmp=reddit-ads", "/?src=reddit&med=paid&cmp=reddit-ads#plans"),
+    "/get?src=reddit&med=paid&cmp=reddit-ads");
+  // landed straight on download.html from a Reddit ad: the address has only rdt_cid, the Worker tagged the button
+  assert.equal(await downloadHref("?rdt_cid=secret", "/?src=reddit&med=paid&cmp=reddit-ads#plans"),
+    "/get?src=reddit&med=paid&cmp=reddit-ads");
+  assert.equal(await downloadHref("", "/#plans"), "/get");
+});
+
+const post = (body, h = {}) => new Request("https://mediaflowswift.com/api/first-launch", {
+  method: "POST", body, headers: { "Content-Type": "application/json", "CF-Connecting-IP": "41.0.0.1", ...h },
+});
+
+test("a first launch counts the version only; junk becomes other", async () => {
+  assert.deepEqual(await launchFromRequest(post('{"v":"1.14.0"}'), ENV), { who: "human", version: "1.14.0", source: "" });
+  assert.deepEqual(await launchFromRequest(post('{"v":"1.14.0","src":"install-1234abcd"}'), ENV), { who: "human", version: "1.14.0", source: "" });
+  assert.equal((await launchFromRequest(post('{"v":"1.14.0"}', { "CF-Connecting-IP": "50.42.107.18" }), ENV)).who, "us");
+  for (const bad of ['{"v":"1.14.0; DROP"}', '{"v":"1"}', '{"v":"1.2.3.4.5"}', '{"v":14}', "not json", "[1]", "", '"x"'])
+    assert.equal((await launchFromRequest(post(bad), ENV)).version, "other", bad);
+  assert.equal((await launchFromRequest(post('{"v":"1.14.0","pad":"' + "x".repeat(2000) + '"}'), ENV)).version, "other");
+  assert.equal(launchFor({ v: "1.14.0", src: { a: 1 } }, "", ENV).source, "");
+  // Over 1 KB with no Content-Length (streamed): reading stops at the cap and it counts as "other".
+  const big = new TextEncoder().encode('{"v":"1.14.0","pad":"' + "x".repeat(4000) + '"}');
+  const stream = new ReadableStream({ start(c) { for (let i = 0; i < big.length; i += 500) c.enqueue(big.slice(i, i + 500)); c.close(); } });
+  const chunked = new Request("https://mediaflowswift.com/api/first-launch", { method: "POST", body: stream, duplex: "half" });
+  assert.equal(chunked.headers.get("Content-Length"), null);
+  assert.equal((await launchFromRequest(chunked, ENV)).version, "other");
+  assert.deepEqual(Object.keys(launchFor({ v: "1.14.0", ip: "1.2.3.4", id: "abc" }, "41.0.0.1", ENV)).sort(), ["source", "version", "who"]);
+});
+
+function fakeDb(missingLaunches = false) {
+  const calls = [];
+  return {
+    calls,
+    prepare(sql) {
+      return {
+        bind(...args) {
+          calls.push({ sql, args });
+          const fail = missingLaunches && sql.includes("launches");
+          return {
+            run: async () => ({}),
+            all: async () => { if (fail) throw new Error("no such table: launches"); return { results: [{ sql }] }; },
+          };
+        },
+      };
+    },
+  };
+}
+
+test("a launch adds one to that day's row, and stats carry launches (none before the migration)", async () => {
+  const db = fakeDb();
+  await recordLaunch(db, "2027-01-25", { who: "human", version: "1.14.0", source: "" });
+  assert.match(db.calls[0].sql, /INSERT INTO launches[^]*DO UPDATE SET n = n \+ 1/);
+  assert.deepEqual(db.calls[0].args, ["2027-01-25", "human", "1.14.0", ""]);
+  assert.equal((await stats(fakeDb(), 7)).launches.length, 1);
+  const s = await stats(fakeDb(true), 7);
+  assert.deepEqual(s.launches, []);
+  assert.equal(s.visits.length, 1);
 });

@@ -3,16 +3,29 @@ layout: guide
 title: "How to Organize GoPro Footage on a Mac"
 description: "Import a GoPro card with every copy checked, keep a long recording's chapters together, and sort the clips into Category and Camera folders."
 published: "2026-12-05"
+updated: "2026-12-19"
 permalink: /guides/organize-gopro-footage-on-mac/
+howto_name: "How to import a GoPro card on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the GoPro. If it isn''t listed, click New camera… and name it, for example "GoPro HERO12" or "Helmet GoPro"'
+  - 'Click Import Selected'
 faq:
+  - q: "What does MediaFlowSwift import from a GoPro card?"
+    a: "Just your footage: the .MP4 clips and any JPG photos. A GoPro's own LRV preview and THM thumbnail files are left out without being counted, since they're the card's bookkeeping, not footage. GoPro's GPR raw photos aren't imported yet either; the Import sheet counts them on a line at the bottom so you can copy them yourself before you clear the card."
+  - q: "How do I import a GoPro card?"
+    a: "Put the card in a reader or the Mac's SD slot, choose File → Import…, pick Cards & drives under Source, review the file list, set the Camera picker to your GoPro (or add a new camera name), then click Import Selected. Each file is checked as it's copied: MediaFlowSwift computes its SHA-256 checksum from the card, writes the copy, then reads the whole copy back and compares the two. Importing never deletes anything from the card."
   - q: "Why does one GoPro recording show up as several files?"
-    a: "A GoPro splits a long recording into chapter files, such as GX012324 and GX022324. MediaFlowSwift shows them as one row in the Table, with a label such as \"2 chapters · 20:54\", and keeps them together whatever column you sort by. Each chapter is still its own file, so expand the row to rate or tag the others."
-  - q: "Does MediaFlowSwift import a GoPro's LRV and THM files?"
-    a: "No. LRV and THM are small files the GoPro writes for its own use beside each clip, so import leaves them out without counting them. Clear Card later deletes them together with the .MP4 they belong to."
-  - q: "Does MediaFlowSwift import GoPro GPR raw photos?"
-    a: "Not yet. GPR is left out of the import, and a line at the bottom of the Import sheet counts it, for example \"3 files left out: 3 .GPR\". Copy GPR files yourself, or convert them to DNG, before you clear the card."
+    a: "A GoPro splits a long recording into chapter files, such as GX012324 and GX022324. MediaFlowSwift's Table shows them as one row with a label giving the chapter count and total length, and keeps them together whatever column you sort by. Each chapter is still its own file, so a rating or tag on the first row applies only to that chapter; expand the row to rate or tag the others."
+  - q: "How do I sort the GoPro clips into folders?"
+    a: "After import, MediaFlowSwift proposes a category, camera and scene for each clip and you click a cell to accept the proposal. Then choose Workflow → Organize Media… and confirm: each clip is copied into Destination / Category / Camera / Filename, and every copy is checked. A recording's chapters come from the same camera, so they land in the same camera folder."
+  - q: "How do I find the GoPro clips again later?"
+    a: "Use the toolbar search field (Cmd+F). Typing camera:gopro finds every camera whose name holds gopro, so GoPro HERO12 and Helmet GoPro both match. Typing two words requires both to match, so you can find just the beach clips from the GoPro rather than every GoPro clip and every beach clip."
   - q: "Can I erase the GoPro card once the clips are organized?"
-    a: "Use Clear Card. It deletes only clips whose organized copy it has read back in full and found to match. Each chapter of a recording is checked on its own, so a checked chapter never takes an unchecked one with it."
+    a: "Use Clear Card, not Finder. It deletes only clips whose organized copy it has read back in full and found to match. A .MP4's LRV and THM files are listed and deleted with it, and chaptered recordings are verified and deleted separately, so a verified chapter never takes an unverified one with it. Clear Card only looks in the card's DCIM folder, and a file no project imported, such as a GPR raw photo, is kept."
 ---
 # How to Organize GoPro Footage on a Mac
 
@@ -92,9 +105,11 @@ Clear Card only looks in the card's DCIM folder, and a file no project imported,
 
 ## Other guides
 
+- [How to Organize DJI Osmo Pocket and Osmo Action Footage on a Mac](/guides/organize-dji-osmo-pocket-action-footage-on-mac/) — the closest comparable action camera, with the Osmo 360's .OSV/.LRF pair and D-Log M covered.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders for every camera, and templates that chain the routine.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping a GoPro's clips apart from a main camera and a drone at one event.
+- [How to Organize Scuba Diving and Underwater Footage on a Mac](/guides/organize-underwater-scuba-diving-footage-on-mac/) — the same checked import and chapter handling, in a housing underwater, where tags, not folders, keep one dive separate from the next.
 
 [All guides](/guides/) — the full list.
 

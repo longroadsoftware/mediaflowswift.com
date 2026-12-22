@@ -16,7 +16,7 @@ takeaways:
   - "Good video file management software compares a checksum of each source file with its copy before anything is erased."
   - "A free trial with a real card, a moved file and an ejected drive tells you more than any feature list."
   - "Offload tools such as OffShoot, ShotPut Pro and habitat flow stop at a verified, reported copy; Silverstack XT and MediaFlowSwift also catalog the footage afterward."
-  - "Several of these tools have a free plan or a one-time licence, so weigh price model as well as features."
+  - "Several of these tools have a free plan or a one-time license, so weigh price model as well as features."
   - "MediaFlowSwift runs only on Macs (Apple silicon and Intel) with macOS 13 or later, copies to up to two places per import with Also copy to, and writes no MHL file."
 faq:
   - q: "Is it safe to erase my memory card after importing on a Mac?"
@@ -144,7 +144,7 @@ Score each tool yourself during a trial. The table below comes from each vendor'
 
 A few details from the vendors' pages help with the price model. [OffShoot](https://hedge.co/products/offshoot) is $169 per activation, or $249 for OffShoot Pro, each perpetual with a year of updates. A 30-day Pro rental costs $49. [ShotPut Pro for Mac](https://www.imagineproducts.com/product/shotput-pro/mac) is $169 perpetual, or $60 for a 30-day rental. [ShotPut Studio](https://www.imagineproducts.com/product/shotput-studio/mac) is $299 perpetual, or $99 for 30 days.
 
-[Silverstack XT](https://pomfort.com/silverstackxt/features/) is sold as a yearly subscription or a 10-day temporary licence. Pomfort aims it at DITs on professional sets. [habitat flow](https://habitat-flow.com/) has a Pro plan by the year or a one-time licence. [MediaTools Pro](https://mediatoolspro.com/) is a one-time licence priced in euros, and its site says purchase opens soon. MediaFlowSwift's plans are listed on [the plans section](/#plans).
+[Silverstack XT](https://pomfort.com/silverstackxt/features/) is sold as a yearly subscription or a 10-day temporary license. Pomfort aims it at DITs on professional sets. [habitat flow](https://habitat-flow.com/) has a Pro plan by the year or a one-time license. [MediaTools Pro](https://mediatoolspro.com/) is a one-time license priced in euros, and its site says purchase opens soon. MediaFlowSwift's plans are listed on [the plans section](/#plans).
 
 ### Which tool fits which job?
 
@@ -168,7 +168,7 @@ Ask four questions before you pay.
 
 **Is the trial long enough for one full cycle?** You should be able to offload, organize, archive and clear a real card. OffShoot and Silverstack XT offer 10-day trials. MediaFlowSwift's trial runs 14 days.
 
-**Do you prefer a subscription or a one-time licence?** OffShoot, ShotPut and MediaTools Pro sell one-time licences. Silverstack XT and MediaFlowSwift are subscriptions. habitat flow offers both.
+**Do you prefer a subscription or a one-time license?** OffShoot, ShotPut and MediaTools Pro sell one-time licenses. Silverstack XT and MediaFlowSwift are subscriptions. habitat flow offers both.
 
 **What is the exit?** Ask where your metadata lives and what still works if you stop paying. MediaFlowSwift files clips as ordinary files in folders on your own drives. When a plan ends, it still opens every project and shows where every clip is. Restoring from an archive and copying footage out keep working. Its [reports](/manual/reports/) export PDF, HTML, CSV and FCPXML for an editor.
 

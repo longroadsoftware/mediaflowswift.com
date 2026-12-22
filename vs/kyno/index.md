@@ -68,13 +68,13 @@ Both apps let you log and tag clips. MediaFlowSwift adds steps that Kyno's own p
 
 A dash means the feature is not offered, or is not listed on that app's own pages.
 
-MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. The full app runs free for 14 days. One key covers up to three Macs.
+MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
 
 In US dollars, as listed on [Kyno's pricing page](https://lesspain.software/kyno/pricing/) on 5 November 2026: Kyno is $159 once and Kyno Premium is $349 once. Each includes a year of updates. Another year of updates is $79 for Kyno or $169 for Premium. If you don't renew, you keep the version you have and still get bug fixes for it. Student prices are $59 and $99. There is a free trial, but no free tier. Kyno's site doesn't say how long the trial lasts.
 
 ## Which one should you pick?
 
-Pick Kyno if you want to browse, log and convert footage where it sits, need MHL or transcoding, or work on Windows. Pick MediaFlowSwift if you want each card to become a project that is proved copied, sorted, reviewed, archived and ready to publish on a Mac. [Try MediaFlowSwift free for 14 days](/download.html), and see which one fits how you work.
+Pick Kyno if you want to browse, log and convert footage where it sits, need MHL or transcoding, or work on Windows. Pick MediaFlowSwift if you want each card to become a project that is proved copied, sorted, reviewed, archived and ready to publish on a Mac. For more ways to browse footage you already have, see [the best Mac video library app](/blog/2026/11/best-mac-video-library-app/). [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
 
 ## Sources
 
@@ -85,4 +85,4 @@ Pick Kyno if you want to browse, log and convert footage where it sits, need MHL
   <li><a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow verifies copies, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/) &middot; [MediaFlowSwift vs Hailo](/vs/hailo/)
+[All guides](/guides/) &middot; [Hedge and OffShoot alternatives for Mac](/alternatives/hedge-offshoot/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/) &middot; [MediaFlowSwift vs Hailo](/vs/hailo/) &middot; [MediaFlowSwift vs Photo Mechanic](/vs/photo-mechanic/)

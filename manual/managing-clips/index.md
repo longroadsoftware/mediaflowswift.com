@@ -11,12 +11,16 @@ faq:
     a: "A GoPro splits a long recording into several files, such as GX012324 and GX022324. In Table view they appear as one row, the first chapter, with a label such as '2 chapters · 20:54' giving the count and total length; click the arrow at the left of the row to show the other chapters beneath it. Each row is still one file, so rating, tagging or playing the first row only affects that file."
   - q: "What happens when the same video file ends up in a project twice?"
     a: "Choose Projects → Find Clips Added Twice… to see each group of duplicate clips side by side, with what differs between them shown in bold. Click Keep This One to keep one copy, or Keep Both to leave the group as it is. The clip you keep picks up the other's rating, category and other details where it has none. Nothing on your disk is ever changed or deleted by this; the other clip is only taken out of the project once you confirm."
+  - q: "What is a search chip in MediaFlowSwift?"
+    a: "A chip asks for one thing exactly, such as Category: Interview, Camera: Sony FX3 or Type: Video, and sits in the search field next to any words you type. Click the Filters button beside the field to tick a value and add its chip, or type the chip directly, such as camera:sony or type:video. Chips of one kind combine (Camera: Sony and Camera: GoPro shows clips from either); chips of different kinds must all match."
 ---
 # Managing Clips
 
 ## Table and Grid Views
 
 *Browse your media as a table with sortable columns or as a grid of thumbnail cards, and switch between them.*
+
+<figure class="guide-figure"><img src="/images/manual/grid-view.png" width="1646" height="926" style="max-width:100%;height:auto" alt="The media list in Grid view: a thumbnail card for each clip, some showing star ratings and Hero, Maybe or Reject badges." loading="lazy"><figcaption>Grid view; the Table / Grid control in the toolbar switches between the two.</figcaption></figure>
 
 The media list shows the clips in the project that match the current filter. Use the Table / Grid control in the toolbar to switch between the two views.
 
@@ -113,7 +117,7 @@ A chip asks for one thing exactly: Category: Interview, Camera: Sony FX3, Type: 
 - Chips of one kind give you either: Camera: Sony and Camera: GoPro show the clips from both cameras. Chips of different kinds must all match: Camera: Sony and Type: Video show only Sony videos
 - A category chip finds the whole category, capitals aside: cat:broll finds B-roll, but cat:roll does not. A camera chip finds every camera whose name holds it: camera:gopro finds GoPro HERO12 and GoPro HERO11
 - The line above the list names the chips, and each one shows under the project name in the sidebar too. To take away one chip, delete it in the field, untick it under Filters, or click it in the sidebar
-- All Projects takes the same chips and finds the same clips in every project, except place, audio and spoken-word chips, which search This Project only; see Searching All Projects
+- All Projects takes the same chips and finds the same clips in every project, except place, audio, spoken-word and marks chips, which search This Project only; see Searching All Projects
 
 ### Kinds of Chip
 
@@ -122,11 +126,12 @@ A chip asks for one thing exactly: Category: Interview, Camera: Sony FX3, Type: 
 - Select — Hero, Maybe or Reject (select:hero). A favorite is a Hero, so select:favorite finds the Hero clips
 - Length — Under 10 s, 10 s to 1 min, 1 to 5 min, Over 5 min (length:under10s, length:10s-1m, length:1m-5m, length:over5m). A photo has no length
 - Picture — 4K and up, whichever way round (picture:4k), and Slow motion, 100 frames a second and up (picture:slowmo)
-- Tag and Scene — the whole tag or scene, capitals aside (tag:sunset, scene:“Scene 4”). Place — any part of the place name from the clip’s GPS data (place:gatlinburg)
+- Tag and Scene — the whole tag or scene, capitals aside (tag:sunset, scene:“Scene 4”). Person — a person named on the clip, the whole name (person:sam, or people: or who:). It is a Tag filter for Person: Sam. Place — any part of the place name from the clip’s GPS data (place:gatlinburg)
 - Status — Organized (at the organize destination), Not organized, Reviewed (its import proposal confirmed or changed), Not reviewed, In Cleanup, Archived. Typed: status:organized, status:not-organized, status:reviewed, status:not-reviewed, status:cleanup, status:archived
 - Audio — Low or clipping, Silent, or Good, as the Audio row in Workflow → Analyze… found them (audio:issues, audio:silent, audio:good). A clip the check hasn’t looked at has none of these
 - Spoken words — said:“golden hour”, or words typed under Spoken Words in Filters, finds the clips whose transcript has those words in that order. It reads only the transcripts already on this Mac and sends nothing anywhere. A clip with no transcript isn’t found; to make transcripts, choose Workflow → Analyze… and click Run on the Transcribe row
-- is: works for a value that names its kind on its own: is:hero, is:unrated, is:4k, is:archived, is:silent
+- Marks — GoPro HiLights: the clips with a moment marked on the camera while it filmed (marks:hilights); see GoPro HiLights
+- is: works for a value that names its kind on its own: is:hero, is:unrated, is:4k, is:archived, is:silent, is:hilights
 
 ### Sidebar
 
@@ -154,7 +159,7 @@ The active filter appears as a chip under the project name in the sidebar. Click
 
 ### Searching All Projects
 
-Choose All Projects under the search field, or press Cmd+Shift+F, to search the clips of every project in the shared database instead. The results take the list’s place, and Use in This Project… moves or copies the clips you choose into this project; see Searching All Projects.
+Choose All Projects under the search field, or press Cmd+Shift+F, to search the clips of every project in the shared database instead. The results take the list’s place, and Use in This Project… links, copies or moves the clips you choose into this project; see Searching All Projects.
 
 See also: [Table and Grid Views](#table-and-grid-views), [Understanding the Pipeline Strip](/manual/getting-started/#understanding-the-pipeline-strip), [Searching All Projects](/manual/shared-database/#searching-all-projects)
 
@@ -242,7 +247,7 @@ Free Up Space, Move to Cleanup, Clear Card, Delete Project, Delete Original, Ret
 
 Archive to USB puts a copy of each Brand Kit clip the project uses on the archive drive, in a folder named Brand Kit Copies, and reads it back to check it, so the drive restores on its own years later, on any computer. If a Brand Kit file isn’t on this computer, or can’t be copied, the archive says so and Delete Original is refused until an archive carries it.
 
-Restore links each Brand Kit clip to your Brand Kit’s own file when it has the same file, so nothing is copied twice. When your Brand Kit doesn’t have it, the drive’s copy is added back to your Brand Kit, checked, and the clip links to it there. If your Brand Kit folder isn’t available (a network drive that isn’t connected), the restore says so and the clip keeps its link: connect it, or choose a Brand Kit folder in Settings › Storage, then choose Locate Brand Kit File… and pick the clip’s copy in the drive’s Brand Kit Copies folder.
+Restore links each Brand Kit clip to your Brand Kit’s own file when it has the same file, so nothing is copied twice. When your Brand Kit doesn’t have it, the drive’s copy is added back to your Brand Kit, checked, and the clip links to it there. A Brand Kit clip in the project’s file that your project list never recorded (one added on another computer, say) comes back the same way; when neither your Brand Kit nor the drive has its file but the same file came back in the project’s folder, a checked copy of it is added to your Brand Kit and the clip links to it there. If your Brand Kit folder isn’t available (a network drive that isn’t connected), the restore says so and the clip keeps its link: connect it, or choose a Brand Kit folder in Settings › Storage, then choose Locate Brand Kit File… and pick the clip’s copy in the drive’s Brand Kit Copies folder.
 
 Move to Editing Drive puts a checked copy of each Brand Kit clip beside the project on the drive, so the project plays on a computer without your Brand Kit. Return to Library links the clips to your Brand Kit again, and removes the drive’s copies with the editing copy, each only once your Brand Kit is checked to have the same file. A copy whose Brand Kit file isn’t here, or that was changed on the drive, is kept. Move Project keeps the links as they are.
 

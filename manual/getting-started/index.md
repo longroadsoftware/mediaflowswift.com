@@ -52,6 +52,7 @@ The first time you open MediaFlow, a short tour explains the app. A Setup Wizard
 - Help → MediaFlow Help (Cmd+/) opens this searchable help window
 - Help → User Guide opens a printable version of every topic in your web browser
 - Help → Keyboard Shortcuts jumps straight to the shortcut reference
+- Help → The r/MediaFlowSwift Community on Reddit opens r/MediaFlowSwift on Reddit in your web browser, where MediaFlowSwift users ask each other questions. Nothing opens until you choose it
 - Help → Getting Started Guide re-opens the welcome tour shown the first time MediaFlowSwift opens. It opens by itself once only; to have it open every time, tick “Show this welcome when MediaFlowSwift opens” on the tour, or the same switch in Settings › General
 - MediaFlowSwift keeps its own copy of your setup, including what you have already seen, the size and place of its windows and your view choices, and puts it back at launch if macOS has lost them
 
@@ -155,6 +156,8 @@ See also: [Opening an Existing Project](#opening-an-existing-project), [Understa
 
 *A tour of the main window: pipeline strip, sidebar, media list, preview panel and metadata panel.*
 
+<figure class="guide-figure"><img src="/images/manual/main-window.png" width="2048" height="1370" style="max-width:100%;height:auto" alt="The MediaFlowSwift main window with a project open: the pipeline strip across the top, the sidebar on the left, the clip table in the middle, and below it the metadata panel and the video preview." loading="lazy"><figcaption>The main window: pipeline strip, sidebar, media list, preview panel and metadata panel.</figcaption></figure>
+
 The main window is divided into five areas:
 
 ### Pipeline Strip (Top)
@@ -189,7 +192,7 @@ The main window is divided into five areas:
 
 - Six tabs: Workflow Tools, Edit, Full Metadata, Metadata, Scene Log and Transcript. When the panel is too narrow to show them all, scroll the row of tabs sideways. The tab you last used is remembered
 - Drag the divider between the preview and this panel to give either more room; the panel can be as narrow as the tabs’ contents allow and much wider than before
-- Workflow Tools — Extract a thumbnail, mark in and out points, create a subclip, and manage and process the Proxy queue
+- Workflow Tools — Extract a thumbnail, mark in and out points, create a subclip, manage and process the Proxy queue, and see moments that could be Shorts
 - Edit — Change the category, rating, select status, tags and notes of the selected clips
 - Full Metadata — Everything read from the file, in sections you can open and close: file details; video (resolution, frame rate, codec, bit rate); color and HDR; audio; camera and lens; and, when the clip has them, GPS, weather, drone, GoPro and iPhone data
 - Metadata — A short summary: filename, type, size, date created, duration, category, Camera and Where, where the project organizes, with Show in Finder, and the clip’s thumbnail and proxy files
@@ -210,6 +213,8 @@ See also: [What Is MediaFlow?](#what-is-mediaflow), [Understanding the Pipeline 
 ## Understanding the Pipeline Strip
 
 *The row under the toolbar that shows how far the project has come and offers the one next action.*
+
+<figure class="guide-figure"><img src="/images/manual/pipeline-strip.png" width="1640" height="76" style="max-width:100%;height:auto" alt="The pipeline strip: seven segments, Import, Categorize, Review, Organize, Free up space, Archive and Eject, each with a count of the work left or its status, and the button for the next action at the right." loading="lazy"><figcaption>The pipeline strip shows how far the project has come and offers the next action.</figcaption></figure>
 
 The pipeline strip shows the seven steps of a shoot and how much work each one still has. It runs across the top of the clips, beside the sidebar, whenever a project is open. A notice, such as Storage Warning, shows above it and moves it and the clips down while it shows; the sidebar stays where it is. Every segment is a button.
 
@@ -298,19 +303,27 @@ See also: [What Things Are Called Now](#what-things-are-called-now), [GPS Scene 
 
 ## Progress and Messages
 
-*The panel in the bottom-right corner where every long operation and every outcome appears.*
+*The panel in the bottom-right corner where every long operation and every new outcome appears, and the notice tray at the right edge that keeps outcomes once you have seen them.*
 
 Anything that takes more than a moment — an import, an organize, a relink, a project move, and every analysis pass — opens a row in the progress panel at the bottom-right of the window. The row names the operation, shows a progress bar when the work can be counted, and disappears when the work is done.
 
 ### Outcomes Stay Put
 
-The result of an operation waits for you instead of fading away. “Ejected CARD_A”, “Relinked 12 of 14 files” and “Audio analysis complete” stay in the progress panel until you click the × on them, and some carry the obvious next step as a button — Import Next Card after an eject, Review Ratings after Smart Selects.
+The result of an operation waits for you instead of fading away, without sitting on top of your work. “Ejected CARD_A”, “Relinked 12 of 14 files” and “Audio analysis complete” show in full in the progress panel for a few seconds, then slide into the notice tray at the right edge of the window, where they stay until you click the × on them. Some carry the obvious next step as a button — Import Next Card after an eject, Review Ratings after Smart Selects — and the button works in the tray too.
+
+### The Notice Tray
+
+While notices are in the tray, a small tab at the right edge of the window shows how many. Click the tab to slide the tray out: it lists every notice, the newest at the bottom, each with its Show More, its button and its ×. Click the tab again to slide it closed. When you dismiss the last notice, the tab hides. A notice stays in the corner as long as a passing notice would, longer the longer it is, and never slides away while the pointer is over it or while you have it open with Show More; click Show Less and it moves on to the tray. VoiceOver reads the tab as its count, such as “3 notices”, and says each new notice as it arrives.
+
+### What Stays Open Until You Deal With It
+
+Some things need you before the work can go on, so they never go into the tray. An error is an alert with an OK button, and it waits until you answer it. Work in progress keeps its row in the progress panel until it finishes, along with any button beside it, such as Stop Waiting while this Mac waits for the shared database, and a failed operation keeps its row until you dismiss it.
 
 ### What Each Kind Looks Like
 
 - Progress — a spinner or a bar with a percentage while the work runs
-- Success (green check) — a finished operation; stays until dismissed
-- Warning (orange triangle) — nothing to do, or something skipped; stays until dismissed
+- Success (green check) — a finished operation; shows for a few seconds, then waits in the notice tray until dismissed
+- Warning (orange triangle) — nothing to do, or something skipped; shows for a few seconds, then waits in the notice tray until dismissed
 - Notice (grey) — a passing status; clears itself after a few seconds
 - Error — an alert with an OK button, not a row in the panel
 
@@ -336,7 +349,7 @@ See also: [Understanding the Interface](#understanding-the-interface), [Understa
 
 The first time MediaFlowSwift opens, it shows the terms of use before anything else: four points in plain words, and the full terms below them. Click Agree to start using the app. Quit closes it without changing anything, and it asks again the next time it opens.
 
-Until you agree, the window shows only the terms and nothing else starts: MediaFlowSwift opens no project, connects to no database or share, and does not check for updates. Every menu is unavailable except Help, where you can still read Help, the user guide and the terms. On a new copy, the free trial’s 14 days start when you agree, not when you first open the app.
+Until you agree, the window shows only the terms and nothing else starts: MediaFlowSwift opens no project, connects to no database or share, and does not check for updates. Every menu is unavailable except Help, where you can still read Help, the user guide and the terms. On a new copy, the free trial’s 14 days start when you click Start Free Trial, in the main window or in Settings › Plan, not when you agree or first open the app.
 
 ### What agreeing records
 
