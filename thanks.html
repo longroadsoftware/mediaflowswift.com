@@ -151,12 +151,12 @@
     });
   });
 
+  // A trial has no payment yet: until the key confirms which it was, the lead says only what fits both.
+  if (trialHint) lead.textContent = "Your license key is on its way.";
   if (!/^txn_[a-z0-9]{26}$/.test(txn)) {
     say("This page needs the transaction number from your receipt. Use Lost your key? to look it up.");
     return;
   }
-  // A trial has no payment yet: until the key confirms which it was, the lead says only what fits both.
-  if (trialHint) lead.textContent = "Your license key is on its way.";
   var base = cfg.environment().licenceService;
   if (!base) {
     say("Your key will be emailed to you shortly. Transaction " + txn + ". If it has not arrived within an hour, email support@mediaflowswift.com with that number.");

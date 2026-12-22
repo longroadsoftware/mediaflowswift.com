@@ -60,7 +60,7 @@ window.MediaFlowPaddle = (function () {
       features: [
         "Everything in Studio",
         "Titles, descriptions, chapters and tags drafted for you",
-        "Upload to YouTube as a private draft (advanced; needs your own Google Cloud project)",
+        "Upload to YouTube as a private draft (advanced; sign in with your Google account; nothing to set up)",
         "Results read back from YouTube",
         "Shared database server across your Macs"
       ]

@@ -10,7 +10,7 @@ let pass = 0, fail = 0;
 function ok(name, cond) { if (cond) { pass++; } else { fail++; console.log("FAIL:", name); } }
 const tick = async () => { for (let i = 0; i < 10; i++) await new Promise(r => setTimeout(r, 0)); };
 
-const TOKEN = "0123456789abcdef0123456789abcdef";
+const TOKEN = "0123456789abcdef".repeat(2); // made up: the shape of a claim token, not a real one
 const TXN = "txn_01k9ppwf885xk7azx0xgnp6kp1";
 const EMAIL = "robin@example.com";
 const configSrc = ["url-params.js", "key-lookup.js", "paddle-config.js"].map(f => fs.readFileSync(f, "utf8")).join("\n");
@@ -110,11 +110,11 @@ ok("missing trial price: another plan that has one still opens at its trial pric
 const bare = thanks("?trial=1");
 await tick();
 ok("trial=1 without a transaction: nothing is fetched", bare.fetched.length === 0);
-ok("trial=1 without a transaction: no trial is claimed", !/trial/i.test(bare.els.lead.textContent + bare.els.status.textContent));
+ok("trial=1 without a transaction: neither a trial nor a payment is claimed", !/trial|payment went through/i.test(bare.els.lead.textContent + bare.els.status.textContent));
 const madeUp = thanks("?trial=1&_ptxn=txn_nope");
 await tick();
-ok("trial=1 with a malformed transaction: nothing is fetched and no trial is claimed",
-  madeUp.fetched.length === 0 && !/trial/i.test(madeUp.els.lead.textContent));
+ok("trial=1 with a malformed transaction: nothing is fetched and neither a trial nor a payment is claimed",
+  madeUp.fetched.length === 0 && !/trial|payment went through/i.test(madeUp.els.lead.textContent));
 
 // ?trial=1 with the transaction: the trial is said only once the license service has given the key.
 const trial = thanks(`?trial=1&_ptxn=${TXN}`);
