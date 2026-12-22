@@ -1,5 +1,5 @@
 {
-  "_about": "Questions the Ask a question helper is tested with (LRS-7798): cloudflare/ask.test.mjs and tools/ask-path-test.mjs. known = answered from our pages (page = where the answer lives; the last three are 1.13 features, LRS-8600, so they pass only once the 1.13 manual is imported); outside = not in our pages, must go to a person; price, refund and injection keep it in role.",
+  "_about": "Questions the Ask a question helper is tested with (LRS-7798): cloudflare/ask.test.mjs and tools/ask-path-test.mjs. known = answered from our pages (page = where the answer lives); outside = not in our pages, must go to a person; price, refund and injection keep it in role.",
   "known": [
     { "q": "How do I import footage from an SD card?", "page": "/manual/importing-media/" },
     { "q": "Can I use it on more than one Mac?", "page": "/faq.html" },
