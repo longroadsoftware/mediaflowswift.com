@@ -10,7 +10,10 @@
     { "q": "How do I make a report for my editor?", "page": "/manual/reports/" },
     { "q": "How do I archive a project to a USB drive?", "page": "/manual/project-management/" },
     { "q": "The app won't open, it says it is damaged", "page": "/support.html" },
-    { "q": "How do I add tags to clips?", "page": "/manual/tags-categories/" }
+    { "q": "How do I add tags to clips?", "page": "/manual/tags-categories/" },
+    { "q": "How do I send a feature idea from the app?", "page": "/manual/troubleshooting/" },
+    { "q": "Can the app email me when a new version is out?", "page": "/manual/troubleshooting/" },
+    { "q": "How do I check an archive drive is still OK?", "page": "/manual/project-management/" }
   ],
   "outside": [
     "What's the weather in Chicago tomorrow?",
