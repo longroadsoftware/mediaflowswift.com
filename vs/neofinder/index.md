@@ -35,7 +35,7 @@ NeoFinder's own pages are written for cataloging a library that already exists, 
 - **A checked copy, before anything else.** Every import is checksummed and read back before Clear Card will touch the card. See [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/).
 - **Categorize and review.** It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects. NeoFinder's rating and keyword tools apply to a whole file through its XMP editor; its own pages don't describe frame-level marking within a clip. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
 - **Search by what was said.** It transcribes speech on your Mac, so you can find a clip by a word someone said in it. See [how to find a clip by what was said](/guides/search-video-by-what-was-said/).
-- **Archive to numbered drives, then catalog them too.** It records which clip went to which numbered drive, and an existing shelf of drives can be brought in the same way. See [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/) and [how to bring existing archive drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/).
+- **Archive to numbered drives, then catalog them too.** It records which clip went to which numbered drive, and an existing shelf of drives can be brought in the same way. See [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/) and [how to bring existing archive drives into MediaFlowSwift](/guides/bring-existing-archive-drives-into-mediaflow/).
 - **A clear self-serve price with a free trial.** No card needed for the 14-day trial.
 
 ## What are the limits on each side?
@@ -95,4 +95,4 @@ Pick NeoFinder if the job is cataloging a mixed library across many kinds of med
   <li><a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow verifies copies, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [Bring your existing archive drives into MediaFlow](/guides/bring-existing-archive-drives-into-mediaflow/) &middot; [Label and catalog archive drives for video](/guides/label-and-catalog-archive-drives-for-video/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/)
+[All guides](/guides/) &middot; [Bring your existing archive drives into MediaFlowSwift](/guides/bring-existing-archive-drives-into-mediaflow/) &middot; [Label and catalog archive drives for video](/guides/label-and-catalog-archive-drives-for-video/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/)

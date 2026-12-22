@@ -3,8 +3,15 @@ layout: guide
 title: "How to Label and Catalog Your Archive Drives for Video"
 description: "MediaFlowSwift numbers every archive drive and keeps a record of what's on it, so labeling your shelf of USB drives takes one sticker, not a spreadsheet."
 published: "2026-10-13"
-updated: "2026-12-12"
+updated: "2026-12-21"
 permalink: /guides/label-and-catalog-archive-drives-for-video/
+faq:
+  - q: "When does a drive get numbered?"
+    a: "When you plug it in and choose Workflow → Archive to USB… on a drive that's never been used. Give it an optional label, click Set Up, and MediaFlowSwift assigns the next number and writes it into a hidden marker file on the drive. The number stays with the drive even if you reinstall or move to a new Mac."
+  - q: "Where can I see what's on each drive?"
+    a: "File → Manage Archive Volumes lists every registered drive with its number, label, used space, and whether it's connected. Select a drive to see its capacity, creation date, and every project archived on it with its size, without needing to connect the drive."
+  - q: "What doesn't the catalog cover?"
+    a: "Anything outside the project folder. Archive to USB copies only the project folder, so media organized to a destination outside the project folder, such as a separate network share or RAID, won't be on the numbered drive, even though the project that references it is. The Archive sheet shows a count and size of anything outside the project folder before archiving goes ahead."
 ---
 # How to Label and Catalog Your Archive Drives for Video
 
@@ -96,8 +103,9 @@ If you don't have a database set up yet, Archive to USB offers to make a plain d
 
 ## Other guides
 
+- [Do Archive Drives Go Bad Sitting on a Shelf? How to Check Yours](/guides/do-archive-drives-go-bad-on-a-shelf/) — the yearly check that reads every file on a drive again, and what to do if one comes back damaged.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders, sorted the same way every time.
-- [Footage Missing After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — why clips show as missing, and the command that repoints them.
+- [Footage Missing on a Mac After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — why clips show as missing, and the command that repoints them.
 - [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — two checked copies on the road, then space cleared on your Mac.
 - [MediaFlowSwift vs NeoFinder](/vs/neofinder/) — NeoFinder catalogs an unplugged drive too, across any file type; what checking, sorting and review add before a drive goes on the shelf.
 - [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto stops at the verified copy and its report; it keeps no record of archive drives.

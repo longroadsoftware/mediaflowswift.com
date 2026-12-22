@@ -1,9 +1,17 @@
 ---
 layout: guide
 title: "How to Organize RV Trip Footage on a Mac"
-description: "Import footage from every camera on a road trip with its copy checked, file it by category and camera, then find one stop's clips again by place, date or tag."
+description: "MediaFlowSwift imports footage from every camera on your RV trip, checks each copy, and lets you find one stop's clips again by date, place or tag."
 published: "2026-12-05"
 permalink: /guides/organize-rv-trip-footage-on-mac/
+howto_name: "How to import footage from several cameras on one RV trip"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives'
+  - 'MediaFlowSwift scans the card for video, photo and audio files, including subfolders'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the device this card came from. If it isn''t listed yet, click New camera… and name it, for example "GoPro" or "Drone"'
+  - 'Click Import Selected'
 faq:
   - q: "I shoot with a phone, a GoPro and a drone on the same trip. Do I import them separately?"
     a: "Yes. Give each one its own camera name, for example Phone, GoPro and Drone. For a card, set the Camera picker at import. A phone import has no Camera picker, so afterwards right-click its clips and choose Set Camera. Each clip is filed under its own camera's folder, so the three sources never mix, even though they all land in the same project."
@@ -113,6 +121,7 @@ A file no project imported reads "Not imported" and is kept. [Is It Safe to Eras
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — the same checked-import routine for a dedicated camera riding along on the trip.
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-import a card after another stop without copying the same clips twice.
 - [How to Find Where Each Clip in Your Project Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) — the Shoot Map's pins, clusters and privacy settings, in full.
+- [How to Play Footage Smoothly From a NAS or Network Drive on a Mac](/guides/play-footage-smoothly-from-network-drive-mac/) — a proxy for footage that stutters once it's archived to a network drive back home.
 
 [All guides](/guides/) — the full list.
 

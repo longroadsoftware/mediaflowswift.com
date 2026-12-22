@@ -3,8 +3,13 @@ layout: guide
 title: "How to Keep Two Checked Copies of a Memory Card on a Mac"
 description: "Import a card to two places at once with Also copy to, or archive the project to a second drive later. Two checksum-verified copies either way."
 published: "2026-10-13"
-updated: "2026-12-12"
+updated: "2026-12-21"
 permalink: /guides/two-checked-copies-of-a-card-on-a-mac/
+howto_name: "How to make a second checked copy of a card later, from an existing project"
+howto_steps:
+  - 'In the Finder, copy the organized folders into the project folder, keeping the folder layout they already have. Copy, don''t move. A move would take away your only other copy of those clips before anything has checked the new one.'
+  - 'Choose Workflow → Repair → Change destination folder… and pick the folder you copied them into. MediaFlowSwift looks for each organized clip there, in the same folder it had under the old destination. Then it asks whether to point the project at what it finds.'
+  - 'For any clip it doesn''t find, choose Workflow → Repair → Relink Missing Media…, then Workflow → Repair → Re-check files, and confirm the Where column shows nothing still missing.'
 faq:
   - q: "How do I get two checked copies of a card in one import?"
     a: "Turn on Also copy to on the Import sheet and pick a second folder or drive. MediaFlowSwift reads the card once, writes each clip to both places, then reads each copy back from its own drive and compares it with the card before counting it. The second place can't be the card itself or the same folder as the first copy."
@@ -25,13 +30,15 @@ Either way, MediaFlowSwift reads each copy back and compares checksums before it
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
-## How do I get two checked copies in one import?
+## How do I get two checked copies of a card in one import?
 
 The Import sheet has a line under where imports go: Also copy to, with a Choose… button and a box to turn it on and off. Pick any second folder or drive, such as a USB drive, a NAS share or a second SSD. The project remembers it for its next imports.
 
 The card is read once. MediaFlowSwift takes each file's SHA-256 checksum from the card as it copies it, and writes the file to both places. Each copy is then read back from its own drive, not from the Mac's memory, and compared with the card. When the import finishes, the completion card says how each place went and how long each took. When every clip has both copies, each place gets a Proof Copy receipt listing every file with its size and checksum. If some clips have no second copy, a receipt is written only where imports go, and the completion card says so.
 
 The second place can't be the card you are importing from, or the same folder as the first place. If both places are on the same drive, the sheet warns that it is not a real second copy, because if that drive fails, both copies are lost with it. It asks before going on.
+
+### What happens if the second copy fails partway through an import?
 
 If the second place fails partway through, for example because the drive was pulled or is full, the first copy carries on. The clips without a second copy are marked, the completion card lists them by name, and Clear Card keeps them on the card. An import from an iPhone makes one copy; Also copy to is for cards, drives and folders.
 
@@ -141,7 +148,9 @@ Once Image Capture has handed a file over, MediaFlowSwift copies it to your impo
 
 ## Other guides
 
+- [How to Copy Video from an SD Card to a Mac (and Check It All Came Across)](/guides/copy-video-from-sd-card-to-mac/) — getting the first copy right, with Finder or a checked import.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what the checksum check proves before you format.
+- [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/) — the warning signs that come before a card gives out, and when to stop using one.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — numbered drives, and a record of what went where.
 - [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — two checked copies on the road, then space cleared on your Mac.
 - [How to Organize Footage While Traveling With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) — what works with no signal, and the few things that wait for one.

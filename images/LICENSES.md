@@ -55,3 +55,5 @@ The diagrams in `images/blog/` are not photographs or app screenshots. Each is a
 | blog/sd-card-as-backup.svg | Where an SD card fits before footage reaches its lasting copies | /blog/2026/11/sd-card-as-backup/ |
 
 guides/find-where-footage-was-filmed-shoot-map.svg is a process diagram made for this site by Long Road Software (2026-11-03): hand-written SVG drawn with the system font, showing the GPS-clip-to-pin workflow and the Maps privacy opt-in its guide describes. No photographs or app screenshots.
+
+formac-badge.svg is the "Featured on Formac" badge from formac.app, copied unchanged from https://formac.app/badge.svg on 2026-12-13 (Formac publishes it on formac.app/submit for listed apps to show). It is served from this site so visitors' browsers never contact formac.app just by loading the page. Use it only in the home page footer, linked to formac.app.

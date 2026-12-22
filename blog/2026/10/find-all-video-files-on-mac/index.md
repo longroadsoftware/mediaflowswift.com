@@ -98,6 +98,8 @@ Photos, iMovie and Final Cut Pro keep media inside a library file. Finder shows 
 
 The Photos library holds your originals in its own internal folders, named in a way that is not meant for people. To get a clip out, select it in Photos and export the unmodified original. If iCloud Photos is on with Optimize Mac Storage, the Mac may keep only smaller versions. Apple's page on [optimizing storage in Photos](https://support.apple.com/guide/photos/optimize-storage-in-photos-on-mac-phta9b4673b4/mac) explains the setting. Choose Download Originals to this Mac before you count the library as a complete copy.
 
+If the video is still on an iPhone rather than in a Mac library, [how to organize iPhone video on a Mac](/guides/organize-iphone-video-on-mac/) covers copying it straight off the phone, with a checked copy, instead of routing it through Photos first.
+
 ### Final Cut Pro and iMovie libraries
 
 A Final Cut library keeps each event's imported media in an Original Media folder. Generated files sit beside it: render files and transcoded proxy or optimized media. Final Cut can also leave media in place on another drive, so some clips may not be inside the library at all. Check the library's storage locations in Final Cut before you assume a library holds everything. iMovie libraries hold imported originals too, so don't treat an iMovie library as disposable.

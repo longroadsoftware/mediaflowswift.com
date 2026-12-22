@@ -80,7 +80,7 @@ A dash means the feature is not offered, or is not listed on that app's own page
 
 MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
 
-In US dollars, as listed on [Camera Bits' pricing documentation](https://docs.camerabits.com/support/solutions/articles/48001252734-photo-mechanic-pricing-and-information) and the [Get Photo Mechanic page](https://home.camerabits.com/get-photomechanic/), checked 12 December 2026: Photo Mechanic (Standard) is a $14.99 monthly subscription, billed immediately then monthly; a $149.00 annual subscription, billed immediately then annually; or a one-time, perpetual, non-subscription licence of $299.00. Camera Bits also sells Photo Mechanic Plus, which adds a catalogue database, at the same tiers: $24.99 a month, $249.00 a year, or $399.00 perpetual.
+In US dollars, as listed on [Camera Bits' pricing documentation](https://docs.camerabits.com/support/solutions/articles/48001252734-photo-mechanic-pricing-and-information) and the [Get Photo Mechanic page](https://home.camerabits.com/get-photomechanic/), checked 12 December 2026: Photo Mechanic (Standard) is a $14.99 monthly subscription, billed immediately then monthly; a $149.00 annual subscription, billed immediately then annually; or a one-time, perpetual, non-subscription license of $299.00. Camera Bits also sells Photo Mechanic Plus, which adds a catalog database, at the same tiers: $24.99 a month, $249.00 a year, or $399.00 perpetual.
 
 ## Which one should you pick?
 
@@ -104,4 +104,4 @@ Pick Photo Mechanic if you shoot mostly stills and need the fastest possible ing
   <li><a href="/manual/organizing-media/#how-mediaflow-verifies-copies">How MediaFlow verifies copies, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [How MediaFlowSwift proves every copy](/proof/) &middot; [MediaFlowSwift vs Adobe Lightroom](/vs/lightroom/) &middot; [MediaFlowSwift vs Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Hedge](/vs/hedge/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/)
+[All guides](/guides/) &middot; [How MediaFlowSwift proves every copy](/proof/) &middot; [MediaFlowSwift vs Adobe Lightroom](/vs/lightroom/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Hedge](/vs/hedge/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs CatDV](/vs/catdv/)

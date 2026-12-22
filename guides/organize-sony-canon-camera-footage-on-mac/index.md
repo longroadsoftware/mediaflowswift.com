@@ -3,7 +3,16 @@ layout: guide
 title: "How to Organize Sony and Canon Mirrorless Footage on a Mac"
 description: "What's on a Sony or Canon mirrorless card, why you leave its folders alone, how to import every clip with a checked copy, and how to find the clips later."
 published: "2026-12-05"
+updated: "2026-12-21"
 permalink: /guides/organize-sony-canon-camera-footage-on-mac/
+howto_name: "How to import a Sony or Canon camera card on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the body. If it isn''t listed, click New camera… and name it, for example "a7 IV" or "R6 B-cam"'
+  - 'Click Import Selected'
 faq:
   - q: "Where are the videos on a Sony mirrorless card?"
     a: "Not in DCIM. Sony puts movies in PRIVATE/M4ROOT/CLIP, with an XML file beside each clip, and keeps only still photos in DCIM. MediaFlowSwift's import scans the card's subfolders, so it finds the clips there."
@@ -117,12 +126,16 @@ Clips in DCIM are deleted only when their organized copy has been read back in f
 
 ## Other guides
 
+- [How to Organize Canon EOS R and Cinema EOS Footage on a Mac](/guides/organize-canon-eos-r-footage-on-mac/) — Canon on its own, including the R5 Mark II's movie folders outside DCIM and Cinema EOS XF-AVC cards.
+- [How to Organize Sony FX3 and FX30 Footage on a Mac](/guides/organize-sony-fx3-fx30-footage-on-mac/) — the same card layout, plus what a proxy file looks like in the import list when Proxy Recording is on.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second checked copy before the card goes back in the camera.
+- [How to Organize Panasonic Lumix Footage on a Mac](/guides/organize-panasonic-lumix-footage-on-mac/) — a mirrorless card too, but a plain DCIM one like a Canon card, not a camera-owned card like Sony's PRIVATE/M4ROOT.
 - [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) — the same routine for a GoPro card, with long recordings kept together.
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — the same routine for a drone card, with clips found by date and place.
 - [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — importing several Sony and Canon bodies from the same day without mixing up their cards.
 - [How to Organize Insta360 and 360° Camera Footage on a Mac](/guides/organize-insta360-footage-on-mac/) — the same checked-import routine for a 360° camera riding alongside a mirrorless body.
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-import a card without copying clips already in the project.
+- [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — a Sony or Canon body as the main camera, kept apart from a GoPro's or drone's footage, then lined up with Audio Sync.
 
 [All guides](/guides/) — the full list.
 

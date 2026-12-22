@@ -3,8 +3,19 @@ layout: guide
 title: "How to Review Footage and Pick Your Selects on a Mac"
 description: "Review plays, rates and rejects clips by keyboard. Smart Selects scores each one first, so you review in quality order, not import order."
 published: "2026-10-13"
-updated: "2026-12-12"
+updated: "2026-12-21"
 permalink: /guides/review-and-pick-selects-on-a-mac/
+faq:
+  - q: "What are the keyboard shortcuts for reviewing footage in MediaFlowSwift?"
+    a: "J/K/L shuttle reverse, stop and forward, speeding up each time you press them again. 1–5 sets a star rating and 0 clears it. F toggles Hero, X toggles Reject, C toggles circle take, A accepts the category MediaFlowSwift proposed at import, and R marks the clip a reject candidate. Press ? inside Review for the full on-screen list."
+  - q: "What's the difference between a star rating and a select status?"
+    a: "They're two separate things, and a clip can have either, both or neither. The select status is Hero (green, definitely using), Maybe (orange, worth another look) or Reject (red, not using, stored internally as Kill). Set it with Cmd+Shift+H/M/K. Maybe has no Review key; inside Review, X toggles Reject and C toggles circle take instead."
+  - q: "What does Smart Selects do before I open Review?"
+    a: "It scores every clip on sharpness, exposure, audio, a rough stability guess and composition, then sorts clips by overall quality so you review best-to-worst instead of import order. It runs on your Mac with no internet connection, and nothing changes until you accept a rating or click Accept All."
+  - q: "Can I undo a rating or select-status change?"
+    a: "Yes. Category, rating and select-status changes, including ones made with the Review shortcuts, go through Edit → Undo (Cmd+Z), and each step is named for what it did, such as \"Undo Rate ★4 on 12 Clips\"."
+  - q: "Why does Smart Selects sometimes score a sharp clip low?"
+    a: "Its sharpness check samples a single frame near the start of the clip. A clip that racks focus in its first second can score lower than it deserves, so give one a second look before trusting the number over your own eyes."
 ---
 # How to Review Footage and Pick Your Selects on a Mac
 
@@ -77,6 +88,23 @@ Run Smart Selects, accept what looks right, then open Review on what's left. Rev
 
 Category, rating and select-status changes in MediaFlowSwift go through Edit → Undo (Cmd+Z), including changes made with the Review shortcuts. Each undo step is named for what it did: "Undo Rate ★4 on 12 Clips", for instance. Clear a rating with Cmd+0 or Edit → Set Rating → Clear Rating. Clear a status with Edit → Select → Clear Status, on as many selected clips as you like.
 
+## Questions people ask
+
+**What are the keyboard shortcuts for reviewing footage in MediaFlowSwift?**
+J/K/L shuttle reverse, stop and forward, speeding up each time you press them again. 1–5 sets a star rating and 0 clears it. F toggles Hero, X toggles Reject, C toggles circle take, A accepts the category MediaFlowSwift proposed at import, and R marks the clip a reject candidate. Press `?` inside Review for the full on-screen list.
+
+**What's the difference between a star rating and a select status?**
+They're two separate things, and a clip can have either, both or neither. The select status is Hero (green, definitely using), Maybe (orange, worth another look) or Reject (red, not using, stored internally as Kill). Set it with Cmd+Shift+H/M/K. Maybe has no Review key; inside Review, X toggles Reject and C toggles circle take instead.
+
+**What does Smart Selects do before I open Review?**
+It scores every clip on sharpness, exposure, audio, a rough stability guess and composition, then sorts clips by overall quality so you review best-to-worst instead of import order. It runs on your Mac with no internet connection, and nothing changes until you accept a rating or click Accept All.
+
+**Can I undo a rating or select-status change?**
+Yes. Category, rating and select-status changes, including ones made with the Review shortcuts, go through Edit → Undo (Cmd+Z), and each step is named for what it did, such as "Undo Rate ★4 on 12 Clips".
+
+**Why does Smart Selects sometimes score a sharp clip low?**
+Its sharpness check samples a single frame near the start of the clip. A clip that racks focus in its first second can score lower than it deserves, so give one a second look before trusting the number over your own eyes.
+
 ## Read more
 
 - [Reviewing Clips with the Keyboard](/manual/video-preview-playback/#reviewing-clips-with-the-keyboard) — every Review key, and how auto-advance decides when to move on
@@ -86,8 +114,10 @@ Category, rating and select-status changes in MediaFlowSwift go through Edit →
 
 ## Other guides
 
-- [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) — circle takes and ratings, laid out by shooting day.
+- [How to Import Footage into Final Cut Pro with Keywords on a Mac](/guides/import-footage-into-final-cut-pro-with-keywords/) — send your rated clips to Final Cut with ratings, select status and tags as keywords.
+- [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — circle takes and ratings, laid out by shooting day.
 - [How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/) — finding a clip by a line in it, not just its filename.
+- [How to Play Footage Smoothly From a NAS or Network Drive on a Mac](/guides/play-footage-smoothly-from-network-drive-mac/) — make a proxy first so Review doesn't stutter on footage that lives on a network drive.
 - [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto stops once a copy is verified; this is the review step MediaFlowSwift adds after it.
 - [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO's pages are about tape archiving; see where frame-accurate review fits in MediaFlowSwift instead.
 - [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/) — Premiere's Ingest copies a card; MediaFlowSwift rates and sorts clips with the keyboard above before you ever open an editor.

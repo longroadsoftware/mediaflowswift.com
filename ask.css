@@ -1,0 +1,53 @@
+/* The "Ask a question" panel (ask.js, LRS-7798). Loaded only when someone opens it; uses site.css's colours. */
+html.ask-open { overflow: hidden; }
+.ask-backdrop {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: flex-end; justify-content: flex-end;
+  padding: 1rem; background: rgba(5, 7, 10, 0.6);
+}
+.ask-backdrop[hidden] { display: none; }
+.ask-panel {
+  display: flex; flex-direction: column; gap: 0.6rem;
+  width: min(28rem, 100%); max-height: min(44rem, calc(100vh - 2rem));
+  padding: 1rem 1.1rem; overflow: auto;
+  background: var(--paper-2); color: var(--ink);
+  border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: var(--glow);
+}
+.ask-head { display: flex; align-items: center; gap: 0.5rem; }
+.ask-head h2 { margin: 0; font-size: 1.15rem; flex: 1; }
+.ask-person, .ask-close {
+  font: inherit; color: var(--ink); background: transparent; cursor: pointer;
+  border: 1px solid var(--line-2); border-radius: 999px; padding: 0.3rem 0.8rem;
+}
+.ask-close { font-size: 1.25rem; line-height: 1; padding: 0.25rem 0.6rem; }
+.ask-person:hover, .ask-close:hover, .ask-person:focus-visible, .ask-close:focus-visible { border-color: var(--accent); }
+.ask-note, .ask-hint, .ask-foot { margin: 0; color: var(--ink-2); font-size: 0.9rem; }
+.ask-log { display: flex; flex-direction: column; gap: 0.5rem; overflow-y: auto; min-height: 3rem; }
+.ask-log:empty { display: none; }
+.ask-msg { padding: 0.55rem 0.75rem; border-radius: 10px; }
+.ask-msg p { margin: 0 0 0.4rem; }
+.ask-msg p:last-child { margin-bottom: 0; }
+.ask-q { align-self: flex-end; max-width: 85%; background: var(--accent-soft); }
+.ask-a { background: var(--paper-3); border: 1px solid var(--line); }
+.ask-wait { color: var(--ink-2); }
+.ask-from { font-size: 0.9rem; color: var(--ink-2); }
+.ask-from a { color: var(--accent); }
+.ask-send { margin-top: 0.4rem; padding: 0.45rem 0.9rem; font-size: 0.9rem; }
+.ask-form, .ask-handoff { display: flex; flex-direction: column; gap: 0.35rem; }
+.ask-form[hidden], .ask-handoff[hidden], .ask-check[hidden] { display: none; }
+.ask-handoff h3 { margin: 0; font-size: 1.05rem; }
+.ask-panel label { font-weight: 600; font-size: 0.95rem; }
+.ask-panel label.choice { font-weight: 400; }
+.ask-panel textarea, .ask-panel input[type=text], .ask-panel input[type=email] {
+  font: inherit; color: var(--ink); background: var(--paper); width: 100%;
+  border: 1px solid var(--line-2); border-radius: 8px; padding: 0.5rem 0.6rem; resize: vertical;
+}
+.ask-panel textarea:focus-visible, .ask-panel input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ask-form .cta, .ask-row .cta { align-self: flex-start; margin-left: 0; }
+.ask-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.ask-sent:empty { display: none; }
+.ask-foot a { color: var(--ink-2); }
+@media (max-width: 600px) {
+  .ask-backdrop { padding: 0; align-items: stretch; }
+  .ask-panel { width: 100%; max-height: none; height: 100%; border-radius: 0; }
+}
