@@ -69,7 +69,11 @@ Your project's destination can be any folder: a network share, an external drive
 
 > 3 clips (12.4 GB) are organized outside this project's folder and will not be on the archive drive.
 
-The outside-the-folder count can include clips that are imported but not yet organized, or missing, not only clips organized elsewhere on purpose. The Archive sheet gives you a count and a size, not a list of names. Check the count before you label a drive and shelve it.
+Clips you imported but haven't organized yet can be outside the folder too, because they stay where the import put them. The sheet words those differently:
+
+> 12 clips (1.13 GB) were imported and not organized yet, so they are outside this project’s folder and will not be on the archive drive.
+
+The count can also include clips that are missing from a place outside the folder. The Archive sheet gives you a count and a size, not a list of names. Check the count before you label a drive and shelve it.
 
 ## Projects too large for one drive still get tracked
 
