@@ -4,7 +4,9 @@
    links into the privacy page to their final answer (a 200 and the named section), checks the places
    the pages say we ask first in match mustAsk() in cloudflare/traffic.js, and checks the
    Send to Support wording matches the privacy page. Also walks the download page's links to the
-   Trial check row and checks every page says how the 1.13 trial starts (LRS-9361). */
+   Trial check row and checks every page says how the 1.13 trial starts (LRS-9361), and
+   follows the privacy page's own links and checks what it says 1.13 Support & Feedback and the
+   email-list box send (LRS-9375). */
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -135,6 +137,45 @@ ok("privacy.html says how many things the app contacts us for", !!said);
 ok("privacy.html: the closing count matches", new RegExp(`All ${said} are described below`).test(privacyText));
 ok("faq.html gives the same count", count(texts["faq.html"]) === said);
 ok("faq.html JSON-LD gives the same count", count(texts["faq.html JSON-LD"]) === said);
+
+// 7. Support & Feedback and the email-list box (LRS-9375): the privacy page's own links land on their
+//    sections, and its rows name what the 1.13 manual names.
+const privacyHtml = pages["/privacy.html"].html;
+const inPage = [...privacyHtml.matchAll(/href="(?:\/privacy\.html)?#([^"]+)"/g)].map(m => m[1]);
+for (const id of ["email-list-app", "sending-to-support"])
+  ok(`privacy.html links to #${id}`, inPage.includes(id));
+for (const id of new Set(inPage)) {
+  const target = await load(`/privacy.html#${id}`);
+  ok(`/privacy.html#${id} answers 200`, target.status === 200);
+  ok(`/privacy.html#${id} lands on one section`, target.html.split(`id="${id}"`).length === 2);
+}
+ok("faq.html links to Signing up from the app", pages["/faq.html"].html.includes('href="/privacy.html#email-list-app"'));
+
+const rows = [...privacyHtml.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map(m => visible(m[0]).replace(/&hellip;/g, "…").trim());
+const rowsFor = (name) => rows.filter(r => r.startsWith(name));
+const supportRows = rowsFor("Sending to support"), listRows = rowsFor("Joining the email list for new versions");
+const manual = await load("/manual/troubleshooting/index.md"); // its source: Jekyll builds the page
+ok("the manual's troubleshooting page loads", manual.status === 200);
+const manualText = visible(manual.html);
+ok("privacy.html has both Sending to support rows", supportRows.length === 2);
+ok("privacy.html has both email-list rows", listRows.length === 2);
+for (const [i, r] of supportRows.entries()) {
+  ok(`Sending to support row ${i + 1} names Help › Support & Feedback…`, r.includes("Help › Support & Feedback…"));
+  for (const kind of ["question", "feature idea", "comment", "problem"])
+    ok(`Sending to support row ${i + 1} names the kind: ${kind}`, new RegExp(`\\ba ${kind}\\b`).test(r));
+}
+for (const kind of ["Question", "Feature idea", "Comment", "Problem"])
+  ok(`the manual names the kind: ${kind}`, manualText.includes(kind));
+const BOX = "Email me when a new version is out";
+ok("the manual names the email-list box", manualText.includes(BOX));
+for (const [i, r] of listRows.entries()) {
+  ok(`email-list row ${i + 1} names the box and Kit`, r.includes(BOX) && /\bKit\b/.test(r));
+  ok(`email-list row ${i + 1} says only when you tick and click`, /only when you tick .* and click the button that sends it/.test(r));
+}
+for (const where of ["privacy.html", "faq.html", "faq.html JSON-LD"]) {
+  ok(`${where} names the email-list box and Kit`, texts[where].includes(BOX) && /\bKit\b/.test(texts[where]));
+  ok(`${where} gives the four kinds`, /a question, a feature idea, a comment or a problem/.test(texts[where]));
+}
 
 server.close();
 console.log(`${pass} passed, ${fail} failed`);
