@@ -1,0 +1,70 @@
+{
+  "/manual/": {
+    "published": "2026-09-22",
+    "updated": "2026-12-21"
+  },
+  "/manual/batch-operations/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-11"
+  },
+  "/manual/getting-started/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-21"
+  },
+  "/manual/importing-media/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-21"
+  },
+  "/manual/keyboard-shortcuts/": {
+    "published": "2026-09-29",
+    "updated": "2026-11-24"
+  },
+  "/manual/managing-clips/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-21"
+  },
+  "/manual/organizing-media/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-21"
+  },
+  "/manual/project-management/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-21"
+  },
+  "/manual/publishing/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-21"
+  },
+  "/manual/reports/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-21"
+  },
+  "/manual/settings-preferences/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-21"
+  },
+  "/manual/setup-network/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-21"
+  },
+  "/manual/shared-database/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-21"
+  },
+  "/manual/storage-maintenance/": {
+    "published": "2026-09-29",
+    "updated": "2026-09-29"
+  },
+  "/manual/tags-categories/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-21"
+  },
+  "/manual/troubleshooting/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-21"
+  },
+  "/manual/video-preview-playback/": {
+    "published": "2026-09-29",
+    "updated": "2026-12-21"
+  }
+}

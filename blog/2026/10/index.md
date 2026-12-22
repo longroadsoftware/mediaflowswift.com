@@ -14,7 +14,7 @@ items: [{"title": "How to Find All Video Files on Mac (and Verify Them)", "url":
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/organization/">Footage Organization</a> &middot; <time datetime="2026-10-31">October 31, 2026</time> &middot; 9 min read</p>
 <h2><a href="/blog/2026/10/find-all-video-files-on-mac/">How to Find All Video Files on Mac (and Verify Them)</a></h2>
-<p>Find all video files on a Mac with Finder, Spotlight and Terminal, catch camera formats Finder misses, and verify copies before you delete anything.</p>
+<p>Finder&#x27;s search misses BRAW, R3D and GoPro .360 files, plus clips inside Photos or Final Cut. Find every video before you delete anything.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-30">October 30, 2026</time> &middot; 10 min read</p>
@@ -29,12 +29,12 @@ items: [{"title": "How to Find All Video Files on Mac (and Verify Them)", "url":
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-28">October 28, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/rsync-verify-copied-files/">Does rsync Verify Copied Files? What It Checks and What It Misses</a></h2>
-<p>Does rsync verify copied files? What its built-in check covers, what -c really does, the gaps, and a shasum recipe to prove a card copy on a Mac.</p>
+<p>rsync checks the files it copies — but skips unchanged ones and never rereads the copy. Here&#x27;s what it misses, and the shasum fix for Mac.</p>
 </article>
 <article class="post-card">
-<p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-27">October 27, 2026</time> &middot; 9 min read</p>
+<p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-27">October 27, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/clear-memory-card-without-losing-footage/">How to Clear a Memory Card Without Losing Footage</a></h2>
-<p>How to clear a memory card safely: delete vs quick vs full format, in-camera steps for Sony, GoPro and DJI, Mac and Windows erase, exFAT, and recovery.</p>
+<p>Delete and quick format just hide footage, still recoverable. Copy, verify, then format in-camera with exact steps for Sony, GoPro and DJI drones.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-26">October 26, 2026</time> &middot; 10 min read</p>
@@ -44,7 +44,7 @@ items: [{"title": "How to Find All Video Files on Mac (and Verify Them)", "url":
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-25">October 25, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/cant-find-video-files-on-sd-card/">Can&#x27;t Find Video Files on SD Card? Why Footage Hides and Where to Look</a></h2>
-<p>Can&#x27;t find video files on an SD card? See where Sony, Canon, Nikon, GoPro and DJI cameras save clips, how to search a card, and what to do if it&#x27;s damaged.</p>
+<p>Sony hides video in PRIVATE/M4ROOT/CLIP, not DCIM. See the exact folder for Sony, Canon, Nikon, GoPro and DJI, and what to do if a card shows no files.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/organization/">Footage Organization</a> &middot; <time datetime="2026-10-24">October 24, 2026</time> &middot; 9 min read</p>

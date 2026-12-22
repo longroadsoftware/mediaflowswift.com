@@ -12,9 +12,16 @@
 <meta property="og:description" content="Write to us about the app, buying a plan, or a bill. The form sends your note to the right address.">
 <meta property="og:url" content="https://mediaflowswift.com/contact.html">
 <meta property="og:image" content="https://mediaflowswift.com/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MediaFlowSwift — Video footage manager for Mac">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact MediaFlowSwift">
+<meta name="twitter:description" content="Write to us about the app, buying a plan, or a bill. The form sends your note to the right address.">
+<meta name="twitter:image" content="https://mediaflowswift.com/images/og-image.png">
+<meta name="twitter:image:alt" content="MediaFlowSwift — Video footage manager for Mac">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://longroadsoftware.com/#organization","name":"Long Road Software LLC","url":"https://longroadsoftware.com/","email":"support@mediaflowswift.com","sameAs":["https://github.com/longroadsoftware","https://www.youtube.com/@LongRoadSoftware","https://www.facebook.com/longroadsoftware"]},{"@type":"WebSite","@id":"https://mediaflowswift.com/#website","name":"MediaFlowSwift","url":"https://mediaflowswift.com/","publisher":{"@id":"https://longroadsoftware.com/#organization"}},{"@type":"ContactPage","@id":"https://mediaflowswift.com/contact.html","url":"https://mediaflowswift.com/contact.html","name":"Contact MediaFlowSwift","description":"Write to MediaFlowSwift about the app, buying a plan, or a bill. The form sends your note to the right address.","isPartOf":{"@id":"https://mediaflowswift.com/#website"},"publisher":{"@id":"https://longroadsoftware.com/#organization"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://longroadsoftware.com/#organization","name":"Long Road Software LLC","url":"https://longroadsoftware.com/","email":"support@mediaflowswift.com","sameAs":["https://github.com/longroadsoftware","https://www.youtube.com/@LongRoadSoftware","https://www.facebook.com/longroadsoftware","https://www.reddit.com/r/MediaFlowSwift/"]},{"@type":"WebSite","@id":"https://mediaflowswift.com/#website","name":"MediaFlowSwift","url":"https://mediaflowswift.com/","publisher":{"@id":"https://longroadsoftware.com/#organization"}},{"@type":"ContactPage","@id":"https://mediaflowswift.com/contact.html","url":"https://mediaflowswift.com/contact.html","name":"Contact MediaFlowSwift","description":"Write to MediaFlowSwift about the app, buying a plan, or a bill. The form sends your note to the right address.","isPartOf":{"@id":"https://mediaflowswift.com/#website"},"publisher":{"@id":"https://longroadsoftware.com/#organization"}}]}
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,6 +49,7 @@
       <a href="/download.html">Download</a>
       <a href="/#how">How it works</a>
       <a href="/#plans">Plans</a>
+      <a href="/compare/">Compare plans</a>
       <a href="/manual/">Manual</a>
       <a href="/guides/">Guides</a>
       <a href="/blog/">Blog</a>
@@ -89,6 +97,8 @@
     <p class="hp" aria-hidden="true"><label for="company_url">Leave this blank</label>
       <input id="company_url" name="company_url" type="text" tabindex="-1" autocomplete="off"></p>
     <input type="hidden" name="started" value="">
+    <!-- Cloudflare Turnstile checks a person sent this (LRS-7877). The site key is public; the secret is only in the contact Worker. -->
+    <div class="cf-turnstile" id="turnstile" data-sitekey="0x4AAAAAAGvSNymoZRtOcQMg" data-action="contact"></div>
 
     <p><button class="cta" type="submit">Send</button></p>
     <p class="fine" id="contact-status" role="status"></p>
@@ -120,7 +130,7 @@
 <footer>
   <div class="wrap">
     <span>&copy; 2026 <a href="https://longroadsoftware.com/">Long Road Software LLC</a> &middot; MediaFlowSwift</span>
-    <nav aria-label="Legal"><a href="/about/">About</a><a href="/contact.html">Contact</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms of service</a><a href="/refunds.html">Refund policy</a><a href="mailto:support@mediaflowswift.com">support@mediaflowswift.com</a></nav>
+    <nav aria-label="Legal"><a href="/about/">About</a><a href="/contact.html">Contact</a><a href="/support.html">Support</a><a href="https://www.reddit.com/r/MediaFlowSwift/">Community: r/MediaFlowSwift</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms of service</a><a href="/refunds.html">Refund policy</a><a href="mailto:support@mediaflowswift.com">support@mediaflowswift.com</a></nav>
     <span class="founder"><picture><source srcset="/images/mike-williams-400.webp" type="image/webp"><img class="founder-thumb" src="/images/mike-williams-400.jpg" width="32" height="32" loading="lazy" alt="Mike Williams, who makes MediaFlowSwift, outdoors under palm trees"></picture>Made by Mike, who also films <a href="https://www.youtube.com/@onislandtimeRV">On Island Time</a> &middot; Questions? <a href="/contact.html">Contact us</a></span>
   </div>
 </footer>
@@ -137,12 +147,27 @@
     other: "This goes to hello@longroadsoftware.com."
   };
   form.started.value = String(Date.now());
+  var widget = document.getElementById("turnstile");
+  if (widget.getAttribute("data-sitekey")) {
+    var api = document.createElement("script");
+    api.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    api.async = true;
+    document.head.appendChild(api);
+  }
+  function resetCheck() {
+    if (window.turnstile) window.turnstile.reset(widget);
+  }
   form.addEventListener("change", function (event) {
     if (event.target.name === "topic" && notes[event.target.value]) note.textContent = notes[event.target.value];
   });
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var button = form.querySelector("button");
+    var token = (form["cf-turnstile-response"] && form["cf-turnstile-response"].value) || "";
+    if (widget.getAttribute("data-sitekey") && !token) {
+      status.textContent = "The check that you’re a person hasn’t finished yet. Give it a few seconds, then press Send again.";
+      return;
+    }
     var data = {
       topic: (form.topic.value || ""),
       name: form.name.value,
@@ -151,10 +176,11 @@
       message: form.message.value,
       version: form.version.value,
       company_url: form.company_url.value,
-      started: Number(form.started.value)
+      started: Number(form.started.value),
+      turnstile: token
     };
     button.disabled = true;
-    status.textContent = "Sending\u2026";
+    status.textContent = "Sending…";
     fetch(form.action, {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -164,13 +190,15 @@
     }).then(function (result) {
       if (result.ok && result.body && result.body.ok) {
         form.hidden = true;
-        status.textContent = "Sent. We\u2019ll reply to the address you gave, usually within two working days.";
+        status.textContent = "Sent. We’ll reply to the address you gave, usually within two working days.";
         return;
       }
       status.textContent = (result.body && result.body.error) || "That did not send. Use one of the addresses below.";
+      resetCheck();
       button.disabled = false;
     }).catch(function () {
       status.textContent = "That did not send. Use one of the addresses below.";
+      resetCheck();
       button.disabled = false;
     });
   });
