@@ -32,7 +32,7 @@ faq:
 Most people who shoot video already have a shelf of drives: a backup made in Finder, an old project copied off a dying laptop, a card dumped onto a drive years ago and never looked at again. Catalog Archive Drive brings one of those drives into MediaFlowSwift without touching a single file on it.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-bring-existing-archive-drives-into-mediaflow&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What does Catalog Archive Drive actually do?
@@ -101,4 +101,4 @@ For more than one drive, File → Catalog a Stack of Drives… walks you through
 
 ## Bring your own shelf in
 
-Catalog Archive Drive is built into MediaFlowSwift. [Download it](/download.html) to try the complete app for 14 days — no card up front, on an Apple silicon or Intel Mac running macOS 13 or later.
+Catalog Archive Drive is built into MediaFlowSwift. [Download it](/download.html?src=guide-bring-existing-archive-drives-into-mediaflow&med=guide) to try the complete app for 14 days — no card up front, on an Apple silicon or Intel Mac running macOS 13 or later.

@@ -22,7 +22,7 @@ To automate video file organization on a Mac, run Organize Media in MediaFlowSwi
 Re-filing after you change a clip's category or camera happens on its own, in the background. Here's what's actually automatic, and what you still choose.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-automate-video-file-organization-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## Folders happen on their own, every time
@@ -119,4 +119,4 @@ Normally, no. It sorts each clip into a folder for its category and one for its 
 
 ## Put it to work on your own library
 
-MediaFlowSwift is the app that runs Organize Media and the Workflow Templates described above. [Download it](/download.html) and try the full version for 14 days — no card required, macOS 13 or later on an Apple silicon or Intel Mac.
+MediaFlowSwift is the app that runs Organize Media and the Workflow Templates described above. [Download it](/download.html?src=guide-automate-video-file-organization-on-mac&med=guide) and try the full version for 14 days — no card required, macOS 13 or later on an Apple silicon or Intel Mac.

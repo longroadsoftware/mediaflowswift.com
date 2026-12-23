@@ -30,7 +30,7 @@ Put the card in your Mac, open it in Finder, and drag the whole card into a fold
 This guide covers the free ways first: Finder, Image Capture and Photos, and what each one is good for. Then it covers what can go wrong with a card copy, and how MediaFlowSwift copies a card and checks every file it brings in.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-copy-video-from-sd-card-to-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 If the card doesn't show up on your Mac at all, start with [SD Card Not Showing Up on Mac?](/guides/sd-card-not-showing-up-on-mac/) and come back here once it mounts.
@@ -105,4 +105,4 @@ A checked import is the first step, not the last. Once your clips are organized,
 
 ## Copy your next card with a check
 
-The checked import is part of MediaFlowSwift, the app this guide describes. [Download it](/download.html) and run the full app for 14 days, no credit card, on macOS 13 or later on an Apple silicon or Intel Mac.
+The checked import is part of MediaFlowSwift, the app this guide describes. [Download it](/download.html?src=guide-copy-video-from-sd-card-to-mac&med=guide) and run the full app for 14 days, no credit card, on macOS 13 or later on an Apple silicon or Intel Mac.

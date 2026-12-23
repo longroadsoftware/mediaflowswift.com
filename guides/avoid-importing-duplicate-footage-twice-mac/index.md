@@ -24,7 +24,7 @@ This only applies to files you bring in with File → Import…. It doesn't scan
 This comes up most on a trip or a shoot with more than one import session: a multi-stop [RV trip](/guides/organize-rv-trip-footage-on-mac/) where you import along the way, a [DJI drone card](/guides/organize-drone-footage-on-mac/) you bring back in after another flight, or a [wedding or event](/guides/organize-wedding-event-footage-on-mac/) where a second shooter's card gets handed over more than once.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-avoid-importing-duplicate-footage-twice-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What makes MediaFlowSwift mark a file as a duplicate?
@@ -77,4 +77,4 @@ Import the card again. The duplicate count at the bottom of the Import sheet is 
 
 ## Check your own cards for duplicates
 
-Duplicate detection on import ships in MediaFlowSwift, the app this guide is about. [Download it](/download.html); the full app runs 14 days with no card asked for, on an Apple silicon or Intel Mac with macOS 13 or later. [See plans and pricing](/#plans).
+Duplicate detection on import ships in MediaFlowSwift, the app this guide is about. [Download it](/download.html?src=guide-avoid-importing-duplicate-footage-twice-mac&med=guide); the full app runs 14 days with no card asked for, on an Apple silicon or Intel Mac with macOS 13 or later. [See plans and pricing](/#plans).

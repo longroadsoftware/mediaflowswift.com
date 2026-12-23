@@ -24,7 +24,7 @@ Watch how fast your drive is filling, keep a second checked copy of each day's f
 An RV trip doesn't give you the comforts of a studio. The Mac you're editing on is probably the only Mac you have with you, its internal drive is probably smaller than the one at home, and you're shooting for days or weeks before you're anywhere near fast, reliable internet. A laptop with 256 GB or 512 GB of storage fills up fast once a few cameras are feeding it 4K footage every day. The real question on the road isn't just "did I back this up," it's "can I safely delete it off my Mac before my drive runs out, days before I'm home."
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-back-up-rv-footage-without-losing-mac-storage&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## Know the problem before it stops you
@@ -96,4 +96,4 @@ No, only the project folder. Clips that are imported but not yet organized, or o
 
 ## Keep your Mac's storage ahead of your trip
 
-Storage Forecast, Free Up Space and checksum-verified copies are all built into MediaFlowSwift. [Download it](/download.html) to try the complete app for 14 days — no card required, on an Apple silicon or Intel Mac running macOS 13 or later.
+Storage Forecast, Free Up Space and checksum-verified copies are all built into MediaFlowSwift. [Download it](/download.html?src=guide-back-up-rv-footage-without-losing-mac-storage&med=guide) to try the complete app for 14 days — no card required, on an Apple silicon or Intel Mac running macOS 13 or later.
