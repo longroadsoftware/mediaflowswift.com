@@ -168,7 +168,7 @@ MediaFlowSwift fits a solo creator who wants each card to become an organized, r
 
 - It runs only on Macs (Apple silicon and Intel) with macOS 13 or later. A Windows version is coming.
 - It copies to at most two places per import, with Also copy to, not to several drives in one job.
-- It writes no ASC MHL file and does not copy to S3 or other cloud storage.
+- It does not copy to S3 or other cloud storage.
 
 The [OffShoot](/vs/offshoot/) and [habitat flow](/vs/habitat-flow/) comparisons go further.
 
