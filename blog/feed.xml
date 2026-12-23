@@ -6,7 +6,15 @@
   <atom:link href="https://mediaflowswift.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Articles on storing, organizing and archiving video footage: NAS and drive setups, backups, archive tiers, and choosing the right software for the job.</description>
   <language>en-us</language>
-  <lastBuildDate>Mon, 21 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Backing Up a Trip&#x27;s Footage Without the Mess</title>
+    <link>https://mediaflowswift.com/blog/2026/12/trip-footage-without-the-mess/</link>
+    <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/12/trip-footage-without-the-mess/</guid>
+    <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+    <category>Footage Organization</category>
+    <description>How to back up and organize a multi-day trip&#x27;s footage without one big dumped folder: a folder per day, a copy-and-check order, and what to label as you go.</description>
+  </item>
   <item>
     <title>What&#x27;s New in MediaFlowSwift 1.13</title>
     <link>https://mediaflowswift.com/blog/2026/12/mediaflowswift-1-13/</link>
