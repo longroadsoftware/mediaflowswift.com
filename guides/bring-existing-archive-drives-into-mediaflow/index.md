@@ -1,23 +1,23 @@
 ---
 layout: guide
 title: "Bring Existing Archive Drives into MediaFlowSwift on a Mac"
-description: "On a Mac, catalog a drive you filled by hand so Search finds its clips and MediaFlowSwift says which drive to pull off the shelf. Nothing on the drive is changed."
+description: "On a Mac, catalog a drive you filled by hand so Search finds its clips and MediaFlowSwift says which drive to pull off the shelf. Nothing already on the drive is changed."
 published: "2026-12-03"
 updated: "2026-12-22"
 permalink: /guides/bring-existing-archive-drives-into-mediaflow/
-howto_name: "How to catalog an existing archive drive in MediaFlowSwift without changing anything on it"
+howto_name: "How to catalog an existing archive drive in MediaFlowSwift without changing the footage on it"
 howto_steps:
   - 'Connect the drive you filled by hand and choose File → Catalog Archive Drive…'
   - 'Pick the drive. If it is not listed, connect it and click Look Again'
   - 'Keep the next free USB number, or type the one already written on the drive, and give the drive a label you will know it by'
   - 'Choose one project for each folder, or the whole drive as one project'
-  - 'Choose whether to take checksums now, which is slower but more certain, and whether MediaFlowSwift may write its small marker to the drive'
+  - 'Choose whether to take checksums now, which is slower but more certain, and whether MediaFlowSwift may write its small marker to the drive. With the marker off, nothing at all is written to the drive'
   - 'Click Continue and check the list of projects MediaFlowSwift will make. Nothing has been written yet, and Back lets you change a choice'
   - 'Click Catalog Drive. Nothing already on the drive is moved, renamed, changed or deleted'
   - 'When it finishes, write the USB number on the outside of the drive'
 faq:
   - q: "What does Catalog Archive Drive actually do?"
-    a: "It records what's already on a drive without changing anything on it. Connect the drive, choose File → Catalog Archive Drive…, and MediaFlowSwift looks at names, sizes and dates to work out which folders should become projects. Nothing is written until you confirm, and even then nothing already on the drive is moved, renamed, changed or deleted — MediaFlowSwift only writes a record of what it found, so Search can find those clips afterward and the app can tell you which drive to pull off the shelf."
+    a: "It records what's already on a drive without changing any of it. Connect the drive, choose File → Catalog Archive Drive…, and MediaFlowSwift looks at names, sizes and dates to work out which folders should become projects. Nothing is written until you confirm, and even then nothing already on the drive is moved, renamed, changed or deleted — MediaFlowSwift only writes a record of what it found, so Search can find those clips afterward and the app can tell you which drive to pull off the shelf."
   - q: "Does it check against Proof Copy receipts?"
     a: "Yes, if checksums are on. With \"Take checksums now\" turned on, MediaFlowSwift compares the receipt at the top of a project's folder with the clips it just read and says if anything doesn't match, is missing, or couldn't be checked. With checksums off, receipts aren't read at all. With checksums and the marker both on, a project folder with no receipt gets one once every clip in it has been read."
   - q: "What if I catalog the same drive twice?"
@@ -47,7 +47,7 @@ The choices in steps 4 and 5 are explained below.
 2. Pick the drive. If it is not listed, connect it and click Look Again
 3. Keep the next free USB number, or type the one already written on the drive, and give the drive a label you will know it by
 4. Choose one project for each folder, or the whole drive as one project
-5. Choose whether to take checksums now, which is slower but more certain, and whether MediaFlowSwift may write its small marker to the drive
+5. Choose whether to take checksums now, which is slower but more certain, and whether MediaFlowSwift may write its small marker to the drive. With the marker off, nothing at all is written to the drive
 6. Click Continue and check the list of projects MediaFlowSwift will make. Nothing has been written yet, and Back lets you change a choice
 7. Click Catalog Drive. Nothing already on the drive is moved, renamed, changed or deleted
 8. When it finishes, write the USB number on the outside of the drive
