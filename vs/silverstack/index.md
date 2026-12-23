@@ -40,7 +40,7 @@ Silverstack XT can sort, rate, label and search clips too, so the difference her
 
 ## What are the limits on each side?
 
-- MediaFlowSwift writes no DIT-style transfer report, and it has no SDI playback, scopes or ALE export. If a production needs those, Pomfort covers them. Since 1.13, a MediaFlowSwift import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt. An import to one place doesn't.
+- MediaFlowSwift writes no DIT-style transfer report, and it has no SDI playback, scopes or ALE export. If a production needs those, Pomfort covers them. Since 1.14, a MediaFlowSwift import from a card, drive or folder leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt, whether it goes to one place or two.
 - MediaFlowSwift can copy a card to two places in one import, with Also copy to on the Import sheet. It reads the card once and checks each copy against the card. A second copy can also come later, when you archive the project to another drive. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later. A Windows version is not out yet.
 - Pomfort's licenses end. After a timed license or a subscription ends, Pomfort gives you read-only access to your projects.
@@ -52,7 +52,7 @@ Silverstack XT can sort, rate, label and search clips too, so the difference her
   <tr><th>What you can do</th><th>MediaFlowSwift</th><th>Pomfort</th></tr>
   <tr><td colspan="3" class="group">Proving the copy</td></tr>
   <tr><td>Checksum verification on every card copy</td><td>&#10003;</td><td>&#10003;</td></tr>
-  <tr><td>ASC MHL file</td><td>With Also copy to</td><td>&#10003;</td></tr>
+  <tr><td>ASC MHL file</td><td>&#10003;</td><td>&#10003;</td></tr>
   <tr><td>Offload report</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td>Several destinations in one job</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td colspan="3" class="group">On set</td></tr>
