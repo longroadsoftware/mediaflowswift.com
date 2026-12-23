@@ -22,7 +22,7 @@ To organize Sony FX3 or FX30 footage on a Mac, import straight from the card in 
 Next: where the FX3 and FX30 put their files, what a proxy file looks like in the import list, shooting on two cards, S&Q clips, and when the card is safe to format.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-sony-fx3-fx30-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## Where do the FX3 and FX30 put their files?
@@ -90,6 +90,6 @@ Use Clear Card, not Finder. An FX3 or FX30 card has the PRIVATE/M4ROOT folder, s
 Checked imports from the card's own folders, Category and Camera folders, and a clear answer on when the card is safe to format are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-sony-fx3-fx30-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>
