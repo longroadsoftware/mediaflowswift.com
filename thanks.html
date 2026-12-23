@@ -131,7 +131,13 @@
   }
 
   /* The service's answer does not say whether the purchase is a trial yet; if it ever does (body.trial), that
-   * decides. Until then, the app's trial=1 counts only with the key the service just gave for this transaction. */
+   * decides. Until then, the app's trial=1 counts only with the key the service just gave for this transaction.
+   *
+   * The trial's charge and cancel sentence is the 1.14 Terms' own, approved by Mike as written
+   * (VideoProductionManager#2174, docs/legal/terms.md): change it there first. Settings > Plan does say where to cancel
+   * in 1.14: the app's user guide, docs/guides/user-guide.md, "Settings > Plan has a Manage Subscription... button ...
+   * to change the card, see receipts or cancel" (on a card trial too). The manual/ here says so from the 1.14 guide
+   * import, so this page goes live with that import, never before it. */
   function show(body) {
     var trial = typeof body.trial === "boolean" ? body.trial : trialHint;
     ask.hidden = true;
