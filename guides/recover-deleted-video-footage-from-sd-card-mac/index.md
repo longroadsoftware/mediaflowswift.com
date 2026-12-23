@@ -29,7 +29,7 @@ To recover deleted video from an SD card on a Mac, stop using the card at once, 
 One thing to know up front: MediaFlowSwift doesn't recover deleted files. It's on the other side of the problem. It keeps footage from being lost in the first place: its Clear Card never erases a clip from a card until the copy is proved. This guide covers both: what to try now, and how to make sure you never need to again. If your clips aren't actually deleted, just hard to find, see [where cameras hide video files on an SD card](/blog/2026/10/cant-find-video-files-on-sd-card/) instead.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-recover-deleted-video-footage-from-sd-card-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## Stop using the card right now
@@ -119,6 +119,6 @@ Clear Card only looks in certain places on a card, and import leaves some file f
 MediaFlowSwift can't bring back a clip that's already gone. It can make sure that, next time, Clear Card erases a clip from the card only once its copy is checked. It runs on an Apple silicon or Intel Mac with macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-recover-deleted-video-footage-from-sd-card-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

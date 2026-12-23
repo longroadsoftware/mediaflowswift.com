@@ -30,7 +30,7 @@ To organize wedding or event footage on a Mac, import every card from the day in
 Next: what's on a wedding or event shoot's cards, how to import several cameras without mixing them up, how to tell the parts of the day apart, how to line the cameras up for a multicam edit, and how to clear the cards safely once the clips are filed.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-wedding-event-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What's on a wedding or event shoot's cards?
@@ -135,6 +135,6 @@ Any file no project imported, such as a clip you left out of the import, reads "
 Checked imports, per-camera folders and project categories you can reuse from one event to the next are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-wedding-event-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

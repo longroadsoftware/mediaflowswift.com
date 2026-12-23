@@ -30,7 +30,7 @@ To organize scuba diving or underwater footage on a Mac, import the card in Medi
 Next: what's on a dive card, how to import several dives from one trip without mixing them up, why there's no GPS to rely on at depth, and how to clear the card safely between dives.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-underwater-scuba-diving-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What's on an underwater camera's card?
@@ -129,6 +129,6 @@ If you haven't organized a dive yet, its clips read as not yet verified and Clea
 Checked imports, tags and Category and Camera folders are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-underwater-scuba-diving-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

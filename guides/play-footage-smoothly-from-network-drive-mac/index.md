@@ -25,7 +25,7 @@ To stop footage from stuttering when it plays off a NAS or network share, make a
 Next: why network playback stutters in the first place, how to make a proxy for one clip or for a whole project, where the proxy files live, and what still uses the original.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-play-footage-smoothly-from-network-drive-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## Why does footage stutter when it plays from a network drive?
@@ -86,5 +86,5 @@ Making proxies is part of the Studio plan. See [Plans and Pricing](/#plans) for 
 Proxy generation, the Over the network badge and the Proxy queue are built into MediaFlowSwift's Studio plan. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-play-footage-smoothly-from-network-drive-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>

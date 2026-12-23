@@ -30,7 +30,7 @@ To review footage and pick selects on a Mac with MediaFlowSwift, open Review (Wo
 Review sets the star rating, the Hero and Reject tags and the circle take. Only a Maybe tag is set from outside Review. Every one of them can be filtered and sorted afterward. Below, every key's job, and how to get your best takes to the top of the pile before you start.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-review-and-pick-selects-on-a-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## How to pick your selects, step by step
@@ -141,4 +141,4 @@ Its sharpness check samples a single frame near the start of the clip. A clip th
 
 ## Run your own review pass
 
-Review and Smart Selects are part of MediaFlowSwift, the app covered here. [Download it](/download.html) for a 14-day trial of the full app, no card needed, on macOS 13 or later on an Apple silicon or Intel Mac.
+Review and Smart Selects are part of MediaFlowSwift, the app covered here. [Download it](/download.html?src=guide-review-and-pick-selects-on-a-mac&med=guide) for a 14-day trial of the full app, no card needed, on macOS 13 or later on an Apple silicon or Intel Mac.
