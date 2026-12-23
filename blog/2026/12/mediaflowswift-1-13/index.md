@@ -9,6 +9,17 @@ permalink: /blog/2026/12/mediaflowswift-1-13/
 category: "workflow"
 tags: ["release-notes", "mediaflowswift", "youtube", "backup", "gopro"]
 keywords: "MediaFlowSwift 1.13, what's new in MediaFlowSwift, footage manager update, release notes"
+faq:
+  - q: "What's new in MediaFlowSwift 1.13?"
+    a: "Link lets you use a clip from another project without copying it, Only One Copy finds footage that lives on a single drive, Drive Checkup re-reads an archive drive against its original checksums, transcripts open in their own window so you can fix them before Prepare for YouTube uses them, and import now reads GoPro HiLights marks."
+  - q: "Does Link copy the other project's footage?"
+    a: "No. A linked clip joins the project you have open but stays where it is, even on an archive drive, and the project it came from can't delete that file while you're using it. If you want your own copy later, you can still make one."
+  - q: "What does Drive Checkup actually check?"
+    a: "Check This Drive, in Manage Archive Volumes, reads every file on the archive drive again and compares it with the fingerprint MediaFlowSwift took when it archived the drive. A year after the last check (you can change the interval in Settings), Checkup Due shows in the toolbar to flag drives that need a look."
+  - q: "Can I fix a transcript before MediaFlowSwift writes the YouTube title and description?"
+    a: "Yes. Prepare for YouTube's View and Edit Transcript… now opens the transcript in its own window, so you can correct a misheard name or line before the AI drafts from it."
+  - q: "Does MediaFlowSwift read GoPro HiLights?"
+    a: "Yes, as of 1.13. A HiLight mark saved on the camera (button press or \"GoPro, HiLight\") shows as a yellow tick under the video on import. The GoPro HiLights filter finds clips that have them, and clicking a tick sets In and Out 5 seconds either side (changeable in Settings › Cameras) and can mark the clip a select. It only reads the file; nothing is changed or sent anywhere."
 ---
 MediaFlowSwift 1.13 is mostly about footage you already have: using it in a new project without bringing it in twice, knowing which of it has only one copy, and making sure the drives you archived it to are still fine. It also lets you fix a transcript before the AI writes from it, and it finally reads the marks your GoPro saves. Here's what changed. The short version is in the [1.13 release notes](/changes/#v1-13).
 
