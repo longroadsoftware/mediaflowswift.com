@@ -22,5 +22,18 @@ window.MediaFlowUrl = (function () {
     return taken;
   }
 
-  return { takeParams: takeParams };
+  /** Drops the named values that takeParams(names, true) kept in this tab's history entry, so going
+   *  back to this page no longer finds them (a one-time value once it is used). */
+  function forgetParams(names) {
+    try {
+      var state = window.history.state;
+      if (!state || !state.taken) return;
+      var taken = Object.assign({}, state.taken);
+      names.forEach(function (n) { delete taken[n]; });
+      window.history.replaceState(Object.assign({}, state, { taken: taken }), "",
+        window.location.pathname + window.location.search + window.location.hash);
+    } catch (e) { /* no history API: nothing kept */ }
+  }
+
+  return { takeParams: takeParams, forgetParams: forgetParams };
 })();

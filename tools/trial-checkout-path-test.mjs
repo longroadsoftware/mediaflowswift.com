@@ -18,8 +18,9 @@ const pricingSrc = fs.readFileSync("pricing.js", "utf8");
 const cfg = {}; new Function("window", fs.readFileSync("paddle-config.js", "utf8"))(Object.assign(cfg, { location: { search: "" } }));
 const live = cfg.MediaFlowPaddle.environment();
 
-/* The plans with this address. without: "tier.period" trial prices taken out of the config first. */
-function plans(search, { without = [] } = {}) {
+/* The plans with this address. without: "tier.period" trial prices taken out of the config first.
+   state: this tab's history entry as the page finds it (coming back to the plans with Back). */
+function plans(search, { without = [], state = null } = {}) {
   const opened = [], timers = [];
   let callback = null;
   const notice = { textContent: "", hidden: true };
@@ -27,7 +28,7 @@ function plans(search, { without = [] } = {}) {
   const choices = ["month", "year"].map(pd => ({ listeners: [], attrs: { "data-period": pd }, getAttribute(k) { return this.attrs[k]; },
     setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(e, f) { this.listeners.push(f); } }));
   const loc = { search, pathname: "/", hash: "#plans", origin: "https://mediaflowswift.com", href: "" };
-  const history = { state: null, replaceState(st, t, u) { this.state = st; const q = u.indexOf("?"), h = u.indexOf("#");
+  const history = { state, replaceState(st, t, u) { this.state = st; const q = u.indexOf("?"), h = u.indexOf("#");
     loc.search = q < 0 ? "" : u.slice(q, h < 0 ? undefined : h); } };
   const storage = new Map();
   const win = { location: loc, history, matchMedia: () => ({ matches: false }),
@@ -41,7 +42,7 @@ function plans(search, { without = [] } = {}) {
   new Function("window", "document", "Paddle", "setTimeout", "console", "URL", "CustomEvent", pricingSrc)(
     win, doc, Paddle, (f) => timers.push(f), { error() {}, warn() {} }, URL, class {});
   return {
-    loc, opened, notice,
+    loc, opened, notice, history,
     buy: (t) => buttons.find(b => b.getAttribute() === t).listeners.forEach(f => f()),
     complete: () => { callback({ name: "checkout.completed", data: { transaction_id: TXN, customer: { email: EMAIL }, totals: { total: 0 }, currency_code: "USD" } }); timers.forEach(f => f()); }
   };
@@ -70,7 +71,7 @@ function thanks(search) {
 }
 
 // A valid token: the trial price of the plan and period chosen, the token in the custom data, and it leaves the address.
-const valid = plans(`?claim=${CLAIM}`);
+const valid = plans(`?claim=${CLAIM}&discount=SCHOOL1`);
 ok("valid token: the token leaves the address at once", !/claim|[0-9a-f]{32}/.test(valid.loc.search));
 valid.buy("pro");
 ok("valid token: Studio Pro monthly opens at its trial price with the token",
@@ -79,6 +80,22 @@ valid.complete();
 ok("valid token: the finished checkout says the trial started, not that a payment went through",
   /free trial has started/.test(valid.notice.textContent) && !/Payment complete/.test(valid.notice.textContent));
 ok("valid token: the thank-you page is told it was the trial", /[?&]trial=1/.test(valid.loc.href) && valid.loc.href.includes(TXN));
+
+// A used token (LRS-9716): once the trial checkout completes, the token is gone from this tab's history entry
+// and from the page, so buying again (Back to the plans, or the same page kept by the browser) can't reuse it.
+ok("used token: it leaves this tab's history entry, the rest of what was kept stays",
+  valid.history.state && valid.history.state.taken && !("claim" in valid.history.state.taken) && valid.history.state.taken.discount === "SCHOOL1");
+valid.buy("studio");
+ok("used token: buying again on the same page sends no token and no trial price",
+  valid.opened.length === 2 && !("customData" in valid.opened[1]) && valid.opened[1].items[0].priceId === live.prices.studio.month);
+const back = plans("", { state: valid.history.state });
+back.buy("pro");
+ok("used token: Back to the plans in the same tab sends no token and no trial price",
+  back.opened.length === 1 && !("customData" in back.opened[0]) && back.opened[0].items[0].priceId === live.prices.pro.month);
+const reload = plans("", { state: plans(`?claim=${CLAIM}`).history.state });
+reload.buy("pro");
+ok("unused token: a reload of the plans still finds it (only a completed checkout forgets it)",
+  reload.opened.length === 1 && reload.opened[0].customData && reload.opened[0].customData.claim_token === CLAIM);
 
 // No token: the ordinary price, no custom data, the ordinary wording.
 const none = plans("");
