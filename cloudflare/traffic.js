@@ -247,13 +247,28 @@ export function carryParams(url, landing) {
   return p.toString();
 }
 
-export function rewriteLinks(resp, params) {
-  if (!params) return resp;
+/** On a guide, what its links to the download page carry when nothing better is known (LRS-9690): the guide itself,
+    so a download can be counted against it. A visitor with a real source (an ad, a search engine, YouTube...) keeps
+    that source: "" here. `params` is what carryParams gave. */
+export function guideParams(path, params) {
+  const guide = path.match(/^\/guides\/([a-z0-9-]+)\/(index\.html)?$/);
+  const src = new URLSearchParams(params).get("src");
+  if (!guide || (src && src !== "direct")) return "";
+  return new URLSearchParams({ src: clean(`guide-${guide[1]}`, 60), med: "guide" }).toString();
+}
+
+const isDownloadPage = (href) => new URL(href, "https://mediaflowswift.com/").pathname === "/download.html";
+
+/** Adds `params` to every internal page link; links to the download page get `downloadParams` instead, if given. */
+export function rewriteLinks(resp, params, downloadParams = "") {
+  if (!params && !downloadParams) return resp;
   return new HTMLRewriter()
     .on("a[href]", {
       element(el) {
         const href = el.getAttribute("href");
-        if (isPageLink(href)) el.setAttribute("href", tagHref(href, params));
+        if (!isPageLink(href)) return;
+        const add = (downloadParams && isDownloadPage(href)) ? downloadParams : params;
+        if (add) el.setAttribute("href", tagHref(href, add));
       },
     })
     .transform(resp);
