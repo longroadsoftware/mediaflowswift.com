@@ -3,8 +3,19 @@ layout: guide
 title: "6 OffShoot (Hedge) Alternatives for Mac in 2026"
 description: "Six Mac apps that verify a card copy with a checksum like OffShoot (Hedge) does: what each costs, who it's for, and what we don't do compared to it."
 published: "2026-11-05"
-updated: "2026-12-11"
+updated: "2026-12-22"
 permalink: /alternatives/hedge-offshoot/
+faq:
+  - q: "Is Hedge the same app as OffShoot?"
+    a: "Yes. Hedge is the company, and OffShoot is its copy app. A lot of people still call the app Hedge."
+  - q: "What is a good alternative to OffShoot?"
+    a: "It depends on the job. For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro. To browse and convert footage on Mac or Windows, look at Kyno. For a light offload tool, look at habitat flow. If you shoot and edit your own footage on a Mac and want one app from card to archive, look at MediaFlowSwift, which we make."
+  - q: "Is there a free alternative to OffShoot?"
+    a: "habitat flow has a free plan for up to 150 GB a week, as of 5 November 2026, and it checks every copy with xxHash64. You can also copy a card in Finder for nothing, but Finder alone doesn't run a checksum, so a damaged file can slip through."
+  - q: "Which OffShoot alternatives run on Windows?"
+    a: "ShotPut Pro and Kyno both run on Mac and Windows, and so does OffShoot itself. MediaFlowSwift is Mac only."
+  - q: "Does MediaFlowSwift do everything OffShoot does?"
+    a: "No. MediaFlowSwift doesn't write an MHL file or a DIT-style transfer report, and it copies a card to at most two places per import. OffShoot copies many sources to many destinations in one job, and its Pro edition writes ASC MHL. What MediaFlowSwift adds is the work after the copy: sorting, reviewing, searching and archiving your clips."
 itemlist:
   - name: "MediaFlowSwift"
     url: "https://mediaflowswift.com/"
@@ -97,6 +108,18 @@ You can copy a card in Finder and check it by hand. Finder alone doesn't run a c
 </div>
 
 A dash means the feature is not offered, or is not listed on that app's own pages.
+
+## Questions people ask
+
+**Is Hedge the same app as OffShoot?** Yes. Hedge is the company, and OffShoot is its copy app. A lot of people still call the app Hedge.
+
+**What is a good alternative to OffShoot?** It depends on the job. For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro. To browse and convert footage on Mac or Windows, look at Kyno. For a light offload tool, look at habitat flow. If you shoot and edit your own footage on a Mac and want one app from card to archive, look at MediaFlowSwift, which we make.
+
+**Is there a free alternative to OffShoot?** habitat flow has a free plan for up to 150 GB a week, as of 5 November 2026, and it checks every copy with xxHash64. You can also copy a card in Finder for nothing, but Finder alone doesn't run a checksum, so a damaged file can slip through.
+
+**Which OffShoot alternatives run on Windows?** ShotPut Pro and Kyno both run on Mac and Windows, and so does OffShoot itself. MediaFlowSwift is Mac only.
+
+**Does MediaFlowSwift do everything OffShoot does?** No. MediaFlowSwift doesn't write an MHL file or a DIT-style transfer report, and it copies a card to at most two places per import. OffShoot copies many sources to many destinations in one job, and its Pro edition writes ASC MHL. What MediaFlowSwift adds is the work after the copy: sorting, reviewing, searching and archiving your clips.
 
 ## Which one should you pick?
 
