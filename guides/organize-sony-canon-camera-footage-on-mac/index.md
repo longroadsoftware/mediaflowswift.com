@@ -30,7 +30,7 @@ To organize Sony or Canon mirrorless footage on a Mac, import straight from the 
 Next: what's on each maker's card, why the folders matter, how to import and file the clips, how to tag and find them later, and when the card is safe to format.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-sony-canon-camera-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What's on a Sony card?
@@ -144,6 +144,6 @@ Clips in DCIM are deleted only when their organized copy has been read back in f
 Checked imports from the card's own folders, Category and Camera folders, and a clear answer on when the card is safe to format are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-sony-canon-camera-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>
