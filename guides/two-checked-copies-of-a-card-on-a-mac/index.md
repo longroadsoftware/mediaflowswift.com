@@ -27,7 +27,7 @@ To keep two checked copies of a card, turn on Also copy to on MediaFlowSwift's I
 Either way, MediaFlowSwift reads each copy back and compares checksums before it counts the copy. The later route, Archive to USB, copies only the project folder, so clips organized outside it need one extra step, covered below. The pattern mirrors the chain-of-custody approach in the production industry's own [ASC Media Hash List specification](https://github.com/ascmitc/mhl-specification). Production and post houses use ASC MHL to prove that nothing changed between successive copies of a shoot's media.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-two-checked-copies-of-a-card-on-a-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## How do I get two checked copies of a card in one import?
@@ -168,6 +168,6 @@ Once Image Capture has handed a file over, MediaFlowSwift copies it to your impo
 Import with Also copy to makes both copies in one go; Organize and Archive to USB are the other route. Try the full app for 14 days with no card asked for, on an Apple silicon or Intel Mac with macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-two-checked-copies-of-a-card-on-a-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

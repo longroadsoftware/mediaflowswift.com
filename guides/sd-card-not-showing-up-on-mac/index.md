@@ -28,7 +28,7 @@ When an SD card doesn't show up on a Mac, it's usually one of two different prob
 The steps below need nothing but your Mac. MediaFlowSwift comes in once the card shows up, to get a checked copy off it before anything else happens to it.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-sd-card-not-showing-up-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## Why is my SD card not showing up on my Mac at all?
@@ -135,6 +135,6 @@ If Get Info shows space used but you can't find any files, don't format the card
 MediaFlowSwift copies a card and checks every file against it, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-sd-card-not-showing-up-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

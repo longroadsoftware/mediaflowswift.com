@@ -27,7 +27,7 @@ faq:
 Audio Sync lines up a separate recorder with your camera by sound, with no timecode or clapperboard: import the recorder's file into MediaFlowSwift alongside your camera clips, select them together, then choose Workflow → Analyze… → Audio Sync. MediaFlowSwift compares the sound in each file and reports how far apart they started, down to a fraction of a millisecond.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-sync-audio-recorder-with-camera-footage-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## Why does a recorder go out of sync with the camera?
@@ -104,6 +104,6 @@ Sync needs at least five seconds of shared sound, or half the length of the shor
 Audio Sync, and the checked import a recorder's file goes through to get there, are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-sync-audio-recorder-with-camera-footage-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

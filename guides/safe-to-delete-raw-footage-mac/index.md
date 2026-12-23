@@ -24,7 +24,7 @@ It depends which copy you mean. The card original and the loose import copy are 
 People usually ask this with a full drive in front of them, wanting to know what they can clear out right now without losing anything. Here's what MediaFlowSwift checks before it calls any of that safe, at each stage.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-safe-to-delete-raw-footage-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## The short answer
@@ -99,4 +99,4 @@ That's the real answer to "how long should I keep raw footage before deleting it
 
 ## Clear space with the same checks built in
 
-Free Up Space and Archive to USB are both part of MediaFlowSwift, the app this guide describes. [Download it](/download.html) to try the complete app for 14 days. No card up front, on an Apple silicon or Intel Mac running macOS 13 or later.
+Free Up Space and Archive to USB are both part of MediaFlowSwift, the app this guide describes. [Download it](/download.html?src=guide-safe-to-delete-raw-footage-mac&med=guide) to try the complete app for 14 days. No card up front, on an Apple silicon or Intel Mac running macOS 13 or later.

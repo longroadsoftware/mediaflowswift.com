@@ -26,7 +26,7 @@ To find a clip by the words spoken in it, transcribe your clips in MediaFlowSwif
 In the Transcript tab's Read view, clicking a line's time jumps the preview to that line. Next: how MediaFlowSwift's transcription works, what it costs you in privacy, and how the toolbar search field reaches speech only through a spoken-word chip.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-search-video-by-what-was-said&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## How do I transcribe a clip?
@@ -102,4 +102,4 @@ MediaFlowSwift's .vtt option follows the W3C's [WebVTT specification](https://ww
 
 ## Search your own footage by what's said
 
-On-device transcription and search are built into MediaFlowSwift. [Download it](/download.html) — the full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+On-device transcription and search are built into MediaFlowSwift. [Download it](/download.html?src=guide-search-video-by-what-was-said&med=guide) — the full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
