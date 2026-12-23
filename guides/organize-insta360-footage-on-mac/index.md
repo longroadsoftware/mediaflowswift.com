@@ -28,7 +28,7 @@ To organize Insta360 footage on a Mac, first copy the whole card to a dated fold
 Next: what's on an Insta360 card, how to make a checked copy, what MediaFlowSwift does with 360° files, how to name, tag and find the clips, and when the card is safe to erase.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-insta360-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What's on an Insta360 card?
@@ -129,6 +129,6 @@ Single-lens MP4 clips you imported from the card can reach that state. The .insv
 Checked imports, Category and Camera folders, and search by date, place and tag are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-insta360-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

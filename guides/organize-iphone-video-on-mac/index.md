@@ -30,7 +30,7 @@ To organize iPhone video on a Mac, connect the phone by USB and import it in Med
 Next: getting the files off the phone as the phone recorded them, why HEVC and ProRes clips differ so much in size, keeping each clip's date and place, Cinematic videos, and what to check before you delete anything from the phone.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-iphone-video-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## How do I get videos off my iPhone without Apple Photos?
@@ -120,6 +120,6 @@ If you use iCloud Photos, deleting a video on the iPhone deletes it from iCloud 
 Checked imports straight from the phone and Category and Camera folders are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-iphone-video-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

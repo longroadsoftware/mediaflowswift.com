@@ -34,7 +34,7 @@ To organize GoPro footage on a Mac, import the card in MediaFlowSwift with the C
 Next: what's on a GoPro card and what MediaFlowSwift takes from it, how chapters are handled, how the folders are laid out, and how to clear the card safely afterwards.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-gopro-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What does MediaFlowSwift import from a GoPro card?
@@ -118,5 +118,5 @@ Clear Card only looks in the card's DCIM folder, and a file no project imported,
 Checked imports, grouped chapters and Category and Camera folders are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-gopro-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
