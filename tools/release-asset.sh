@@ -19,7 +19,7 @@ import json, sys
 r = json.load(sys.stdin)
 done = any(a.get("name") == sys.argv[1] and a.get("state") == "uploaded" for a in r.get("assets") or [])
 print("draft" if r["isDraft"] else "published", "uploaded" if done else "missing")' "$name" <<<"$info") \
-    || { echo "could not read the GitHub Release $tag: gh answered $info"; return 1; }
+    || { echo "could not read the GitHub Release $tag: gh answered ${info:0:500}"; return 1; }
   if [[ "$state" == *missing ]]; then
     echo "the GitHub Release $tag has no finished $name; uploading it"
     gh release upload "$tag" "$file" --repo "$repo" --clobber \

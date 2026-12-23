@@ -19,13 +19,15 @@ check() { if eval "$2"; then ok "$1"; else bad "$1"; fi; }
 
 mkdir -p "$WORK/bin"
 # Stub gh. Release state in $STUB: `exists` (the Release is there), `draft` (it is a draft), `asset` (the installer's
-# bytes), `partial` (the asset is half-uploaded, its state not "uploaded"). `release create` makes a draft, uploads, then
-# publishes, the way gh does. `release upload` fails if STUB_UPLOAD_FAIL is set. `release download` copies a complete
-# asset into --dir, draft or not, as a signed-in gh does. Every call is logged to $STUB/gh.log.
+# bytes), `partial` (the asset is half-uploaded, its state not "uploaded"), `notes` (the Release's notes, set by create
+# and edit --notes). `release create` makes a draft, uploads, then publishes, the way gh does. `release upload` fails if
+# STUB_UPLOAD_FAIL is set. `release download` copies a complete asset into --dir, draft or not, as a signed-in gh does.
+# Every call is logged to $STUB/gh.log.
 cat > "$WORK/bin/gh" <<'SH'
 #!/bin/bash
 echo "$*" >> "$STUB/gh.log"
 upload() { [[ -n "${STUB_UPLOAD_FAIL:-}" ]] && exit 1; cp "$1" "$STUB/asset"; rm -f "$STUB/partial"; }
+prev=""; for a in "$@"; do [[ "$prev" == --notes ]] && printf '%s' "$a" > "$STUB/notes"; prev="$a"; done
 case "$1 $2" in
   "release view")
     [[ -f "$STUB/exists" ]] || exit 1
@@ -80,12 +82,15 @@ run() { bash "$SITE/tools/publish-windows-release.sh" "$MSI" 1.16 700 2>&1; }
 manifest() { [[ -f "$SITE/downloads/latest-windows.json" ]]; }
 field() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$SITE/downloads/latest-windows.json" "$1" 2>/dev/null; }
 SHA() { python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$MSI"; }
+# The Release's notes give this run's build and SHA-256, and nothing of an earlier run's.
+notes_ok() { grep -q "^Build 700\. SHA-256 $(SHA)\. " "$STUB/notes" && ! grep -q "OLDSHA" "$STUB/notes"; }
+OLD_NOTES="Build 699. SHA-256 OLDSHA. Download it."
 commits() { git -C "$SITE" rev-list --count HEAD; }
 
 fresh first
 OUT=$(run)
 check "a first release makes the Release and publishes latest-windows.json for its installer" \
-  '[[ $? -eq 0 && "$OUT" == *"manifest ok"* ]] && grep -q "release create windows-v1.16" "$STUB/gh.log" && [[ "$(field sha256)" == "$(SHA)" ]]'
+  '[[ $? -eq 0 && "$OUT" == *"manifest ok"* ]] && grep -q "release create windows-v1.16" "$STUB/gh.log" && notes_ok && [[ "$(field sha256)" == "$(SHA)" ]]'
 
 fresh resume-draft
 touch "$STUB/exists" "$STUB/draft"
@@ -97,28 +102,37 @@ check "after that re-run, the hash was checked and latest-windows.json names the
 
 fresh resume-partial
 touch "$STUB/exists" "$STUB/draft" "$STUB/partial"
-echo "half an installer" > "$STUB/asset"
+echo "half an installer" > "$STUB/asset" && echo "$OLD_NOTES" > "$STUB/notes"
 OUT=$(run)
 check "a re-run replaces a half-uploaded installer and publishes the Release" \
   '[[ $? -eq 0 && "$OUT" == *"manifest ok"* && "$(field sha256)" == "$(SHA)" ]] && grep -q -- "--clobber" "$STUB/gh.log"'
+check "after replacing a half-uploaded installer, the notes give the new build and SHA-256" notes_ok
 
 fresh stale-draft
-touch "$STUB/exists" "$STUB/draft" && echo "an installer from an earlier run" > "$STUB/asset"
+touch "$STUB/exists" "$STUB/draft" && echo "an installer from an earlier run" > "$STUB/asset" && echo "$OLD_NOTES" > "$STUB/notes"
 OUT=$(run)
 check "a draft holding a different complete installer has it replaced before the Release is published (LRS-9717)" \
   '[[ $? -eq 0 && "$OUT" == *"replacing it"* && "$(field sha256)" == "$(SHA)" ]] && cmp -s "$STUB/asset" "$MSI" && grep -n "" "$STUB/gh.log" | grep -E "release (upload|edit)" | head -n 1 | grep -q "release upload"'
+check "that draft's notes give the new build and SHA-256, set no later than the call that publishes it" \
+  'notes_ok && [[ "$(grep -c "release edit" "$STUB/gh.log")" == 1 ]] && grep -q "release edit .*--notes Build 700.*--draft=false" "$STUB/gh.log"'
 
 fresh same-draft
-touch "$STUB/exists" "$STUB/draft" && cp "$MSI" "$STUB/asset"
+touch "$STUB/exists" "$STUB/draft" && cp "$MSI" "$STUB/asset" && echo "$OLD_NOTES" > "$STUB/notes"
 OUT=$(run)
 check "a draft already holding this installer is checked and published without a new upload" \
-  '[[ $? -eq 0 && "$OUT" == *"manifest ok"* ]] && grep -q "release download" "$STUB/gh.log" && ! grep -q "release upload" "$STUB/gh.log"'
+  '[[ $? -eq 0 && "$OUT" == *"manifest ok"* ]] && grep -q "release download" "$STUB/gh.log" && ! grep -q "release upload" "$STUB/gh.log" && notes_ok'
 
 fresh published
 touch "$STUB/exists" && cp "$MSI" "$STUB/asset"
 OUT=$(run)
 check "a published Release that has the installer is left alone: no create, upload or edit" \
   '[[ $? -eq 0 && "$OUT" == *"manifest ok"* ]] && ! grep -qE "release (create|upload|edit)" "$STUB/gh.log"'
+
+fresh published-empty
+touch "$STUB/exists" && echo "$OLD_NOTES" > "$STUB/notes"
+OUT=$(run)
+check "a published Release without its installer gets it, and notes with the new build and SHA-256" \
+  '[[ $? -eq 0 && "$OUT" == *"manifest ok"* ]] && cmp -s "$STUB/asset" "$MSI" && notes_ok'
 
 fresh upload-fails
 touch "$STUB/exists" "$STUB/draft"
