@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-21"
+updated: "2026-12-23"
 permalink: /guides/
 ---
 # Guides
@@ -298,6 +298,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 
 - **[MediaFlowSwift vs PostLab](/vs/postlab/)**
   PostLab locks and versions editing projects that a team shares; MediaFlowSwift takes one person's footage from the card to a checked, sorted archive. Where each fits.
+
+- **[MediaFlowSwift vs Frame.io](/vs/frame-io/)**
+  Frame.io shares cuts with clients and teams and collects their feedback; MediaFlowSwift checks, sorts and archives the footage on your own Mac. Where each fits, and what each costs.
 
 - **[MediaFlowSwift vs Adobe Lightroom](/vs/lightroom/)**
   Lightroom is a subscription RAW photo catalog with basic video import and no checksum verification; what MediaFlowSwift proves and adds after the card, and how the two fit together.
