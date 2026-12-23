@@ -162,7 +162,6 @@ MediaFlowSwift covers the jobs around the edit, not the edit. The limits are wor
 - Uploading from the app is an optional extra. The usual way is still to upload in YouTube Studio and let MediaFlowSwift add the details.
 - The richest hand-off file is for Final Cut Pro. Premiere Pro has no export target yet.
 - Import leaves out some formats, including BRAW, R3D, MXF and most camera raw stills.
-- An import to one place leaves no ASC MHL list, the format some clients and post houses ask for. Since 1.13, an import with Also copy to [does](/manual/importing-media/#asc-mhl-lists).
 - Nothing is copied to cloud storage.
 - The app runs on macOS 13 or later, on Apple silicon and Intel Macs. A Windows version is coming.
 

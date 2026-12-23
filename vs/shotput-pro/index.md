@@ -40,7 +40,7 @@ ShotPut Pro's own page centers on offloading, checking and reporting. It does no
 
 ## What are the limits on each side?
 
-- MediaFlowSwift writes no DIT-style transfer report. If a client or studio asks for one, ShotPut Pro covers it. Since 1.13, a MediaFlowSwift import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt. An import to one place doesn't.
+- MediaFlowSwift writes no DIT-style transfer report. If a client or studio asks for one, ShotPut Pro covers it. Since 1.14, a MediaFlowSwift import from a card, drive or folder leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt, whether it goes to one place or two.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later. A Windows version is not out yet. ShotPut Pro runs on Intel and Apple silicon Macs and on Windows.
 - MediaFlowSwift can copy a card to two places in one import, with Also copy to on the Import sheet. It reads the card once and checks each copy against the card. A second copy can also come later, when you archive the project to another drive. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
 - ShotPut Pro's own page lists no clip review, star ratings, speech search or YouTube publishing.
@@ -52,7 +52,7 @@ ShotPut Pro's own page centers on offloading, checking and reporting. It does no
   <tr><th>What you can do</th><th>MediaFlowSwift</th><th>ShotPut Pro</th></tr>
   <tr><td colspan="3" class="group">Proving the copy</td></tr>
   <tr><td>Checksum verification on every card copy</td><td>&#10003;</td><td>&#10003;</td></tr>
-  <tr><td>ASC MHL file</td><td>With Also copy to</td><td>&#10003;</td></tr>
+  <tr><td>ASC MHL file</td><td>&#10003;</td><td>&#10003;</td></tr>
   <tr><td>PDF offload report</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td colspan="3" class="group">Where it runs</td></tr>
   <tr><td>Intel Macs</td><td>&#10003;</td><td>&#10003;</td></tr>

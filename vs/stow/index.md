@@ -43,7 +43,7 @@ Stow's own pages describe copying, checking, reporting and nothing past that; re
 - Stow asks a new install to sign in with a free Miracue account at first launch. MediaFlowSwift needs no account on either plan, and outside services stay off until you turn them on yourself in Settings > Privacy.
 - Stow's own FAQ says its Mac build is for Apple silicon only. MediaFlowSwift runs on Apple silicon and Intel Macs, from [version 1.12](/changes/#v1-12).
 - MediaFlowSwift copies a card to two places in one import, with Also copy to on the Import sheet, not three or more at once the way Stow can. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
-- MediaFlowSwift writes PDF, HTML and CSV reports from inside the app. Stow writes an ASC MHL manifest with its copies. Since 1.13, a MediaFlowSwift import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt. An import to one place doesn't.
+- MediaFlowSwift writes PDF, HTML and CSV reports from inside the app. Stow writes an ASC MHL manifest with its copies. Since 1.14, a MediaFlowSwift import from a card, drive or folder leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt, whether it goes to one place or two.
 - MediaFlowSwift has no standalone command to re-check an old backup against its checksums months later, the way Stow's Re-check a backup does. Its Re-check files only checks that each clip's file is still there and, at the destination, the same size; it doesn't read the contents.
 - MediaFlowSwift needs macOS 13 or later; a Windows version is not out yet. Stow runs on both macOS and Windows today.
 - Stow's own feature list has no clip review with star ratings, no categorizing into folders, no speech search, no numbered archive drive tracking and no YouTube publishing.
@@ -61,7 +61,7 @@ MediaFlowSwift's Studio plan is $4.99 a month or $49.99 a year, and Studio Pro i
   <tr><th>What you can do</th><th>MediaFlowSwift</th><th>Stow</th></tr>
   <tr><td colspan="3" class="group">Proving the copy</td></tr>
   <tr><td>Named checksum verification of every copy</td><td>&#10003; (SHA-256)</td><td>&#10003; (xxHash3-128)</td></tr>
-  <tr><td>ASC MHL manifest written with the footage</td><td>With Also copy to</td><td>&#10003;</td></tr>
+  <tr><td>ASC MHL manifest written with the footage</td><td>&#10003;</td><td>&#10003;</td></tr>
   <tr><td>Safe-to-format verdict per card</td><td>&#10003; (cards laid out by the camera)</td><td>&#10003;</td></tr>
   <tr><td>"Safe to format" only after two verified copies on separate drives</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td colspan="3" class="group">Offloading</td></tr>

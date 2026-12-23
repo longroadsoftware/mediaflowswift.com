@@ -183,7 +183,7 @@ MediaFlowSwift's [Clear Card](/manual/organizing-media/#clear-card) deletes only
 
 MediaFlowSwift's limits matter for this comparison. The import copies to at most two places at once, with Also copy to on the Import sheet. A second checked copy can also come later, from [Archive to USB](/manual/project-management/#archiving-a-project-to-usb); see [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/).
 
-MediaFlowSwift can organize to a mounted network share, but it doesn't sync to Linux servers over SSH. It keeps checksums inside the project. It writes a checksum list onto the drive only in some cases, such as an import with Also copy to, which leaves a Proof Copy receipt and an [ASC MHL list](/manual/importing-media/#asc-mhl-lists). Its Re-check files command compares sizes, not checksums, so for audits years later, `shasum -c` or an rsync `-c` dry run is still the tool. It runs on Apple silicon and Intel Macs, with a Windows version coming.
+MediaFlowSwift can organize to a mounted network share, but it doesn't sync to Linux servers over SSH. It keeps checksums inside the project. Since 1.14, an import from a card, drive or folder also leaves a checksum list on the drive: a Proof Copy receipt and an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside the clips. Its Re-check files command compares sizes, not checksums, so for audits years later, `shasum -c` or an rsync `-c` dry run is still the tool. It runs on Apple silicon and Intel Macs, with a Windows version coming.
 
 ## What's a sensible routine before erasing a card?
 
