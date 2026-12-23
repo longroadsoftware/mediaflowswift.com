@@ -33,7 +33,7 @@ To write a YouTube title, description, chapters and tags in MediaFlowSwift, choo
 You edit the draft, upload the video yourself in YouTube Studio, then apply the finished words to the uploaded video from MediaFlowSwift. Below: each step, what gets checked before anything goes live, and exactly what's sent where while the draft is being written.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-write-youtube-title-description-chapters-tags&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What does Prepare for YouTube work on?
@@ -128,4 +128,4 @@ The manual's warning about the SEO agent's draft:
 
 ## Draft your own YouTube title and chapters
 
-Prepare for YouTube and the SEO Agent are part of MediaFlowSwift. [Download it](/download.html); the full app is free to try for 14 days, no card needed, provided your Mac runs macOS 13 or later (Apple silicon or Intel).
+Prepare for YouTube and the SEO Agent are part of MediaFlowSwift. [Download it](/download.html?src=guide-write-youtube-title-description-chapters-tags&med=guide); the full app is free to try for 14 days, no card needed, provided your Mac runs macOS 13 or later (Apple silicon or Intel).

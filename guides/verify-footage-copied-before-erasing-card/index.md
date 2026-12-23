@@ -26,7 +26,7 @@ Clear Card's reach depends on the card. On an ordinary card, Clear Card only sca
 You just finished a shoot and want the card back for tomorrow. Here's exactly what has to be true before erasing the card is safe, and how MediaFlowSwift gets you there.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-verify-footage-copied-before-erasing-card&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## The real risk: a copy that looks right but isn't
@@ -109,4 +109,4 @@ Don't erase the card. Try the import again. A failed check usually means a bad r
 
 ## Check your own card before you erase it
 
-Clear Card's read-back and checksum match are part of MediaFlowSwift, the app this guide describes. [Download it](/download.html) and run the full app for 14 days, no card required, on macOS 13 or later on an Apple silicon or Intel Mac.
+Clear Card's read-back and checksum match are part of MediaFlowSwift, the app this guide describes. [Download it](/download.html?src=guide-verify-footage-copied-before-erasing-card&med=guide) and run the full app for 14 days, no card required, on macOS 13 or later on an Apple silicon or Intel Mac.
