@@ -71,7 +71,23 @@ fi
 INFO=$(gh release view "$TAG" --repo "$REPO" --json isDraft,assets \
   --jq '(.isDraft | tostring), (.assets[] | select(.state == "uploaded") | .name)') \
   || { echo "could not read the GitHub Release $TAG; nothing was published"; exit 1; }
-if ! tail -n +2 <<<"$INFO" | grep -qxF "$NAME"; then
+UPLOAD=yes
+if tail -n +2 <<<"$INFO" | grep -qxF "$NAME"; then
+  UPLOAD=no
+  # A draft's complete installer may be from an earlier run with other bytes (LRS-9717). Publishing it first would put
+  # the wrong installer live before the check below, so its hash is checked now, while nobody can download it, and a
+  # different one is replaced. gh signs in, so it can fetch a draft's asset; curl cannot.
+  if [[ "$(head -n 1 <<<"$INFO")" == true ]]; then
+    gh release download "$TAG" --repo "$REPO" --pattern "$NAME" --dir "$WORK/draft" \
+      || { echo "could not download $NAME from the draft Release $TAG to check it; nothing was published"; exit 1; }
+    DRAFT_SHA=$(sha256_of "$WORK/draft/$NAME") || { echo "could not hash $NAME from the draft $TAG"; exit 1; }
+    if [[ "$DRAFT_SHA" != "$SHA" ]]; then
+      echo "the draft Release $TAG holds a different $NAME ($DRAFT_SHA, not $SHA); replacing it"
+      UPLOAD=yes
+    fi
+  fi
+fi
+if [[ "$UPLOAD" == yes ]]; then
   gh release upload "$TAG" "$MSI" --repo "$REPO" --clobber \
     || { echo "could not upload $NAME to the GitHub Release $TAG; nothing was published"; exit 1; }
 fi

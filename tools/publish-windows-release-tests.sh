@@ -20,7 +20,8 @@ check() { if eval "$2"; then ok "$1"; else bad "$1"; fi; }
 mkdir -p "$WORK/bin"
 # Stub gh. Release state in $STUB: `exists` (the Release is there), `draft` (it is a draft), `asset` (the installer's
 # bytes), `partial` (the asset is half-uploaded, its state not "uploaded"). `release create` makes a draft, uploads, then
-# publishes, the way gh does. `release upload` fails if STUB_UPLOAD_FAIL is set. Every call is logged to $STUB/gh.log.
+# publishes, the way gh does. `release upload` fails if STUB_UPLOAD_FAIL is set. `release download` copies a complete
+# asset into --dir, draft or not, as a signed-in gh does. Every call is logged to $STUB/gh.log.
 cat > "$WORK/bin/gh" <<'SH'
 #!/bin/bash
 echo "$*" >> "$STUB/gh.log"
@@ -33,6 +34,9 @@ case "$1 $2" in
     if [[ -f "$STUB/asset" && ! -f "$STUB/partial" ]]; then echo "MediaFlowSwift-1.16.msi"; fi;;
   "release create") touch "$STUB/exists" "$STUB/draft"; upload "$4"; rm -f "$STUB/draft";;
   "release upload") [[ -f "$STUB/asset" && ! -f "$STUB/partial" && " $* " != *" --clobber "* ]] && exit 1; upload "$4";;
+  "release download")
+    [[ -f "$STUB/asset" && ! -f "$STUB/partial" ]] || exit 1
+    all="$*"; dir="${all##*--dir }"; mkdir -p "$dir" && cp "$STUB/asset" "$dir/MediaFlowSwift-1.16.msi";;
   "release edit") [[ " $* " == *" --draft=false "* ]] && rm -f "$STUB/draft";;
   *) exit 2;;
 esac
@@ -97,6 +101,18 @@ echo "half an installer" > "$STUB/asset"
 OUT=$(run)
 check "a re-run replaces a half-uploaded installer and publishes the Release" \
   '[[ $? -eq 0 && "$OUT" == *"manifest ok"* && "$(field sha256)" == "$(SHA)" ]] && grep -q -- "--clobber" "$STUB/gh.log"'
+
+fresh stale-draft
+touch "$STUB/exists" "$STUB/draft" && echo "an installer from an earlier run" > "$STUB/asset"
+OUT=$(run)
+check "a draft holding a different complete installer has it replaced before the Release is published (LRS-9717)" \
+  '[[ $? -eq 0 && "$OUT" == *"replacing it"* && "$(field sha256)" == "$(SHA)" ]] && cmp -s "$STUB/asset" "$MSI" && grep -n "" "$STUB/gh.log" | grep -E "release (upload|edit)" | head -n 1 | grep -q "release upload"'
+
+fresh same-draft
+touch "$STUB/exists" "$STUB/draft" && cp "$MSI" "$STUB/asset"
+OUT=$(run)
+check "a draft already holding this installer is checked and published without a new upload" \
+  '[[ $? -eq 0 && "$OUT" == *"manifest ok"* ]] && grep -q "release download" "$STUB/gh.log" && ! grep -q "release upload" "$STUB/gh.log"'
 
 fresh published
 touch "$STUB/exists" && cp "$MSI" "$STUB/asset"

@@ -24,7 +24,8 @@ mkdir -p "$WORK/bin"
 # and state (that asset's upload state, "uploaded" if absent). `release create TAG ZIP` makes a published Release with
 # the zip, or fails if STUB_GH_FAIL is set. `release view --json` prints the fields release-asset.sh reads. `release
 # upload` fails if STUB_UPLOAD_FAIL is set, or if the name is taken and --clobber is missing, as gh does. `release
-# edit --draft=false` publishes, or fails if STUB_EDIT_FAIL is set. Every call is logged to $STUB/gh.log.
+# edit --draft=false` publishes, or fails if STUB_EDIT_FAIL is set. `release view --json` fails with an HTTP error on stderr
+# if STUB_VIEW_FAIL is set. Every call is logged to $STUB/gh.log.
 cat > "$WORK/bin/gh" <<'SH'
 #!/bin/bash
 echo "$*" >> "$STUB/gh.log"
@@ -32,6 +33,7 @@ case "$1 $2" in
   "release view")
     [[ -f "$STUB/made" ]] || exit 1
     [[ "$*" == *--json* ]] || exit 0
+    [[ -n "${STUB_VIEW_FAIL:-}" ]] && { echo "HTTP 502: Bad Gateway" >&2; exit 1; }
     draft=false; [[ -f "$STUB/draft" ]] && draft=true
     assets=""
     [[ -f "$STUB/release" ]] && assets="{\"name\":\"MediaFlowswift-1.14.zip\",\"state\":\"$(cat "$STUB/state" 2>/dev/null || echo uploaded)\"}"
@@ -85,7 +87,7 @@ fresh() {
   echo "# 1.14" > "$LOG"
   echo "something else" > "$STUB/other"
   export STUB
-  unset STUB_GH_FAIL STUB_UPLOAD_FAIL STUB_EDIT_FAIL STUB_SITE_CODE STUB_SITE_OTHER
+  unset STUB_GH_FAIL STUB_VIEW_FAIL STUB_UPLOAD_FAIL STUB_EDIT_FAIL STUB_SITE_CODE STUB_SITE_OTHER
 }
 run() { release_zip_publish "$SITE" "$REPO" 1.14 500 "$ZIP" "$LOG" "$RUN" 2>&1; }
 untouched() { grep -q '"build":400' "$SITE/downloads/latest.json" && grep -q old "$SITE/downloads/CHANGELOG.md"; }
@@ -170,6 +172,13 @@ export STUB_EDIT_FAIL=1
 OUT=$(run)
 check "a draft that cannot be published stops, and latest.json is not written" \
   '[[ $? -eq 1 && "$OUT" == *"still a draft"*"nothing was published"* ]] && untouched'
+
+fresh view-fails
+touch "$STUB/made"
+export STUB_VIEW_FAIL=1
+OUT=$(run)
+check "a Release that cannot be read stops with gh's own error, not a python3 traceback (LRS-9717)" \
+  '[[ $? -eq 1 && "$OUT" == *"HTTP 502"* && "$OUT" == *"could not read the GitHub Release v1.14"* && "$OUT" != *Traceback* ]] && untouched'
 
 echo "$PASSES passed, $FAILS failed"
 [[ $FAILS -eq 0 ]]
