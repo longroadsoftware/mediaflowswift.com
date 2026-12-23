@@ -162,11 +162,10 @@ MediaFlowSwift covers the jobs around the edit, not the edit. The limits are wor
 - Uploading from the app is an optional extra. The usual way is still to upload in YouTube Studio and let MediaFlowSwift add the details.
 - The richest hand-off file is for Final Cut Pro. Premiere Pro has no export target yet.
 - Import leaves out some formats, including BRAW, R3D, MXF and most camera raw stills.
-- No ASC MHL file is written, the format some clients and post houses ask for.
 - Nothing is copied to cloud storage.
 - The app runs on macOS 13 or later, on Apple silicon and Intel Macs. A Windows version is coming.
 
-Crews that move many cards to many drives, or that owe a client an MHL file, are better served by an offload tool. [MediaFlowSwift vs OffShoot](/vs/offshoot/) compares the two honestly. [Best Mac Video Library App](/blog/2026/11/best-mac-video-library-app/) covers the wider field.
+Crews that move many cards to many drives are better served by a dedicated offload tool. [MediaFlowSwift vs OffShoot](/vs/offshoot/) compares the two honestly. [Best Mac Video Library App](/blog/2026/11/best-mac-video-library-app/) covers the wider field.
 
 ## How can you try the workflow without a shoot?
 
