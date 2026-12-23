@@ -5,6 +5,7 @@
    /#plans to the plans section on the home page. Also checks the sitemap lists the guide, and that each camera guide
    (_data/camera_guides.yml) ends with one Other camera guides list: every other camera guide, then the download page,
    each link landing on that guide (LRS-9012); other guides have no such list.
+   A guide with howto_steps shows them as one numbered list, and its HowTo JSON-LD names the same steps (LRS-9605).
 
      node tools/guide-path-test.mjs                                  every guide linked from /guides/
      node tools/guide-path-test.mjs organize-blackmagic-camera-footage-on-mac [...]   just these
@@ -27,8 +28,10 @@ ok("/guides/ loads", index.status === 200, String(index.status));
 const listed = [...new Set(linksOf(index.html).map((l) => pathOf(l.href)).filter((p) => /^\/guides\/[^/]+\/$/.test(p)))];
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : listed.map((p) => p.split("/")[2]);
 const sitemap = fs.readFileSync("sitemap.xml", "utf8");
-const cameras = (await jekyllLiquid()).data.camera_guides;
-const sources = jekyllPages();  // each page's own H1, from its source
+const liquid = await jekyllLiquid();
+const cameras = liquid.data.camera_guides;
+const sources = jekyllPages(liquid);  // each page's own H1 and front matter, from its source
+const straight = (s) => plainText(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"');  // kramdown curls quotes
 
 try {
   for (const slug of slugs) {
@@ -68,6 +71,17 @@ try {
           && (g ? text === plainText(g.name) && h1 !== "" && h1Of(page.html) === h1 : /<a [^>]*id="get"/.test(page.html)),
           `${page.status} ${page.url.pathname} "${h1Of(page.html)}"`);
       }
+    }
+    // 6. The steps a search engine is given (HowTo JSON-LD) are the front matter's, and one numbered list on the page.
+    const steps = (sources.get(where + "index.html")?.front?.howto_steps ?? []).map(straight);
+    if (steps.length) {
+      const blocks = [...guide.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      const howtos = blocks.filter((b) => b["@type"] === "HowTo");
+      const same = (list) => JSON.stringify(list) === JSON.stringify(steps);
+      ok(`${where}: one HowTo with the ${steps.length} steps`, howtos.length === 1 && same(howtos[0].step.map((s) => straight(s.text))));
+      const shown = [...guide.html.matchAll(/<ol[^>]*>([\s\S]*?)<\/ol>/g)]
+        .map((ol) => [...ol[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((li) => straight(li[1]).trim()));
+      ok(`${where}: those steps are a numbered list on the page`, shown.some(same));
     }
     console.log(`${fail === before ? "ok  " : "FAIL"} ${where} (${links.length} links${camera ? `, ${lists.length && linksOf(lists[0]).length} in Other camera guides` : ""})`);
   }

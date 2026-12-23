@@ -7,11 +7,14 @@ updated: "2026-12-22"
 permalink: /guides/bring-existing-archive-drives-into-mediaflow/
 howto_name: "How to catalog an existing archive drive in MediaFlowSwift without changing anything on it"
 howto_steps:
-  - 'Connect the drive you already filled by hand'
-  - 'Choose File → Catalog Archive Drive…'
-  - 'Pick one project per folder, or the whole drive as one project'
-  - 'Turn on "Take checksums now" if you want clips fingerprinted and checked against any Proof Copy receipts (slower but more certain); leave it off to catalog by name, size and date instead'
-  - 'Review the projects MediaFlowSwift found, then confirm — nothing on the drive is moved, renamed, changed or deleted'
+  - 'Connect the drive you filled by hand and choose File → Catalog Archive Drive…'
+  - 'Pick the drive. If it is not listed, connect it and click Look Again'
+  - 'Keep the next free USB number, or type the one already written on the drive, and give the drive a label you will know it by'
+  - 'Choose one project for each folder, or the whole drive as one project'
+  - 'Choose whether to take checksums now, which is slower but more certain, and whether MediaFlowSwift may write its small marker to the drive'
+  - 'Click Continue and check the list of projects MediaFlowSwift will make. Nothing has been written yet, and Back lets you change a choice'
+  - 'Click Catalog Drive. Nothing already on the drive is moved, renamed, changed or deleted'
+  - 'When it finishes, write the USB number on the outside of the drive'
 faq:
   - q: "What does Catalog Archive Drive actually do?"
     a: "It records what's already on a drive without changing anything on it. Connect the drive, choose File → Catalog Archive Drive…, and MediaFlowSwift looks at names, sizes and dates to work out which folders should become projects. Nothing is written until you confirm, and even then nothing already on the drive is moved, renamed, changed or deleted — MediaFlowSwift only writes a record of what it found, so Search can find those clips afterward and the app can tell you which drive to pull off the shelf."
@@ -35,6 +38,19 @@ Most people who shoot video already have a shelf of drives: a backup made in Fin
 ## What does Catalog Archive Drive actually do?
 
 Connect the drive and choose File → Catalog Archive Drive…. Cataloging needs the shared database, the one that records which drive holds each project. MediaFlowSwift looks at what's on the drive — names, sizes and dates only — and works out which folders should become projects. Nothing is written until you confirm, and even then nothing already on the drive is moved, renamed, changed or deleted. MediaFlowSwift only writes a record of what it found, so Search can find those clips afterward and the app can tell you which drive to go pull off the shelf.
+
+## How to catalog a drive, step by step
+
+The choices in steps 4 and 5 are explained below.
+
+1. Connect the drive you filled by hand and choose File → Catalog Archive Drive…
+2. Pick the drive. If it is not listed, connect it and click Look Again
+3. Keep the next free USB number, or type the one already written on the drive, and give the drive a label you will know it by
+4. Choose one project for each folder, or the whole drive as one project
+5. Choose whether to take checksums now, which is slower but more certain, and whether MediaFlowSwift may write its small marker to the drive
+6. Click Continue and check the list of projects MediaFlowSwift will make. Nothing has been written yet, and Back lets you change a choice
+7. Click Catalog Drive. Nothing already on the drive is moved, renamed, changed or deleted
+8. When it finishes, write the USB number on the outside of the drive
 
 ## One project per folder, or the whole drive as one
 
