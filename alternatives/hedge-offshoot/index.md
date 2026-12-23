@@ -97,7 +97,7 @@ You can copy a card in Finder and check it by hand. Finder alone doesn't run a c
 <div class="tablewrap">
 <table class="compare">
   <tr><th>App</th><th>Mac and Windows</th><th>MHL</th><th>Sorts and reviews clips</th><th>Lowest price to keep</th></tr>
-  <tr><td>MediaFlowSwift</td><td>Mac only (Apple silicon and Intel)</td><td>With a second copy</td><td>&#10003;</td><td>$49.99 a year</td></tr>
+  <tr><td>MediaFlowSwift</td><td>Mac only (Apple silicon and Intel)</td><td>With a second copy or a cataloged archive drive</td><td>&#10003;</td><td>$49.99 a year</td></tr>
   <tr><td>OffShoot</td><td>&#10003;</td><td>Pro</td><td>&mdash;</td><td>$169 once</td></tr>
   <tr><td>ShotPut Pro</td><td>&#10003;</td><td>&#10003;</td><td>&mdash;</td><td>$169 once</td></tr>
   <tr><td>Offload Manager</td><td>Mac</td><td>&#10003;</td><td>&mdash;</td><td>$199 a year</td></tr>
