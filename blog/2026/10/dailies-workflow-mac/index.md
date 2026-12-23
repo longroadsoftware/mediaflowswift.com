@@ -125,7 +125,7 @@ A useful dailies report includes:
 
 MediaFlowSwift doesn't write a report automatically during offload. Workflow → Plan & Deliver → [Generate Dailies](/manual/reports/#dailies-report) builds one on demand, organized by shooting date. It can group by scene and camera and include circle takes, ratings, timecodes and notes. It writes HTML, CSV or plain text.
 
-For a quick end-of-day message, [Day Summary](/manual/reports/#day-summary) shows clip count, duration, size, cameras and flagged audio issues, ready to copy. For checksums, an import with Also copy to leaves a Proof Copy receipt and, since 1.13, an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside it. When every clip has both copies, each place's import folder gets both. Otherwise they are written only where imports go. For the organized folders, make a list yourself. [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) explains which output to send.
+For a quick end-of-day message, [Day Summary](/manual/reports/#day-summary) shows clip count, duration, size, cameras and flagged audio issues, ready to copy. For checksums, since 1.14 an import from a card, drive or folder leaves a Proof Copy receipt and an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its clips. When Organize moves a one-place import into the project folder, it writes a receipt there, and a list too unless the folder already holds other files. After an import with Also copy to, Organize copies the clips and writes neither in the project folder. For those folders, make a list yourself. [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) explains which output to send.
 
 ## How do you hand off dailies to an editor?
 
@@ -159,7 +159,7 @@ OffShoot runs on macOS and Windows and has a 10-day trial. Silverstack Lab and S
 
 ### Where MediaFlowSwift fits, and where it doesn't
 
-MediaFlowSwift covers offload, organizing, review, selects and the report in one Mac app. Its limits matter for dailies. It applies no LUTs or looks, and it doesn't transcode editing proxies or upload to review platforms. Organize writes no checksum list for the organized folders, and an import to one place leaves none either. An import with Also copy to does leave a Proof Copy receipt and an ASC MHL list, each listing every file with its size and checksum. When every clip has both copies, each place's import folder gets both. Otherwise they are written only where imports go, and the completion card says so.
+MediaFlowSwift covers offload, organizing, review, selects and the report in one Mac app. Its limits matter for dailies. It applies no LUTs or looks, and it doesn't transcode editing proxies or upload to review platforms. It leaves checksum lists beside an import's clips, but after an import with Also copy to, Organize writes none for the organized folders.
 
 Several Macs can share projects through the [shared database](/manual/shared-database/). A database file works on either plan, and a database server that several Macs use at once is a Studio Pro feature. The app runs on Apple silicon and Intel Macs with macOS 13 or later. A Windows version is coming.
 
