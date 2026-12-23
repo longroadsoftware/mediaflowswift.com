@@ -40,7 +40,7 @@ Both apps let you log and tag clips. MediaFlowSwift adds steps that Kyno's own p
 
 ## What are the limits on each side?
 
-- MediaFlowSwift writes no DIT-style transfer report. Kyno writes MHL. Since 1.13, a MediaFlowSwift import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt. An import to one place doesn't.
+- MediaFlowSwift writes no DIT-style transfer report. Kyno writes MHL. Since 1.14, a MediaFlowSwift import from a card, drive or folder leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt, whether it goes to one place or two.
 - MediaFlowSwift does not transcode, apply LUTs or export subclips. Kyno does.
 - MediaFlowSwift can copy a card to two places in one import, with Also copy to on the Import sheet. It reads the card once and checks each copy against the card. A second copy can also come later, when you archive the project to another drive. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later. A Windows version is not out yet. Kyno runs on macOS and Windows.
@@ -52,7 +52,7 @@ Both apps let you log and tag clips. MediaFlowSwift adds steps that Kyno's own p
   <tr><th>What you can do</th><th>MediaFlowSwift</th><th>Kyno</th></tr>
   <tr><td colspan="3" class="group">Proving the copy</td></tr>
   <tr><td>Checksum verification on every card copy</td><td>&#10003;</td><td>&#10003;</td></tr>
-  <tr><td>MHL file</td><td>With Also copy to (ASC MHL)</td><td>&#10003;</td></tr>
+  <tr><td>MHL file</td><td>&#10003; (ASC MHL)</td><td>&#10003;</td></tr>
   <tr><td>Several destinations in one job</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td colspan="3" class="group">Working with the footage</td></tr>
   <tr><td>Log and tag clips</td><td>&#10003;</td><td>&#10003;</td></tr>

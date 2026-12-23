@@ -40,7 +40,7 @@ OffShoot's own pages are about moving and checking files. Its presets can rename
 
 ## What are the limits on each side?
 
-- If a client or studio asks for ASC MHL, OffShoot Pro covers it. MediaFlowSwift can too, for a card copied to two places: since 1.13, an import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt. An import to one place doesn't.
+- If a client or studio asks for ASC MHL, OffShoot Pro covers it. MediaFlowSwift can too: since 1.14, an import from a card, drive or folder leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt, whether it goes to one place or two.
 - MediaFlowSwift copies a card to two places in one import, with Also copy to on the Import sheet, not many sources to many destinations in one job. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
 - MediaFlowSwift copies to drives and network shares, not to S3 or other cloud storage.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later. OffShoot runs on both macOS and Windows.
