@@ -22,7 +22,7 @@ To organize documentary interview footage on a Mac, import each day's cards into
 Next: telling interview clips apart from B-roll, tagging by subject, finding a specific answer later, and sending your organization on to an editor.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-documentary-interview-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What's different about interview footage?
@@ -105,6 +105,6 @@ If your subject tags and ratings matter to the edit, use NLE Template Export, no
 Checked imports, categories and tags for every clip, and search across every transcript are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-documentary-interview-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

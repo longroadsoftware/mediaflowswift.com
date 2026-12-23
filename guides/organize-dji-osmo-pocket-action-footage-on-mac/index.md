@@ -31,7 +31,7 @@ To organize Osmo Pocket or Osmo Action footage on a Mac, import the card in Medi
 Next: what's on an Osmo card, the Osmo 360's .OSV and .LRF pair, the D-Log M color profile, how to import and file the clips, and when the card is safe to format.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-dji-osmo-pocket-action-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What's on an Osmo Pocket or Osmo Action card?
@@ -118,6 +118,6 @@ You review the list of clips it found, click Delete and confirm. Clear Card read
 Checked imports, Category and Camera folders, and a clear answer on what's left on the card are built into MediaFlowSwift. It comes with a 14-day free trial of the full app, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-dji-osmo-pocket-action-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

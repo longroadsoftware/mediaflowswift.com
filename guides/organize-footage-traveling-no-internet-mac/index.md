@@ -20,7 +20,7 @@ faq:
 Importing a card, checking the copy, organizing it into folders and reviewing it all happen on your Mac, with nothing sent anywhere. That means a weak campground signal, an airplane with no Wi-Fi, or a week with no signal at all does not stop you from getting footage off a card and onto a second checked copy. A short list of things in MediaFlowSwift do want a connection, and this guide goes through each one Settings › Privacy lists, what happens if you go without it, and what to do once you're back on a signal. The one limit to know: your plan keeps working for up to two weeks with no connection at all, so on a longer trip you need to get online briefly once in each two weeks.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-footage-traveling-no-internet-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What works with no signal at all
@@ -83,4 +83,4 @@ Let the license check run, or click Check now in Settings › Plan, so it doesn'
 
 ## Take your footage pipeline on the road
 
-Import, checksums, Organize and Free Up Space are all built into MediaFlowSwift, and for up to two weeks at a stretch none of them need a connection. [Download it](/download.html) to try the complete app for 14 days — no card required, on an Apple silicon or Intel Mac running macOS 13 or later.
+Import, checksums, Organize and Free Up Space are all built into MediaFlowSwift, and for up to two weeks at a stretch none of them need a connection. [Download it](/download.html?src=guide-organize-footage-traveling-no-internet-mac&med=guide) to try the complete app for 14 days — no card required, on an Apple silicon or Intel Mac running macOS 13 or later.
