@@ -144,6 +144,8 @@ ok("trial=1 with a transaction: before the key, the lead claims neither a paymen
 await tick();
 ok("trial=1 with a transaction: the key is shown with the trial wording",
   trial.els.key.textContent === "MFS-KEY" && /14-day free trial has started/.test(trial.els.lead.textContent) && !/payment went through/.test(trial.els.lead.textContent));
+ok("trial wording: says how to cancel by the receipt, and nothing about Settings that the manual here doesn't say (LRS-9749)",
+  /the link to cancel is on every receipt\./.test(trial.els.lead.textContent) && !/Settings/.test(trial.els.lead.textContent));
 ok("trial=1 leaves the address with the transaction number", !/trial|txn_/.test(trial.loc.search));
 const paid = thanks(`?_ptxn=${TXN}`);
 await tick();

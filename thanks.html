@@ -133,18 +133,16 @@
   /* The service's answer does not say whether the purchase is a trial yet; if it ever does (body.trial), that
    * decides. Until then, the app's trial=1 counts only with the key the service just gave for this transaction.
    *
-   * The trial's charge and cancel sentence is the 1.14 Terms' own, approved by Mike as written
-   * (VideoProductionManager#2174, docs/legal/terms.md): change it there first. Settings > Plan does say where to cancel
-   * in 1.14: the app's user guide, docs/guides/user-guide.md, "Settings > Plan has a Manage Subscription... button ...
-   * to change the card, see receipts or cancel" (on a card trial too). The manual/ here says so from the 1.14 guide
-   * import, so this page goes live with that import, never before it. */
+   * The trial's charge and cancel sentence is from the 1.14 Terms Mike approved (VideoProductionManager#2174,
+   * docs/legal/terms.md), without its last clause, which points to Settings > Plan: the manual/ here has no
+   * Manage Subscription... button there until the 1.14 guide import (LRS-9749). The receipt link is in both. */
   function show(body) {
     var trial = typeof body.trial === "boolean" ? body.trial : trialHint;
     ask.hidden = true;
     keyEl.textContent = body.key;
     keybox.hidden = false;
     lead.textContent = trial
-      ? "Your 14-day free trial has started. Unless you cancel first, Paddle charges that card for the plan shown at checkout when the 14 days end; the link to cancel is on every receipt, and Settings › Plan in the app says where to find it. Here is your license key; keep it somewhere safe."
+      ? "Your 14-day free trial has started. Unless you cancel first, Paddle charges that card for the plan shown at checkout when the 14 days end; the link to cancel is on every receipt. Here is your license key; keep it somewhere safe."
       : "Your payment went through. Here is your license key; keep it somewhere safe.";
     say("");
   }
