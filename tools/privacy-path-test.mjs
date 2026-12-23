@@ -6,7 +6,8 @@
    Send to Support wording matches the privacy page. Also walks the download page's links to the
    Trial check row and checks every page says how the 1.13 trial starts (LRS-9361), and
    follows the privacy page's own links and checks what it says 1.13 Support & Feedback and the
-   email-list box send (LRS-9375). */
+   email-list box send (LRS-9375), and checks the FAQ and the privacy page say the 1.14 count of
+   new copies is sent once, without asking (LRS-9715). */
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -190,6 +191,39 @@ for (const where of ["privacy.html", "faq.html", "faq.html JSON-LD"]) {
   const links = [...pages["/support.html"].html.matchAll(/href="\/manual\/troubleshooting\/#([^"]+)"/g)].map(m => m[1]);
   ok("support.html links into the manual", links.length >= 2);
   for (const id of links) ok(`support.html -> manual #${id} is a heading`, ids.includes(id));
+}
+
+// 9. Counting new copies (LRS-9715): from 1.14 the app sends the count once, without asking, and there is
+//    no switch. The FAQ's two answers (page and JSON-LD) and the privacy page all say so.
+{
+  const href = (pages["/faq.html"].html.match(/href="(\/privacy\.html)(?:#[^"]*)?"/) || [])[1];
+  ok("faq.html links to the privacy page for the count", !!href);
+  const target = await load(href || "/missing");
+  ok("the FAQ's privacy link answers 200", target.status === 200);
+  ok("the privacy page has one Counting new copies row", target.html.split('id="counting-new-copies"').length === 2);
+  const countRow = visible((target.html.match(/<tr id="counting-new-copies">[\s\S]*?<\/tr>/) || [""])[0]);
+  const short = visible((target.html.match(/<p>MediaFlowSwift works on your Mac and your own network\.[\s\S]*?<\/p>/) || [""])[0]);
+
+  const QUESTIONS = ["Does it collect usage data?", "Does the app phone home?"];
+  const faqHtml = pages["/faq.html"].html;
+  const entries = [...faqHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(m => JSON.parse(m[1]).mainEntity || []);
+  const COUNT = { "privacy.html row": countRow, "privacy.html short version": short };
+  for (const q of QUESTIONS) {
+    // The answer on the page runs from its question to the next one.
+    const from = faqHtml.indexOf(q, faqHtml.indexOf("<body"));
+    const end = faqHtml.indexOf("<summary", from);
+    COUNT[`faq.html "${q}"`] = from < 0 ? "" : visible(faqHtml.slice(from, end < 0 ? undefined : end));
+    COUNT[`faq.html JSON-LD "${q}"`] = entries.find(e => e.name === q)?.acceptedAnswer?.text || "";
+  }
+  for (const [where, text] of Object.entries(COUNT)) {
+    // Leave out what the usage-data answer says about this website: its visits do wait for a yes in some places.
+    const app = text.split("This website is a different thing")[0];
+    ok(`${where} says the first time a new copy opens, without asking`, /first time a new copy opens,[^.]*without asking/.test(app));
+    ok(`${where} does not say the count waits for a yes`,
+      !/only if you say yes|asks (you )?whether it may|if you say no/i.test(app));
+  }
+  ok("privacy.html row says once on each Mac and no switch", /Once on each Mac/.test(countRow) && /There is no switch/.test(countRow));
 }
 
 server.close();
