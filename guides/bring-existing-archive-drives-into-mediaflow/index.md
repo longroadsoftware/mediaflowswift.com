@@ -3,8 +3,15 @@ layout: guide
 title: "Bring Existing Archive Drives into MediaFlowSwift on a Mac"
 description: "On a Mac, catalog a drive you filled by hand so Search finds its clips and MediaFlowSwift says which drive to pull off the shelf. Nothing on the drive is changed."
 published: "2026-12-03"
-updated: "2026-12-21"
+updated: "2026-12-22"
 permalink: /guides/bring-existing-archive-drives-into-mediaflow/
+howto_name: "How to catalog an existing archive drive in MediaFlowSwift without changing anything on it"
+howto_steps:
+  - 'Connect the drive you already filled by hand'
+  - 'Choose File → Catalog Archive Drive…'
+  - 'Pick one project per folder, or the whole drive as one project'
+  - 'Turn on "Take checksums now" if you want clips fingerprinted and checked against any Proof Copy receipts (slower but more certain); leave it off to catalog by name, size and date instead'
+  - 'Review the projects MediaFlowSwift found, then confirm — nothing on the drive is moved, renamed, changed or deleted'
 faq:
   - q: "What does Catalog Archive Drive actually do?"
     a: "It records what's already on a drive without changing anything on it. Connect the drive, choose File → Catalog Archive Drive…, and MediaFlowSwift looks at names, sizes and dates to work out which folders should become projects. Nothing is written until you confirm, and even then nothing already on the drive is moved, renamed, changed or deleted — MediaFlowSwift only writes a record of what it found, so Search can find those clips afterward and the app can tell you which drive to pull off the shelf."
