@@ -29,7 +29,7 @@ To organize podcast video footage on a Mac, import each episode's sources (host 
 Next: what makes podcast footage different, importing several sources without mixing them up, keeping episodes apart, lining up a host and a guest, catching bad audio early, and finding a quote fast.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-podcast-video-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What's different about podcast footage?
@@ -114,6 +114,6 @@ Once an episode is cut and exported, [How to Write Your YouTube Title, Chapters 
 Checked imports, Audio Sync's offsets and search across every transcript are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-podcast-video-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

@@ -29,7 +29,7 @@ To organize RV trip footage on a Mac, import each day's clips in MediaFlowSwift 
 Next: why a road trip needs a different approach than a single day's shoot, how to import from several cameras at once, how the folders end up laid out, how to group and find footage by stop, and how to keep your Mac's drive from filling up along the way.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-rv-trip-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What's different about organizing a road trip?
@@ -130,6 +130,6 @@ A file no project imported reads "Not imported" and is kept. [Is It Safe to Eras
 Checked imports, Category and Camera folders for every device, and search by date, place and tag are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-rv-trip-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>
