@@ -3,7 +3,7 @@ layout: guide
 title: "Ingesto Alternative for Mac: MediaFlowSwift vs Ingesto"
 description: "Looking for an Ingesto alternative for Mac? See how MediaFlowSwift compares to Ingesto, the free open-source card copier: what each verifies, what each does, and which fits how you work."
 published: "2026-12-11"
-updated: "2026-12-11"
+updated: "2026-12-22"
 permalink: /vs/ingesto/
 ---
 <script type="application/ld+json">
@@ -41,7 +41,7 @@ Ingesto's own README is about copying, verifying and reporting. It has no featur
 ## What are the limits on each side?
 
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later. A Windows or Linux version is not out yet. Ingesto runs on all three.
-- MediaFlowSwift writes no MHL or ASC MHL manifest and no PDF offload or checksum report (its PDF project report carries no checksums); if a production or client asks for those, Ingesto covers it.
+- MediaFlowSwift writes no PDF offload or checksum report (its PDF project report carries no checksums); if a production or client asks for one, Ingesto covers it. Since 1.13, a MediaFlowSwift import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt. An import to one place doesn't.
 - MediaFlowSwift can copy a card to two places in one import, with Also copy to on the Import sheet. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
 - Ingesto's own README lists no clip review, no categorize-and-file step, no star ratings or tags, no speech search, no numbered-archive-drive tracking and no YouTube publishing — it stops once the copy is verified and reported.
 
@@ -53,7 +53,8 @@ Ingesto's own README is about copying, verifying and reporting. It has no featur
   <tr><td colspan="3" class="group">Proving the copy</td></tr>
   <tr><td>Checksums every card import, with read-back verification on by default</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td>Checksum verification as a selectable mode (SECURE/PRO)</td><td>&mdash;</td><td>&#10003;</td></tr>
-  <tr><td>MHL / ASC MHL manifest and PDF offload or checksum report</td><td>&mdash;</td><td>&#10003;</td></tr>
+  <tr><td>ASC MHL manifest</td><td>With Also copy to</td><td>&#10003;</td></tr>
+  <tr><td>PDF offload or checksum report</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td colspan="3" class="group">Where it runs</td></tr>
   <tr><td>Mac</td><td>&#10003;</td><td>&#10003;</td></tr>
   <tr><td>Windows and Linux</td><td>&mdash;</td><td>&#10003;</td></tr>
@@ -76,7 +77,7 @@ MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. 
 
 ## Which one should you pick?
 
-Pick Ingesto if you want a free, open-source copy-and-verify tool that also runs on Windows or Linux, or need an MHL/ASC MHL manifest and PDF report for a production. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project, with every card import checksummed by default. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick Ingesto if you want a free, open-source copy-and-verify tool that also runs on Windows or Linux, or need a PDF offload report for a production. Pick MediaFlowSwift if you shoot and edit your own footage on a Mac and want one card to become one sorted, reviewed and archived project, with every card import checksummed by default. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
