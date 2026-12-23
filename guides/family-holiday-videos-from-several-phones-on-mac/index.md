@@ -31,7 +31,7 @@ To get a holiday's worth of video off several family phones and onto one Mac, co
 Next: getting each phone's videos across without Apple Photos, keeping the phones apart, catching the video that two people have, finding a morning or a moment later, and what to do before anyone deletes anything from their phone.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-family-holiday-videos-from-several-phones-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## Why is a family holiday harder than one phone?
@@ -84,7 +84,7 @@ The date each video was shot is stored inside the file, so you can search by it 
 
 - **One day.** Type `shot:2026-12-25` in the search field (Cmd+F) for everything shot on Christmas Day, from every phone. `shot:2026-12-24..2026-12-26` gives you the three days
 - **One phone on one day.** Add a camera to it: `shot:2026-12-25 camera:grandpa`. Two chips of different kinds must both match
-- **One place.** Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names, and `place:` finds the clips shot there. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip
+- **One place.** Turn on Place names in Settings › Privacy, then choose Workflow › Analyze… › Place names, and `place:` finds the clips shot there. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip
 - **Something somebody said.** Choose Workflow → Analyze… and run Transcribe, then `said:"happy birthday"` finds the clips where it was said. Transcribing happens on the Mac, and no audio leaves it unless you turn on Apple's online speech recognition. [Search by What Was Said](/guides/search-video-by-what-was-said/) covers it
 
 When two phones filmed the same moment from different sides of the room, Audio Sync can work out how far apart they started by comparing their sound. Select the clips, then choose Workflow → Analyze… → Audio Sync. It gives you an offset to use in your editing app; it doesn't make the edit. [Organize Multi-Camera Event Footage](/guides/multi-camera-event-footage-workflow/) walks through lining up several cameras this way.
@@ -122,5 +122,5 @@ MediaFlowSwift never deletes anything from a phone. Deleting is up to each perso
 Checked imports straight from each phone, a folder for every phone, and one search for any day are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-family-holiday-videos-from-several-phones-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>

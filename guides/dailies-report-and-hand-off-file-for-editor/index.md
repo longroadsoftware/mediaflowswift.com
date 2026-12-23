@@ -29,7 +29,7 @@ To create a dailies report in MediaFlowSwift, choose Workflow → Plan & Deliver
 Which hand-off command to use depends on which editing application your editor uses. A report and a hand-off file are two different jobs, and MediaFlowSwift keeps them as two different commands. What follows is which command to run, and exactly what each one produces.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-dailies-report-and-hand-off-file-for-editor&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## How do I create the dailies report?
@@ -98,4 +98,4 @@ The Final Cut Pro export is the one built to carry your organization (categories
 
 ## Send your first report or hand-off file
 
-Generate Dailies and NLE Template Export are both built into MediaFlowSwift, the app covered above. [Download it](/download.html) for a 14-day trial of the full app — no card needed, running on macOS 13 or later on an Apple silicon or Intel Mac.
+Generate Dailies and NLE Template Export are both built into MediaFlowSwift, the app covered above. [Download it](/download.html?src=guide-dailies-report-and-hand-off-file-for-editor&med=guide) for a 14-day trial of the full app — no card needed, running on macOS 13 or later on an Apple silicon or Intel Mac.

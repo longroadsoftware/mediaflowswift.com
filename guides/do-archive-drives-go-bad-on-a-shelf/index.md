@@ -33,7 +33,7 @@ They can. A drive that sits in a drawer for a few years can lose files, and it d
 Drive Checkup in MediaFlowSwift 1.13 does that read for you. It checks every file it has on record against the fingerprint taken when the file was archived, then tells you in plain words what changed. It only reads the drive and never changes anything on it.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-do-archive-drives-go-bad-on-a-shelf&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## Can a drive really lose files just sitting there?
@@ -108,4 +108,4 @@ One small habit makes every later checkup more useful: check a drive right after
 
 ## Check your own drives
 
-Drive Checkup is part of MediaFlowSwift 1.13. [Download it](/download.html) and run the full app for 14 days, no card required, on macOS 13 or later on an Apple silicon or Intel Mac.
+Drive Checkup is part of MediaFlowSwift 1.13. [Download it](/download.html?src=guide-do-archive-drives-go-bad-on-a-shelf&med=guide) and run the full app for 14 days, no card required, on macOS 13 or later on an Apple silicon or Intel Mac.
