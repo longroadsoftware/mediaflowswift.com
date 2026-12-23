@@ -41,7 +41,7 @@ Ingesto's own README is about copying, verifying and reporting. It has no featur
 ## What are the limits on each side?
 
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later. A Windows or Linux version is not out yet. Ingesto runs on all three.
-- MediaFlowSwift writes no PDF offload or checksum report (its PDF project report carries no checksums); if a production or client asks for one, Ingesto covers it. Since 1.13, a MediaFlowSwift import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt. An import to one place doesn't.
+- MediaFlowSwift writes no PDF offload or checksum report (its PDF project report carries no checksums); if a production or client asks for one, Ingesto covers it. Since 1.14, a MediaFlowSwift import from a card, drive or folder leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt, whether it goes to one place or two.
 - MediaFlowSwift can copy a card to two places in one import, with Also copy to on the Import sheet. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
 - Ingesto's own README lists no clip review, no categorize-and-file step, no star ratings or tags, no speech search, no numbered-archive-drive tracking and no YouTube publishing — it stops once the copy is verified and reported.
 
@@ -53,7 +53,7 @@ Ingesto's own README is about copying, verifying and reporting. It has no featur
   <tr><td colspan="3" class="group">Proving the copy</td></tr>
   <tr><td>Checksums every card import, with read-back verification on by default</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td>Checksum verification as a selectable mode (SECURE/PRO)</td><td>&mdash;</td><td>&#10003;</td></tr>
-  <tr><td>ASC MHL manifest</td><td>With Also copy to</td><td>&#10003;</td></tr>
+  <tr><td>ASC MHL manifest</td><td>&#10003;</td><td>&#10003;</td></tr>
   <tr><td>PDF offload or checksum report</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td colspan="3" class="group">Where it runs</td></tr>
   <tr><td>Mac</td><td>&#10003;</td><td>&#10003;</td></tr>
