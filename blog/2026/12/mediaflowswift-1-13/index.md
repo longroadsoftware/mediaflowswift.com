@@ -15,7 +15,7 @@ faq:
   - q: "Does Link copy the other project's footage?"
     a: "No. A linked clip joins the project you have open but stays where it is, even on an archive drive, and the project it came from can't delete that file while you're using it. If you want your own copy later, you can still make one."
   - q: "What does Drive Checkup actually check?"
-    a: "Check This Drive, in Manage Archive Volumes, reads every file on the archive drive again and compares it with the fingerprint MediaFlowSwift took when it archived the drive. A year after the last check (you can change the interval in Settings), Checkup Due shows in the toolbar to flag drives that need a look."
+    a: "Check This Drive, in Manage Archive Volumes, reads every file MediaFlowSwift has recorded on the archive drive again and compares it with the fingerprint it recorded for that file. A year after the last check, or after the drive was registered if it was never checked (you can change the interval in Settings), Checkup Due shows in the toolbar."
   - q: "Can I fix a transcript before MediaFlowSwift writes the YouTube title and description?"
     a: "Yes. Prepare for YouTube's View and Edit Transcript… now opens the transcript in its own window, so you can correct a misheard name or line before the AI drafts from it."
   - q: "Does MediaFlowSwift read GoPro HiLights?"

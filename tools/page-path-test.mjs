@@ -5,7 +5,10 @@
    the manifest and the app zip, as a customer downloading goes (LRS-9333). A page with `faq` front matter, on a layout that shows
    it (the manual's and the blog's; guides write their questions into the page instead), must show each question
    and answer, in order, under its "Frequently asked questions" heading (#faq), with the same ones in its FAQPage
-   structured data, whose #faq address lands on that heading (LRS-9088, review of #346). A guide with `howto_steps`
+   structured data, whose #faq address lands on that heading (LRS-9088, review of #346). A blog post's table of
+   contents must link to it. A guide or alternatives page with `faq` must have the same ones in its FAQPage, and
+   every alternatives page (and any guide with that heading) must show the questions, in order and each with an
+   answer, under "Questions people ask" (LRS-9615, review of #372). A guide with `howto_steps`
    must have a HowTo with a name whose steps are, word for word and in order, one whole numbered list a visitor sees
    on the page; an @id on it must land (LRS-9089, review of #348). -v also prints each link's
    words next to the H1 of the page it lands on, so a reworded link can be read against where it goes.
@@ -63,6 +66,27 @@ async function checkHowto(where, html) {
   ok(`${where}: HowTo ${schema["@id"]} lands`, to?.status === 200 && !!id && to.html.includes(`id="${id}"`));
 }
 
+/** The page has exactly one FAQPage, with these questions and answers (JSON of [q, a] pairs). Returns it. */
+function checkFaqSchema(where, html, want) {
+  ok(`${where}: one FAQPage`, (html.match(/"@type":\s*"FAQPage"/g) || []).length === 1);
+  const schema = structured(html, "FAQPage");
+  const listed = (schema?.mainEntity ?? []).map((q) => [plainText(q.name), plainText(q.acceptedAnswer.text)]);
+  ok(`${where}: FAQPage has the same FAQ(s)`, JSON.stringify(listed) === want, JSON.stringify(listed));
+  return schema;
+}
+
+/** A guide's or alternatives page's FAQ: its FAQPage, and the bold questions a visitor reads under "Questions people
+    ask", each with an answer after it. The answers on the page may be worded differently ("$899", not "899 US dollars"). */
+function checkWrittenFaq(where, html, faq) {
+  checkFaqSchema(where, html, JSON.stringify(faq.map((f) => [plainText(f.q), plainText(f.a)])));
+  const section = html.split('<h2 id="questions-people-ask">')[1]?.split(/<h2[\s>]/)[0];
+  if (section === undefined && !where.startsWith("/alternatives/")) return;
+  const shown = [...(section ?? "").matchAll(/<strong>([^<]*\?)<\/strong>([^]*?)(?=<strong>[^<]*\?<\/strong>|$)/g)]
+    .map((m) => [plainText(m[1]), plainText(m[2])]);
+  ok(`${where}: shows its ${faq.length} question(s), in order, each answered`,
+    JSON.stringify(shown.map(([q]) => q)) === JSON.stringify(faq.map((f) => plainText(f.q))) && shown.every(([, a]) => a), JSON.stringify(shown));
+}
+
 /** The page's FAQ as a visitor reads it (under #faq) and as search engines read it (FAQPage), against its front matter. */
 async function checkFaq(where, html, faq) {
   const want = JSON.stringify(faq.map((f) => [plainText(f.q), plainText(f.a)]));
@@ -70,9 +94,9 @@ async function checkFaq(where, html, faq) {
   ok(`${where}: FAQ under its heading`, /<h2 id="faq">Frequently asked questions<\/h2>/.test(section));
   const shown = [...section.matchAll(/<h3>([^]*?)<\/h3>\s*<p>([^]*?)<\/p>/g)].map((m) => [plainText(m[1]), plainText(m[2])]);
   ok(`${where}: shows its ${faq.length} FAQ(s)`, JSON.stringify(shown) === want, JSON.stringify(shown));
-  const schema = structured(html, "FAQPage");
-  const listed = (schema?.mainEntity ?? []).map((q) => [plainText(q.name), plainText(q.acceptedAnswer.text)]);
-  ok(`${where}: FAQPage has the same FAQ(s)`, JSON.stringify(listed) === want, JSON.stringify(listed));
+  if (html.includes('<nav class="toc"')) ok(`${where}: contents list links to the FAQ`,
+    /<a href="#faq">/.test((html.match(/<nav class="toc"[^]*?<\/nav>/) || [""])[0]));
+  const schema = checkFaqSchema(where, html, want);
   const to = schema && await land(schema["@id"]);
   ok(`${where}: FAQPage ${schema?.["@id"]} lands on #faq`, to?.status === 200 && to.html.includes('id="faq"'));
 }
@@ -90,7 +114,8 @@ try {
       ok(`${where}: H1 is "${h1}"`, served.h1 === h1, `got "${served.h1}"`);
       if (served.title || ROOT !== ".") ok(`${where}: <title> has "${title}"`, served.title.includes(title), `got "${served.title}"`);
     }
-    if (source?.front?.faq && faqLayouts.has(source.fields.layout)) await checkFaq(where, page.html, source.front.faq);
+    if (source?.front?.faq) await (faqLayouts.has(source.fields.layout) ? checkFaq : checkWrittenFaq)(where, page.html, source.front.faq);
+    if (verbose && source?.front?.faq) console.log(`  FAQ    ${source.front.faq.length} questions checked`);
     if (source?.front?.howto_steps) await checkHowto(where, page.html);
     if (verbose) console.log(`${where}\n  H1     ${served.h1}\n  title  ${served.title || "(not built without Jekyll)"}`);
     const links = await followLinks(where, page.html, land, ok, (link, to) => {
