@@ -20,7 +20,7 @@ Let MediaFlowSwift number the drives and keep the catalog. Archive to USB gives 
 The catalog you need already exists in the app, so no spreadsheet is required. Numbering a drive and keeping a record of what's on it is the same instinct behind the production industry's own [ASC Media Hash List specification](https://github.com/ascmitc/mhl-specification). ASC MHL formalizes how footage is tracked from one checked copy to the next.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-label-and-catalog-archive-drives-for-video&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## When does a drive get numbered?
@@ -121,4 +121,4 @@ If you don't have a database set up yet, Archive to USB offers to make a plain d
 
 ## Start numbering your own drives
 
-Archive to USB and its drive catalog are built into MediaFlowSwift. [Download it](/download.html) to try the complete app for 14 days — no card up front, on an Apple silicon or Intel Mac running macOS 13 or later.
+Archive to USB and its drive catalog are built into MediaFlowSwift. [Download it](/download.html?src=guide-label-and-catalog-archive-drives-for-video&med=guide) to try the complete app for 14 days — no card up front, on an Apple silicon or Intel Mac running macOS 13 or later.

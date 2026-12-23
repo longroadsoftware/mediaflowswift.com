@@ -29,7 +29,7 @@ To organize footage from a multi-camera event on a Mac, import every card with t
 Next: what a multi-camera event actually is, how to import several cameras without mixing them up, how the folders end up laid out, how to line the cameras up for an edit, and how to find one camera's or one moment's clips again later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-multi-camera-event-footage-workflow&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What counts as a multi-camera event shoot?
@@ -115,6 +115,6 @@ On a card where the camera keeps its own list of clips, such as a Sony or Canon 
 Checked imports, per-camera folders and Audio Sync's offsets for a multicam edit are built into MediaFlowSwift. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-multi-camera-event-footage-workflow&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

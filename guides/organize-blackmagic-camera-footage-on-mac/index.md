@@ -29,7 +29,7 @@ To organize Blackmagic camera footage on a Mac, shoot or convert to ProRes, then
 Next: what's on a Blackmagic card in each format, what MediaFlowSwift takes from it, how to import and file the clips, and why formatting needs an extra look.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-blackmagic-camera-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## What's on a Blackmagic card?
@@ -124,6 +124,6 @@ If you shot BRAW, MediaFlowSwift has no copy of the card at all. It never copied
 Checked imports, Category and Camera folders, and a clear answer on what Clear Card can and can't reach on a given card are built into MediaFlowSwift. It comes with a 14-day free trial of the full app, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-organize-blackmagic-camera-footage-on-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>
