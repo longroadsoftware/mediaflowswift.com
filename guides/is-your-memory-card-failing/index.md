@@ -21,7 +21,7 @@ A camera card doesn't usually fail all at once. It fails by degrees: a slow writ
 The checks below need nothing but your Mac and the card. MediaFlowSwift comes in once the card still mounts, to get a checked copy off it while that's still possible.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-is-your-memory-card-failing&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## The warning signs
@@ -116,6 +116,6 @@ Swap one thing at a time. Put a card you know is good into the same reader and p
 MediaFlowSwift copies a card and checks every file against it, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-is-your-memory-card-failing&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
   <a class="cta quiet" href="/#plans">See the plans</a>
 </div>

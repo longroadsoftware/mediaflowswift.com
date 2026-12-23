@@ -29,7 +29,7 @@ To see which of your footage is on just one drive, choose Workflow → Only One 
 Next: why footage so often looks backed up when it isn't, what the list counts, and how to make the second copy.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-is-my-footage-backed-up-only-one-drive-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## Why does footage look backed up when it isn't?
@@ -102,5 +102,5 @@ For drives you've already got on a shelf, [Label and Catalog Archive Drives](/gu
 The Only One Copy list and checked second copies are built into MediaFlowSwift 1.13. The full app runs free for 14 days, no card required (or numbered USB sticks), and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-is-my-footage-backed-up-only-one-drive-mac&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>

@@ -33,7 +33,7 @@ To bring footage into Final Cut Pro with keywords already on it, choose Workflow
 If you've already sorted and rated a shoot in MediaFlowSwift, you don't want to do it all again in Final Cut's browser. This export carries that work across. Here's what to set, and exactly what shows up on the other side.
 
 <div class="hero-actions">
-  <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
+  <a class="cta" href="/download.html?src=guide-import-footage-into-final-cut-pro-with-keywords&med=guide">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
 
 ## How do I send my clips to Final Cut Pro?
@@ -111,4 +111,4 @@ Yes. Workflow → Plan & Deliver → Export FCPXML… writes a plainer Final Cut
 
 ## Start your next edit already sorted
 
-NLE Template Export is built into MediaFlowSwift, the app this guide describes. [Download it](/download.html) to try the full app for 14 days. No card needed, on an Apple silicon or Intel Mac running macOS 13 or later.
+NLE Template Export is built into MediaFlowSwift, the app this guide describes. [Download it](/download.html?src=guide-import-footage-into-final-cut-pro-with-keywords&med=guide) to try the full app for 14 days. No card needed, on an Apple silicon or Intel Mac running macOS 13 or later.
