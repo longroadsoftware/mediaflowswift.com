@@ -27,7 +27,8 @@ const ok = (name, cond, more = "") => { if (cond) pass++; else { fail++; console
 const { mf } = await startSiteWorker({ markdown: true });
 const land = lander(mf, "guide-path-test");
 // Who arrives on a guide, and the source its downloads must be counted against (null = the guide itself).
-const plain = lander(mf, "guide-path-test"), bot = lander(mf, "Googlebot");
+const plain = lander(mf, "guide-path-test");
+const BOTS = [["a search engine", lander(mf, "Googlebot")], ["a script with no Accept-Language", lander(mf, "guide-path-test", { "Accept-Language": "" })]];
 const google = lander(mf, "guide-path-test", { Referer: "https://www.google.com/" });
 const inside = lander(mf, "guide-path-test", { Referer: SITE + "/guides/" });
 const VISITORS = [
@@ -78,8 +79,10 @@ try {
         ok(`${where} (${who}) -> ${href}: counted as ${want}`, got === want, got);
       }
     }
-    const seen = linksOf((await bot(where)).html).filter((l) => internal(l.href) && l.href.includes("src="));
-    ok(`${where}: a search engine sees no src= links`, seen.length === 0, seen.map((l) => l.href).join(" "));
+    for (const [who, go] of BOTS) {
+      const seen = linksOf((await go(where)).html).filter((l) => internal(l.href) && l.href.includes("src="));
+      ok(`${where}: ${who} sees no src= links`, seen.length === 0, seen.map((l) => l.href).join(" "));
+    }
     // 4. Any link to the plans (See the plans, however it is worded): the home page's plans section.
     for (const { href } of links.filter((l) => pathOf(l.href) === "/" && new URL(l.href, SITE).hash === "#plans")) {
       const home = await land(href);
