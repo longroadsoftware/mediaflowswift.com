@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize National Park and Hiking Trip Footage on a Mac"
 description: "MediaFlowSwift imports footage from your phone, action camera and drone on a park or trail trip, checks each copy, and lets you find one trail's clips again by date, place or tag."
 published: "2026-12-24"
+updated: "2026-12-24"
 permalink: /guides/organize-national-park-hiking-footage-mac/
 howto_name: "How to import footage from a day on the trail"
 howto_steps:
@@ -14,7 +15,7 @@ howto_steps:
   - 'Click Import Selected'
 faq:
   - q: "I'm hiking or overlanding somewhere with no signal. Does import need a connection?"
-    a: "No. Import, the checksum check, Organize Media and Free Up Space all run on your Mac with no connection needed. The only things that do reach out are place names and the Shoot Map, and both are off until you turn them on in Settings › Privacy. How to Organize Footage While Traveling With Slow or No Internet covers this in full."
+    a: "No. Import, the checksum check, Organize Media and Free Up Space all run on your Mac. The limit to plan around is your license check. Without a signal, the last answer holds for two weeks, and after that importing and Organize pause until MediaFlowSwift can check again. On a longer trip, connect once within each two weeks. How to Organize Footage While Traveling With Slow or No Internet goes through each feature that uses a connection."
   - q: "How do I keep one trail or one park apart from the next day's?"
     a: "Tags, dates and place names do that job, not folder names. Select a day's clips, open the Edit tab and add a tag such as the trail or park's name. The shot date is already on every clip, so a date-range search splits the trip by day on its own."
   - q: "Does MediaFlowSwift know which park or trail a clip is from?"
@@ -82,11 +83,15 @@ Use the toolbar search field (Cmd+F). Chips of different kinds all have to match
 - `place:zion` finds clips whose place name holds that word
 - `tag:angels-landing` finds everything you marked with that tag
 
-`camera:drone place:zion` finds only the drone's clips from Zion, out of a whole trip's footage from three cameras.
+`camera:drone place:zion` finds only the drone's clips from Zion, out of the whole trip's footage.
 
 ## Working with no signal on the trail
 
-Most of a trip like this happens out of range of a signal. Import, the checksum check, Organize Media and Free Up Space all run on your Mac and need nothing from the network. The parts that do reach out, Place names and the Shoot Map, are off until you turn them on in Settings › Privacy, so a day with no signal doesn't stop you from importing, checking and clearing a card. [How to Organize Footage While Traveling With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) covers what still needs a connection, and what doesn't.
+Most of a trip like this happens out of range of a signal. Import, the checksum check, Organize Media and Free Up Space all run on your Mac and need nothing from the network. A day with no signal doesn't stop you from importing, checking and clearing a card.
+
+Two weeks is the limit to plan around. Once you enter a license key, MediaFlowSwift checks it once a day when it can, and without a signal the last answer holds for two weeks. After that, importing and Organize pause until it can check again. Your projects still open, and nothing you made is taken away. If you'll be out longer than that, connect once within each two weeks, even briefly, and click Check now in Settings › Plan.
+
+Looking up place names and drawing the Shoot Map's map both need a connection, and each has its own switch in Settings › Privacy that's off until you turn it on. They can wait until you're back in town. [How to Organize Footage While Traveling With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) goes through the other features that use a connection.
 
 ## Can I erase a card once that day's clips are organized?
 
