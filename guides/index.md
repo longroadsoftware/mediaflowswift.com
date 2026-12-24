@@ -34,6 +34,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Sort GoPro clips and keep long recordings together | [Organize GoPro Footage](/guides/organize-gopro-footage-on-mac/) |
 | Sort drone clips and find them by date and place | [Organize Drone Footage](/guides/organize-drone-footage-on-mac/) |
 | Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
+| Sort footage from a national park or hiking trip across several trailheads | [Organize National Park and Hiking Trip Footage](/guides/organize-national-park-hiking-footage-mac/) |
 | Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
 | Import a Sony or Canon card without breaking its folders | [Organize Sony and Canon Footage](/guides/organize-sony-canon-camera-footage-on-mac/) |
 | Find the movies on a Canon EOS R or Cinema EOS card, and know which formats to copy yourself | [Organize Canon EOS R and Cinema EOS Footage](/guides/organize-canon-eos-r-footage-on-mac/) |
@@ -128,6 +129,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/)**
   Import from a phone, a GoPro and a drone on the same trip, keep each one's folder straight, and find one stop's clips later by date, place or tag.
+
+- **[How to Organize National Park and Hiking Trip Footage on a Mac](/guides/organize-national-park-hiking-footage-mac/)**
+  Import from a phone, an action camera and a drone across several trailheads, tag each trail or park, and keep working through a day with no signal.
 
 - **[How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/)**
   Where each maker puts the clips, why the card's folders stay untouched, and when the card is safe to format in the camera.
