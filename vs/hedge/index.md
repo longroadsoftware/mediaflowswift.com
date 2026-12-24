@@ -30,13 +30,7 @@ OffShoot is built to move a lot of footage at once. Point it at three cards and 
 
 ## What does MediaFlowSwift do better?
 
-OffShoot's own pages are about moving and checking files. Its presets can rename and sort into folders, but review, speech search and archiving all live outside it. We built MediaFlowSwift to handle that in one app:
-
-- **Categorize and review.** It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
-- **Free up space only after a proved copy.** Clear Card and Free Up Space delete nothing until every clip is proved copied. See [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/).
-- **Search by what was said.** It transcribes speech on your Mac, so you can find a clip by a word someone said in it. See [how to find a clip by what was said](/guides/search-video-by-what-was-said/).
-- **Archive to numbered drives.** It records which clip went to which numbered drive. See [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/).
-- **YouTube drafting.** Studio Pro drafts the title, description, chapters and tags from the finished video. See [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/).
+OffShoot's own pages are about moving and checking files. Its presets can rename and sort into folders, but review, speech search and archiving all live outside it. We built MediaFlowSwift to handle that in one app. It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects (see [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/)). Clear Card and Free Up Space delete nothing until every clip is proved copied (see [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/)). It also transcribes speech on your Mac, so you can find a clip by a word someone said in it (see [how to find a clip by what was said](/guides/search-video-by-what-was-said/)), and when you archive, it keeps a record of which clip went to which numbered drive (see [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/)). Studio Pro goes a step further and drafts the YouTube title, description, chapters and tags from the finished video (see [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/)).
 
 ## What are the limits on each side?
 
