@@ -103,6 +103,7 @@ for (const [page, file] of Object.entries(PROMISE_PAGES)) {
     ok(`${page}: "${s.slice(0, 60)}…" does not say "without asking"`, !/without asking/i.test(s));
   }
   ok(`${page} leaves the count's details to the privacy page`, !/version number,? once|doesn.t ask first/i.test(text));
+  ok(`${page} does not list the unasked connections and call the rest opt-in`, !/every other outside service/i.test(text));
   const links = [...new Set([...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]).filter(h => FOLLOW.test(h)))];
   ok(`${page} links to the privacy page`, links.some(h => h.startsWith("/privacy.html")));
   for (const href of links) {
