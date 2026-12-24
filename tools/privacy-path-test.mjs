@@ -86,7 +86,7 @@ for (const [where, text] of Object.entries(SEND)) {
 const SITE = fs.existsSync("_site/index.html") ? "/_site" : "";
 const md = (text) => text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 <a href="$2">');
 const PROMISE_PAGES = { "/index.html": "/index.html", "/about/": "/about/index.html", "/faq.html": "/faq.html",
-  "/llms.txt": "/llms.txt",
+  "/press/": "/press/index.html", "/llms.txt": "/llms.txt",
   "/vs/card-offload/": SITE ? `${SITE}/vs/card-offload/index.html` : "/vs/card-offload/index.md",
   "/blog/2026/11/video-creator-workflow-mac/": SITE ? `${SITE}/blog/2026/11/video-creator-workflow-mac/index.html`
     : "/blog/2026/11/video-creator-workflow-mac/index.md" };
@@ -112,6 +112,18 @@ for (const [page, file] of Object.entries(PROMISE_PAGES)) {
     ok(`${page} -> ${href} answers 200`, target.status === 200);
     if (anchor) ok(`${page} -> ${href} lands on its section`, target.html.includes(`id="${anchor}"`));
   }
+}
+
+// Any other page that makes the promise has to qualify it too, so a page missing from the list above
+// can't slip through. Skipped: privacy.html (it holds the details), README.md (not a page), and
+// manual/ (generated from the app's user guide, so it is fixed there: LRS-8242).
+const SKIP = new Set(["_site", "manual", "node_modules", "privacy.html", "README.md"]);
+for (const file of fs.readdirSync(root, { recursive: true })) {
+  const parts = file.split(path.sep);
+  if (parts.some(p => p.startsWith(".") || SKIP.has(p)) || !/\.(html|md|txt)$/.test(file)) continue;
+  const raw = fs.readFileSync(path.join(root, file), "utf8");
+  for (const s of (visible(raw) + " " + jsonLd(raw)).split(/(?<=[.?!])\s+/).filter(s => /no usage data/i.test(s)))
+    ok(`${file}: "${s.trim().slice(0, 60)}…" is qualified by the privacy page`, /privacy page/i.test(s));
 }
 
 server.close();
