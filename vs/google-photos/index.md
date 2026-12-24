@@ -23,7 +23,7 @@ permalink: /vs/google-photos/
 - **It is free to start.** Every Google Account comes with 15 GB of storage shared across Google Photos, Drive and Gmail, per [Google One's plans page](https://one.google.com/about/plans) (checked 24 December 2026).
 - **Backup is automatic.** Once you turn it on, Google's guide to [backing up photos and videos](https://support.google.com/photos/answer/6193313) says you can access your saved photos and videos from any device you're signed in to, and that backed-up content is private and viewable only by you on your signed-in devices unless shared.
 - **Search without tagging.** The same guide describes fast search by the people, places and items in a photo or video, with no tagging needed.
-- **Built into the phone you already carry.** A phone's camera roll backs up in the background without you thinking about it, which suits casual clips shot along the way.
+- **On the phone you already carry.** With backup on, your camera roll backs up in the background without you thinking about it, which suits casual clips shot along the way.
 
 ## Where it gets harder for travel and backup
 
@@ -85,7 +85,7 @@ A dash means the feature is not offered, or is not described on that service's o
 
 ## Which one should you pick?
 
-Keep using Google Photos if your videos are mostly phone clips, you have a steady connection, and you want them searchable from any device you sign in to. Pick MediaFlowSwift if you shoot on a camera while traveling, can't count on a signal, and want a checked copy, camera and category folders, and no account at all. You can use both: Google Photos for phone snapshots along the way, MediaFlowSwift for the camera footage they actually cut into something. [Try MediaFlowSwift free for 14 days](/download.html) and see which one fits how you travel.
+Keep using Google Photos if your videos are mostly phone clips, you have a steady connection, and you want them searchable from any device you sign in to. Pick MediaFlowSwift if you shoot on a camera while traveling, can't count on a signal, and want a checked copy, camera and category folders, and no account at all. You can use both: Google Photos for phone snapshots along the way, MediaFlowSwift for the camera footage you actually cut into something. [Try MediaFlowSwift free for 14 days](/download.html) and see which one fits how you travel.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
