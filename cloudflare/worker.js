@@ -16,7 +16,7 @@
 // /api/ask is the "Ask a question" helper (cloudflare/ask.js).
 import { handleAsk } from "./ask.js";
 import { askInFooter } from "./ask-footer.js";
-import { landingFor, recordVisit, chicagoDate, carryParams, rewriteLinks, stats, mustAsk, launchFromRequest, recordLaunch } from "./traffic.js";
+import { landingFor, recordVisit, chicagoDate, carryParams, guideParams, rewriteLinks, whoIs, stats, mustAsk, launchFromRequest, recordLaunch } from "./traffic.js";
 
 const SITE = "mediaflowswift.com";
 
@@ -82,7 +82,9 @@ function page(resp, request, env, ctx, status) {
     }
     // Bots and our own visits keep the plain links (search engines must never see ?src= links).
     if (landing && landing.who !== "human") return out;
-    return rewriteLinks(out, carryParams(url, landing));
+    const params = carryParams(url, landing);
+    const guide = whoIs(request, env) === "human" ? guideParams(url.pathname, params) : "";
+    return rewriteLinks(out, params, guide);
   } catch (e) {
     console.error("traffic failed", String(e));
     return out;

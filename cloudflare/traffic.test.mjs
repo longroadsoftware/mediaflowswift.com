@@ -1,7 +1,9 @@
 // node --test cloudflare/traffic.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mustAsk, sourceOf, mapHost, landingFor, whoIs, isPageLink, tagHref, carryParams, deviceOf, launchFor, launchFromRequest, recordLaunch, stats } from "./traffic.js";
+import { readFileSync, readdirSync } from "node:fs";
+import { getLink } from "../tools/download-get-link.mjs";
+import { mustAsk, sourceOf, mapHost, landingFor, whoIs, isPageLink, tagHref, carryParams, guideParams, deviceOf, launchFor, launchFromRequest, recordLaunch, stats } from "./traffic.js";
 
 const HOME = "50.42.107.18/32,2001:1960:6800:88df::/64";
 const ENV = { EXCLUDE_IPS: HOME };
@@ -134,20 +136,22 @@ test("the notice is asked in the EU, EEA, UK and Switzerland, and when the count
 });
 
 // download.html builds its /get link in the page; run that script with a tiny fake page.
-async function downloadHref(search, servedHref) {
-  const fs = await import("node:fs");
-  const html = fs.readFileSync(new URL("../download.html", import.meta.url), "utf8");
-  const script = html.match(/<script>\s*(\/\* The same manifest[^]*?)<\/script>/)[1];
-  const el = (attrs = {}) => ({ attrs, hidden: false, textContent: "", dataset: {},
-    getAttribute(k) { return this.attrs[k]; }, removeAttribute(k) { delete this.attrs[k]; } });
-  const els = { version: el(), meta: el(), get: el({ href: servedHref }), status: el(), sha: el(), check: el() };
-  const document = { getElementById: (id) => els[id] };
-  const location = { search, href: "https://mediaflowswift.com/download.html" + search };
-  const fetch = async () => ({ ok: true, json: async () => ({ version: "1.12.0", url: "https://x/y.zip", size: 1e7 }) });
-  new Function("document", "location", "fetch", "URL", "URLSearchParams", script)(document, location, fetch, URL, URLSearchParams);
-  for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r));
-  return els.get.href;
-}
+const downloadPage = readFileSync(new URL("../download.html", import.meta.url), "utf8");
+const downloadHref = (search, servedHref) => getLink(downloadPage, search, servedHref);
+
+test("a guide names itself on its download link only when the visitor has no real source", () => {
+  const at = (path, params) => guideParams(path, params);
+  assert.equal(at("/guides/sd-card-x/", "src=direct"), "src=guide-sd-card-x&med=guide");
+  assert.equal(at("/guides/sd-card-x/index.html", ""), "src=guide-sd-card-x&med=guide");
+  for (const p of ["src=reddit&med=paid&cmp=reddit-ads", "src=google&med=organic", "src=guide-other&med=guide"])
+    assert.equal(at("/guides/sd-card-x/", p), "", p);
+  for (const p of ["/guides/", "/", "/faq.html", "/vs/offshoot/"]) assert.equal(at(p, "src=direct"), "", p);
+});
+
+test("every guide's tag fits the 60 characters a source may have", () => {
+  for (const e of readdirSync(new URL("../guides/", import.meta.url), { withFileTypes: true }).filter((d) => d.isDirectory()))
+    assert.equal(new URLSearchParams(guideParams(`/guides/${e.name}/`, "")).get("src"), `guide-${e.name}`);
+});
 
 test("download.html passes the carried source to /get, also for a visitor who landed on it", async () => {
   assert.equal(await downloadHref("?src=reddit&med=paid&cmp=reddit-ads", "/?src=reddit&med=paid&cmp=reddit-ads#plans"),

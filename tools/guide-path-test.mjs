@@ -5,9 +5,13 @@
    /#plans to the plans section on the home page. Also checks the sitemap lists the guide, and that each camera guide
    (_data/camera_guides.yml) ends with one Other camera guides list: every other camera guide, then the download page,
    each link landing on that guide (LRS-9012); other guides have no such list.
+   A guide with howto_steps shows them as one numbered list, and its HowTo JSON-LD names the same steps (LRS-9605).
 
      node tools/guide-path-test.mjs                                  every guide linked from /guides/
      node tools/guide-path-test.mjs organize-blackmagic-camera-footage-on-mac [...]   just these
+
+   Each guide's download buttons are also followed as visitors from different places (LRS-9690), up to the /get link
+   download.html builds: no known source counts for the guide, an ad or a search engine keeps the credit.
 
    Links off mediaflowswift.com are not fetched (the test runs offline). Where /get lands (the lrs-downloads
    Worker) is not in this repo; tools/download-goal-path-test.mjs clicks that button and Hermes's live check
@@ -15,20 +19,36 @@
    Exit 0 = all passed. */
 import fs from "node:fs";
 import { ROOT, SITE, jekyllLiquid, jekyllPages, startSiteWorker } from "./site-worker.mjs";
-import { followDownloads, followLinks, h1Of, lander, linksOf, pathOf, plainText } from "./path-walk.mjs";
+import { getLink } from "./download-get-link.mjs";
+import { followDownloads, followLinks, h1Of, internal, lander, linksOf, pathOf, plainText } from "./path-walk.mjs";
 
 let pass = 0, fail = 0;
 const ok = (name, cond, more = "") => { if (cond) pass++; else { fail++; console.log("FAIL:", name, more); } };
 const { mf } = await startSiteWorker({ markdown: true });
 const land = lander(mf, "guide-path-test");
+// Who arrives on a guide, and the source its downloads must be counted against (null = the guide itself).
+const plain = lander(mf, "guide-path-test");
+const BOTS = [["a search engine", lander(mf, "Googlebot")], ["a script with no Accept-Language", lander(mf, "guide-path-test", { "Accept-Language": "" })]];
+const google = lander(mf, "guide-path-test", { Referer: "https://www.google.com/" });
+const inside = lander(mf, "guide-path-test", { Referer: SITE + "/guides/" });
+const VISITORS = [
+  ["typed the address", plain, "", null],
+  ["came from our own page, no source", inside, "", null],
+  ["direct, moving around the site", plain, "?src=direct", null],
+  ["Reddit ad", plain, "?rdt_cid=x", "src=reddit&med=paid&cmp=reddit-ads"],
+  ["Google search", google, "", "src=google&med=organic"],
+  ["YouTube, moving around the site", plain, "?src=youtube&med=video&cmp=v1", "src=youtube&med=video&cmp=v1"],
+];
 
 const index = await land("/guides/");
 ok("/guides/ loads", index.status === 200, String(index.status));
 const listed = [...new Set(linksOf(index.html).map((l) => pathOf(l.href)).filter((p) => /^\/guides\/[^/]+\/$/.test(p)))];
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : listed.map((p) => p.split("/")[2]);
 const sitemap = fs.readFileSync("sitemap.xml", "utf8");
-const cameras = (await jekyllLiquid()).data.camera_guides;
-const sources = jekyllPages();  // each page's own H1, from its source
+const liquid = await jekyllLiquid();
+const cameras = liquid.data.camera_guides;
+const sources = jekyllPages(liquid);  // each page's own H1 and front matter, from its source
+const straight = (s) => plainText(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"');  // kramdown curls quotes
 
 try {
   for (const slug of slugs) {
@@ -47,6 +67,22 @@ try {
     const top = guide.html.slice(guide.html.indexOf("<h1")).split(/<h2[\s>]/)[0];  // after the menu, before the first section
     ok(`${where}: a download button`, await followDownloads(where, links, land, ok) > 0);  // "Download the free trial" and kin
     ok(`${where}: one before the first section`, /<a [^>]*href="\/download\.html["?#]/.test(top));
+    //    Each visitor's download is counted against the right source: guide -> button -> download.html -> /get.
+    for (const [who, go, query, source] of VISITORS) {
+      const want = "/get?" + (source ?? `src=guide-${slug}&med=guide`);
+      const buttons = linksOf((await go(where + query)).html).filter((l) => internal(l.href) && pathOf(l.href) === "/download.html");
+      ok(`${where} (${who}): has a download button`, buttons.length > 0);
+      for (const { href } of buttons) {
+        const page = await go(href);
+        const served = (page.html.match(/<a [^>]*id="get"[^>]*>/) || [""])[0].match(/href="([^"]*)"/)?.[1].replace(/&amp;/g, "&");
+        const got = await getLink(page.html, page.url.search, served);
+        ok(`${where} (${who}) -> ${href}: counted as ${want}`, got === want, got);
+      }
+    }
+    for (const [who, go] of BOTS) {
+      const seen = linksOf((await go(where)).html).filter((l) => internal(l.href) && l.href.includes("src="));
+      ok(`${where}: ${who} sees no src= links`, seen.length === 0, seen.map((l) => l.href).join(" "));
+    }
     // 4. Any link to the plans (See the plans, however it is worded): the home page's plans section.
     for (const { href } of links.filter((l) => pathOf(l.href) === "/" && new URL(l.href, SITE).hash === "#plans")) {
       const home = await land(href);
@@ -68,6 +104,17 @@ try {
           && (g ? text === plainText(g.name) && h1 !== "" && h1Of(page.html) === h1 : /<a [^>]*id="get"/.test(page.html)),
           `${page.status} ${page.url.pathname} "${h1Of(page.html)}"`);
       }
+    }
+    // 6. The steps a search engine is given (HowTo JSON-LD) are the front matter's, and one numbered list on the page.
+    const steps = (sources.get(where + "index.html")?.front?.howto_steps ?? []).map(straight);
+    if (steps.length) {
+      const blocks = [...guide.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      const howtos = blocks.filter((b) => b["@type"] === "HowTo");
+      const same = (list) => JSON.stringify(list) === JSON.stringify(steps);
+      ok(`${where}: one HowTo with the ${steps.length} steps`, howtos.length === 1 && same(howtos[0].step.map((s) => straight(s.text))));
+      const shown = [...guide.html.matchAll(/<ol[^>]*>([\s\S]*?)<\/ol>/g)]
+        .map((ol) => [...ol[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((li) => straight(li[1]).trim()));
+      ok(`${where}: those steps are a numbered list on the page`, shown.some(same));
     }
     console.log(`${fail === before ? "ok  " : "FAIL"} ${where} (${links.length} links${camera ? `, ${lists.length && linksOf(lists[0]).length} in Other camera guides` : ""})`);
   }

@@ -3,7 +3,7 @@ layout: guide
 title: "ShotPut Studio Alternative for Mac: MediaFlowSwift vs ShotPut Studio"
 description: "Looking for a ShotPut Studio alternative for Mac? See how MediaFlowSwift compares to Imagine Products' ShotPut Studio: what each verifies, what each does better, what each costs, and which fits how you work."
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-22"
 permalink: /vs/shotput-studio/
 ---
 <script type="application/ld+json">
@@ -30,7 +30,7 @@ Imagine Products' own announcement of ShotPut Studio describes its Copy tool per
 
 ## What does ShotPut Studio do better?
 
-ShotPut Studio is built for a production that needs more than an offload. Its Preset Tool copies and transcodes in the same step, with templates for common delivery resolutions; a plain Copy tool handles a quick verified copy; its MHL and Report tools seal or verify folders and write PDF, CSV or TXT reports; it can upload straight to an S3 cloud bucket from the same preset as a local copy, for a 3-2-1 backup, and its Mac page also lists integrations with Frame.io, MASV, LucidLink, Dropbox and Slack notifications; and it keeps a Job History log plus end-of-shoot Wrap Reports that gather a production's offloaded footage into one PDF. MediaFlowSwift does none of the transcode-to-delivery, cloud upload or MHL sealing. It does write PDF, HTML and CSV reports, but they list a project's clips rather than log each transfer.
+ShotPut Studio is built for a production that needs more than an offload. Its Preset Tool copies and transcodes in the same step, with templates for common delivery resolutions; a plain Copy tool handles a quick verified copy; its MHL and Report tools seal or verify folders and write PDF, CSV or TXT reports; it can upload straight to an S3 cloud bucket from the same preset as a local copy, for a 3-2-1 backup, and its Mac page also lists integrations with Frame.io, MASV, LucidLink, Dropbox and Slack notifications; and it keeps a Job History log plus end-of-shoot Wrap Reports that gather a production's offloaded footage into one PDF. MediaFlowSwift does none of the transcode-to-delivery or cloud upload, and it has no separate MHL tool. It does write PDF, HTML and CSV reports, but they list a project's clips rather than log each transfer.
 
 ## ShotPut Studio alternative: what MediaFlowSwift does better
 
@@ -45,7 +45,7 @@ ShotPut Studio's own pages are about offloading, transcoding, uploading and repo
 ## What are the limits on each side?
 
 - MediaFlowSwift makes playback proxies of clips but has no transcode-to-delivery presets tied to the copy, and it does not upload to cloud storage such as S3. It copies to drives on the Mac or to a network share. If a production needs transcoding and S3 delivery handled in the same app as the offload, ShotPut Studio covers that and MediaFlowSwift does not.
-- MediaFlowSwift writes no MHL file and no TXT transfer log. Its PDF, HTML and CSV reports list a project's clips, not a DIT-style record of each transfer.
+- MediaFlowSwift has no separate MHL tool like ShotPut Studio's, and it writes no TXT transfer log. Since 1.13, a MediaFlowSwift import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt. An import to one place doesn't. Its PDF, HTML and CSV reports list a project's clips, not a DIT-style record of each transfer.
 - ShotPut Studio's own pages list no clip review, no categorize-and-file step, no star ratings or tags, no search by what was said, no numbered-archive-drive tracking and no YouTube publishing.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later (Intel support arrived in version 1.12; see the [system requirements](/manual/getting-started/#system-requirements)); ShotPut Studio's product page also offers a Mac download only, so this is not a platform difference between the two.
 

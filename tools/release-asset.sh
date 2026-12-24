@@ -8,14 +8,18 @@
 # is already fully uploaded, then publishes the Release if it is still a draft. An uploaded asset is never replaced.
 # Prints why and returns 1 if any step fails.
 release_asset_finish() {
-  local repo="$1" tag="$2" file="$3" name state
+  local repo="$1" tag="$2" file="$3" name info state
   name=$(basename "$file")
-  state=$(gh release view "$tag" --repo "$repo" --json isDraft,assets | python3 -c '
+  # gh's answer is kept first and its exit checked, so a gh failure is reported as one (its own message is on stderr)
+  # rather than as python3 failing to parse empty input (LRS-9717).
+  info=$(gh release view "$tag" --repo "$repo" --json isDraft,assets) \
+    || { echo "could not read the GitHub Release $tag (gh failed, see its message above)"; return 1; }
+  state=$(python3 -c '
 import json, sys
 r = json.load(sys.stdin)
 done = any(a.get("name") == sys.argv[1] and a.get("state") == "uploaded" for a in r.get("assets") or [])
-print("draft" if r["isDraft"] else "published", "uploaded" if done else "missing")' "$name") \
-    || { echo "could not read the GitHub Release $tag"; return 1; }
+print("draft" if r["isDraft"] else "published", "uploaded" if done else "missing")' "$name" <<<"$info") \
+    || { echo "could not read the GitHub Release $tag: gh answered ${info:0:500}"; return 1; }
   if [[ "$state" == *missing ]]; then
     echo "the GitHub Release $tag has no finished $name; uploading it"
     gh release upload "$tag" "$file" --repo "$repo" --clobber \
