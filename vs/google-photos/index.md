@@ -63,7 +63,7 @@ Google Photos needs you to be signed in to a Google Account to back up or view y
 <table class="compare">
   <tr><th>What you can do</th><th>MediaFlowSwift</th><th>Google Photos</th></tr>
   <tr><td colspan="3" class="group">Everyday use</td></tr>
-  <tr><td>Free to start</td><td>&mdash;</td><td>&#10003;</td></tr>
+  <tr><td>Free plan</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td>Same library on every signed-in device</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td>Automatic phone camera-roll backup</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td colspan="3" class="group">Footage on the road</td></tr>
@@ -73,7 +73,6 @@ Google Photos needs you to be signed in to a Google Account to back up or view y
   <tr><td>Files clips into Category and Camera folders</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td colspan="3" class="group">Account and privacy</td></tr>
   <tr><td>No account required</td><td>&#10003;</td><td>&mdash;</td></tr>
-  <tr><td>No usage data collected without asking</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td>No inactivity clock on your own files</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td colspan="3" class="group">Finding a clip</td></tr>
   <tr><td>Search by people, places and items in a photo or video</td><td>&mdash;</td><td>&#10003;</td></tr>
