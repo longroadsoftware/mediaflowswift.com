@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-23"
+updated: "2026-12-24"
 permalink: /guides/
 ---
 # Guides
@@ -265,6 +265,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 
 - **[MediaFlowSwift vs Keeping Videos in Apple Photos](/vs/apple-photos/)**
   What Photos does well for phone videos, and where a footage library on external drives outgrows it.
+
+- **[MediaFlowSwift vs Google Photos](/vs/google-photos/)**
+  Google Photos suits phone videos with a steady connection; what gets hard with camera footage, a weak signal and a filling storage plan.
 
 - **[MediaFlowSwift vs Organizing in Final Cut Pro Libraries](/vs/final-cut-pro-libraries/)**
   What Final Cut does well for the edit, and where a checked offload and a searchable archive help around it.
