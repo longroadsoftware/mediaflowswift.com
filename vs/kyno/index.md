@@ -3,7 +3,7 @@ layout: guide
 title: "Kyno Alternative for Mac: MediaFlowSwift vs Kyno"
 description: "Looking for a Kyno alternative for Mac? See how MediaFlowSwift compares to Kyno: what each does better, what each costs in US dollars, and which fits how you work."
 published: "2026-11-05"
-updated: "2026-12-22"
+updated: "2026-12-24"
 permalink: /vs/kyno/
 ---
 <script type="application/ld+json">
@@ -12,7 +12,7 @@ permalink: /vs/kyno/
 
 # Kyno Alternative for Mac: MediaFlowSwift vs Kyno
 
-<p class="vs-answer">These two are closer than most. Kyno is a media browser: you preview, log, tag, rename, convert and back up footage where it sits, on Mac or Windows. MediaFlowSwift turns each card into a project and follows it all the way through: proved copy, sorting and review, freeing the card, archiving and publishing.</p>
+<p class="vs-answer">Kyno is a media browser: you preview, log, tag, rename, convert and back up footage where it sits, on Mac or Windows. MediaFlowSwift turns each card into a project and follows it all the way through: proved copy, sorting and review, freeing the card, archiving and publishing.</p>
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

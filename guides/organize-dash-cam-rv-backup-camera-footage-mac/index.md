@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize Dash Cam and RV Backup Camera Footage on a Mac"
 description: "MediaFlowSwift copies dash cam and RV backup camera clips off the card so the loop can't overwrite them, checks each copy and sorts them by camera."
 published: "2026-12-06"
-updated: "2026-12-20"
+updated: "2026-12-24"
 permalink: /guides/organize-dash-cam-rv-backup-camera-footage-mac/
 howto_name: "How to copy and sort a dash cam or RV backup camera card after each drive"
 howto_steps:
@@ -25,7 +25,7 @@ faq:
 ---
 # How to Organize Dash Cam and RV Backup Camera Footage on a Mac
 
-A dash cam or RV backup camera doesn't wait for you. It keeps recording in short clips until the card is full, then starts overwriting the oldest ones. If something worth keeping happened three days ago and the card has looped past it since, that clip is gone — not deleted, just written over. Pull it off before the loop gets there and you keep it.
+To organize dash cam or RV backup camera footage on a Mac, pull the card and import it in MediaFlowSwift before the recording loop overwrites it, tag it by camera such as Front, Rear or Cabin, then run Organize Media to file each clip into a folder for its category and camera. A dash cam or RV backup camera doesn't wait for you: it keeps recording in short clips until the card is full, then starts overwriting the oldest ones. If something worth keeping happened three days ago and the card has looped past it since, that clip is gone — not deleted, just written over.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
