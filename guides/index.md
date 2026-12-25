@@ -74,7 +74,7 @@ The guides are grouped by the moment you need them. That means before you erase 
   What gets checksummed, read back and recorded at import, at organize, and right before a delete — in the version you can download today.
 
 - **[Where Does My SD Card Show Up on a Mac?](/guides/where-does-my-sd-card-show-up-on-a-mac/)**
-  For a card that mounts fine: the Finder sidebar and Desktop, Photos opening on its own for a camera-type reader, Disk Utility, and where the clip files actually sit.
+  For a card that mounts fine: the Finder sidebar and Desktop, Photos opening on its own, Disk Utility, and where the clip files actually sit.
 
 - **[How to Copy Video from an SD Card to a Mac (and Check It All Came Across)](/guides/copy-video-from-sd-card-to-mac/)**
   Finder, Image Capture and Photos all copy a card. What each is good for, what can go wrong, and how to know every file made it.

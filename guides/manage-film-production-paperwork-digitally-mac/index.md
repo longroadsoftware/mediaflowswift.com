@@ -3,6 +3,7 @@ layout: guide
 title: "How to Manage Film Production Paperwork Digitally on a Mac"
 description: "Call sheets, release forms, continuity notes and shot lists, the digital way. What to keep as a PDF or a note, and what MediaFlowSwift tracks against your actual footage."
 published: "2026-12-24"
+updated: "2026-12-24"
 permalink: /guides/manage-film-production-paperwork-digitally-mac/
 ---
 # How to Manage Film Production Paperwork Digitally on a Mac
@@ -29,9 +30,9 @@ Once clips are in the project, Auto-Match Clips links each shot item to clips th
 
 ## Continuity notes: paperwork that's really about matching takes
 
-Continuity notes, the kind a script supervisor keeps, exist to catch the thing that breaks a cut: a prop in the wrong hand, a different line reading, a costume detail that changed between takes. MediaFlowSwift has two ways to keep that kind of note attached to the clip it's about, rather than on a separate page you have to cross-reference by timecode later.
+Continuity notes, the kind a script supervisor keeps, exist to catch the thing that breaks a cut: a prop in the wrong hand, a different line reading, a costume detail that changed between takes. MediaFlowSwift keeps the slate details and the written notes with the clip they're about, rather than on a separate page you have to cross-reference by timecode later.
 
-The Scene Log tab holds a clip's scene, shot type, take, camera angle and a Circle Take mark, logged as you shoot. Cmd+Shift+T increments the take number, the field that changes most often, without reaching for the mouse.
+The Scene Log tab records the slate details continuity depends on: a clip's scene, shot type, take, camera angle and a Circle Take mark. It has no box for written notes. Cmd+Shift+T increments the take number, the field that changes most often, without reaching for the mouse.
 
 For free-text notes, such as the kind a script supervisor jots down in the moment, Import Field Notes… matches timestamped notes from a text or CSV file to the clips recorded at that same moment, by creation time. A plain-text note can be as simple as a time and a line, like "12:34 PM — great reaction shot"; a CSV file works the same way with a timestamp column and a note column. Matching confidence is shown as Exact, Probable, Uncertain or Unmatched, so you can see which notes landed on the right clip and which need a second look, and a TZ offset stepper corrects for a camera clock that drifted from your watch.
 
@@ -39,19 +40,24 @@ One honest limit: edits made in the Scene Log tab, along with Shot List and Stor
 
 ## Checking you got everything before you leave
 
-A shot list and continuity notes are only useful read together: the Continuity pass builds a grid of scenes against cameras from the Scene Log data already on your clips, and counts the takes in each cell. Choose Workflow → Analyze… and run it to see a scene with no close-up, or an angle nobody covered, while the cast and crew are still there to fix it.
+A shot list and continuity notes are only useful read together: the Continuity pass builds a grid of scenes against camera angles from the Scene Log data already on your clips, and counts the takes in each cell. Choose Workflow → Analyze… and run it to see a scene with no footage from one angle, or far fewer takes from one camera, while the cast and crew are still there to fix it. It doesn't look at shot types. A missing close-up shows up in the Shot List instead, if you planned it there as a Required shot.
 
 See [How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/) for the Shot List, Scene Log and Continuity pass in full, step by step.
 
 ## Handing the paperwork off at the end of the day
 
-Once scene, shot, take and notes are logged on your clips, Report → PDF or HTML turns the whole project into a document with a thumbnail, the technical details and the notes for each clip, the kind of thing you'd hand to a producer alongside a call sheet. Report → CSV does the same as rows for a spreadsheet. None of the three touches your call sheets or release forms; they summarize the footage and the notes attached to it, nothing outside the project.
+Report → PDF or HTML turns the whole project into a document you could hand to a producer alongside a call sheet. It opens with totals and clip counts by category and camera, then lists each clip with its filename, technical details, camera, notes and a thumbnail. Report → CSV gives you rows and columns for a spreadsheet instead. The PDF and HTML reports don't list the scene, shot or take from the Scene Log.
+
+For a report that follows the scenes, choose Workflow → Plan & Deliver → Generate Dailies. It organizes the footage by shooting day, can group it by scene, and highlights the circle takes. It saves as HTML, CSV or plain text.
+
+Neither one touches your call sheets or release forms. They cover the footage in the project and nothing outside it.
 
 ## Read more
 
 - [Shot List](/manual/organizing-media/#shot-list) — planning shots, importing a list from CSV, and matching captured clips to it
 - [Import Field Notes](/manual/organizing-media/#import-field-notes) — matching timestamped notes to clips by creation time
 - [Generating Reports](/manual/reports/#generating-reports) — the PDF, HTML and CSV formats, and what each contains
+- [Dailies Report](/manual/reports/#dailies-report) — grouping by scene and camera, circle takes, and the output formats
 
 ## Other guides
 
