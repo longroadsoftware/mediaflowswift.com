@@ -23,7 +23,7 @@ permalink: /vs/dropbox/
 - **One account, synced everywhere.** Per [Dropbox's plans page](https://www.dropbox.com/plans) (checked 24 December 2026), paid plans give access from anywhere and sync across unlimited devices, so a file you add on the Mac shows up on a phone or a second computer too.
 - **Camera uploads cover more than photos.** Dropbox's guide to [camera uploads](https://help.dropbox.com/create-upload/camera-uploads-overview) (updated 17 September 2026) describes turning on uploads for a connected camera, phone or memory card, with a desktop setting to upload "Photos only" or "Photos and videos."
 - **A safety net on deletions.** The same plans page lists version history and deleted-file recovery, with the number of days it covers rising on its higher plans.
-- **Built to be shared.** Dropbox is made for sending a file or folder to someone else, with password-protected links on its paid plans.
+- **Built to be shared.** Dropbox is made for sending a file or folder to someone else, with password-protected links on some of its paid plans.
 - **Video review and transcripts, for files already in Dropbox.** [Dropbox Replay](https://help.dropbox.com/installs/dropbox-replay) lets other people leave comments on exact frames of a video you share, and the plans page lists video transcripts and closed captions among its video tools.
 
 ## Where it gets harder for camera footage
@@ -87,7 +87,7 @@ A dash means the feature is not offered, or is not described in Dropbox's help c
 
 See [MediaFlowSwift's plans](/#plans) for current pricing. The full app is free to try for 14 days, and one key covers up to three Macs.
 
-Dropbox lists its own current pricing on its [plans page](https://www.dropbox.com/plans) (checked 24 December 2026): a free plan with limited storage, then paid plans priced per person and by storage, with a lower per-month price if you pay for a year at a time. Dropbox's cost can grow with the storage and the number of people on the account. A MediaFlowSwift key covers up to three Macs at one flat price, however much footage you keep.
+Dropbox lists its current prices on its [plans page](https://www.dropbox.com/plans) (checked 24 December 2026): a free plan with limited storage, then paid plans priced per person and by storage, with a lower per-month price if you pay for a year at a time. Dropbox's cost can grow with the storage and the number of people on the account. A MediaFlowSwift key covers up to three Macs at one flat price, however much footage you keep.
 
 ## Which one should you pick?
 
