@@ -52,6 +52,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Keep a listing's rooms, cameras and audio recorder apart | [Organize Real Estate and Airbnb Footage](/guides/organize-real-estate-airbnb-listing-footage-on-mac/) |
 | Keep an interview subject's answers apart from B-roll, and find any quote later | [Organize Documentary Interview Footage](/guides/organize-documentary-interview-footage-on-mac/) |
 | Keep a host, a guest and a screen share apart episode after episode, and find a quote for a highlight | [Organize Podcast Video Footage](/guides/organize-podcast-video-footage-on-mac/) |
+| Sort a weekend of game footage from several phones and a camcorder, and find one kid's plays by name | [Organize Youth Sports Game Footage](/guides/organize-youth-sports-game-footage-on-mac/) |
 | Empty this year's cards and put the year on a shelf drive | [Empty Your Cards and Archive the Year](/guides/empty-memory-cards-and-archive-the-year-mac/) |
 | Know which shelf drive holds an old project | [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/) |
 | Bring a drive you filled by hand into MediaFlowSwift | [Bring Existing Archive Drives into MediaFlowSwift on a Mac](/guides/bring-existing-archive-drives-into-mediaflow/) |
@@ -174,6 +175,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/)**
   Import a main camera, a GoPro and a drone from one event with every copy checked, keep each camera in its own folder, then line them up with Audio Sync for a multicam edit.
+
+- **[How to Organize a Weekend of Youth Sports Game Footage on a Mac](/guides/organize-youth-sports-game-footage-on-mac/)**
+  Import from several parents' phones and a camcorder with every copy checked, keep each game apart, and find one kid's plays fast by name.
 
 - **[How to Organize Real Estate and Airbnb Listing Video Footage on a Mac](/guides/organize-real-estate-airbnb-listing-footage-on-mac/)**
   Import drone, gimbal and phone footage from a listing shoot with every copy checked, keep each room and each property apart, and get a walkthrough ready for MLS or Airbnb fast.
