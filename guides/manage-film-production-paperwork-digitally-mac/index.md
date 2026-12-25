@@ -24,7 +24,7 @@ If a release form belongs to a specific interview subject, scanning it into the 
 
 A shot list is different: it's a plan for footage you haven't shot yet, checked against footage you have. That's worth keeping somewhere that can do the checking for you, rather than on a clipboard you cross items off by hand.
 
-MediaFlowSwift's Shot List does that matching. Choose Workflow → Plan & Deliver → Shot List… to build a list of planned shots, each with a description, an optional scene, an optional shot type (Wide, Medium, Close-Up, Over the Shoulder, Aerial and others) and a Required checkbox. If a shot list already exists as a spreadsheet, Import from CSV… brings it in without retyping it.
+MediaFlowSwift's Shot List does that matching. Choose Workflow → Plan & Deliver → Shot List… to build a list of planned shots, each with a description, an optional scene, an optional shot type (Wide, Medium, Close-Up, Over the Shoulder, Aerial and others) and a Required checkbox. If a shot list already exists as a spreadsheet, save it as CSV and paste its rows into Import from CSV…, so you don't have to retype it.
 
 Once clips are in the project, Auto-Match Clips links each shot item to clips that match it by scene and shot type, and marks it Captured. At the end of a day, Mark Remaining as Missing closes out anything still outstanding, so the list says plainly what was actually covered.
 
@@ -40,7 +40,7 @@ One honest limit: edits made in the Scene Log tab, along with Shot List and Stor
 
 ## Checking you got everything before you leave
 
-A shot list and continuity notes are only useful read together: the Continuity pass builds a grid of scenes against camera angles from the Scene Log data already on your clips, and counts the takes in each cell. Choose Workflow → Analyze… and run it to see a scene with no footage from one angle, or far fewer takes from one camera, while the cast and crew are still there to fix it. It doesn't look at shot types. A missing close-up shows up in the Shot List instead, if you planned it there as a Required shot.
+A shot list and continuity notes are only useful read together: the Continuity pass builds a grid of scenes against camera angles from the Scene Log data already on your clips, and counts the takes in each cell. Choose Workflow → Analyze… and run it to see a scene with no footage from one angle, or far fewer takes from one camera, while the cast and crew are still there to fix it. It doesn't look at shot types. A missing close-up shows up in the Shot List instead, if you planned it there. Mark it Required and the footer warns you in red until it's captured.
 
 See [How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/) for the Shot List, Scene Log and Continuity pass in full, step by step.
 
@@ -69,7 +69,7 @@ Neither one touches your call sheets or release forms. They cover the footage in
 
 ## Keep the footage paperwork with the footage
 
-The Shot List, Scene Log, Continuity pass and reports described above are built into MediaFlowSwift. Download it and try the full version for 14 days, no card required, on macOS 13 or later on an Apple silicon or Intel Mac.
+The Shot List, Scene Log, Continuity pass and reports described above are built into MediaFlowSwift. Download it and try the full version free for 14 days, on macOS 13 or later on an Apple silicon or Intel Mac.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

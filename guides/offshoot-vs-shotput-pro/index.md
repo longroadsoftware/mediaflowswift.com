@@ -36,7 +36,7 @@ ShotPut Pro's own page centers on the PDF report: a document with thumbnails, ge
 
 Imagine Products has sold the app for years under a name many DITs and assistant editors already recognize, which matters for a crew where everyone needs to already know the tool.
 
-ShotPut Pro also runs on older Macs. Its Mac page lists macOS 10.15 and later, while the current OffShoot needs [macOS 13.5 or later](https://docs.hedge.video/offshoot/requirements). Both apps run on Windows as well as Mac.
+The macOS you're on won't decide it. The current ShotPut Pro needs [macOS 13 or later](https://imagineproducts.com/product/shotput-pro/mac), and the current OffShoot needs [macOS 13.5 or later](https://docs.hedge.video/offshoot/requirements). Both companies still offer earlier versions for older Macs. Both apps run on Windows as well as Mac.
 
 Imagine Products also sells ShotPut Studio, a separate app that adds transcoding and cloud upload on top of the same offload, for anyone who needs that and not scripting or S3.
 
@@ -56,9 +56,9 @@ At their base perpetual price, the two cost the same, but they don't include the
 
 ## Which one should you pick?
 
-Pick OffShoot if the job needs several sources and several destinations in one pass, and OffShoot Pro if it needs S3, scripting or an API. Pick ShotPut Pro if you need ASC MHL files without paying for a Pro tier, if your Mac is on a macOS older than 13.5, or if your crew already knows it from past jobs. Both run on Windows as well as Mac, and both make reports with thumbnails, so neither of those is the deciding factor between them.
+Pick OffShoot if the job needs several sources and several destinations in one pass, and OffShoot Pro if it needs S3, scripting or an API. Pick ShotPut Pro if you need ASC MHL files without paying for a Pro tier, or if your crew already knows it from past jobs. Both run on Windows as well as Mac, and both make reports with thumbnails, so neither of those is the deciding factor between them.
 
-Neither app does anything with the footage after the offload: no review, no sorting into folders by what's in each clip, no archive record of which drive holds which project. That's a different job, and it's where [MediaFlowSwift](/) picks up: it checks every file of a card copy with a SHA-256 checksum on import, then sorts clips into category and camera folders, lets you review and rate them, and keeps a record of which numbered drive each archived project went to. An import with Also copy to turned on also leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists). See [MediaFlowSwift vs OffShoot](/vs/offshoot/) and [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) for how it compares to each of these two directly.
+Both are built around the offload. Neither one's product page describes rating your clips or sorting them into folders by what's in each shot. That's a different job, and it's where [MediaFlowSwift](/) picks up: it checks every file of a card copy with a SHA-256 checksum on import, then sorts clips into category and camera folders, lets you review and rate them, and keeps a record of which numbered drive each archived project went to. An import with Also copy to turned on can also leave an [ASC MHL list](/manual/importing-media/#asc-mhl-lists). See [MediaFlowSwift vs OffShoot](/vs/offshoot/) and [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) for how it compares to each of these two directly.
 
 ## Sources
 
