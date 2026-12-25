@@ -7,11 +7,11 @@ updated: "2026-12-24"
 permalink: /guides/offshoot-vs-shotput-pro/
 faq:
   - q: "Do OffShoot and ShotPut Pro verify card copies the same way?"
-    a: "Both verify by checksum rather than by eye. ShotPut Pro's release notes list several checksum choices with xxHash64 as the default; OffShoot performs verified transfers using checksums to and from any storage medium, in Hedge's own documentation. Either one is worth using for that baseline."
+    a: "Both verify by checksum rather than by eye. ShotPut Pro's release notes list several checksum choices with xxHash64 as the default; Hedge's own documentation says OffShoot verifies its transfers with checksums, to and from any type of storage medium. Either one is worth using for that baseline."
   - q: "Which one supports ASC MHL files?"
-    a: "Both do, but at different prices. ShotPut Pro writes ASC MHL files at its base perpetual price of $169. With OffShoot, ASC MHL is a Pro-tier feature ($249 per activation), not included in the base $169 license. Prices checked on each company's own pricing page, 19 October and 5 November 2026."
+    a: "Both do, but at different prices. ShotPut Pro writes ASC MHL files at its base perpetual price of $169. With OffShoot, ASC MHL is a Pro-tier feature ($249 per activation), not included in the base $169 license. Prices checked on each company's own site: OffShoot on 19 October 2026, ShotPut Pro on 5 November 2026."
   - q: "Which one handles many-to-many transfers better?"
-    a: "OffShoot. Point it at several cards and several destination drives, and one click adds all the transfers at once. That many-to-many strength is OffShoot's core design; ShotPut Pro's own page centers on its PDF report instead."
+    a: "OffShoot. Point it at several cards and several destination drives, and one click adds all the transfers at once. Moving a lot of data to a lot of places in one job is its core strength. ShotPut Pro's own page leads with its PDF report."
   - q: "Is there a free version of either one?"
     a: "No. Neither has a free tier. OffShoot has a fully working 10-day trial; ShotPut Pro's demo allows 10 offloads within 30 days and its license covers one computer at a time."
 ---

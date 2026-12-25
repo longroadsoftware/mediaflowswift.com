@@ -9,7 +9,7 @@ faq:
   - q: "Does MediaFlowSwift manage call sheets or release forms?"
     a: "No. Those describe a shoot day or a person, not footage, so a Mac handles them the ordinary way: a template in Pages or Numbers, or a form signed on paper and scanned. Keep them in a Finder folder per shoot day or per subject. MediaFlowSwift is built around the footage, not the schedule or the paperwork trail around it."
   - q: "What's the difference between a shot list and continuity notes in MediaFlowSwift?"
-    a: "A shot list is a plan for footage you haven't shot yet, matched against what you've captured. Continuity notes, kept in the Scene Log tab, record slate details for takes you already have: scene, shot type, take, camera angle and a Circle Take mark. The Shot List tells you what's still missing; the Scene Log tells you what each take actually was."
+    a: "A shot list is a plan for footage you haven't shot yet, matched against what you've captured. The Scene Log tab records the slate details continuity depends on, for takes you already have: scene, shot type, take, camera angle and a Circle Take mark. Written notes come in separately through Import Field Notes. The Shot List tells you what's still missing; the Scene Log tells you what each take actually was."
   - q: "Can I import an existing shot list or field notes instead of retyping them?"
     a: "Yes. A shot list saved as CSV can be pasted into Import from CSV. Field notes, whether a plain-text file with a time and a line or a CSV with timestamp and note columns, go in through Import Field Notes, which matches them to clips by creation time and shows each match as Exact, Probable, Uncertain or Unmatched."
   - q: "Are Shot List and Scene Log edits covered by Undo?"
