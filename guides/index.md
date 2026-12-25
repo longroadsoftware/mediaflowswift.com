@@ -16,6 +16,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 | If you want to… | Read |
 |---|---|
+| Find out where a card that mounts fine actually shows up | [Where Does My SD Card Show Up on a Mac?](/guides/where-does-my-sd-card-show-up-on-a-mac/) |
 | Copy video off an SD card and know every file made it | [Copy Video from an SD Card to a Mac](/guides/copy-video-from-sd-card-to-mac/) |
 | Format a card and be sure the footage is safe | [Is It Safe to Erase Your Card?](/guides/verify-footage-copied-before-erasing-card/) |
 | Stop a re-imported card from doubling up your footage | [Avoid Importing the Same Footage Twice](/guides/avoid-importing-duplicate-footage-twice-mac/) |
@@ -60,15 +61,20 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Find the clip where someone said a phrase | [Search by What Was Said](/guides/search-video-by-what-was-said/) |
 | Line up a field recorder with your camera, without timecode | [Sync a Recorder with Your Camera Footage](/guides/sync-audio-recorder-with-camera-footage-mac/) |
 | Plan shots before you shoot, then check you got every angle | [Digital Shot List and Scene Log](/guides/digital-shot-list-and-scene-log-on-mac/) |
+| Keep call sheets, release forms, continuity notes and shot lists straight, digitally | [Manage Film Production Paperwork Digitally](/guides/manage-film-production-paperwork-digitally-mac/) |
 | Send a director a day's report, or an editor a file | [Dailies Report and Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) |
 | Get organized clips into Final Cut Pro with keywords and camera names | [Import into Final Cut Pro with Keywords](/guides/import-footage-into-final-cut-pro-with-keywords/) |
 | See where each clip was shot | [Find Where Footage Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) |
 | Write a YouTube title, description and chapters | [YouTube Title, Chapters and Tags](/guides/write-youtube-title-description-chapters-tags/) |
+| See OffShoot and ShotPut Pro compared to each other, not to MediaFlowSwift | [OffShoot vs ShotPut Pro](/guides/offshoot-vs-shotput-pro/) |
 
 ## Before you erase a card
 
 - **[How MediaFlowSwift Proves Every Copy](/proof/)**
   What gets checksummed, read back and recorded at import, at organize, and right before a delete — in the version you can download today.
+
+- **[Where Does My SD Card Show Up on a Mac?](/guides/where-does-my-sd-card-show-up-on-a-mac/)**
+  For a card that mounts fine: the Finder sidebar and Desktop, Photos opening on its own, Disk Utility, and where the clip files actually sit.
 
 - **[How to Copy Video from an SD Card to a Mac (and Check It All Came Across)](/guides/copy-video-from-sd-card-to-mac/)**
   Finder, Image Capture and Photos all copy a card. What each is good for, what can go wrong, and how to know every file made it.
@@ -210,6 +216,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/)**
   Plan shots before you shoot, log scene, shot type, take and camera angle as you capture, then run the Continuity pass to see what's still missing before you leave.
 
+- **[How to Manage Film Production Paperwork Digitally on a Mac](/guides/manage-film-production-paperwork-digitally-mac/)**
+  Call sheets and release forms stay ordinary Mac documents; the Shot List, Scene Log, Import Field Notes and Continuity pass keep shot lists and continuity notes with the clips they're about.
+
 - **[How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/)**
   A by-day report for a director to read, and a separate export for your editor's software.
 
@@ -248,6 +257,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 
 - **[MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/)**
   Both prove a card copy. ShotPut Pro stops at the offload and report; what MediaFlowSwift adds, and what each costs.
+
+- **[OffShoot vs ShotPut Pro](/guides/offshoot-vs-shotput-pro/)**
+  The two rival offload tools compared to each other, not to MediaFlowSwift, with each one's own price and MediaFlowSwift mentioned once at the end.
 
 - **[MediaFlowSwift vs ShotPut Studio](/vs/shotput-studio/)**
   ShotPut Studio adds transcoding, cloud upload and reporting to the offload; what MediaFlowSwift adds for review, sorting and archiving instead.
