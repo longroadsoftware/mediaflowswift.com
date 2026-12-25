@@ -24,23 +24,27 @@ ShotPut Pro describes itself as making "[lightning fast verified offloads and me
 
 So if a client asks for an ASC MHL file, that means ShotPut Pro or OffShoot Pro, not the base OffShoot license.
 
-## What does OffShoot do that ShotPut Pro doesn't?
+## What is OffShoot best at?
 
-OffShoot's core strength is moving a lot of data to a lot of places in one job: several sources to several destinations at once. Point it at three cards and two drives, and one click adds all six transfers. Its Pro tier adds ASC MHL files, S3 transfers, scripting and an API, and copy engines for cameras such as the Alexa 35 using Codex media.
+OffShoot's core strength is moving a lot of data to a lot of places in one job: several sources to several destinations at once. Point it at three cards and two drives, and one click adds all six transfers. Its Pro tier adds ASC MHL files, S3 transfers, scripting and an API, and copy engines for cameras such as the Alexa 35 using Codex media. (ShotPut Pro's release notes list Codex support too, so that one isn't a tiebreaker.)
 
-OffShoot also has Connect, a free companion for watching a transfer's progress from another device.
+OffShoot also has Connect, a free browser companion for watching transfers.
 
-## What does ShotPut Pro do that OffShoot doesn't?
+## What is ShotPut Pro best at?
 
-ShotPut Pro's own page centers on the PDF report: a document with thumbnails, generated from the offload, meant to hand to a producer or a client as proof the day's cards were copied. Imagine Products has sold the app for years under a name many DITs and assistant editors already recognize, which matters for a crew where everyone needs to already know the tool.
+ShotPut Pro's own page centers on the PDF report: a document with thumbnails, generated from the offload, meant to hand to a producer or a client as proof the day's cards were copied. OffShoot makes reports too: since version 26.1 it can turn its transfer logs into [a report with clip thumbnails](https://docs.hedge.video/offshoot/features/reports). So a report on its own doesn't settle it.
 
-ShotPut Pro runs on Intel Macs as well as Apple silicon ones, and on Windows. Imagine Products also sells ShotPut Studio, a separate app that adds transcoding and cloud upload on top of the same offload, for anyone who needs that and not scripting or S3.
+Imagine Products has sold the app for years under a name many DITs and assistant editors already recognize, which matters for a crew where everyone needs to already know the tool.
+
+ShotPut Pro also runs on older Macs. Its Mac page lists macOS 10.15 and later, while the current OffShoot needs [macOS 13.5 or later](https://docs.hedge.video/offshoot/requirements). Both apps run on Windows as well as Mac.
+
+Imagine Products also sells ShotPut Studio, a separate app that adds transcoding and cloud upload on top of the same offload, for anyone who needs that and not scripting or S3.
 
 ## How do they handle a DIT's actual workflow?
 
-Both have presets, so a recurring job doesn't need setting up again each time. OffShoot's presets can rename files and sort them into new folders. ShotPut Pro saves destinations as presets, and its PDF report is the record of what was copied.
+Both have presets, so a recurring job doesn't need setting up again each time. OffShoot can rename files and sort them into new folders. ShotPut Pro saves destinations as presets, and its presets can rename files too.
 
-Where a job needs many-to-many transfers in one pass, that favors OffShoot. S3 favors OffShoot Pro. Where the deliverable is a PDF report with thumbnails that a line producer can open on a phone, that favors ShotPut Pro.
+Where a job needs many-to-many transfers in one pass, that favors OffShoot. S3 favors OffShoot Pro. Where a client wants an ASC MHL file and you'd rather not pay for a Pro tier, that favors ShotPut Pro. If the deliverable is a report with thumbnails, either one can make it, so run a card through both trials and see which report you'd rather hand over.
 
 ## What does each one cost?
 
@@ -52,16 +56,18 @@ At their base perpetual price, the two cost the same, but they don't include the
 
 ## Which one should you pick?
 
-Pick OffShoot if the job needs several sources and several destinations in one pass, and OffShoot Pro if it needs S3, scripting or an API. Pick ShotPut Pro if the deliverable is a PDF offload report with thumbnails, if you need ASC MHL files without paying for a Pro tier, or if your crew already knows it from past jobs. Both run on Windows as well as Mac, so that isn't the deciding factor between them.
+Pick OffShoot if the job needs several sources and several destinations in one pass, and OffShoot Pro if it needs S3, scripting or an API. Pick ShotPut Pro if you need ASC MHL files without paying for a Pro tier, if your Mac is on a macOS older than 13.5, or if your crew already knows it from past jobs. Both run on Windows as well as Mac, and both make reports with thumbnails, so neither of those is the deciding factor between them.
 
-Neither app does anything with the footage after the offload: no review, no sorting into folders by what's in each clip, no archive record of which drive holds which project. That's a different job, and it's where [MediaFlowSwift](/) picks up: it checks every file of a card copy with a SHA-256 checksum on import, then sorts clips into category and camera folders, lets you review and rate them, and keeps a record of which numbered drive each archived project went to. See [MediaFlowSwift vs OffShoot](/vs/offshoot/) and [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) for how it compares to each of these two directly.
+Neither app does anything with the footage after the offload: no review, no sorting into folders by what's in each clip, no archive record of which drive holds which project. That's a different job, and it's where [MediaFlowSwift](/) picks up: it checks every file of a card copy with a SHA-256 checksum on import, then sorts clips into category and camera folders, lets you review and rate them, and keeps a record of which numbered drive each archived project went to. An import with Also copy to turned on also leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists). See [MediaFlowSwift vs OffShoot](/vs/offshoot/) and [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) for how it compares to each of these two directly.
 
 ## Sources
 
 - [OffShoot overview, Hedge's own documentation](https://docs.hedge.video/offshoot/overview)
+- [OffShoot reports, Hedge's own documentation](https://docs.hedge.video/offshoot/features/reports) (checked 24 December 2026)
+- [OffShoot system requirements, Hedge's own documentation](https://docs.hedge.video/offshoot/requirements) (checked 24 December 2026)
 - [OffShoot product and pricing page, hedge.co](https://hedge.co/products/offshoot) (prices checked 19 October 2026)
 - [ShotPut Pro product page, Imagine Products](https://imagineproducts.com/product/shotput-pro)
-- [ShotPut Pro for Mac, prices, demo limits and release notes](https://imagineproducts.com/product/shotput-pro/mac) (prices checked 5 November 2026)
+- [ShotPut Pro for Mac, prices, demo limits, system requirements and release notes](https://imagineproducts.com/product/shotput-pro/mac) (prices checked 5 November 2026; requirements and release notes checked 24 December 2026)
 - [ASC Media Hash List, American Society of Cinematographers](https://theasc.com/mitc/asc-media-hash-list/)
 
 ## Other guides

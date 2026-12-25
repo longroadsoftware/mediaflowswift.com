@@ -45,6 +45,10 @@ Open Image Capture (in Applications) to see or change that:
 
 If Photos does open, it's showing you the photos and videos it found on the card for you to import into your Photos library, which is a different thing from browsing the card's own folders in Finder.
 
+## Where does an SD card show up in Disk Utility?
+
+Open Disk Utility (in Applications → Utilities) and choose View → Show All Devices. The card is in the list on the left, even when Finder isn't showing it. You're only there to look, so leave Erase alone: it wipes the card.
+
 ## Where do the actual clip files live on the card?
 
 Camera clips are almost never sitting loose at the top level of the card. Most cameras use a DCIM folder, following a convention most digital cameras share. Some, including Sony, also use a PRIVATE folder for video. The exact path depends on which camera shot the card, down to the brand.
@@ -53,7 +57,7 @@ If the card looks empty in Finder but Get Info says space is used, the files are
 
 ## Where does the card show up in MediaFlowSwift?
 
-Once a card is mounted, in the Import sheet it's listed under Cards & drives. If it's mounted in Finder but not listed there, click Rescan. MediaFlowSwift reads a card's files to copy them; it doesn't change where macOS mounts the card or anything about Finder's own view of it.
+Once a card is mounted, in the Import sheet it's listed under Cards & drives. If it's mounted in Finder but not listed there, click Rescan. An import only reads the card. It doesn't change where macOS mounts the card or anything about Finder's own view of it.
 
 ## Why can't I find my clips even though the card shows up?
 

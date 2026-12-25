@@ -46,7 +46,7 @@ See [How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-sho
 
 ## Handing the paperwork off at the end of the day
 
-Report → PDF or HTML turns the whole project into a document you could hand to a producer alongside a call sheet. It opens with totals and clip counts by category and camera, then lists each clip with its filename, technical details, camera, notes and a thumbnail. Report → CSV gives you rows and columns for a spreadsheet instead. The PDF and HTML reports don't list the scene, shot or take from the Scene Log.
+Workflow → Plan & Deliver → Report, set to PDF or HTML, turns the whole project into a document you could hand to a producer alongside a call sheet. It opens with totals and clip counts by category and camera, then lists each clip with its filename, technical details, camera, notes and a thumbnail. The CSV format gives you rows and columns for a spreadsheet instead. The PDF and HTML reports don't list the scene, shot or take from the Scene Log.
 
 For a report that follows the scenes, choose Workflow → Plan & Deliver → Generate Dailies. It organizes the footage by shooting day, can group it by scene, and highlights the circle takes. It saves as HTML, CSV or plain text.
 
