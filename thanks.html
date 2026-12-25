@@ -105,11 +105,14 @@
 <script src="paddle-config.js"></script>
 <script>
 /* Paddle sends the buyer here with ?_ptxn=<transaction id>. The license service turns that number and the
- * buyer's email into a key. The webhook usually gets there first; if not, the service reads the transaction from Paddle itself. */
+ * buyer's email into a key. The webhook usually gets there first; if not, the service reads the transaction from Paddle itself.
+ * The app's trial checkout (MediaFlowSwift 1.14, LON-6795) adds ?trial=1. That alone proves nothing, so the page
+ * says a trial has started only once the service has given the key for this transaction and email (LRS-9470). */
 (function () {
   var cfg = window.MediaFlowPaddle;
-  var taken = window.MediaFlowUrl.takeParams(["_ptxn", "transaction_id"], true); // a reload still shows the key
+  var taken = window.MediaFlowUrl.takeParams(["_ptxn", "transaction_id", "trial"], true); // a reload still shows the key
   var txn = taken._ptxn || taken.transaction_id || "";
+  var trialHint = taken.trial === "1";
   var status = document.getElementById("status");
   var lead = document.getElementById("lead");
   var keybox = document.getElementById("keybox");
@@ -127,11 +130,20 @@
     say(text);
   }
 
-  function show(key) {
+  /* The service's answer does not say whether the purchase is a trial yet; if it ever does (body.trial), that
+   * decides. Until then, the app's trial=1 counts only with the key the service just gave for this transaction.
+   *
+   * The trial's charge and cancel sentence is from the 1.14 Terms Mike approved (VideoProductionManager#2174,
+   * docs/legal/terms.md), without its last clause, which points to Settings > Plan: the manual/ here has no
+   * Manage Subscription... button there until the 1.14 guide import (LRS-9749). The receipt link is in both. */
+  function show(body) {
+    var trial = typeof body.trial === "boolean" ? body.trial : trialHint;
     ask.hidden = true;
-    keyEl.textContent = key;
+    keyEl.textContent = body.key;
     keybox.hidden = false;
-    lead.textContent = "Your payment went through. Here is your license key; keep it somewhere safe.";
+    lead.textContent = trial
+      ? "Your 14-day free trial has started. Unless you cancel first, Paddle charges that card for the plan shown at checkout when the 14 days end; the link to cancel is on every receipt. Here is your license key; keep it somewhere safe."
+      : "Your payment went through. Here is your license key; keep it somewhere safe.";
     say("");
   }
 
@@ -144,9 +156,12 @@
   });
 
   if (!/^txn_[a-z0-9]{26}$/.test(txn)) {
+    lead.textContent = ""; // nothing was looked up, so no payment or key is claimed
     say("This page needs the transaction number from your receipt. Use Lost your key? to look it up.");
     return;
   }
+  // A trial has no payment yet: until the key confirms which it was, the lead says only what fits both.
+  if (trialHint) lead.textContent = "Your license key is on its way.";
   var base = cfg.environment().licenceService;
   if (!base) {
     say("Your key will be emailed to you shortly. Transaction " + txn + ". If it has not arrived within an hour, email support@mediaflowswift.com with that number.");
@@ -158,9 +173,9 @@
     tries += 1;
     window.MediaFlowKey.lookup(base, txn, email)
       .then(function (res) {
-        if (res.body && res.body.ok && res.body.key) return show(res.body.key);
+        if (res.body && res.body.ok && res.body.key) return show(res.body);
         if (res.status === 409 && tries < 6) {
-          say("Paddle is still confirming the payment. Checking again in a moment…");
+          say("Paddle is still confirming your checkout. Checking again in a moment…");
           return setTimeout(fetchKey, 5000);
         }
         if (res.status === 404) return askEmail("No purchase matches that number and email address. Enter the email address you used at checkout; it is on your receipt.");

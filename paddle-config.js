@@ -16,6 +16,14 @@ window.MediaFlowPaddle = (function () {
       prices: {
         studio: { month: "pri_01m4mgp3bc5b6nfmng3m14z1st", year: "pri_01m4mgp3s30ryms10xj4k56jk8" },
         pro:    { month: "pri_01m4mgp59ad0rdbw6fcx24hsnw", year: "pri_01m4mgp5yt268k9bd4pp242nvh" }
+      },
+      // The same plans with a 14-day trial and a card up front (Mike's decision of 2026-12-10, LRS-6790; ids from
+      // LRS-6793), sold only to a checkout the app opened with its one-time claim token (MediaFlowSwift 1.14, LRS-6795).
+      // Every trial is of Studio Pro; the plan picked here is the one that starts, and is charged, when it ends.
+      // Same amounts as above, and they must stay so: the plan cards show the prices above to a trial visitor too.
+      trialPrices: {
+        studio: { month: "pri_01m9ggbw0qz6wbkk0121wtszv7", year: "pri_01m9ggbvw4fmn98k520x27je1n" },
+        pro:    { month: "pri_01m9ggbvqftengszd470k3s652", year: "pri_01m9ggbvht2p0c1ar49g5g3mdd" }
       }
     },
     production: {
@@ -24,6 +32,10 @@ window.MediaFlowPaddle = (function () {
       prices: {
         studio: { month: "pri_01m4mhm37z25v41ja1x2pa76ks", year: "pri_01m4mhm3q1q66zjeze0f8g4aqa" },
         pro:    { month: "pri_01m4mhm4xr2es76r2xadgpp0d1", year: "pri_01m4mhm5fyefrj2wh81j3pqwh0" }
+      },
+      trialPrices: {
+        studio: { month: "pri_01m9ggbzvtbvhc94k72pedqyvj", year: "pri_01m9ggbzqef2xex6qr5scdfxmk" },
+        pro:    { month: "pri_01m9ggbzh7fsfkwndtjt9pt560", year: "pri_01m9ggbzbt7y6y55cv20zwh1w7" }
       }
     }
   };
