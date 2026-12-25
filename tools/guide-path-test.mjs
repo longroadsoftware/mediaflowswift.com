@@ -6,6 +6,8 @@
    (_data/camera_guides.yml) ends with one Other camera guides list: every other camera guide, then the download page,
    each link landing on that guide (LRS-9012); other guides have no such list.
    A guide with howto_steps shows them as one numbered list, and its HowTo JSON-LD names the same steps (LRS-9605).
+   A guide with a faq list is served with exactly one FAQPage, asking and answering what its front matter does, in the
+   same order; a guide without one has no FAQPage (LRS-10134).
 
      node tools/guide-path-test.mjs                                  every guide linked from /guides/
      node tools/guide-path-test.mjs organize-blackmagic-camera-footage-on-mac [...]   just these
@@ -105,10 +107,11 @@ try {
           `${page.status} ${page.url.pathname} "${h1Of(page.html)}"`);
       }
     }
+    const front = sources.get(where + "index.html")?.front ?? {};
+    const blocks = [...guide.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     // 6. The steps a search engine is given (HowTo JSON-LD) are the front matter's, and one numbered list on the page.
-    const steps = (sources.get(where + "index.html")?.front?.howto_steps ?? []).map(straight);
+    const steps = (front.howto_steps ?? []).map(straight);
     if (steps.length) {
-      const blocks = [...guide.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
       const howtos = blocks.filter((b) => b["@type"] === "HowTo");
       const same = (list) => JSON.stringify(list) === JSON.stringify(steps);
       ok(`${where}: one HowTo with the ${steps.length} steps`, howtos.length === 1 && same(howtos[0].step.map((s) => straight(s.text))));
@@ -116,7 +119,16 @@ try {
         .map((ol) => [...ol[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((li) => straight(li[1]).trim()));
       ok(`${where}: those steps are a numbered list on the page`, shown.some(same));
     }
-    console.log(`${fail === before ? "ok  " : "FAIL"} ${where} (${links.length} links${camera ? `, ${lists.length && linksOf(lists[0]).length} in Other camera guides` : ""})`);
+    // 7. The questions a search engine is given (FAQPage JSON-LD) are the front matter's, word for word and in order.
+    const faq = front.faq ?? [];
+    const faqPages = blocks.filter((b) => b["@type"] === "FAQPage");
+    ok(`${where}: ${faq.length ? "one" : "no"} FAQPage`, faqPages.length === (faq.length ? 1 : 0), `${faqPages.length} found`);
+    if (faq.length && faqPages.length) {
+      const served = faqPages[0].mainEntity.map((e) => ({ q: e.name, a: e.acceptedAnswer.text }));
+      ok(`${where}: FAQPage has the ${faq.length} questions and answers in its front matter`,
+        JSON.stringify(served) === JSON.stringify(faq.map(({ q, a }) => ({ q, a }))), `\n  served ${JSON.stringify(served)}`);
+    }
+    console.log(`${fail === before ? "ok  " : "FAIL"} ${where} (${links.length} links${faq.length ? `, ${faq.length} FAQ questions` : ""}${camera ? `, ${lists.length && linksOf(lists[0]).length} in Other camera guides` : ""})`);
   }
 } finally {
   await mf.dispose();
