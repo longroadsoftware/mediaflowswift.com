@@ -1,9 +1,11 @@
 /* Download card (download.html): the manifest fills the version, size and date, the button goes through
    our counter (/get), and the "check it yourself" section shows with our SHA-256 only when the manifest has one.
    If the manifest can't load, the card says so and the check section stays hidden. Runs the page's inline
-   script in a small fake browser. No install:
+   script in a small fake browser, and follows the Windows button through the site Worker to the installer. No install:
      node tools/download-card-test.mjs            (from the repo root) */
 import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 
 let pass = 0, fail = 0;
 function ok(name, cond) { if (cond) { pass++; } else { fail++; console.log("FAIL:", name); } }
@@ -64,9 +66,10 @@ ok("manifest missing: check section stays hidden", down.check.hidden === true);
 // Windows card: hidden until downloads/latest-windows.json exists (Windows 1.0 hasn't shipped), since the
 // Mac card's "being prepared" fallback would be the wrong message for an OS we never offered at all.
 const winScript = html.match(/<script>\s*\/\* The Windows card[\s\S]*?<\/script>/)[0].replace(/^<script>|<\/script>$/g, "");
-ok("Windows keybox starts hidden", /<div class="keybox" id="release-windows" hidden/.test(html));
+ok("Windows keybox starts hidden", /<div class="keybox" id="release-windows" role="region" hidden/.test(html));
 ok("Windows fingerprint element inside its own check section", /id="check-windows"[\s\S]*<code class="fingerprint" id="sha-windows"><\/code>[\s\S]*<\/section>/.test(html));
-ok("Get-FileHash command shown", html.includes("<kbd>Get-FileHash</kbd>"));
+// Get-FileHash prints capitals; the page shows lowercase, so the command has to lowercase its answer to "match exactly".
+ok("PowerShell command prints only the hash, in lowercase", /<kbd>\(Get-FileHash<\/kbd>[^<]*drag the \.msi[^<]*<kbd>\)\.Hash\.ToLower\(\)<\/kbd>/.test(html));
 ok("#release-windows shares the download card's padding and fingerprint styling", /#release, #release-windows \{ padding: 1\.618rem; \}/.test(css) && /#release code\.fingerprint, #release-windows code\.fingerprint \{/.test(css));
 
 const winManifest = { version: "1.16", build: 512, url: "https://mediaflowswift.com/downloads/windows/MediaFlowSwift-1.16.msi",
@@ -74,7 +77,7 @@ const winManifest = { version: "1.16", build: 512, url: "https://mediaflowswift.
 
 async function runWindows(fetchImpl) {
   const els = { "version-windows": el(), "meta-windows": el(), "get-windows": el({ href: "#", "aria-disabled": "true" }),
-    "sha-windows": el(), "release-windows": el({ hidden: true }) };
+    "sha-windows": el(), "release-windows": el({ hidden: true }), "windows-coming": el() };
   const document = { getElementById: id => els[id] };
   new Function("document", "fetch", winScript)(document, fetchImpl);
   await tick();
@@ -88,12 +91,38 @@ ok("Windows button links straight to the installer", winGood["get-windows"].href
 ok("Windows button enabled", winGood["get-windows"]._a["aria-disabled"] === undefined);
 ok("Windows SHA-256 shown", winGood["sha-windows"].textContent === winManifest.sha256);
 ok("Windows card revealed", winGood["release-windows"].hidden === false);
+ok("\"Windows version is coming\" line goes once it's here", winGood["windows-coming"].hidden === true);
 
 const winDown = await runWindows(() => Promise.resolve({ ok: false, status: 404 }));
 ok("no Windows release yet: card stays hidden", winDown["release-windows"].hidden === true);
+ok("no Windows release yet: the coming line stays", winDown["windows-coming"].hidden === false);
 
 const winBad = await runWindows(() => Promise.resolve({ ok: true, json: () => Promise.resolve({ ...winManifest, sha256: undefined }) }));
 ok("Windows manifest missing a hash: card stays hidden", winBad["release-windows"].hidden === true);
+const winUpper = await runWindows(() => Promise.resolve({ ok: true, json: () => Promise.resolve({ ...winManifest, sha256: "A".repeat(64) }) }));
+ok("Windows hash not in the lowercase form the command prints: card stays hidden", winUpper["release-windows"].hidden === true);
+
+// Follow the Windows button to its final answer: the address the card puts on it goes through the real site Worker,
+// with only GitHub faked, and the bytes that come back must hash to what the card shows.
+execFileSync("python3", ["tools/build-ask-index.py"], { stdio: "pipe" }); // worker.js needs this built file (not committed)
+const { default: worker } = await import("../cloudflare/worker.js");
+const msi = Buffer.from("a stand-in for the installer's bytes");
+const msiManifest = { ...winManifest, size: msi.length, sha256: createHash("sha256").update(msi).digest("hex") };
+async function press(m) {
+  const card = await runWindows(() => Promise.resolve({ ok: true, json: () => Promise.resolve(m) }));
+  const real = globalThis.fetch;
+  globalThis.fetch = async url => String(url) === winManifest.download ? new Response(msi, { status: 200 }) : new Response("missing", { status: 404 });
+  try {
+    const env = { ASSETS: { fetch: async () => new Response("not found", { status: 404 }) } };
+    const res = await worker.fetch(new Request(card["get-windows"].href), env, { waitUntil() {} });
+    return { card, res, bytes: Buffer.from(await res.arrayBuffer()) };
+  } finally { globalThis.fetch = real; }
+}
+const got = await press(msiManifest);
+ok("Windows button answers 200 with an installer", got.res.status === 200 && got.res.headers.get("Content-Type") === "application/x-msi");
+ok("the installer's SHA-256 is the one on the card", createHash("sha256").update(got.bytes).digest("hex") === got.card["sha-windows"].textContent);
+const gone = await press({ ...msiManifest, version: "1.17", url: winManifest.url.replace("1.16", "1.17") });
+ok("a manifest naming an installer that isn't there is a 404", gone.res.status === 404);
 
 // send-to-mac.js: with a share sheet, a tap shares the download page instead of opening mail; without one, the mailto stays.
 const sendJs = fs.readFileSync("send-to-mac.js", "utf8");

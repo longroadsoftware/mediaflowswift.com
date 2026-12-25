@@ -99,13 +99,13 @@
     </section>
   </div>
 
-  <div class="keybox" id="release-windows" hidden aria-labelledby="release-windows-title">
+  <div class="keybox" id="release-windows" role="region" hidden aria-labelledby="release-windows-title">
     <span class="tag" id="release-windows-title">Current version — Windows</span>
     <p class="key"><strong id="version-windows"></strong> <span class="note" id="meta-windows"></span></p>
     <a class="cta" id="get-windows" href="#" aria-disabled="true">Download for Windows</a>
     <section class="verify" id="check-windows">
       <h2>Check it before you run it</h2>
-      <p class="verify-intro">Windows isn&rsquo;t signed yet, so Windows may warn you about it. This SHA-256 is the only way to tell our installer from a changed one. In PowerShell, type <kbd>Get-FileHash</kbd> and a space, drag the .msi onto the window and press Enter.</p>
+      <p class="verify-intro">This installer isn&rsquo;t signed yet, so Windows may warn you before it runs. This SHA-256 is the only way to tell our installer from a changed one. In PowerShell, type <kbd>(Get-FileHash</kbd> and a space, drag the .msi onto the window, then type <kbd>).Hash.ToLower()</kbd> and press Enter.</p>
       <p class="verify-match">It should match this exactly:</p>
       <code class="fingerprint" id="sha-windows"></code>
     </section>
@@ -113,7 +113,7 @@
 
   <h2>Requirements</h2>
   <ul>
-    <li>macOS 13 Ventura or later, on an Apple silicon or Intel Mac. A Windows version is coming: <a href="/#coming">we&rsquo;ll notify you when it&rsquo;s ready</a>.</li>
+    <li>macOS 13 Ventura or later, on an Apple silicon or Intel Mac.<span id="windows-coming"> A Windows version is coming: <a href="/#coming">we&rsquo;ll notify you when it&rsquo;s ready</a>.</span></li>
     <li>Signed with an Apple Developer ID and notarized by Apple, so macOS opens it without a fuss.</li>
     <li>No account, no sign-in. From version 1.13, clicking Start Free Trial <a href="/privacy.html#trial-check">registers the trial with our license service</a>. The <a href="/privacy.html">privacy page</a> lists every time the app contacts us, and exactly what is sent.</li>
   </ul>
@@ -189,13 +189,14 @@
 /* The Windows card: downloads/latest-windows.json, written by tools/publish-windows-release.sh with each
    Windows release. The whole card stays hidden until that file exists, since Windows 1.0 hasn't shipped yet.
    Windows isn't code-signed (LRS-574), so this SHA-256 is the only way to tell our installer from a changed
-   one; the app's Windows Security Help page tells people to check it here before they run the installer. */
+   one; the app's Windows Security Help page tells people to check it here before they run the installer.
+   The hash is lowercase, and Get-FileHash prints capitals, so the command on the card lowercases it to match. */
 (function () {
   var box = document.getElementById("release-windows");
   fetch("/downloads/latest-windows.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
     .then(function (m) {
-      if (!m || !m.version || !m.url || !m.size || !m.sha256) throw new Error("bad manifest");
+      if (!m || !m.version || !m.url || !m.size || !/^[0-9a-f]{64}$/.test(m.sha256)) throw new Error("bad manifest");
       document.getElementById("version-windows").textContent = "MediaFlowSwift " + m.version;
       var mb = Math.round(m.size / 1000000 * 10) / 10;
       document.getElementById("meta-windows").textContent = "· " + mb + " MB" + (m.published ? " · " + m.published : "");
@@ -205,6 +206,7 @@
       get.removeAttribute("aria-disabled");
       get.textContent = "Download MediaFlowSwift " + m.version + " for Windows";
       document.getElementById("sha-windows").textContent = m.sha256;
+      document.getElementById("windows-coming").hidden = true; // it's here now
       box.hidden = false;
     })
     .catch(function () { box.hidden = true; });
