@@ -10,6 +10,7 @@ The public website for MediaFlowSwift, hosted on **Cloudflare** since 2026-11-11
 - `site.js` — loaded (defer) on every page and layout: header shadow and progress line, the home page's lit menu link for the section on screen, scroll-in reveals, the hero's REC timecode. Optional: with it off, every page still reads and works
 - `paddle-config.js` — the plans, price ids and client-side tokens for sandbox and live; edit prices here and nowhere else
 - `pricing.js` — the Plans section: local prices from Paddle, monthly/yearly toggle, Buy buttons opening Paddle's overlay checkout
+- `forever.js` — loaded by the home and compare pages: shows everything marked `data-forever` (and adds the two one-time offers to the home page's structured data) only once both live Forever price ids are in `paddle-config.js`. `node tools/forever-path-test.mjs` walks both states; run it with `--go-live` before merging the change that puts Forever on sale
 - `thanks.html` — where Paddle sends a buyer; shows the licence key from the licence service
 - `key.html` — Lost your key: the key again from the transaction number on a Paddle receipt and the email address used at checkout
 - `key-lookup.js` — the one key lookup for `thanks.html` and `key.html`: sends the transaction number and email to the licence service in a POST body, and keeps the checkout email in the tab's sessionStorage only (never in an address or analytics)
