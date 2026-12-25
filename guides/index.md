@@ -51,6 +51,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Keep a main camera, a GoPro and a drone apart at any multi-camera event | [Organize Multi-Camera Event Footage](/guides/multi-camera-event-footage-workflow/) |
 | Keep a listing's rooms, cameras and audio recorder apart | [Organize Real Estate and Airbnb Footage](/guides/organize-real-estate-airbnb-listing-footage-on-mac/) |
 | Keep an interview subject's answers apart from B-roll, and find any quote later | [Organize Documentary Interview Footage](/guides/organize-documentary-interview-footage-on-mac/) |
+| Pull the few minutes worth clipping out of a multi-hour stream recording | [Organize Livestream and VOD Footage](/guides/organize-livestream-vod-footage-on-mac/) |
 | Keep a host, a guest and a screen share apart episode after episode, and find a quote for a highlight | [Organize Podcast Video Footage](/guides/organize-podcast-video-footage-on-mac/) |
 | Sort a weekend of game footage from several phones and a camcorder, and find one kid's plays by name | [Organize Youth Sports Game Footage](/guides/organize-youth-sports-game-footage-on-mac/) |
 | Empty this year's cards and put the year on a shelf drive | [Empty Your Cards and Archive the Year](/guides/empty-memory-cards-and-archive-the-year-mac/) |
@@ -187,6 +188,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize Podcast Video Footage on a Mac](/guides/organize-podcast-video-footage-on-mac/)**
   Import a host camera, a guest camera and a screen share without mixing them up, line up sources that weren't started together, and find a quote for a highlight clip by what was said.
+
+- **[How to Organize Livestream and VOD Recording Footage on a Mac](/guides/organize-livestream-vod-footage-on-mac/)**
+  Import a stream recording that saved straight to a folder, find the few minutes worth clipping inside hours of footage with Shorts Finder or a said: search, and pull one out as a clip of its own.
 
 - **[How to Empty Your Memory Cards and Archive the Year's Footage on a Mac](/guides/empty-memory-cards-and-archive-the-year-mac/)**
   A year-end routine, card by card: import what's left with a second copy, clear each card only once it's proved, then archive each project to a numbered drive.
