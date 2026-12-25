@@ -16,7 +16,7 @@ MediaFlowSwift is made and sold by Long Road Software LLC, a Tennessee limited l
 
 A plan gives you the right to install and use MediaFlowSwift on up to three Macs at once, and anyone who uses one of those Macs may use it there. The licence key you receive works on those Macs; a Mac can release only itself to free its place for another, and a fourth Mac needs another key. You may not sell or publish the key, resell, rent or sublicense the app, or remove or work around the parts of it that check your plan.
 
-The free trial is the full Studio Pro app for 14 days, with no card required. When it ends, and when a plan ends, the app keeps opening every project, keeps showing where every clip is, and keeps restoring from archives and copying footage out; new imports, proxies, publishing and the shared server pause until a plan is active.
+The free trial is the full Studio Pro app for 14 days. It starts at checkout with Paddle, our merchant of record, where you add a card; unless you cancel first, Paddle charges that card for the plan shown at checkout when the 14 days end. When the trial ends, and when a plan ends, the app keeps opening every project, keeps showing where every clip is, and keeps restoring from archives and copying footage out; new imports, proxies, publishing and the shared server pause until a plan is active.
 
 ## Your footage and your data
 
