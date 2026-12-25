@@ -163,10 +163,12 @@
         // The thank-you page sends this email with the number: the number alone no longer gets the key (LON-7267).
         // Kept in this tab only (key-lookup.js); never in the address.
         window.MediaFlowKey.remember(txn, event.data && event.data.customer && event.data.customer.email);
+        // Kept now: opening another plan before the redirect below would change trialCheckout (LRS-10223).
+        var trial = trialCheckout;
         // The claim token is one-time: going back to the plans in this tab and buying again must not reuse it (LRS-9716).
-        if (trialCheckout) { claim = null; window.MediaFlowUrl.forgetParams(["claim"]); }
-        say(trialCheckout ? "Your free trial has started. Fetching your license key…" : "Payment complete. Fetching your license key…");
-        setTimeout(function () { window.location.href = thanksUrl(txn, trialCheckout); }, 1500);
+        if (trial) { claim = null; window.MediaFlowUrl.forgetParams(["claim"]); }
+        say(trial ? "Your free trial has started. Fetching your license key…" : "Payment complete. Fetching your license key…");
+        setTimeout(function () { window.location.href = thanksUrl(txn, trial); }, 1500);
       }
       if (event.name === "checkout.error" || event.name === "checkout.payment-error") console.warn(event.name, event);
     }

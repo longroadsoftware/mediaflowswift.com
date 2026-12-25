@@ -44,7 +44,9 @@ function plans(search, { without = [], state = null } = {}) {
   return {
     loc, opened, notice, history,
     buy: (t) => buttons.find(b => b.getAttribute() === t).listeners.forEach(f => f()),
-    complete: () => { callback({ name: "checkout.completed", data: { transaction_id: TXN, customer: { email: EMAIL }, totals: { total: 0 }, currency_code: "USD" } }); timers.forEach(f => f()); }
+    completed: () => callback({ name: "checkout.completed", data: { transaction_id: TXN, customer: { email: EMAIL }, totals: { total: 0 }, currency_code: "USD" } }),
+    redirect: () => timers.splice(0).forEach(f => f()),
+    complete() { this.completed(); this.redirect(); }
   };
 }
 
@@ -96,6 +98,23 @@ const reload = plans("", { state: plans(`?claim=${CLAIM}`).history.state });
 reload.buy("pro");
 ok("unused token: a reload of the plans still finds it (only a completed checkout forgets it)",
   reload.opened.length === 1 && reload.opened[0].customData && reload.opened[0].customData.claim_token === CLAIM);
+
+// Another plan opened in the 1.5 s before the redirect (LRS-10223): the thank-you page still gets the finished
+// checkout's trial flag, not the one of the checkout opened since.
+const quick = plans(`?claim=${CLAIM}`);
+quick.buy("pro");
+quick.completed();
+quick.buy("studio");
+quick.redirect();
+ok("another plan opened before the redirect: the finished trial still goes to the thank-you page as a trial",
+  quick.opened.length === 2 && /[?&]trial=1/.test(quick.loc.href) && quick.loc.href.includes(TXN));
+const quickPaid = plans("");
+quickPaid.buy("pro");
+quickPaid.completed();
+quickPaid.buy("studio");
+quickPaid.redirect();
+ok("another plan opened before the redirect: a finished purchase still goes to the thank-you page as a purchase",
+  quickPaid.opened.length === 2 && !/trial=1/.test(quickPaid.loc.href) && quickPaid.loc.href.includes(TXN));
 
 // No token: the ordinary price, no custom data, the ordinary wording.
 const none = plans("");
