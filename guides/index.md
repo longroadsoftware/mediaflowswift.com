@@ -309,6 +309,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 - **[MediaFlowSwift vs Frame.io](/vs/frame-io/)**
   Frame.io shares cuts with clients and teams and collects their feedback; MediaFlowSwift checks, sorts and archives the footage on your own Mac. Where each fits, and what each costs.
 
+- **[MediaFlowSwift vs Dropbox](/vs/dropbox/)**
+  Dropbox syncs and shares every kind of file across your devices; MediaFlowSwift checks, sorts and keeps camera footage on your own drives. Where each fits, and what each costs.
+
 - **[MediaFlowSwift vs Adobe Lightroom](/vs/lightroom/)**
   Lightroom is a subscription RAW photo catalog with basic video import and no checksum verification; what MediaFlowSwift proves and adds after the card, and how the two fit together.
 
