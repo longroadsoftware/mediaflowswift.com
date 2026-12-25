@@ -7,7 +7,7 @@ updated: "2026-12-24"
 permalink: /guides/organize-livestream-vod-footage-on-mac/
 howto_name: "How to find and pull a highlight clip out of a long stream or VOD recording"
 howto_steps:
-  - 'Import the recording as a Folder source, since a stream usually saves straight to a folder on your Mac rather than onto a card'
+  - 'Import the recording as a Folder source, since a stream usually saves straight to a folder on your Mac rather than onto a card. It has to be an MP4, MOV, M4V or AVI file, so convert an MKV or FLV first'
   - 'Transcribe it: Workflow → Analyze… → Transcribe for the whole project, or Transcribe This Clip on its Transcript tab for one file'
   - 'Open the Workflow Tools tab and check under Shorts for moments it found on its own, or type a said:"phrase" chip into the toolbar search (Cmd+F) to find a specific line'
   - 'Click a moment''s times, or mark In and Out by hand, to set the range'
@@ -16,9 +16,9 @@ faq:
   - q: "Does MediaFlowSwift cut my highlight reel for me?"
     a: "No. Shorts Finder suggests moments in a long recording that could stand on their own, and Create Subclip pulls one out as its own file. Putting several of those moments together into a highlight reel or a montage still happens in your editor; MediaFlowSwift gets you to the raw material faster, it doesn't build the edit."
   - q: "How do I import a stream recording that was never on a card?"
-    a: "Choose File → Import…, and under Source pick Folder instead of Cards & drives. Point it at the folder your streaming software (OBS or similar) saved the recording to, review the file list, and set the Camera picker to the source, for example \"Webcam\" or \"Game Capture\" if you recorded more than one. The file is still checksummed the same way a card import is: read from the source folder, copied, then read back from the drive and compared."
+    a: "Choose File → Import…, and under Source pick Folder instead of Cards & drives. Point it at the folder your streaming software (OBS or similar) saved the recording to, review the file list, and set the Camera picker to the source, for example \"Webcam\" or \"Game Capture\" if you recorded more than one. The recording has to be MP4, MOV, M4V or AVI; an MKV or FLV is left out of the list, so convert it to MP4 first (in OBS, File → Remux Recordings). The copy is checksummed the same way a card import is."
   - q: "How do I find one moment in a four-hour VOD without scrubbing through all of it?"
-    a: "Transcribe the recording, then type a said:\"the phrase\" chip into the toolbar search field (Cmd+F). It searches the transcript for those words in that order and selects the clip. Clicking the result in the Transcript tab's Read view jumps the preview straight to that line, so you're not scrubbing a multi-hour file by eye."
+    a: "Transcribe the recording, then type a said:\"the phrase\" chip into the toolbar search field (Cmd+F). It narrows the list to clips whose transcript has those words in that order. Clicking the line in the Transcript tab's Read view jumps the preview straight to that line, so you're not scrubbing a multi-hour file by eye."
   - q: "Can I tell if my mic cut out partway through a long session?"
     a: "Run the Audio pass in Workflow → Analyze…, then search audio:issues or audio:silent in the toolbar search field. A long recording is flagged the same way a short one is, so a mic that dropped out twenty minutes in turns up in the list instead of waiting for you to notice the gap by ear."
   - q: "What does Shorts Finder actually look at to suggest a moment?"
@@ -26,13 +26,23 @@ faq:
 ---
 # How to Organize Livestream and VOD Recording Footage on a Mac
 
-To organize a livestream or VOD recording on a Mac, import it in MediaFlowSwift as a Folder source rather than a card, since streaming software saves straight to disk. Transcribe it, then either search the transcript with a said: chip or open the Workflow Tools tab's Shorts Finder for moments worth a second look. Mark the range and click Create Subclip to pull it out as a file of its own, ready to cut into a highlight reel.
+To organize a livestream or VOD recording on a Mac, import it in MediaFlowSwift as a Folder source rather than a card, since streaming software saves straight to disk. It needs to be an MP4, MOV, M4V or AVI file, so convert an MKV or FLV first. Transcribe it, then either search the transcript with a said: chip or open the Workflow Tools tab's Shorts Finder for moments worth a second look. Mark the range and click Create Subclip to pull it out as a file of its own, ready to cut into a highlight reel.
 
 Next: what makes a stream recording different from a camera's footage, importing it, finding the good minutes inside hours of recording, catching a mic problem before you build around it, and keeping one session apart from the next.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
+
+## How do I get a highlight clip out of a long recording, start to finish?
+
+1. Import the recording as a Folder source, since a stream usually saves straight to a folder on your Mac rather than onto a card. It has to be an MP4, MOV, M4V or AVI file, so convert an MKV or FLV first
+2. Transcribe it: Workflow → Analyze… → Transcribe for the whole project, or Transcribe This Clip on its Transcript tab for one file
+3. Open the Workflow Tools tab and check under Shorts for moments it found on its own, or type a said:"phrase" chip into the toolbar search (Cmd+F) to find a specific line
+4. Click a moment's times, or mark In and Out by hand, to set the range
+5. Click Create Subclip (or Workflow → Create Subclip…, Cmd+U), then choose Add to This Project to keep it with the recording, or Save to a Folder… to export it on its own
+
+The rest of this guide takes those one at a time.
 
 ## What's different about a stream or VOD recording?
 
@@ -42,15 +52,15 @@ The job afterward is different too. With a camera shoot you're usually picking y
 
 ## How do I import a recording that didn't come off a card?
 
+Check the file type first. Import takes MP4, MOV, M4V and AVI video. OBS can also record to MKV or FLV, and those are left out of the list, with a line at the bottom of the Import sheet counting what was passed over. If yours is an MKV or FLV, choose File → Remux Recordings in OBS to make an MP4 from it, then import the MP4. For next time, you can set OBS to record to MP4 or MOV in its Output settings. The manual has the full list of [what Import leaves out](/manual/importing-media/#what-is-left-out).
+
 1. Choose File → Import…
 2. Under Source, pick Folder instead of Cards & drives
 3. Point it at the folder your streaming software saved the recording to, review the file list, and untick anything you don't need
 4. Set the Camera picker to the source that recorded it. For one source this can just be your name or the show's; for more than one, name each for its role, such as "Webcam" or "Game Capture"
 5. Click Import Selected
 
-The file is checked the same way a card's would be:
-
-> As each file is copied, MediaFlow computes its SHA-256 checksum from the source folder, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two.
+The file is [checked the same way](/manual/importing-media/#every-copy-is-checked) a card's would be. MediaFlowSwift computes a SHA-256 checksum from the original in your folder, writes the copy, then reads the whole copy back from the drive and compares the two.
 
 A multi-hour recording is often a large file. Give it a Category once it's imported, the same way you would a camera clip, so Organize Media knows which folder it belongs in; open Settings › Categories first if "Full Stream" or "VOD" isn't one of your categories yet.
 
@@ -58,7 +68,7 @@ A multi-hour recording is often a large file. Give it a Category once it's impor
 
 Two ways, and they work together:
 
-**Search for something you remember being said.** Transcribe the recording, either the whole project with Workflow → Analyze… → Transcribe or the one file from its Transcript tab, then type a `said:"the phrase"` chip into the toolbar search field (Cmd+F). It searches the transcript for those words in that order and selects the clip; clicking the matching line in the Transcript tab's Read view jumps the preview straight there, so you're not scrubbing a four-hour file by eye.
+**Search for something you remember being said.** Transcribe the recording, either the whole project with Workflow → Analyze… → Transcribe or the one file from its Transcript tab, then type a `said:"the phrase"` chip into the toolbar search field (Cmd+F). It narrows the list to clips whose transcript has those words in that order; clicking the matching line in the Transcript tab's Read view jumps the preview straight there, so you're not scrubbing a four-hour file by eye.
 
 **Let Shorts Finder suggest moments you didn't think to search for.** Select the recording and open the Workflow Tools tab. Under Shorts, MediaFlowSwift lists up to ten moments, 15 to 60 seconds long, that could stand on their own, strongest first, each with a reason:
 
@@ -72,7 +82,7 @@ Once In and Out are set, either from a Shorts Finder moment or marked by hand wi
 
 > Makes part of a video a clip of its own. Mark in and out points to choose the part, then click Create Subclip in the Workflow Tools tab, or choose Workflow → Create Subclip… (Cmd+U) with one video selected.
 
-MediaFlowSwift then asks what to do with it: Add to This Project keeps it alongside the recording it was cut from, analyzed and organized the same way any clip is, so a later Organize Media files it beside the full recording. Save to a Folder… exports it on its own instead, if you're handing it straight to an editor or another app without adding it to the project. Either way, the picture and sound are copied as they are, not re-encoded, so there's no loss of quality and it's quick. A subclip takes the recording's category, camera and tags, but not its rating or select status: you judge the clip on its own.
+MediaFlowSwift then asks what to do with it: Add to This Project keeps it alongside the recording it was cut from, analyzed and organized the same way any clip is, so a later Organize Media files it beside the full recording. Save to a Folder… exports it on its own instead, if you're handing it straight to an editor or another app without adding it to the project. Either way, the picture and sound are usually copied as they are, so there's no loss of quality and it's quick. If that isn't possible for a file, the part is encoded afresh at high quality and the notice tells you. A subclip you add to the project takes the recording's category, camera and tags, but not its rating or Select mark: you judge the clip on its own.
 
 ## How do I catch a mic problem before I build a highlight reel around it?
 
@@ -85,7 +95,7 @@ A regular stream repeats on a schedule, so whatever keeps Tuesday's session apar
 - **One project per session** — name the project for the date or episode, such as "Stream — Dec 23". Nothing from one session ends up in the same project as another, so there's no tag to remember
 - **One library across sessions, with a shared database** — tag every file from a session right after import, for example `dec23`. A `tag:"dec23"` chip in the toolbar search field (Cmd+F) then brings together that session's sources in the open project; across every project, use Edit → Search All Projects… (Cmd+Shift+F) or choose All Projects under the search field with the same tag
 
-Either way, subclips you pull out stay linked to the recording they came from and keep its tag, so a highlight clipped from Tuesday's stream is still findable as part of Tuesday's stream.
+Either way, subclips you add to the project stay linked to the recording they came from and keep its tag, so a highlight clipped from Tuesday's stream is still findable as part of Tuesday's stream.
 
 ## What happens to the full recording once I've clipped it?
 
