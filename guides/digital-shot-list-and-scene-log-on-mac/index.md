@@ -3,7 +3,7 @@ layout: guide
 title: "How to Keep a Digital Shot List and Scene Log on a Mac"
 description: "Build a shot list before you shoot, log each clip's scene and take as you capture it, then run Continuity to see what's still missing before you leave."
 published: "2026-12-19"
-updated: "2026-12-20"
+updated: "2026-12-24"
 permalink: /guides/digital-shot-list-and-scene-log-on-mac/
 faq:
   - q: "What goes in a shot list?"
@@ -13,7 +13,7 @@ faq:
   - q: "How do I match captured clips back to the plan?"
     a: "Auto-Match Clips links clips whose Scene Log scene and/or shot type match each uncaptured item and marks it Captured. At the end of a shoot day, Mark Remaining as Missing flips every Pending item to Missing, giving you a plain record of what was shot and what wasn't."
   - q: "How do I check I got every angle before I leave a location?"
-    a: "Run the Continuity pass: choose Workflow → Analyze… and click Run on the Continuity row. It builds a grid of scenes against cameras from the Scene Log data on your clips and counts the takes in each cell, so a scene with no close-up, or an angle nobody covered, turns up while you can still get it."
+    a: "Run the Continuity pass: choose Workflow → Analyze… and click Run on the Continuity row. It builds a grid of scenes against cameras from the Scene Log data on your clips and counts the takes in each cell, so a scene with no footage from one angle, or far fewer takes from one camera, turns up while you can still get it."
   - q: "Can I find clips by scene later?"
     a: "Yes. Scene is one more way to filter and search the project, alongside category, camera and tags, and the search field reaches the same data with a scene:\"Scene 4\" chip."
 ---
@@ -63,7 +63,7 @@ A shot list tells you what you planned; the Continuity pass tells you what your 
 
 > The Continuity pass shows whether every scene is covered from every angle, so you can decide on a pickup before you leave a location. Choose Workflow → Analyze… and click Run on the Continuity row. MediaFlow builds a grid of scenes (rows) against cameras (columns) from the Scene Log data on your clips and counts the takes in each cell. The column for a clip comes from its Camera angle in the Scene Log; when that is empty, its camera is used.
 
-That's the moment to notice a scene with no close-up, or an angle nobody covered, while the location and the cast or crew are still in front of you.
+That's the moment to notice a scene with no footage from one angle, or far fewer takes from one camera, while the location and the cast or crew are still in front of you.
 
 ## Can I find clips by scene later?
 
