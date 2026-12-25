@@ -51,8 +51,8 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Keep a main camera, a GoPro and a drone apart at any multi-camera event | [Organize Multi-Camera Event Footage](/guides/multi-camera-event-footage-workflow/) |
 | Keep a listing's rooms, cameras and audio recorder apart | [Organize Real Estate and Airbnb Footage](/guides/organize-real-estate-airbnb-listing-footage-on-mac/) |
 | Keep an interview subject's answers apart from B-roll, and find any quote later | [Organize Documentary Interview Footage](/guides/organize-documentary-interview-footage-on-mac/) |
-| Keep a host, a guest and a screen share apart episode after episode, and find a quote for a highlight | [Organize Podcast Video Footage](/guides/organize-podcast-video-footage-on-mac/) |
 | Pull the few minutes worth clipping out of a multi-hour stream recording | [Organize Livestream and VOD Footage](/guides/organize-livestream-vod-footage-on-mac/) |
+| Keep a host, a guest and a screen share apart episode after episode, and find a quote for a highlight | [Organize Podcast Video Footage](/guides/organize-podcast-video-footage-on-mac/) |
 | Empty this year's cards and put the year on a shelf drive | [Empty Your Cards and Archive the Year](/guides/empty-memory-cards-and-archive-the-year-mac/) |
 | Know which shelf drive holds an old project | [Label and Catalog Archive Drives](/guides/label-and-catalog-archive-drives-for-video/) |
 | Bring a drive you filled by hand into MediaFlowSwift | [Bring Existing Archive Drives into MediaFlowSwift on a Mac](/guides/bring-existing-archive-drives-into-mediaflow/) |

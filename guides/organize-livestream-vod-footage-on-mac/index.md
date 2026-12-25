@@ -1,7 +1,7 @@
 ---
 layout: guide
 title: "How to Organize Livestream and VOD Recording Footage on a Mac"
-description: "Pull the few minutes worth clipping out of a multi-hour stream recording, catch a mic that cut out mid-session, and keep one session apart from the next."
+description: "Pull the few minutes worth clipping out of a multi-hour stream recording, check the recording's sound level, and keep one session apart from the next."
 published: "2026-12-24"
 updated: "2026-12-24"
 permalink: /guides/organize-livestream-vod-footage-on-mac/
@@ -18,9 +18,9 @@ faq:
   - q: "How do I import a stream recording that was never on a card?"
     a: "Choose File → Import…, and under Source pick Folder instead of Cards & drives. Point it at the folder your streaming software (OBS or similar) saved the recording to, review the file list, and set the Camera picker to the source, for example \"Webcam\" or \"Game Capture\" if you recorded more than one. The recording has to be MP4, MOV, M4V or AVI; an MKV or FLV is left out of the list, so convert it to MP4 first (in OBS, File → Remux Recordings). The copy is checksummed the same way a card import is."
   - q: "How do I find one moment in a four-hour VOD without scrubbing through all of it?"
-    a: "Transcribe the recording, then type a said:\"the phrase\" chip into the toolbar search field (Cmd+F). It narrows the list to clips whose transcript has those words in that order. Clicking the line in the Transcript tab's Read view jumps the preview straight to that line, so you're not scrubbing a multi-hour file by eye."
+    a: "Transcribe the recording, then type a said:\"the phrase\" chip into the toolbar search field (Cmd+F). It narrows the list to clips whose transcript has those words in that order. Clicking a line's time in the Transcript tab's Read view jumps the preview straight to that line, so you're not scrubbing a multi-hour file by eye."
   - q: "Can I tell if my mic cut out partway through a long session?"
-    a: "Run the Audio pass in Workflow → Analyze…, then search audio:issues or audio:silent in the toolbar search field. A long recording is flagged the same way a short one is, so a mic that dropped out twenty minutes in turns up in the list instead of waiting for you to notice the gap by ear."
+    a: "Not reliably. The Audio pass in Workflow → Analyze… gives the whole recording one flag, and Silent and Low go by its average level. It can tell you the mic was dead or too quiet for nearly the whole session, or that the sound clipped. A short dropout in a long recording can still be flagged Good, so listen through the parts you plan to use."
   - q: "What does Shorts Finder actually look at to suggest a moment?"
     a: "Only what MediaFlowSwift already knows about the clip: HiLights marked on a GoPro while filming, the transcript (laughter, a reaction like \"wow\" or \"no way\", a line ending in an exclamation mark, or a question), five-letter-or-longer words from your own notes said in the clip, and any clip you've already marked Hero, circle take, or four or five stars. Nothing new is read from the file and nothing leaves your Mac to make the suggestion."
 ---
@@ -68,11 +68,11 @@ A multi-hour recording is often a large file. Give it a Category once it's impor
 
 Two ways, and they work together:
 
-**Search for something you remember being said.** Transcribe the recording, either the whole project with Workflow → Analyze… → Transcribe or the one file from its Transcript tab, then type a `said:"the phrase"` chip into the toolbar search field (Cmd+F). It narrows the list to clips whose transcript has those words in that order; clicking the matching line in the Transcript tab's Read view jumps the preview straight there, so you're not scrubbing a four-hour file by eye.
+**Search for something you remember being said.** Transcribe the recording, either the whole project with Workflow → Analyze… → Transcribe or the one file from its Transcript tab, then type a `said:"the phrase"` chip into the toolbar search field (Cmd+F). It narrows the list to clips whose transcript has those words in that order; clicking the matching line's time in the Transcript tab's Read view jumps the preview straight there, so you're not scrubbing a four-hour file by eye.
 
-**Let Shorts Finder suggest moments you didn't think to search for.** Select the recording and open the Workflow Tools tab. Under Shorts, MediaFlowSwift lists up to ten moments, 15 to 60 seconds long, that could stand on their own, strongest first, each with a reason:
+**Let Shorts Finder suggest moments you didn't think to search for.** Select the recording and open the Workflow Tools tab. Under Shorts, MediaFlowSwift lists up to ten moments, 15 to 60 seconds long, that could stand on their own, strongest first, each with a reason.
 
-> The moments come from what MediaFlow already knows about the clip. Nothing new is read from the file and nothing is sent anywhere: HiLights, the transcript (laughter, a reaction such as "wow" or "no way", a line that ends in an exclamation mark, or a question), your own notes, and clips you've already marked Hero, circle take, or four or five stars.
+The reasons come from what MediaFlowSwift already knows about the clip: GoPro HiLights, the transcript (laughter, a reaction such as "wow" or "no way", a line that ends in an exclamation mark, or a question), words from your own notes that were said in the clip, and whether you've marked it Hero, circle take, or four or five stars. It doesn't read anything new from the file, and nothing is sent anywhere.
 
 A recording with no transcript only gets suggestions from HiLights, so transcribe it first if you want the rest. Clicking a moment's times sets In and Out to it and moves the playhead there, so Play plays just that part before you commit to clipping it.
 
@@ -86,14 +86,18 @@ MediaFlowSwift then asks what to do with it: Add to This Project keeps it alongs
 
 ## How do I catch a mic problem before I build a highlight reel around it?
 
-A mic that dropped out, clipped, or picked up too little twenty minutes into a three-hour session is easy to miss until you're already cutting around it. Run Workflow → Analyze…, choose the Audio pass, then search `audio:issues` or `audio:silent` in the toolbar search field. The pass flags clips low, clipping or silent the same way whether the file is three minutes or three hours, so a dead stretch of audio turns up in the list instead of partway through your edit.
+A mic that was off, too quiet or clipping is easy to miss until you're already cutting around it. Choose Workflow → Analyze… and click Run on the Audio row, then search `audio:issues` or `audio:silent` in the toolbar search field.
+
+The pass gives each recording [one flag](/manual/organizing-media/#audio-levels) for the whole file. Silent and Low go by its average level, so they catch a mic that was dead or too quiet for nearly the whole session. Clipping means more than ten samples hit full scale or came close to it, wherever they are in the file.
+
+What it won't do is find a gap inside a recording that's otherwise fine. If your mic dropped out for two minutes of a three-hour stream, the average barely moves and the file can still be flagged Good. Listen through any moment you plan to clip before you build around it.
 
 ## How do I keep one session apart from the next?
 
 A regular stream repeats on a schedule, so whatever keeps Tuesday's session apart from last Tuesday's has to hold up week after week:
 
-- **One project per session** — name the project for the date or episode, such as "Stream — Dec 23". Nothing from one session ends up in the same project as another, so there's no tag to remember
-- **One library across sessions, with a shared database** — tag every file from a session right after import, for example `dec23`. A `tag:"dec23"` chip in the toolbar search field (Cmd+F) then brings together that session's sources in the open project; across every project, use Edit → Search All Projects… (Cmd+Shift+F) or choose All Projects under the search field with the same tag
+- You can give each session its own project. Name it for the date or episode, such as "Stream — Dec 23". Nothing from one session ends up in the same project as another, so there's no tag to remember
+- Or you can keep one library across sessions, with a [shared database](/manual/shared-database/). Tag every file from a session right after import, for example `dec23`. A `tag:"dec23"` chip in the toolbar search field (Cmd+F) then brings together that session's sources in the open project; across every project, use Edit → Search All Projects… (Cmd+Shift+F) or choose All Projects under the search field with the same tag
 
 Either way, subclips you add to the project stay linked to the recording they came from and keep its tag, so a highlight clipped from Tuesday's stream is still findable as part of Tuesday's stream.
 
