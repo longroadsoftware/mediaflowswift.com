@@ -76,7 +76,7 @@ Google Photos needs you to be signed in to a Google Account to back up or view y
   <tr><td>No inactivity clock on your own files</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td colspan="3" class="group">Finding a clip</td></tr>
   <tr><td>Search by people, places and items in a photo or video</td><td>&mdash;</td><td>&#10003;</td></tr>
-  <tr><td>Search by what was said in the clip</td><td>&#10003;</td><td>&mdash;</td></tr>
+  <tr><td>Search by what was said in the clip</td><td>&mdash;</td><td>&#10003;</td></tr>
   <tr><td>Frame-accurate review with star ratings and selects</td><td>&#10003;</td><td>&mdash;</td></tr>
 </table>
 </div>
@@ -104,4 +104,4 @@ Keep using Google Photos if your videos are mostly phone clips, you have a stead
 
 <p>Traveling without a reliable signal? See <a href="/guides/organize-footage-traveling-no-internet-mac/">how to organize footage while traveling with slow or no internet</a>.</p>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs keeping videos in Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing footage in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs Finder and a spreadsheet](/vs/finder-and-spreadsheet/) &middot; [MediaFlowSwift vs Card Offload](/vs/card-offload/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing footage in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs Finder and a spreadsheet](/vs/finder-and-spreadsheet/) &middot; [MediaFlowSwift vs Card Offload](/vs/card-offload/) &middot; [MediaFlowSwift vs Dropbox](/vs/dropbox/)
