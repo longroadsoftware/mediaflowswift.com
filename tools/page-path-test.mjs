@@ -10,7 +10,8 @@
    every alternatives page (and any guide with that heading) must show the questions, in order and each with an
    answer, under "Questions people ask" (LRS-9615, review of #372). A guide with `howto_steps`
    must have a HowTo with a name whose steps are, word for word and in order, one whole numbered list a visitor sees
-   on the page; an @id on it must land (LRS-9089, review of #348). -v also prints each link's
+   on the page; an @id on it must land (LRS-9089, review of #348). A page in
+   RELATED must link to the pages listed for it, each landing on that page (LRS-10592, review of #400). -v also prints each link's
    words next to the H1 of the page it lands on, so a reworded link can be read against where it goes.
 
      node tools/page-path-test.mjs [-v]                       every page this branch changed (vs origin/main): its
@@ -24,7 +25,14 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { ROOT, jekyllLiquid, jekyllPages, startSiteWorker } from "./site-worker.mjs";
-import { followDownloads, followLinks, h1Of, lander, plainText } from "./path-walk.mjs";
+import { followDownloads, followLinks, h1Of, lander, pathOf, plainText } from "./path-walk.mjs";
+
+/** Links between related pages that must stay: page -> the pages it must link to. Add a line when a page gets one. */
+const RELATED = {
+  "/vs/google-photos/": ["/vs/dropbox/"],
+  "/guides/family-holiday-videos-from-several-phones-on-mac/": ["/guides/organize-youth-sports-game-footage-on-mac/"],
+  "/guides/organize-podcast-video-footage-on-mac/": ["/guides/organize-livestream-vod-footage-on-mac/"],
+};
 
 const args = process.argv.slice(2);
 const verbose = args.includes("-v");
@@ -121,6 +129,15 @@ try {
     const links = await followLinks(where, page.html, land, ok, (link, to) => {
       if (verbose) console.log(`  ${to.status} ${link.href}\n      "${link.text}" -> ${to.url.pathname} "${h1Of(to.html)}"`);
     });
+    for (const want of RELATED[where] ?? []) {
+      const link = links.find((l) => pathOf(l.url) === want);
+      ok(`${where}: links to ${want}`, !!link);
+      if (!link) continue;
+      const to = await land(link.url), h1 = plainText(pages.get(want + "index.html")?.h1 ?? "");
+      ok(`${where} -> "${link.text}": lands on ${want}`, to.status === 200 && to.url.pathname === want && h1 !== "" && h1Of(to.html) === h1,
+        `${to.status} ${to.url.pathname} "${h1Of(to.html)}"`);
+      console.log(`  ${to.status} ${where} -> "${link.text}" -> ${to.url.pathname} "${h1Of(to.html)}"`);
+    }
     const downloads = await followDownloads(where, links, land, ok);
     console.log(`${fail === before ? "ok  " : "FAIL"} ${where} (${links.length} links${downloads ? `, ${downloads} to the download page, on to the app zip` : ""})`);
   }

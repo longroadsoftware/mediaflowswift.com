@@ -104,4 +104,4 @@ Keep using Google Photos if your videos are mostly phone clips, you have a stead
 
 <p>Traveling without a reliable signal? See <a href="/guides/organize-footage-traveling-no-internet-mac/">how to organize footage while traveling with slow or no internet</a>.</p>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs keeping videos in Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing footage in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs Finder and a spreadsheet](/vs/finder-and-spreadsheet/) &middot; [MediaFlowSwift vs Card Offload](/vs/card-offload/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs keeping videos in Apple Photos](/vs/apple-photos/) &middot; [MediaFlowSwift vs organizing footage in Finder](/vs/organizing-footage-in-finder/) &middot; [MediaFlowSwift vs Finder and a spreadsheet](/vs/finder-and-spreadsheet/) &middot; [MediaFlowSwift vs Card Offload](/vs/card-offload/) &middot; [MediaFlowSwift vs Dropbox](/vs/dropbox/)
