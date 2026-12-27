@@ -41,7 +41,7 @@ The usual failure isn't losing a card. It's copying everything from every day in
 
 ## Give every shoot day its own folder
 
-Before you copy a single card, decide that each day of the trip gets its own folder. That one habit does most of the work. It doesn't matter whether you built the folder the night before or you're creating it on the spot as you plug in the first card of the day — what matters is that a day's clips never get copied into last night's folder, or into one folder meant to hold the whole trip.
+Before you copy a single card, decide that each day of the trip gets its own folder. That one habit does most of the work. It doesn't matter whether you built the folder the night before or you're creating it on the spot as you plug in the first card of the day. What matters is that a day's clips never get copied into last night's folder, or into one folder meant to hold the whole trip.
 
 This isn't a different rule from organizing footage at home. It's the same date-first habit from [how to organize video footage](/blog/2026/10/how-to-organize-video-footage/), applied more often because a trip has more days packed closer together than most people's regular shoot schedule.
 
@@ -56,13 +56,13 @@ Inside a day's folder, sort by camera if more than one shot that day. A drone, a
   Phone/
 ```
 
-If only one camera shot the whole trip, you don't need the camera level at all — the day folder holding the clips directly is enough. Add structure when it answers a real question you'll ask later, not because a folder tree looks more organized with more folders in it.
+If only one camera shot the whole trip, you don't need the camera level at all. The day folder holding the clips directly is enough. Add structure when it answers a real question you'll ask later, not because a folder tree looks more organized with more folders in it.
 
 ## Copy and verify each card as you go, not all at the end
 
 Copy a card the same day you shoot it, if your trip allows it. A laptop, a drive, and twenty minutes before bed is a much smaller job than a stack of eight cards waiting for you on the first evening home. It also means a card that fails three days into the trip only costs you that one day's footage, not the whole trip, because everything before it is already copied and checked.
 
-"Checked" is doing real work in that sentence. A copy you only glanced at in Finder isn't a verified copy — Finder doesn't compare the contents after it finishes. A checksum, such as SHA-256, compares every byte of the copy against the card. [Checksum verification before erasing a card](/blog/2026/10/checksum-verification-before-erasing-card/) covers doing that by hand. It matters more on a trip than at home, because reusing a card you haven't verified, and then finding the copy was bad, usually means footage you can't go back and reshoot.
+"Checked" is doing real work in that sentence. A copy you only glanced at in Finder isn't a verified copy. Finder doesn't compare the contents after it finishes. A checksum, such as SHA-256, compares every byte of the copy against the card. [Checksum verification before erasing a card](/blog/2026/10/checksum-verification-before-erasing-card/) covers doing that by hand. It matters more on a trip than at home, because reusing a card you haven't verified, and then finding the copy was bad, usually means footage you can't go back and reshoot.
 
 If you didn't bring enough cards for the whole trip, you'll be formatting some partway through. Don't format one until its copy has passed that check. [How to clear a memory card without losing footage](/blog/2026/10/clear-memory-card-without-losing-footage/) walks through the order to do that in.
 
@@ -70,11 +70,11 @@ If you didn't bring enough cards for the whole trip, you'll be formatting some p
 
 One name, decided before you leave, saves you from inventing a new pattern every morning of the trip. A date first, in `YYYY-MM-DD` form, keeps days in order no matter what software lists the folders. A short word or two after it says where or what, without needing to open the folder: `2026-11-03_hana-hwy`, `2026-11-04_haleakala-sunrise`.
 
-Write that pattern down somewhere you'll actually see it again — a note on your phone, not just your memory. A week of early mornings and long drives is not a reliable way to remember a naming rule you only said out loud once.
+Write that pattern down somewhere you'll actually see it again, such as a note on your phone, not just your memory. A week of early mornings and long drives is not a reliable way to remember a naming rule you only said out loud once.
 
 ## Where MediaFlowSwift fits
 
-MediaFlowSwift doesn't require a separate folder per day on disk; it gives you the same separation through a project's own folders. Set up one project for the trip, and give each day its own category, such as "Day 3 — Hana Hwy." Organize Media then files every clip as Destination / Category / Camera / Filename, so the day and the camera both show up in the path without you building the folder tree by hand.
+MediaFlowSwift doesn't require a separate folder per day on disk; it gives you the same separation through a project's own folders. Set up one project for the trip, and give each day its own category, such as "Day 3: Hana Hwy." Organize Media then files every clip as Destination / Category / Camera / Filename, so the day and the camera both show up in the path without you building the folder tree by hand.
 
 Checking a card's copy is built into Import, not a separate step to remember on the road. As each file copies from the card, MediaFlowSwift computes a SHA-256 checksum, writes the copy to your drive, then reads the whole copy back and compares the two. A copy that doesn't match is written again; if it still doesn't match, the import stops and names the file, before anything is marked safe to delete. Clear Card later only removes clips whose organized copy has passed that same check, and it won't touch a card that's mounted read-only.
 
