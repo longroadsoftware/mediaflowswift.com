@@ -3,7 +3,7 @@ layout: guide
 title: "6 OffShoot (Hedge) Alternatives for Mac in 2026"
 description: "Six Mac apps that verify a card copy with a checksum like OffShoot (Hedge) does: what each costs, who it's for, and what we don't do compared to it."
 published: "2026-11-05"
-updated: "2026-12-22"
+updated: "2026-12-27"
 permalink: /alternatives/hedge-offshoot/
 faq:
   - q: "Is Hedge the same app as OffShoot?"
@@ -33,7 +33,7 @@ itemlist:
 ---
 # 6 OffShoot (Hedge) Alternatives for Mac in 2026
 
-<p class="vs-answer">OffShoot is the copy app from Hedge; a lot of people still just call it "Hedge." Every app below proves a card copy with a checksum, not just a finished drag in Finder. They're built for different people: a DIT on a film set, an assistant editor, or someone who shoots and edits their own footage. We make MediaFlowSwift, so it's listed first, but we've tried to be fair to the rest. Pick the one that fits how you work.</p>
+<p class="vs-answer">OffShoot is Hedge's copy app, and OffShoot is a one-time purchase, not a subscription. People usually land here looking for one of three things: something cheaper, something free, or a Windows version, since OffShoot and most of the apps built like it are Mac and Windows both. All six apps below still prove each copy with a checksum, not just a finished drag in Finder. We make MediaFlowSwift, so it's listed first, but we've tried to be fair to the rest. Pick the one that fits how you work and what you're willing to pay.</p>
 
 All prices below are in US dollars, as listed on each app's own site on 5 November 2026.
 
@@ -123,7 +123,7 @@ A dash means the feature is not offered, or is not listed on that app's own page
 
 ## Which one should you pick?
 
-For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro. To browse and convert footage on Mac or Windows, look at Kyno. For a free, light offload tool, look at habitat flow. If you shoot and edit your own footage on a Mac and want one app from card to archive, [try MediaFlowSwift free for 14 days](/download.html), with no card.
+If you're on a budget and just need the copy verified, habitat flow's free tier or Finder with a manual check will cover a few cards a month. If you want to pay once and keep working on Windows, ShotPut Pro or Kyno fit. If you run a film set with multiple sources and destinations, stay with Silverstack XT, Offload Manager or ShotPut Pro. If you shoot and edit your own footage on a Mac and want the sorting, reviewing and archiving to carry on after the copy, [try MediaFlowSwift free for 14 days](/download.html), with no card.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
