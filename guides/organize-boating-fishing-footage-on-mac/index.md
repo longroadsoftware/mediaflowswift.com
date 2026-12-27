@@ -69,7 +69,7 @@ So a sunrise clip from the drone ends up in a path like `Lake Season 2026/B-roll
 
 ## How do I keep one trip or launch apart from the next?
 
-Three things tell one trip's footage from another's, and you can use more than one.
+Three things tell one trip's footage from another's, and you can use more than one:
 
 The first is the date. Every clip already carries the date it was shot, so `shot:2026-06-10..2026-06-10` finds one Saturday without any tagging.
 
