@@ -37,17 +37,17 @@ Checking your license needs no switch: once you enter a key, MediaFlowSwift chec
 
 AI category suggestions are off until you set them up under Sorting clips in Settings › Analysis, and even then only apply to an import when you tick the box for it. A model that runs on this Mac is free, sends nothing off it, and works with no connection at all; it's just slower, around a minute a clip. A paid provider needs a connection, sends frames from each clip and is billed to your own API account, so it's the one to leave off on the road.
 
-Checking for app updates is off until you say yes. There's nothing to do here but leave it off, or not worry about it, until you're home.
+Checking for app updates is off until you say yes. Leave it off until you're home.
 
 Transcribing speech happens on this Mac when it has an on-device model for the language. Apple's online speech recognition, off until you turn it on, is used only for a language with no on-device model; with no connection, a clip in such a language is not transcribed until you're back on a signal.
 
 Looking up the weather for a clip asks an outside weather service, so Look Up Weather needs a connection and its switch turned on. It can wait until you're home; the GPS data and dates it uses stay with the clips.
 
-The Shoot Map and place names still work for what matters most on the road: clips with GPS data show up grouped by location and counted in the Places sidebar with no signal required. Drawing the actual map tiles is the one piece that reaches out, to Apple, and only once you turn Maps on; so is turning clip coordinates into place names. Leave both off and the locations still group and count correctly, just without a map to look at. See [How to Find Where Each Clip in Your Project Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) for what each switch actually sends.
+The Shoot Map groups your clips by their GPS data, and that part works with no connection: clips with GPS data still show up grouped by location and counted in the Places sidebar. Drawing the actual map tiles is the one piece that reaches out, to Apple, and only once you turn Maps on; so is turning clip coordinates into place names. Leave both off and the locations still group and count correctly, just without a map to look at. See [How to Find Where Each Clip in Your Project Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) for what each switch actually sends.
 
-Publishing to YouTube needs a connection, and the plan that includes it. So does reading your videos' statistics from YouTube, and having a paid provider write a video's title, description and tags; a writing model that runs on this Mac needs no connection. All of it is naturally a job for when you're back on a signal, not something a shoot day on the road needs to wait on.
+Publishing to YouTube needs a connection, and the plan that includes it. So does reading your videos' statistics from YouTube, and having a paid provider write a video's title, description and tags; a writing model that runs on this Mac needs no connection. All of it can wait until you're back on a signal.
 
-Sending to support only goes when you click it, and needs a connection. Email Report… or Email Instead… puts it in your own mail app instead, which sends it once you're online.
+A problem report or a question sent with Send to Support goes only when you click it, and needs a connection. Email Report… or Email Instead… puts it in your own mail app instead, which sends it once you're online.
 
 ## Keep two checked copies without a signal
 
