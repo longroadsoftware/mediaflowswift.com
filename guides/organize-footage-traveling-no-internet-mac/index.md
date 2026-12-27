@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize Footage While Traveling With Slow or No Internet"
 description: "Import, check and organize footage with no signal at all, keep two checked copies without a connection, and know which things in MediaFlowSwift wait for one."
 published: "2026-12-08"
-updated: "2026-12-20"
+updated: "2026-12-27"
 permalink: /guides/organize-footage-traveling-no-internet-mac/
 faq:
   - q: "Can I import and organize footage with no internet connection at all?"
@@ -17,7 +17,7 @@ faq:
 ---
 # How to Organize Footage While Traveling With Slow or No Internet
 
-Importing a card, checking the copy, organizing it into folders and reviewing it all happen entirely on your Mac, so a weak campground signal, an airplane with no Wi-Fi, or a week with no signal at all doesn't stop you from getting footage off a card and onto a second checked copy. The one limit: your license check needs to connect at least once every two weeks, or importing and other work pauses until it can check again.
+Importing a card, checking the copy, organizing it into folders and reviewing it all happen on your Mac. A weak campground signal, a plane with no Wi-Fi or a week with no signal doesn't stop you getting footage off a card and onto a second checked copy. The one limit: once you've entered a license key, the app needs to check it online at least once every two weeks, or importing and other new work pauses until it can.
 
 Next: the handful of things in MediaFlowSwift that do want a connection and what happens without one, keeping two checked copies with no signal, and what to catch up on once you're back online.
 
