@@ -32,6 +32,12 @@ const RELATED = {
   "/vs/google-photos/": ["/vs/dropbox/"],
   "/guides/family-holiday-videos-from-several-phones-on-mac/": ["/guides/organize-youth-sports-game-footage-on-mac/"],
   "/guides/organize-podcast-video-footage-on-mac/": ["/guides/organize-livestream-vod-footage-on-mac/"],
+  "/guides/sd-card-not-showing-up-on-mac/": ["/guides/321-backup-rule-for-video-footage/"],
+  "/guides/organize-insta360-footage-on-mac/": ["/guides/organize-livestream-vod-footage-on-mac/"],
+  "/vs/hedge/": ["/guides/organize-livestream-vod-footage-on-mac/"],
+  "/vs/offshoot/": ["/guides/organize-youth-sports-game-footage-on-mac/", "/vs/dropbox/"],
+  "/vs/shotput-pro/": ["/guides/organize-youth-sports-game-footage-on-mac/"],
+  "/vs/silverstack/": ["/guides/321-backup-rule-for-video-footage/", "/vs/dropbox/"],
 };
 
 const args = process.argv.slice(2);
@@ -47,6 +53,8 @@ if (!paths.length) {
   const layouts = new Set([...changed].map((f) => f.match(/^_layouts\/(.+)\.html$/)?.[1]).filter(Boolean));
   const shared = [...changed].some((f) => /^(_data|_includes)\/|^tools\/(site-worker|path-walk)\.mjs$/.test(f));
   paths = [...pages].filter(([, p]) => shared || changed.has(p.file) || layouts.has(p.fields.layout)).map(([key]) => urlOf(key));
+  // Plain HTML pages (no front matter, such as /vs/offshoot/) aren't Jekyll pages, so add the changed ones in RELATED.
+  paths.push(...Object.keys(RELATED).filter((where) => !paths.includes(where) && changed.has(`${where.slice(1)}index.html`)));
 }
 
 let pass = 0, fail = 0;
