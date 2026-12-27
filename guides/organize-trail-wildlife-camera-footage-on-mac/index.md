@@ -25,7 +25,9 @@ faq:
 ---
 # How to Organize Trail and Wildlife Camera Footage on a Mac
 
-To organize trail or wildlife camera footage on a Mac, import the card, name the camera by where it sits (North Ridge, Creek Crossing, whatever you call it), and let Workflow → Analyze… → Categories flag the short false triggers before you watch anything. A motion-triggered camera left out for weeks doesn't come back with a handful of clips. It comes back with hundreds, most of them a few seconds of wind in the grass or a branch swinging back into frame. The job isn't importing the footage. It's not watching all of it.
+To organize trail or wildlife camera footage on a Mac, import the card, name the camera by where it sits (North Ridge, Creek Crossing, whatever you call it), and let Workflow → Analyze… → Categories flag the short false triggers before you watch anything.
+
+Next: why one card can hold hundreds of clips, sorting more than one camera's footage, tagging what's actually in a clip, and clearing the card before it goes back out to the field.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -33,7 +35,7 @@ To organize trail or wildlife camera footage on a Mac, import the card, name the
 
 ## Why does one card have so many clips?
 
-A trail camera doesn't record continuously the way a dash cam does. It records only when its sensor triggers, which means every gust of wind, every shadow and every actual animal gets its own clip. Leave a camera out for a month and a few real sightings can arrive buried in a pile of three-second clips of nothing. The card doesn't tell them apart. Nothing does, until something looks at each one.
+A trail camera doesn't record continuously the way a dash cam does. It records only when its sensor triggers, which means every gust of wind, every shadow and every actual animal gets its own clip. Leave a camera out for a month and a few real sightings can arrive buried in a pile of three-second clips of nothing. The card doesn't tell them apart. Nothing does, until something looks at each one. The job isn't importing the footage. It's not watching all of it.
 
 ## How do I copy a trail camera card onto my Mac?
 
