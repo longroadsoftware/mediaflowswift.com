@@ -21,7 +21,7 @@ faq:
   - q: "Can I back up drone footage with no internet connection?"
     a: "Yes. Import, the checksum check, Organize Media and Also copy to all run on your Mac itself; none of them need a connection. That matters on a flying trip where the nearest signal is a long drive away."
   - q: "Do I still need the cloud for the off-site copy?"
-    a: "No. Cloud storage is one way to keep a copy somewhere other than where you fly and edit, but it isn't the only way. A drive you carry to another location, or leave at a second site, counts just as well. MediaFlowSwift doesn't make or check this copy for you either way; it's a step you do yourself."
+    a: "No. The one copy still on you afterward is an off-site third copy, on a drive you keep somewhere else or in your own cloud storage. Cloud storage is one way to keep a copy somewhere other than where you fly and edit, but it isn't the only way. A drive you carry to another location, or leave at a second site, counts just as well. MediaFlowSwift doesn't make or check this copy for you either way; it's a step you do yourself."
   - q: "Can I erase the drone card once it's backed up?"
     a: "Use Clear Card, not Finder. It looks only in the card's DCIM folder and deletes only the clips whose organized copy it has read back in full and found to match. A file no project imported is kept."
 ---
