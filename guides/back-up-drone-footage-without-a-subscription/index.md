@@ -66,7 +66,7 @@ Yes. Import, the checksum check, Organize Media and Also copy to all run on your
 
 ## Do I still need the cloud for the off-site copy?
 
-No. Cloud storage is one way to keep a copy somewhere other than where you fly and edit, but it isn't the only way. A drive you carry to another location, or leave at a second site, counts just as well. MediaFlowSwift doesn't make or check this copy for you either way; it's a step you do yourself, the same as the third leg of 3-2-1 backup for any footage. [The 3-2-1 Backup Rule for Video Footage](/guides/321-backup-rule-for-video-footage/) covers that third copy in full, and [How to Get an Off-Site Backup of Your Video Footage on a Mac](/guides/off-site-backup-for-video-footage-mac/) covers the ways to actually get a drive there.
+No. MediaFlowSwift makes two checked copies on your own drives; the third, off-site copy is the one it leaves to you. A drive you keep at another location counts just as well as your own cloud storage. MediaFlowSwift doesn't make or check this copy for you either way; it's a step you do yourself, the same as the third leg of 3-2-1 backup for any footage. [The 3-2-1 Backup Rule for Video Footage](/guides/321-backup-rule-for-video-footage/) covers that third copy in full, and [How to Get an Off-Site Backup of Your Video Footage on a Mac](/guides/off-site-backup-for-video-footage-mac/) covers the ways to actually get a drive there.
 
 ## Can I erase the drone card once it's backed up?
 

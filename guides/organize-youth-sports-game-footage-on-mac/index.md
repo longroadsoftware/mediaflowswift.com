@@ -68,7 +68,7 @@ If you'd rather not retype a category list for every tournament, the date does t
 
 ## How do I sort the clips into folders?
 
-Organize Media files everything by game and by device. Once clips are categorized, choose Workflow → Organize Media… and confirm. MediaFlowSwift copies each clip into this layout at the project's destination, checking every copy as it goes:
+Once clips are categorized, choose Workflow → Organize Media… and confirm. Organize Media then files everything by game and by device. MediaFlowSwift copies each clip into this layout at the project's destination, checking every copy as it goes:
 
 > The layout is Destination / Category / Camera / Filename.
 
