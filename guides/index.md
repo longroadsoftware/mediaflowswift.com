@@ -19,6 +19,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Find out where a card that mounts fine actually shows up | [Where Does My SD Card Show Up on a Mac?](/guides/where-does-my-sd-card-show-up-on-a-mac/) |
 | Copy video off an SD card and know every file made it | [Copy Video from an SD Card to a Mac](/guides/copy-video-from-sd-card-to-mac/) |
 | Format a card and be sure the footage is safe | [Is It Safe to Erase Your Card?](/guides/verify-footage-copied-before-erasing-card/) |
+| Run through everything worth doing before you pack up for the night | [End-of-Shoot-Day Checklist](/guides/end-of-shoot-day-checklist-mac/) |
 | Stop a re-imported card from doubling up your footage | [Avoid Importing the Same Footage Twice](/guides/avoid-importing-duplicate-footage-twice-mac/) |
 | Have a second copy before the card goes back in the camera | [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) |
 | Find out which projects would be lost if one drive failed | [Footage on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/) |
@@ -85,6 +86,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/)**
   Checksums, not playback, prove a copy is safe. What gets checked at import, at organize and before Clear Card, and what never does.
+
+- **[End-of-Shoot-Day Checklist for Video Footage on a Mac](/guides/end-of-shoot-day-checklist-mac/)**
+  Five things worth doing before you pack up a shoot: import, check nothing failed, make a second copy, clear only the cards that are ready, and write down where tonight's footage is.
 
 - **[How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/)**
   A re-imported card is marked Duplicate by name and size, and skipped. What counts as a match, and what MediaFlowSwift can't catch.
