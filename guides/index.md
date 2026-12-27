@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-24"
+updated: "2026-12-26"
 permalink: /guides/
 ---
 # Guides
@@ -22,6 +22,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Stop a re-imported card from doubling up your footage | [Avoid Importing the Same Footage Twice](/guides/avoid-importing-duplicate-footage-twice-mac/) |
 | Have a second copy before the card goes back in the camera | [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) |
 | Find out which projects would be lost if one drive failed | [Footage on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/) |
+| Know how many backup copies of your footage you actually need | [The 3-2-1 Backup Rule for Video Footage](/guides/321-backup-rule-for-video-footage/) |
 | Clear space on a travel Mac without risking footage | [Back Up RV Trip Footage](/guides/back-up-rv-footage-without-losing-mac-storage/) |
 | Offload and check cards with no signal, or a slow one | [Organize Footage With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) |
 | Get back clips deleted or erased from a card before they were copied | [Recover Deleted Footage from an SD Card](/guides/recover-deleted-video-footage-from-sd-card-mac/) |
@@ -92,6 +93,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[Is My Footage Backed Up? How to Find Video That Lives on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/)**
   See every project with clips in one place only, and where that one copy is. Then make a checked second copy on another drive.
+
+- **[The 3-2-1 Backup Rule for Video Footage: What It Means on a Mac](/guides/321-backup-rule-for-video-footage/)**
+  Three copies, two media types, one off-site. What MediaFlowSwift gets you to and the one leg that's still on you.
 
 - **[How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/)**
   See when your drive will fill, keep two checked copies of each day's footage, then clear your Mac once the copies are proven.
