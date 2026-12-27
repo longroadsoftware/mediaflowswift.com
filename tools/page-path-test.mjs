@@ -41,11 +41,14 @@ const RELATED = {
   "/guides/two-checked-copies-of-a-card-on-a-mac/": ["/guides/321-backup-rule-for-video-footage/"],
   "/blog/2026/12/trip-footage-without-the-mess/": ["/guides/321-backup-rule-for-video-footage/"],
   "/guides/organize-dash-cam-rv-backup-camera-footage-mac/": ["/guides/organize-trail-wildlife-camera-footage-on-mac/"],
-  "/guides/organize-national-park-hiking-footage-mac/": ["/guides/organize-trail-wildlife-camera-footage-on-mac/"],
+  "/guides/organize-national-park-hiking-footage-mac/": ["/guides/organize-trail-wildlife-camera-footage-on-mac/", "/guides/organize-boating-fishing-footage-on-mac/"],
   "/vs/chronosync/": ["/vs/freefilesync/"],
   "/guides/321-backup-rule-for-video-footage/": ["/blog/2026/12/trip-footage-without-the-mess/"],
   "/guides/organize-trail-wildlife-camera-footage-on-mac/": ["/guides/organize-dash-cam-rv-backup-camera-footage-mac/", "/guides/organize-national-park-hiking-footage-mac/"],
   "/vs/freefilesync/": ["/vs/chronosync/"],
+  "/guides/organize-rv-trip-footage-on-mac/": ["/guides/organize-boating-fishing-footage-on-mac/"],
+  "/guides/organize-gopro-footage-on-mac/": ["/guides/organize-boating-fishing-footage-on-mac/"],
+  "/guides/organize-drone-footage-on-mac/": ["/guides/organize-boating-fishing-footage-on-mac/"],
 };
 
 const args = process.argv.slice(2);
