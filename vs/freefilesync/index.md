@@ -30,13 +30,7 @@ FreeFileSync is a general-purpose folder sync tool, and it is free and open sour
 
 ## FreeFileSync alternative: what MediaFlowSwift does better
 
-FreeFileSync's own feature pages are about comparing and syncing folders, not about footage. It has no clip review, no footage-specific sorting and no way to search by what was said. MediaFlowSwift covers that work in the same app:
-
-- **Categorize and review.** It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
-- **Free up space only after a proved copy.** Clear Card and Free Up Space delete nothing until every clip is proved copied. See [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/).
-- **Search by what was said.** It transcribes speech on your Mac, so you can find a clip by a word someone said in it. See [how to find a clip by what was said](/guides/search-video-by-what-was-said/).
-- **Archive to numbered drives.** It records which clip went to which numbered drive. See [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/).
-- **YouTube drafting.** Studio Pro drafts the title, description, chapters and tags from the finished video. See [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/).
+FreeFileSync's own feature pages are about comparing and syncing folders, not about footage. It has no clip review, no footage-specific sorting and no way to search by what was said. MediaFlowSwift covers that work in the same app. It gives each clip a category and files it into Category and Camera folders, then offers frame-accurate review with star ratings, tags and selects (see [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/)). Clear Card and Free Up Space delete nothing until every clip is proved copied (see [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/)). It transcribes speech on your Mac, so you can find a clip by a word someone said in it (see [how to find a clip by what was said](/guides/search-video-by-what-was-said/)), and it archives to numbered drives with a record of which clip went where (see [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/)). Studio Pro also drafts a YouTube title, description, chapters and tags from the finished video (see [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/)).
 
 ## What are the limits on each side?
 
