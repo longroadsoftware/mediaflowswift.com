@@ -127,6 +127,7 @@ If Get Info shows space used but you can't find any files, don't format the card
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second copy before the card goes back in the camera.
 - [Footage Missing on a Mac After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — when the drive shows up fine, but your projects can't find the clips.
 - [How to Empty Memory Cards and Archive the Year on a Mac](/guides/empty-memory-cards-and-archive-the-year-mac/) — clearing a card safely once it's showing up again.
+- [The 3-2-1 Backup Rule for Video Footage: What It Means on a Mac](/guides/321-backup-rule-for-video-footage/) — once the card's footage is copied, what a real second and third copy look like.
 
 [All guides](/guides/) — the full list.
 
