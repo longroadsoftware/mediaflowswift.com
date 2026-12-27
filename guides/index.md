@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-26"
+updated: "2026-12-27"
 permalink: /guides/
 ---
 # Guides
@@ -314,6 +314,9 @@ The comparisons with other apps quote each app's own pages, with the date prices
 
 - **[MediaFlowSwift vs Carbon Copy Cloner](/vs/carbon-copy-cloner/)**
   Carbon Copy Cloner clones and backs up a whole Mac with opt-in checksum verification; what MediaFlowSwift checksums by default on every card import, and adds after it.
+
+- **[MediaFlowSwift vs FreeFileSync](/vs/freefilesync/)**
+  FreeFileSync is a free, open-source folder-sync tool for Windows, macOS and Linux; what it syncs and watches for, and what MediaFlowSwift adds for camera footage.
 
 - **[MediaFlowSwift vs Card Offload](/vs/card-offload/)**
   Card Offload is a free-while-in-beta, drone-only app with no stated price; what MediaFlowSwift covers across every camera, and after the copy.
