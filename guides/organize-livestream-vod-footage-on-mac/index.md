@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize Livestream and VOD Recording Footage on a Mac"
 description: "Pull the few minutes worth clipping out of a multi-hour stream recording, check the recording's sound level, and keep one session apart from the next."
 published: "2026-12-24"
-updated: "2026-12-24"
+updated: "2026-12-27"
 permalink: /guides/organize-livestream-vod-footage-on-mac/
 howto_name: "How to find and pull a highlight clip out of a long stream or VOD recording"
 howto_steps:
@@ -26,7 +26,7 @@ faq:
 ---
 # How to Organize Livestream and VOD Recording Footage on a Mac
 
-To organize a livestream or VOD recording on a Mac, import it in MediaFlowSwift as a Folder source rather than a card, since streaming software saves straight to disk. It needs to be an MP4, MOV, M4V or AVI file, so convert an MKV or FLV first. Transcribe it, then either search the transcript with a said: chip or open the Workflow Tools tab's Shorts Finder for moments worth a second look. Mark the range and click Create Subclip to pull it out as a file of its own, ready to cut into a highlight reel.
+To organize a livestream or VOD recording on a Mac, import it in MediaFlowSwift as a Folder source rather than a card, since streaming software saves straight to disk. Transcribe it, then either search the transcript with a said: chip or open the Workflow Tools tab's Shorts Finder for moments worth a second look. Mark the range and click Create Subclip to pull it out as a file of its own, ready to cut into a highlight reel.
 
 Next: what makes a stream recording different from a camera's footage, importing it, finding the good minutes inside hours of recording, catching a mic problem before you build around it, and keeping one session apart from the next.
 
