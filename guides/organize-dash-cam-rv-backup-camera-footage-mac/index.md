@@ -104,6 +104,7 @@ Open it with Cmd+Shift+R, or Workflow → Run Workflow Template.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what proves a copy is safe before you format anything.
 - [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — a camera name per device, Category and Camera folders, and finding one stop's clips by date, place or tag.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders, sorted the same way every time.
+- [How to Organize Trail and Wildlife Camera Footage on a Mac](/guides/organize-trail-wildlife-camera-footage-on-mac/) — another camera that fills a card on its own, with a duration-based check to skip false triggers.
 
 [All guides](/guides/) — the full list.
 

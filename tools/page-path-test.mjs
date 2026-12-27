@@ -38,6 +38,14 @@ const RELATED = {
   "/vs/offshoot/": ["/guides/organize-youth-sports-game-footage-on-mac/", "/vs/dropbox/"],
   "/vs/shotput-pro/": ["/guides/organize-youth-sports-game-footage-on-mac/"],
   "/vs/silverstack/": ["/guides/321-backup-rule-for-video-footage/", "/vs/dropbox/"],
+  "/guides/two-checked-copies-of-a-card-on-a-mac/": ["/guides/321-backup-rule-for-video-footage/"],
+  "/blog/2026/12/trip-footage-without-the-mess/": ["/guides/321-backup-rule-for-video-footage/"],
+  "/guides/organize-dash-cam-rv-backup-camera-footage-mac/": ["/guides/organize-trail-wildlife-camera-footage-on-mac/"],
+  "/guides/organize-national-park-hiking-footage-mac/": ["/guides/organize-trail-wildlife-camera-footage-on-mac/"],
+  "/vs/chronosync/": ["/vs/freefilesync/"],
+  "/guides/321-backup-rule-for-video-footage/": ["/blog/2026/12/trip-footage-without-the-mess/"],
+  "/guides/organize-trail-wildlife-camera-footage-on-mac/": ["/guides/organize-dash-cam-rv-backup-camera-footage-mac/", "/guides/organize-national-park-hiking-footage-mac/"],
+  "/vs/freefilesync/": ["/vs/chronosync/"],
 };
 
 const args = process.argv.slice(2);
@@ -45,6 +53,8 @@ const verbose = args.includes("-v");
 const pages = jekyllPages(await jekyllLiquid());
 const faqLayouts = new Set(fs.readdirSync("_layouts").filter((f) => fs.readFileSync(`_layouts/${f}`, "utf8").includes('<section class="faq"'))
   .map((f) => f.replace(/\.html$/, "")));
+/** The H1 a page's source gives it: the one in its body, or its title where the layout writes it (blog posts). */
+const sourceH1 = (page) => plainText(page?.h1 ?? page?.fields.title ?? "");
 const urlOf = (key) => key.replace(/index\.html$/, "");
 let paths = args.filter((a) => a !== "-v");
 if (!paths.length) {
@@ -125,7 +135,7 @@ try {
     const source = pages.get(where.endsWith("/") ? where + "index.html" : where);
     const served = { h1: h1Of(page.html), title: plainText((page.html.match(/<title>([^]*?)<\/title>/) || ["", ""])[1]) };
     if (source) {
-      const h1 = plainText(source.h1 ?? source.fields.title ?? "");
+      const h1 = sourceH1(source);
       const title = plainText(source.fields.seo_title || source.fields.title || "");
       ok(`${where}: H1 is "${h1}"`, served.h1 === h1, `got "${served.h1}"`);
       if (served.title || ROOT !== ".") ok(`${where}: <title> has "${title}"`, served.title.includes(title), `got "${served.title}"`);
@@ -141,7 +151,7 @@ try {
       const link = links.find((l) => pathOf(l.url) === want);
       ok(`${where}: links to ${want}`, !!link);
       if (!link) continue;
-      const to = await land(link.url), h1 = plainText(pages.get(want + "index.html")?.h1 ?? "");
+      const to = await land(link.url), h1 = sourceH1(pages.get(want + "index.html"));
       ok(`${where} -> "${link.text}": lands on ${want}`, to.status === 200 && to.url.pathname === want && h1 !== "" && h1Of(to.html) === h1,
         `${to.status} ${to.url.pathname} "${h1Of(to.html)}"`);
       console.log(`  ${to.status} ${where} -> "${link.text}" -> ${to.url.pathname} "${h1Of(to.html)}"`);
