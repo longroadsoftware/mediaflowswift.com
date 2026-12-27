@@ -3,7 +3,6 @@ layout: post
 permalink: /blog/2026/12/trip-footage-without-the-mess/
 published: "2026-12-23"
 updated: "2026-12-23"
-og_image: "/images/blog/trip-footage-without-the-mess.png"
 title: "Backing Up a Trip's Footage Without the Mess"
 seo_title: "Backing Up Trip Footage Without the Mess"
 description: "How to back up and organize a multi-day trip's footage without one big dumped folder: a folder per day, a copy-and-check order, and what to label as you go."
