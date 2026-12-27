@@ -27,7 +27,7 @@ faq:
 ---
 # How to Organize Boating and Fishing Trip Footage on a Mac
 
-To organize boating or fishing trip footage on a Mac, import each day's clips in MediaFlowSwift with a camera name for your phone, your action camera and your drone, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and every copy is checked against the card or the phone.
+To organize boating or fishing trip footage on a Mac, import each day's clips in MediaFlowSwift with a camera name for your phone, your bow-mounted action camera, your drone, or whatever else you carried, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and every copy is checked against the card or the phone.
 
 Next: what's different about a day on the water, how to import from more than one camera, how the folders end up laid out, how to tell one trip or launch from another, and what still works once you're out of signal range.
 

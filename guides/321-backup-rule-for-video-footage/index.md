@@ -32,7 +32,7 @@ Next: why "it's on two drives" isn't the same thing, what each of the three copi
 
 ## Why isn't "I have it on two drives" enough?
 
-Mike, who makes MediaFlowSwift, used to keep his footage on numbered USB sticks and track them in a notepad. A notepad can tell you which stick a clip is on. It can't tell you whether losing that one stick would lose the clip for good. A folder you copied once and never looked at again doesn't count either, even if it's been sitting there for years, because nothing has checked it.
+Mike, who makes MediaFlowSwift, used to keep his footage on numbered USB sticks and track them in a notepad. A notepad can tell you which stick a clip is on. It can't tell you whether losing that one stick would lose the clip for good. A folder you copied once and never looked at again isn't a real copy either, even if it's been sitting there for years, because nothing has checked it.
 
 Two drives have the same problem if they're not really separate. A folder copied to another folder on the same drive isn't a second copy; the drive is the thing that can fail. Two drives sitting in the same bag are closer to one copy than two, if the bag is what gets left on a train or taken in a break-in. 3-2-1 is just a way of asking, plainly, what has to go wrong for you to lose this footage, and making sure the answer is "more than one thing."
 

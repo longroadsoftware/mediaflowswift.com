@@ -35,7 +35,7 @@ Next: why one card can hold hundreds of clips, sorting more than one camera's fo
 
 ## Why does one card have so many clips?
 
-A trail camera doesn't record continuously the way a dash cam does. It records only when its sensor triggers, which means every gust of wind, every shadow and every actual animal gets its own clip. Leave a camera out for a month and a few real sightings can arrive buried in a pile of three-second clips of nothing. The card doesn't tell them apart. Nothing does, until something looks at each one. The job isn't importing the footage. It's not watching all of it.
+A trail camera doesn't record continuously the way a dash cam does. It records only when its sensor triggers, which means every gust of wind, every shadow and every actual animal gets its own clip. A motion-triggered camera left out for weeks doesn't come back with a handful of clips. It comes back with hundreds, most of them a few seconds of wind in the grass or a branch swinging back into frame. Leave a camera out for a month and a few real sightings can arrive buried in a pile of three-second clips of nothing. The card doesn't tell them apart. Nothing does, until something looks at each one. The job isn't importing the footage. It's not watching all of it.
 
 ## How do I copy a trail camera card onto my Mac?
 
