@@ -69,11 +69,11 @@ So a sunrise clip from the drone ends up in a path like `Lake Season 2026/B-roll
 
 ## How do I keep one trip or launch apart from the next?
 
-Three things tell one trip's footage from another's, and you can use more than one:
+Three things tell one trip's footage from another's, and you can use more than one.
 
-- **Dates.** Every clip already carries the date it was shot, so `shot:2026-06-10..2026-06-10` finds one Saturday without any tagging.
-- **Place names, for clips with GPS data.** Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names. Clips from your phone or drone get a readable place name instead of raw coordinates, as long as they held a GPS fix when they were shot. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip.
-- **Tags, for everything else.** Select the clips from one trip, whatever camera they came from, open the Edit tab and add a tag such as the lake or ramp's name. Tags don't need GPS data, so they're the only option once you're out past where your phone or drone last held a fix.
+Every clip already carries the date it was shot, so `shot:2026-06-10..2026-06-10` finds one Saturday without any tagging. For clips with GPS data, turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names; clips from your phone or drone get a readable place name instead of raw coordinates, as long as they held a GPS fix when they were shot. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip.
+
+For everything else, select the clips from one trip, whatever camera they came from, open the Edit tab and add a tag such as the lake or ramp's name. Tags don't need GPS data, so they're the only option once you're out past where your phone or drone last held a fix.
 
 ## How do I find one trip's footage again later?
 

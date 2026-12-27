@@ -68,11 +68,11 @@ So a summit clip from the drone ends up in a path like `Park Trip 2026/B-roll/Dr
 
 ## How do I keep one trail or park apart from the next?
 
-Three things tell one trailhead's footage from another's, and you can use more than one:
+Three things tell one trailhead's footage from another's, and you can use more than one.
 
-- **Dates.** Every clip already carries the date it was shot, so `shot:2026-06-10..2026-06-12` finds three days without any tagging.
-- **Place names, for clips with GPS data.** Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names. Clips from your phone or drone get a readable place name instead of raw coordinates. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip.
-- **Tags, for everything else.** Select the clips from a trail or park, whatever camera they came from, open the Edit tab and add a tag such as the trail or park's name. Tags don't need GPS data, so they're the only option for an action camera that doesn't record it.
+Every clip already carries the date it was shot, so `shot:2026-06-10..2026-06-12` finds three days without any tagging. For clips with GPS data, turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names; clips from your phone or drone get a readable place name instead of raw coordinates. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip.
+
+For everything else, select the clips from a trail or park, whatever camera they came from, open the Edit tab and add a tag such as the trail or park's name. Tags don't need GPS data, so they're the only option for an action camera that doesn't record it.
 
 ## How do I find one trail's footage again later?
 
