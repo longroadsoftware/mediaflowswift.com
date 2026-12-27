@@ -40,17 +40,17 @@ Two drives have the same problem if they're not really separate. A folder copied
 
 For a day's shoot, the three copies are usually:
 
-1. **The camera card**, until it's cleared.
-2. **The import destination** -- the drive you imported to.
-3. **A second copy** on another drive, made on purpose.
+1. The camera card, until it's cleared.
+2. The import destination, which is the drive you imported to.
+3. A second copy on another drive, made on purpose.
 
 Once you clear the card you're down to two, so the off-site copy becomes your third.
 
-MediaFlowSwift's part is making the import copy and the second copy, and checking them. Turn on Also copy to during import and it writes and checks both copies from the card in one pass. If the second drive filled up or came unplugged during that import, Workflow → Finish Second Copy makes the missing copies later. For footage you imported without Also copy to, Make a Second Copy… does a whole project at once. [Catalog Archive Drive](/manual/project-management/#bringing-your-existing-archive-drives-into-mediaflow) can also credit a drive you filled by hand as one of the three, once it finds the same clip there. It matches by checksum when both copies have one, and otherwise by name, size and date.
+MediaFlowSwift's part is making the import copy and the second copy, and checking them. Turn on Also copy to during import and it writes and checks both copies from the card in one pass. If the second drive filled up or came unplugged during that import, Workflow → Finish Second Copy makes the missing copies later. For footage you imported without Also copy to, Make a Second Copy… does a whole project at once. [Catalog Archive Drive](/manual/project-management/#bringing-your-existing-archive-drives-into-mediaflow) can also count a drive you filled by hand as a second copy. If MediaFlowSwift already has the clip on record on an archive drive, finding the same clip on one other drive is enough. If it doesn't, and that includes any clip still at the import destination, it has to find the clip on two different drives, because a copy found on one drive may be the clip's own file. It matches by checksum when both copies have one, and otherwise by name, size and date.
 
 ## The two media types
 
-"Two media types" just means don't let both copies depend on the same kind of failure. An SD card and an external drive are already two types. Two external drives of different ages and brands is close enough; the same two-pack of drives bought together, used the same way, is the weaker version of this. MediaFlowSwift doesn't care what kind of drive either copy is on, only that Also copy to or Make a Second Copy… ran and was checked.
+"Two media types" just means don't let both copies depend on the same kind of failure. An SD card and an external drive are already two types. Two external drives of different ages and brands is close enough; the same two-pack of drives bought together, used the same way, is the weaker version of this. MediaFlowSwift doesn't care what kind of drive either copy is on, only that the second copy was made and checked.
 
 ## The one off-site copy: what MediaFlowSwift doesn't do
 
