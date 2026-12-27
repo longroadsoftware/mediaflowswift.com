@@ -23,6 +23,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Have a second copy before the card goes back in the camera | [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) |
 | Find out which projects would be lost if one drive failed | [Footage on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/) |
 | Know how many backup copies of your footage you actually need | [The 3-2-1 Backup Rule for Video Footage](/guides/321-backup-rule-for-video-footage/) |
+| Get a copy of your footage somewhere a fire or theft at home can't reach | [Get an Off-Site Backup of Your Footage](/guides/off-site-backup-for-video-footage-mac/) |
 | Back up a day's drone flights on drives you already own | [Back Up Drone Footage Without Cloud Storage](/guides/back-up-drone-footage-without-cloud-storage/) |
 | Clear space on a travel Mac without risking footage | [Back Up RV Trip Footage](/guides/back-up-rv-footage-without-losing-mac-storage/) |
 | Offload and check cards with no signal, or a slow one | [Organize Footage With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) |
@@ -99,6 +100,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[The 3-2-1 Backup Rule for Video Footage: What It Means on a Mac](/guides/321-backup-rule-for-video-footage/)**
   Three copies, two media types, one off-site. What MediaFlowSwift gets you to and the one leg that's still on you.
+
+- **[How to Get an Off-Site Backup of Your Video Footage on a Mac](/guides/off-site-backup-for-video-footage-mac/)**
+  A drive you carry or mail, a second location, or your own cloud account. The one copy MediaFlowSwift doesn't make for you, and how to trust it when it comes back.
 
 - **[How to Back Up Drone Footage Without Cloud Storage on a Mac](/guides/back-up-drone-footage-without-cloud-storage/)**
   Two checked copies on drives you already own, with no cloud upload and no account. The one off-site copy that's still on you.
