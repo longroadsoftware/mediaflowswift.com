@@ -30,14 +30,13 @@ Frame.io is built around working with other people on a cut. Its [commenting fea
 
 ## Frame.io alternative: what MediaFlowSwift does better
 
-Frame.io's own pages center on uploading, sharing and reviewing files that already exist somewhere. What happens to a card the moment it comes off a shoot, and whether anyone outside your Mac ever needs to see it, is MediaFlowSwift's job:
+Frame.io's own pages center on uploading, sharing and reviewing files that already exist somewhere. What happens to a card the moment it comes off a shoot, and whether anyone outside your Mac ever needs to see it, is MediaFlowSwift's job. It checksums every file on every card import by default, entirely on your Mac (see [every copy is checked](/manual/importing-media/#every-copy-is-checked)), and Clear Card and Free Up Space delete nothing until every clip is proved copied (see [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/)).
 
-- **Checksum every import, automatically, with no upload.** MediaFlowSwift checksums every file on every card import by default, entirely on your Mac. See [every copy is checked](/manual/importing-media/#every-copy-is-checked).
-- **Free up space only after a proved copy.** Clear Card and Free Up Space delete nothing until every clip is proved copied. See [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/).
-- **Categorize and review on your own Mac.** It gives each clip a category, files it into Category and Camera folders, and lets you step through clips frame by frame and mark them with star ratings, tags and selects, with nothing uploaded anywhere. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
-- **Search by what was said.** It transcribes speech on your Mac, so you can find a clip by a word someone said in it. See [how to find a clip by what was said](/guides/search-video-by-what-was-said/).
-- **Archive to numbered drives.** It records which clip went to which numbered drive. See [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/).
-- **YouTube drafting.** Studio Pro drafts the title, description, chapters and tags from the finished video. See [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/).
+From there, it gives each clip a category, files it into Category and Camera folders, and lets you step through clips frame by frame and mark them with star ratings, tags and selects, with nothing uploaded anywhere (see [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/)).
+
+MediaFlowSwift also transcribes speech on your Mac, so you can find a clip by a word someone said in it (see [how to find a clip by what was said](/guides/search-video-by-what-was-said/)), and it archives to numbered drives with a record of which clip went where (see [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/)).
+
+With Studio Pro, it drafts a YouTube title, description, chapters and tags from the finished video (see [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/)).
 
 ## What are the limits on each side?
 
