@@ -56,7 +56,7 @@ MediaFlowSwift's part is making the import copy and the second copy, and checkin
 
 MediaFlowSwift doesn't do the "1 off-site" leg. It has no cloud backup, and it doesn't sync your footage to another place. What it gives you is two copies, each checked when it was made, on two drives you choose. Also copy to can write to a network share as well as a drive, but MediaFlowSwift has no idea whether that share is across the room or across town, so it won't tell you that you're covered off-site.
 
-Getting a third copy somewhere else is on you: carry a drive to a second location, mail one, or use your own cloud service. MediaFlowSwift doesn't make that copy for you and doesn't check what arrives. If that matters for a shoot, plan for it before the day, the way you'd plan a drive or a card.
+Getting a third copy somewhere else is on you: carry a drive to a second location, mail one, or use your own cloud service. MediaFlowSwift doesn't make that copy for you and doesn't check what arrives. If that matters for a shoot, plan for it before the day, the way you'd plan a drive or a card. [How to Back Up Drone Footage Without a Subscription on a Mac](/guides/back-up-drone-footage-without-a-subscription/) walks through this same gap for a day of flights, and why a cloud subscription isn't the only way to close it.
 
 ## How do I set up 3-2-1 with MediaFlowSwift?
 
@@ -81,6 +81,7 @@ To find out whether an archive drive still holds its files, use Drive Checkup. I
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/): two checked copies in one import, or a second one later.
 - [Is My Footage Backed Up? How to Find Video That Lives on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/): the list that shows which projects still need a second copy.
 - [Do Archive Drives Go Bad Sitting on a Shelf? How to Check Yours](/guides/do-archive-drives-go-bad-on-a-shelf/): why a second or third copy still needs a yearly read-back.
+- [How to Back Up Drone Footage Without a Subscription on a Mac](/guides/back-up-drone-footage-without-a-subscription/): the same two checked copies and one off-site leg, for a day of drone flights.
 - [Backing Up a Trip's Footage Without the Mess](/blog/2026/12/trip-footage-without-the-mess/): where 3-2-1 fits once the trip's cards are copied and the day folders are in place.
 
 [All guides](/guides/): the full list.
