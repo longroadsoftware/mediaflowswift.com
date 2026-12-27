@@ -13,9 +13,9 @@ howto_steps:
   - 'Copy the footage yourself to a drive you keep somewhere else, or to your own cloud storage, for the off-site copy MediaFlowSwift doesn''t make for you.'
 faq:
   - q: "Do I need a subscription to back up drone footage?"
-    a: "No. MediaFlowSwift makes and checks two copies of your drone footage on drives you already own. There's no account to create and no usage data collected, so there's nothing to sign up for and nothing running in the background to pay for."
+    a: "No. MediaFlowSwift makes and checks two copies of your drone footage on drives you already own. There's no account to create and no usage data collected, so there's nothing to sign up for."
   - q: "Why do some drone apps charge a monthly fee to back up footage?"
-    a: "A few flight-log and fleet-management apps will also upload your footage to their own cloud, for a monthly or yearly fee. That's a fair trade if you're already paying for cloud storage and want the upload automatic. It isn't the only way to get two safe copies of a flight, though. MediaFlowSwift makes and checks two copies on drives you already own, with nothing to sign up for."
+    a: "Some apps offer to upload footage to their own cloud for a fee. That's a fair trade if you're already paying for cloud storage and want the upload automatic. It isn't the only way to get two safe copies of a flight, though. MediaFlowSwift makes and checks two copies on drives you already own, with nothing to sign up for."
   - q: "How does MediaFlowSwift check that my drone footage actually copied?"
     a: "As each file is copied, MediaFlowSwift computes its SHA-256 checksum from the card, writes the copy, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two. Also copy to does this twice in one pass, once for each destination, so both copies are checked, not just the first."
   - q: "Can I back up drone footage with no internet connection?"
@@ -37,11 +37,11 @@ Next: why some drone apps charge for backup at all, how MediaFlowSwift's two loc
 
 ## Do I need a subscription to back up drone footage?
 
-No. MediaFlowSwift makes and checks two copies of your drone footage on drives you already own. There's no account to create and no usage data collected, so there's nothing to sign up for and nothing running in the background to pay for. The only outside services MediaFlowSwift ever touches, such as place names for a shoot map, are opt-in and listed in Settings › Privacy; none of them are involved in backing footage up.
+No. MediaFlowSwift makes and checks two copies of your drone footage on drives you already own. There's no account to create and no usage data collected, so there's nothing to sign up for. Outside services, such as place names for a shoot map, are each off until you turn them on, and Settings › Privacy lists them. None of them are involved in backing footage up.
 
 ## Why do some drone apps charge a monthly fee to back up footage?
 
-A few flight-log and fleet-management apps will also upload your footage to their own cloud, for a monthly or yearly fee. That's a fair trade if you're already paying for cloud storage and want the upload to happen automatically. It isn't the only way to get two safe copies of a flight, though. MediaFlowSwift makes and checks two copies on drives you already own, with nothing to sign up for and no upload to wait on over a weak signal at the flying field.
+Some apps offer to upload footage to their own cloud for a fee. That's a fair trade if you're already paying for cloud storage and want the upload to happen automatically. It isn't the only way to get two safe copies of a flight, though. MediaFlowSwift makes and checks two copies on drives you already own, with nothing to sign up for and no upload to wait on over a weak signal at the flying field.
 
 ## How does MediaFlowSwift check that my drone footage actually copied?
 
