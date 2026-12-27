@@ -46,7 +46,7 @@ For a day's shoot, the three copies are usually:
 
 Once you clear the card you're down to two, so the off-site copy becomes your third.
 
-MediaFlowSwift's part is making the import copy and the second copy, and checking them. Turn on Also copy to during import and it writes and checks both copies from the card in one pass. If the second drive filled up or came unplugged during that import, Workflow → Finish Second Copy makes the missing copies later. For footage you imported without Also copy to, Make a Second Copy… does a whole project at once. [Catalog Archive Drive](/manual/project-management/#bringing-your-existing-archive-drives-into-mediaflow) can also count a drive you filled by hand as a second copy. If MediaFlowSwift already has the clip on record on an archive drive, finding the same clip on one other drive is enough. If it doesn't, and that includes any clip still at the import destination, it has to find the clip on two different drives, because a copy found on one drive may be the clip's own file. It matches by checksum when both copies have one, and otherwise by name, size and date.
+MediaFlowSwift's part is making the import copy and the second copy, and checking them. Turn on Also copy to during import and it writes and checks both copies from the card in one pass. (Importing from an iPhone only makes one copy, so that footage still needs its second one.) If the second drive filled up or came unplugged during that import, Workflow → Finish Second Copy makes the missing copies later. For footage you imported without Also copy to, Make a Second Copy… does a whole project at once. [Catalog Archive Drive](/manual/project-management/#bringing-your-existing-archive-drives-into-mediaflow) can also count a drive you filled by hand as a second copy. If MediaFlowSwift already has the clip on record on an archive drive, finding the same clip on one other drive is enough. If it doesn't, and that includes any clip still at the import destination, it has to find the clip on two different drives, because a copy found on one drive may be the clip's own file. It matches by checksum when both copies have one, and otherwise by name, size and date.
 
 ## The two media types
 
@@ -54,7 +54,7 @@ MediaFlowSwift's part is making the import copy and the second copy, and checkin
 
 ## The one off-site copy: what MediaFlowSwift doesn't do
 
-MediaFlowSwift doesn't do the "1 off-site" leg. It has no cloud backup, and it doesn't sync your footage to another place. What it gives you is two copies, each checked when it was made, on two drives you choose.
+MediaFlowSwift doesn't do the "1 off-site" leg. It has no cloud backup, and it doesn't sync your footage to another place. What it gives you is two copies, each checked when it was made, on two drives you choose. Also copy to can write to a network share as well as a drive, but MediaFlowSwift has no idea whether that share is across the room or across town, so it won't tell you that you're covered off-site.
 
 Getting a third copy somewhere else is on you: carry a drive to a second location, mail one, or use your own cloud service. MediaFlowSwift doesn't make that copy for you and doesn't check what arrives. If that matters for a shoot, plan for it before the day, the way you'd plan a drive or a card.
 
