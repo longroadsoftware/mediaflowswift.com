@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize Boating and Fishing Trip Footage on a Mac"
 description: "MediaFlowSwift imports footage from a phone, an action camera and a drone on a day on the water, checks each copy, and lets you find one lake or launch's clips again by date, place or tag."
 published: "2026-12-27"
+updated: "2026-12-27"
 permalink: /guides/organize-boating-fishing-footage-on-mac/
 howto_name: "How to import footage from a day of boating or fishing"
 howto_steps:
@@ -26,7 +27,7 @@ faq:
 ---
 # How to Organize Boating and Fishing Trip Footage on a Mac
 
-To organize boating or fishing trip footage on a Mac, import each day's clips in MediaFlowSwift with a camera name for your phone, your bow-mounted action camera, your drone, or whatever else you carried, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and every copy is checked against the card or the phone. A season of weekend trips to the same lake doesn't need its own folder for "the north cove" or "the Saturday with the big one." Tags, dates and place names do that instead, and the search field finds them again.
+To organize boating or fishing trip footage on a Mac, import each day's clips in MediaFlowSwift with a camera name for your phone, your bow-mounted action camera, your drone, or whatever else you carried, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and every copy is checked against the card or the phone.
 
 Next: what's different about a day on the water, how to import from more than one camera, how the folders end up laid out, how to tell one trip or launch from another, and what still works once you're out of signal range.
 
@@ -69,7 +70,7 @@ So a sunrise clip from the drone ends up in a path like `Lake Season 2026/B-roll
 
 ## How do I keep one trip or launch apart from the next?
 
-Three things tell one trip's footage from another's, and you can use more than one:
+A season of weekend trips to the same lake doesn't need its own folder for "the north cove" or "the Saturday with the big one." Tags, dates and place names do that instead, and the search field finds them again. Three things tell one trip's footage from another's, and you can use more than one:
 
 The first is the date. Every clip already carries the date it was shot, so `shot:2026-06-10..2026-06-10` finds one Saturday without any tagging.
 

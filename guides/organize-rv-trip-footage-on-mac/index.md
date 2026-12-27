@@ -113,6 +113,7 @@ A file no project imported reads "Not imported" and is kept. [Is It Safe to Eras
 
 ## Other guides
 
+- [How to Organize Boating and Fishing Trip Footage on a Mac](/guides/organize-boating-fishing-footage-on-mac/) — the same multi-camera routine for a trip out on the water instead of the road.
 - [How to Organize Dash Cam and RV Backup Camera Footage on a Mac](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) — pulling clips off a looping dash cam or backup camera card before they're overwritten.
 - [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — Storage Forecast, a second checked copy, and clearing space safely on the road.
 - [How to Organize iPhone Video on a Mac](/guides/organize-iphone-video-on-mac/) — the phone part of the trip in detail: original files, dates and places, and checked copies before you delete from the phone.
