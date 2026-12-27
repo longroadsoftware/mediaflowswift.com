@@ -66,11 +66,11 @@ A multi-hour recording is often a large file. Give it a Category once it's impor
 
 ## How do I find the good minutes inside hours of recording?
 
-Two ways, and they work together:
+Two ways, and they work together.
 
-**Search for something you remember being said.** Transcribe the recording, either the whole project with Workflow → Analyze… → Transcribe or the one file from its Transcript tab, then type a `said:"the phrase"` chip into the toolbar search field (Cmd+F). It narrows the list to clips whose transcript has those words in that order; clicking the matching line's time in the Transcript tab's Read view jumps the preview straight there, so you're not scrubbing a four-hour file by eye.
+If you remember something being said, transcribe the recording, either the whole project with Workflow → Analyze… → Transcribe or the one file from its Transcript tab, then type a `said:"the phrase"` chip into the toolbar search field (Cmd+F). It narrows the list to clips whose transcript has those words in that order; clicking the matching line's time in the Transcript tab's Read view jumps the preview straight there, so you're not scrubbing a four-hour file by eye.
 
-**Let Shorts Finder suggest moments you didn't think to search for.** Select the recording and open the Workflow Tools tab. Under Shorts, MediaFlowSwift lists up to ten moments, 15 to 60 seconds long, that could stand on their own, strongest first, each with a reason.
+For moments you didn't think to search for, select the recording and open the Workflow Tools tab. Under Shorts, MediaFlowSwift lists up to ten moments, 15 to 60 seconds long, that could stand on their own, strongest first, each with a reason.
 
 The reasons come from what MediaFlowSwift already knows about the clip: GoPro HiLights, the transcript (laughter, a reaction such as "wow" or "no way", a line that ends in an exclamation mark, or a question), words from your own notes that were said in the clip, and whether you've marked it Hero, circle take, or four or five stars. It doesn't read anything new from the file, and nothing is sent anywhere.
 
