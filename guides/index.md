@@ -23,6 +23,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Have a second copy before the card goes back in the camera | [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) |
 | Find out which projects would be lost if one drive failed | [Footage on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/) |
 | Know how many backup copies of your footage you actually need | [The 3-2-1 Backup Rule for Video Footage](/guides/321-backup-rule-for-video-footage/) |
+| Back up a day's drone flights without paying for a subscription | [Back Up Drone Footage Without a Subscription](/guides/back-up-drone-footage-without-a-subscription/) |
 | Clear space on a travel Mac without risking footage | [Back Up RV Trip Footage](/guides/back-up-rv-footage-without-losing-mac-storage/) |
 | Offload and check cards with no signal, or a slow one | [Organize Footage With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) |
 | Get back clips deleted or erased from a card before they were copied | [Recover Deleted Footage from an SD Card](/guides/recover-deleted-video-footage-from-sd-card-mac/) |
@@ -98,6 +99,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[The 3-2-1 Backup Rule for Video Footage: What It Means on a Mac](/guides/321-backup-rule-for-video-footage/)**
   Three copies, two media types, one off-site. What MediaFlowSwift gets you to and the one leg that's still on you.
+
+- **[How to Back Up Drone Footage Without a Subscription on a Mac](/guides/back-up-drone-footage-without-a-subscription/)**
+  Two checked copies on drives you already own, with no account and no monthly fee. The one off-site copy that's still on you.
 
 - **[How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/)**
   See when your drive will fill, keep two checked copies of each day's footage, then clear your Mac once the copies are proven.
