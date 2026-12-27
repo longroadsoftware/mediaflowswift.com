@@ -3,7 +3,7 @@ layout: guide
 title: "The 3-2-1 Backup Rule for Video Footage: What It Means on a Mac"
 description: "What 3-2-1 backup means for video footage, how MediaFlowSwift gets you two checked local copies, and the off-site copy that's still on you."
 published: "2026-12-26"
-updated: "2026-12-26"
+updated: "2026-12-27"
 permalink: /guides/321-backup-rule-for-video-footage/
 howto_name: "How to set up 3-2-1 backup for video footage on a Mac"
 howto_steps:
@@ -22,7 +22,7 @@ faq:
 ---
 # The 3-2-1 Backup Rule for Video Footage: What It Means on a Mac
 
-3-2-1 means three copies of your footage, on two different kinds of storage, with one of those copies kept somewhere other than where you shoot and edit. A copy only counts once something has actually checked it against the original. A folder you copied once and never looked at again doesn't count, even if it's been sitting there for years.
+3-2-1 means three copies of your footage, on two different kinds of storage, with one of those copies kept somewhere other than where you shoot and edit. A copy only counts once something has actually checked it against the original.
 
 Next: why "it's on two drives" isn't the same thing, what each of the three copies is for video, and the one leg MediaFlowSwift doesn't do for you.
 
@@ -32,7 +32,7 @@ Next: why "it's on two drives" isn't the same thing, what each of the three copi
 
 ## Why isn't "I have it on two drives" enough?
 
-Mike, who makes MediaFlowSwift, used to keep his footage on numbered USB sticks and track them in a notepad. A notepad can tell you which stick a clip is on. It can't tell you whether losing that one stick would lose the clip for good.
+Mike, who makes MediaFlowSwift, used to keep his footage on numbered USB sticks and track them in a notepad. A notepad can tell you which stick a clip is on. It can't tell you whether losing that one stick would lose the clip for good. A folder you copied once and never looked at again doesn't count either, even if it's been sitting there for years, because nothing has checked it.
 
 Two drives have the same problem if they're not really separate. A folder copied to another folder on the same drive isn't a second copy; the drive is the thing that can fail. Two drives sitting in the same bag are closer to one copy than two, if the bag is what gets left on a train or taken in a break-in. 3-2-1 is just a way of asking, plainly, what has to go wrong for you to lose this footage, and making sure the answer is "more than one thing."
 
