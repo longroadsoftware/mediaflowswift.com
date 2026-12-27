@@ -48,7 +48,7 @@ sources:
 ---
 To find all video files on a Mac, start with a Finder search for Kind is Movie, then widen it. Search camera formats by extension, look inside Photos, iMovie and Final Cut libraries, and filter out proxies and render files. Then check the list with file counts, byte totals and checksums before you move or delete anything.
 
-The steps below work for one Mac or a stack of archive drives. Most of them use tools already on your Mac: Finder, Spotlight and Terminal.
+The steps below work for one Mac or a stack of archive drives. Most of them use tools already on your Mac: Finder, Spotlight and Terminal. If you're trying to locate the SD card itself rather than search the files already on your Mac, see [Where Does My SD Card Show Up on a Mac?](/guides/where-does-my-sd-card-show-up-on-a-mac/) instead.
 
 ## How do I search for all video files in Finder on a Mac?
 

@@ -3,9 +3,11 @@ layout: guide
 title: "Where Does My SD Card Show Up on a Mac?"
 description: "An SD card that mounts fine still has to be found: in the Finder sidebar, on the Desktop, in Photos, or in Disk Utility. Here's where to look for each."
 published: "2026-12-24"
-updated: "2026-12-24"
+updated: "2026-12-27"
 permalink: /guides/where-does-my-sd-card-show-up-on-a-mac/
 faq:
+  - q: "How do I locate my SD card on a Mac?"
+    a: "Check the Finder sidebar under Locations first; that's where a mounted card normally shows up. If you've turned on External disks in Finder → Settings, it's also on the Desktop. Disk Utility (View → Show All Devices) lists it even when Finder doesn't, and if the card has a DCIM folder, Photos or Image Capture may open it on their own."
   - q: "Why don't I see my SD card on the Desktop?"
     a: "Finder only puts external disks on the Desktop when that's turned on. Choose Finder → Settings, open General, and turn on External disks under Show these items on the desktop. The Sidebar tab has the same switch for the sidebar list."
   - q: "Does Photos open by itself when I insert a card?"
@@ -15,7 +17,7 @@ faq:
 ---
 # Where Does My SD Card Show Up on a Mac?
 
-A memory card that's mounted and readable can still be hard to find, because where it shows up depends on what you're looking at. In Finder, it's in the sidebar under Locations, and on the Desktop too if you've turned that on. In Disk Utility, it's listed on the left whether or not Finder shows it. In Photos, it may open on its own, ready to import, if the card has a DCIM folder. None of these assume anything is wrong with the card — if yours isn't showing up anywhere at all, see [SD Card Not Showing Up on Mac?](/guides/sd-card-not-showing-up-on-mac/) instead.
+To locate a memory card that's mounted and readable, check the Finder sidebar, the Desktop, Disk Utility or Photos — where it shows up depends on what you're looking at. In Finder, it's in the sidebar under Locations, and on the Desktop too if you've turned that on. In Disk Utility, it's listed on the left whether or not Finder shows it. In Photos, it may open on its own, ready to import, if the card has a DCIM folder. None of these assume anything is wrong with the card — if yours isn't showing up anywhere at all, see [SD Card Not Showing Up on Mac?](/guides/sd-card-not-showing-up-on-mac/) instead.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
