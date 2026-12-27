@@ -154,6 +154,7 @@ Once Image Capture has handed a file over, MediaFlowSwift copies it to your impo
 
 ## Other guides
 
+- [End-of-Shoot-Day Checklist for Video Footage on a Mac](/guides/end-of-shoot-day-checklist-mac/) — where this second copy fits among the other things worth doing before you pack up.
 - [How to Copy Video from an SD Card to a Mac (and Check It All Came Across)](/guides/copy-video-from-sd-card-to-mac/) — getting the first copy right, with Finder or a checked import.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what the checksum check proves before you format.
 - [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/) — the warning signs that come before a card gives out, and when to stop using one.
