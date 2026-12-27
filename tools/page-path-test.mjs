@@ -38,6 +38,11 @@ const RELATED = {
   "/vs/offshoot/": ["/guides/organize-youth-sports-game-footage-on-mac/", "/vs/dropbox/"],
   "/vs/shotput-pro/": ["/guides/organize-youth-sports-game-footage-on-mac/"],
   "/vs/silverstack/": ["/guides/321-backup-rule-for-video-footage/", "/vs/dropbox/"],
+  "/guides/two-checked-copies-of-a-card-on-a-mac/": ["/guides/321-backup-rule-for-video-footage/"],
+  "/blog/2026/12/trip-footage-without-the-mess/": ["/guides/321-backup-rule-for-video-footage/"],
+  "/guides/organize-dash-cam-rv-backup-camera-footage-mac/": ["/guides/organize-trail-wildlife-camera-footage-on-mac/"],
+  "/guides/organize-national-park-hiking-footage-mac/": ["/guides/organize-trail-wildlife-camera-footage-on-mac/"],
+  "/vs/chronosync/": ["/vs/freefilesync/"],
 };
 
 const args = process.argv.slice(2);

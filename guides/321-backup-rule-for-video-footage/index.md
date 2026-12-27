@@ -81,6 +81,7 @@ To find out whether an archive drive still holds its files, use Drive Checkup. I
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/): two checked copies in one import, or a second one later.
 - [Is My Footage Backed Up? How to Find Video That Lives on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/): the list that shows which projects still need a second copy.
 - [Do Archive Drives Go Bad Sitting on a Shelf? How to Check Yours](/guides/do-archive-drives-go-bad-on-a-shelf/): why a second or third copy still needs a yearly read-back.
+- [Backing Up a Trip's Footage Without the Mess](/blog/2026/12/trip-footage-without-the-mess/): where 3-2-1 fits once the trip's cards are copied and the day folders are in place.
 
 [All guides](/guides/): the full list.
 
