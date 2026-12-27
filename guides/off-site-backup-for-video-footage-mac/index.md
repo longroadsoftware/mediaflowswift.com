@@ -15,11 +15,11 @@ faq:
   - q: "What actually counts as off-site?"
     a: "A copy that a single bad event can't take along with your other two. Two drives on the same desk can both go in a break-in or a kitchen fire; a drive at a relative's house, in a safety deposit box, or in your own cloud account usually can't. The test is simple: if the place where you shoot and edit had a bad night, would this copy still be fine?"
   - q: "Do I need cloud storage for this?"
-    a: "No. Cloud storage is one way to get a copy off-site, not the only one. A drive you carry to a second location, leave with someone else, or mail works just as well, and doesn't need an account or a subscription. MediaFlowSwift doesn't care which you pick; it only cares that your first two copies are checked before either leaves the building."
+    a: "No. Cloud storage is one way to get a copy off-site, not the only one. A drive you carry to a second location, leave with someone else, or mail works just as well, and doesn't need an account or a subscription. Either works. What matters is that your first two copies are checked before either one leaves the building."
   - q: "Can MediaFlowSwift make the off-site copy for me?"
     a: "No. MediaFlowSwift has no cloud backup and doesn't sync your footage anywhere. It makes and checks the first two copies, on drives you choose, and Archive to USB can be the drive that then travels off-site. Getting it to that second location, or into your own cloud account, is a step you do yourself."
   - q: "How do I check an off-site drive is still good when it comes back?"
-    a: "Run Drive Checkup. If the drive was already registered with MediaFlowSwift, select it under File → Manage Archive Volumes and click Check This Drive…, which reads every file MediaFlowSwift has on record for it again and compares it with its checksum. If the drive was filled by hand and was never registered, use File → Catalog Archive Drive first, which reads its files in without moving, renaming or changing anything on the drive."
+    a: "Run Drive Checkup. If the drive was already registered with MediaFlowSwift, select it under File → Manage Archive Volumes and click Check This Drive…, which reads every file MediaFlowSwift has on record for it again and compares it with its checksum. If the drive was filled by hand and was never registered, use File → Catalog Archive Drive first, which reads its files in without moving, renaming or changing anything on the drive. Turn on Take checksums now when you do, ideally before the drive leaves: without it, the first Drive Checkup only records checksums and can't spot damage that's already there."
   - q: "Where should an off-site drive actually go?"
     a: "Anywhere that isn't exposed to the same fire, flood or theft as your other two copies: a relative's or business partner's place, a safety deposit box, a storage unit, or an office across town from where you edit. A car doesn't count; it's exposed to most of the same risks as a building, plus a few of its own."
   - q: "Is it safe to trust a drive the moment I mail it or drop it off?"
@@ -43,7 +43,7 @@ This is the third leg of [3-2-1 backup](/guides/321-backup-rule-for-video-footag
 
 ## Do I need cloud storage for this?
 
-No. Cloud storage is one way to get a copy off-site, not the only one. A drive you carry to a second location, leave with someone else, or mail works just as well, and doesn't need an account or a subscription. MediaFlowSwift doesn't care which you pick; it only cares that your first two copies are checked before either leaves the building.
+No. Cloud storage is one way to get a copy off-site, not the only one. A drive you carry to a second location, leave with someone else, or mail works just as well, and doesn't need an account or a subscription. Either works. What matters is that your first two copies are checked before either one leaves the building.
 
 ## Can MediaFlowSwift make the off-site copy for me?
 
@@ -51,14 +51,14 @@ No. MediaFlowSwift has no cloud backup and doesn't sync your footage anywhere, a
 
 > Archive to USB frees your working storage by copying a finished project to a drive you can put on a shelf. It copies the whole project folder to a removable drive, checks the copy, and records where it went in the shared database.
 
-That archive drive, once it's checked, is a reasonable one to carry off-site yourself. Getting it there, or copying a project into your own cloud account, is a step MediaFlowSwift leaves to you. If you do use a cloud service for this, it's your own account with that provider, not anything MediaFlowSwift signs you up for; Settings › Privacy lists the handful of outside services MediaFlowSwift itself can use, each off until you turn it on, and none of them is a backup service.
+That archive drive, once it's checked, is a reasonable one to carry off-site yourself. Choose Keep Original when the archive finishes, though. Delete Original leaves that drive as the only copy, and you don't want to mail your only copy. Getting it there, or copying a project into your own cloud account, is a step MediaFlowSwift leaves to you. If you do use a cloud service for this, it's your own account with that provider, not anything MediaFlowSwift signs you up for; Settings › Privacy lists the handful of outside services MediaFlowSwift itself can use, each off until you turn it on, and none of them is a backup service.
 
 ## How do I get a checked copy ready to send off-site?
 
-1. Make and check your first two copies on drives you already own, with Also copy to during import or Archive to USB once a project is finished.
+1. Make and check your first two copies on drives you already own, with Also copy to during import or Archive to USB afterward.
 2. Pick how the third copy will travel: a drive you carry to another location yourself, a drive you mail, or your own cloud storage account.
 3. Copy the finished project, or the Archive to USB drive itself, to that third place, and keep a note of which drive or account holds which project.
-4. When an off-site drive comes back, run Drive Checkup before you trust it again.
+4. When an off-site drive comes back, run Drive Checkup before you trust it, rather than assuming a drive that was fine last year still is.
 
 ## How do I check an off-site drive is still good when it comes back?
 
@@ -69,6 +69,8 @@ Run Drive Checkup rather than assuming a drive that checked out last year still 
 If the drive was filled by hand, somewhere other than from MediaFlowSwift, and was never registered, bring it in first with File → Catalog Archive Drive:
 
 > File → Catalog Archive Drive brings in a drive you filled by hand: its clips become archived projects on a numbered drive listed here, so Search finds them, and nothing on the drive is moved, renamed, changed or deleted.
+
+Do that before the drive leaves if you can, with Take checksums now turned on. Without it, the first Drive Checkup only records each file's checksum, so it can't tell you about damage that was already there.
 
 Once it's registered, Drive Checkup can read it back the same way as any other archive drive. [Do Archive Drives Go Bad Sitting on a Shelf?](/guides/do-archive-drives-go-bad-on-a-shelf/) covers why this matters even for a drive that's never been dropped or unplugged badly.
 
