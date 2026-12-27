@@ -161,6 +161,7 @@ Once Image Capture has handed a file over, MediaFlowSwift copies it to your impo
 - [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — two checked copies on the road, then space cleared on your Mac.
 - [How to Organize Footage While Traveling With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) — what works with no signal, and the few things that wait for one.
 - [The 3-2-1 Backup Rule for Video Footage: What It Means on a Mac](/guides/321-backup-rule-for-video-footage/) — where this second copy fits next to the off-site third one.
+- [How to Back Up Drone Footage Without Cloud Storage on a Mac](/guides/back-up-drone-footage-without-cloud-storage/) — the same Also copy to, run from a card full of drone flights instead of any other shoot.
 
 [All guides](/guides/) — the full list.
 
