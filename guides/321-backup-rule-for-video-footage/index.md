@@ -1,22 +1,22 @@
 ---
 layout: guide
 title: "The 3-2-1 Backup Rule for Video Footage: What It Means on a Mac"
-description: "What 3-2-1 backup means for video footage, how MediaFlowSwift gets you two checked local copies, and the one leg -- getting a copy off-site -- that's still on you."
+description: "What 3-2-1 backup means for video footage, how MediaFlowSwift gets you two checked local copies, and the off-site copy that's still on you."
 published: "2026-12-26"
 updated: "2026-12-26"
 permalink: /guides/321-backup-rule-for-video-footage/
 howto_name: "How to set up 3-2-1 backup for video footage on a Mac"
 howto_steps:
   - 'Turn on Also copy to during import and point it at a second drive, so every card makes two checked copies from the start.'
-  - 'After an import, choose Workflow → Only One Copy… to see any project that still has only one checked copy, and click Make a Second Copy… on its row to fix it.'
-  - 'Take one of your two drives to a second location yourself, or copy the footage there to your own cloud or off-site storage. This last leg is on you; MediaFlowSwift doesn''t do it.'
+  - 'After an import, choose Workflow → Only One Copy… to see any project that still has only one checked copy. Open that project and click Make a Second Copy… on its row to fix it.'
+  - 'Make a third copy yourself, on another drive you keep somewhere else or in your own cloud storage. This last leg is on you; MediaFlowSwift doesn''t do it.'
 faq:
   - q: "Does a cloud backup count as my off-site copy?"
-    a: "Yes, as long as it's a copy you trust and it actually sits somewhere other than where your first two copies are. MediaFlowSwift doesn't send anything to the cloud itself; it only makes and checks the two local copies. The third, off-site copy, cloud or otherwise, is up to you."
+    a: "Yes, as long as it's a copy you trust and it actually sits somewhere other than where your first two copies are. MediaFlowSwift doesn't back your footage up to the cloud; it makes and checks the two local copies. (If you import into a folder that iCloud or Dropbox syncs, that service does its own uploading.) The third, off-site copy, cloud or otherwise, is up to you."
   - q: "Does the camera card count as one of my three copies?"
     a: "Only while it's still on the card. Clear Card checks that a clip has a copy it can prove, by checksum, right before it deletes anything, so the card is a real copy up to that point, not just a hope. Once the card is cleared or reused, that copy is gone, so have your other two copies made before you clear it."
   - q: "What if my second drive fails before I make the off-site copy?"
-    a: "Then you're down to one copy until you make a new second copy, and that's exactly the gap 3-2-1 is meant to catch early. Workflow → Only One Copy… lists every project missing a checked second copy, so you see the gap instead of finding out the day you need the footage."
+    a: "Then you're down to one copy until you make a new second copy, and MediaFlowSwift may not know it. Workflow → Only One Copy… works from the app's own records. It doesn't go back and look at the second drive, so a copy that was checked when it was made still counts after the drive dies. For your registered archive drives, Drive Checkup reads every file it has on record again and tells you which ones are damaged or missing. For any other drive, plug it in now and then and check that your files still open."
   - q: "Does MediaFlowSwift back up to the cloud for me?"
     a: "No. It makes and checks copies on drives you choose. Getting a copy off-site, by cloud or any other way, is a step you do yourself."
 ---
@@ -42,9 +42,11 @@ For a day's shoot, the three copies are usually:
 
 1. **The camera card**, until it's cleared.
 2. **The import destination** -- the drive you imported to.
-3. **An archive or second copy** -- a copy on another drive, made on purpose.
+3. **A second copy** on another drive, made on purpose.
 
-MediaFlowSwift's part in this is making copies two and three, and checking them. Turn on Also copy to during import and it writes and checks both copies from the card in one pass. If you add the second drive later, Workflow → Finish Second Copy catches it up, or Make a Second Copy… does it for a whole project at once. [Catalog Archive Drive](/manual/project-management/#bringing-your-existing-archive-drives-into-mediaflow) can also credit a drive you filled by hand as one of the three, once it finds the same clip there by checksum.
+Once you clear the card you're down to two, so the off-site copy becomes your third.
+
+MediaFlowSwift's part is making the import copy and the second copy, and checking them. Turn on Also copy to during import and it writes and checks both copies from the card in one pass. If the second drive filled up or came unplugged during that import, Workflow → Finish Second Copy makes the missing copies later. For footage you imported without Also copy to, Make a Second Copy… does a whole project at once. [Catalog Archive Drive](/manual/project-management/#bringing-your-existing-archive-drives-into-mediaflow) can also credit a drive you filled by hand as one of the three, once it finds the same clip there. It matches by checksum when both copies have one, and otherwise by name, size and date.
 
 ## The two media types
 
@@ -52,21 +54,21 @@ MediaFlowSwift's part in this is making copies two and three, and checking them.
 
 ## The one off-site copy: what MediaFlowSwift doesn't do
 
-Here's the honest part. MediaFlowSwift doesn't do the "1 off-site" leg. There's no cloud upload and no remote sync in the app. What it proves is two checked copies on two local drives.
+MediaFlowSwift doesn't do the "1 off-site" leg. It has no cloud backup, and it doesn't sync your footage to another place. What it gives you is two copies, each checked when it was made, on two drives you choose.
 
-Getting one of those drives, or a copy of the footage, somewhere else is on you: carry a drive to a second location, mail one, or use your own cloud or off-site service for that last copy. MediaFlowSwift doesn't send anything there and doesn't check what arrives. If that matters for a shoot, plan for it the way you'd plan a drive or a card -- before the day, not after.
+Getting a third copy somewhere else is on you: carry a drive to a second location, mail one, or use your own cloud service. MediaFlowSwift doesn't make that copy for you and doesn't check what arrives. If that matters for a shoot, plan for it before the day, the way you'd plan a drive or a card.
 
 ## How do I set up 3-2-1 with MediaFlowSwift?
 
 1. Turn on Also copy to during import and point it at a second drive, so every card makes two checked copies from the start.
-2. After an import, choose Workflow → Only One Copy… to see any project that still has only one checked copy, and click Make a Second Copy… on its row to fix it.
-3. Take one of your two drives to a second location yourself, or copy the footage there to your own cloud or off-site storage. This last leg is on you; MediaFlowSwift doesn't do it.
+2. After an import, choose Workflow → Only One Copy… to see any project that still has only one checked copy. Open that project and click Make a Second Copy… on its row to fix it.
+3. Make a third copy yourself, on another drive you keep somewhere else or in your own cloud storage. This last leg is on you; MediaFlowSwift doesn't do it.
 
 ## How do I check I actually have 3-2-1, not just three folders?
 
-Choose Workflow → Only One Copy… It lists every project with footage that MediaFlowSwift knows of in one place only, so you can see the gap instead of guessing. [Is My Footage Backed Up?](/guides/is-my-footage-backed-up-only-one-drive-mac/) covers that list and Make a Second Copy… in full. Once that list is empty, you have your two local copies; the off-site leg is still a decision you make yourself.
+Choose Workflow → Only One Copy… It lists every project with footage that MediaFlowSwift knows of in one place only, going by its own records. [Is My Footage Backed Up?](/guides/is-my-footage-backed-up-only-one-drive-mac/) covers that list and Make a Second Copy… in full. When a project's clips drop off that list, a second copy is on record for them. That doesn't tell you the second drive still works today, because the list never goes back to look at it. It also skips clips whose file can't be found and clips that are still only on their card. The off-site copy is yours to keep track of.
 
-For drives that sit on a shelf once they're full, a yearly check matters too -- a drive can lose files silently, and 3-2-1 doesn't help if nobody ever reads the second or third copy back. [Do Archive Drives Go Bad on a Shelf?](/guides/do-archive-drives-go-bad-on-a-shelf/) covers that check.
+To find out whether an archive drive still holds its files, use Drive Checkup. It reads every file MediaFlowSwift has on record for that drive again and lists any that are damaged or missing. Once a year is a good habit, because a drive on a shelf can lose files without anyone noticing. [Do Archive Drives Go Bad on a Shelf?](/guides/do-archive-drives-go-bad-on-a-shelf/) covers that check.
 
 ## Read more
 
@@ -84,7 +86,7 @@ For drives that sit on a shelf once they're full, a yearly check matters too -- 
 
 ## Get your first two copies right
 
-The checked second copy that 3-2-1 needs is built into MediaFlowSwift 1.13. The full app runs free for 14 days, no card required (or numbered USB sticks), and it needs an Apple silicon or Intel Mac on macOS 13 or later. The third copy, off-site, is still yours to make.
+The checked second copy that 3-2-1 needs is built into MediaFlowSwift 1.13. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later. The third copy, off-site, is still yours to make.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
