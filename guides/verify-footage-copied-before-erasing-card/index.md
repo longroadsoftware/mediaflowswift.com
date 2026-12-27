@@ -98,6 +98,7 @@ Don't erase the card. Try the import again. A failed check usually means a bad r
 
 ## Other guides
 
+- [End-of-Shoot-Day Checklist for Video Footage on a Mac](/guides/end-of-shoot-day-checklist-mac/) — where clearing a card fits among the other things worth doing before you pack up.
 - [How to Copy Video from an SD Card to a Mac (and Check It All Came Across)](/guides/copy-video-from-sd-card-to-mac/) — the free ways to copy a card, and what each one doesn't check.
 - [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/) — the warning signs that come before a card gives out, and when to stop using one.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — getting a second checked copy, at import or later.
