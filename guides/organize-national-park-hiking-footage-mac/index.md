@@ -70,9 +70,11 @@ So a summit clip from the drone ends up in a path like `Park Trip 2026/B-roll/Dr
 
 Three things tell one trailhead's footage from another's, and you can use more than one.
 
-Every clip already carries the date it was shot, so `shot:2026-06-10..2026-06-12` finds three days without any tagging. For clips with GPS data, turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names; clips from your phone or drone get a readable place name instead of raw coordinates. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip.
+The first is the date. Every clip already carries the date it was shot, so `shot:2026-06-10..2026-06-12` finds three days without any tagging.
 
-For everything else, select the clips from a trail or park, whatever camera they came from, open the Edit tab and add a tag such as the trail or park's name. Tags don't need GPS data, so they're the only option for an action camera that doesn't record it.
+The second is the place name, for clips with GPS data. Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names. Clips from your phone or drone get a readable place name instead of raw coordinates. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip.
+
+The third is a tag, for everything else. Select the clips from a trail or park, whatever camera they came from, open the Edit tab and add a tag such as the trail or park's name. Tags don't need GPS data, so they're the only option for an action camera that doesn't record it.
 
 ## How do I find one trail's footage again later?
 
