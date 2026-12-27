@@ -80,6 +80,7 @@ Let the license check run, or click Check now in Settings › Plan, so it doesn'
 - [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — watching a travel drive before it fills, and clearing space once a copy is proven safe.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — Also copy to at import, or archiving to a second drive later.
 - [How to Find Where Each Clip in Your Project Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) — what the Shoot Map needs a connection for, and what it doesn't.
+- [How to Back Up Drone Footage Without Cloud Storage on a Mac](/guides/back-up-drone-footage-without-cloud-storage/) — the same offline checked copies, for a day of flights far from any signal.
 
 [All guides](/guides/) — the full list.
 
