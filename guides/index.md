@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-26"
+updated: "2026-12-27"
 permalink: /guides/
 ---
 # Guides
@@ -38,6 +38,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
 | Sort footage from a national park or hiking trip across several trailheads | [Organize National Park and Hiking Trip Footage](/guides/organize-national-park-hiking-footage-mac/) |
 | Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
+| Pull trail or wildlife camera clips off a card without watching every false trigger | [Organize Trail and Wildlife Camera Footage](/guides/organize-trail-wildlife-camera-footage-on-mac/) |
 | Import a Sony or Canon card without breaking its folders | [Organize Sony and Canon Footage](/guides/organize-sony-canon-camera-footage-on-mac/) |
 | Find the movies on a Canon EOS R or Cinema EOS card, and know which formats to copy yourself | [Organize Canon EOS R and Cinema EOS Footage](/guides/organize-canon-eos-r-footage-on-mac/) |
 | Spot an FX3 or FX30 proxy file before it lands in your project by mistake | [Organize Sony FX3 and FX30 Footage](/guides/organize-sony-fx3-fx30-footage-on-mac/) |
@@ -144,6 +145,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize National Park and Hiking Trip Footage on a Mac](/guides/organize-national-park-hiking-footage-mac/)**
   Import from a phone, an action camera and a drone across several trailheads, tag each trail or park, and keep working through a day with no signal.
+
+- **[How to Organize Trail and Wildlife Camera Footage on a Mac](/guides/organize-trail-wildlife-camera-footage-on-mac/)**
+  A motion-triggered camera fills a card with false triggers along with real sightings. Flag the short ones automatically, then tag and find every real sighting by what's in it.
 
 - **[How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/)**
   Where each maker puts the clips, why the card's folders stay untouched, and when the card is safe to format in the camera.
