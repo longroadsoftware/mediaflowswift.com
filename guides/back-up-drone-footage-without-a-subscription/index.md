@@ -21,7 +21,7 @@ faq:
   - q: "Can I back up drone footage with no internet connection?"
     a: "Yes. Import, the checksum check, Organize Media and Also copy to all run on your Mac itself; none of them need a connection. That matters on a flying trip where the nearest signal is a long drive away."
   - q: "Do I still need the cloud for the off-site copy?"
-    a: "No. The third, off-site copy is the one MediaFlowSwift leaves to you. A drive you keep at another location counts just as well as your own cloud storage. MediaFlowSwift doesn't make or check this copy for you either way; it's a step you do yourself."
+    a: "No. MediaFlowSwift makes two checked copies on your own drives; the third, off-site copy is the one it leaves to you. A drive you keep at another location counts just as well as your own cloud storage. MediaFlowSwift doesn't make or check this copy for you either way; it's a step you do yourself."
   - q: "Can I erase the drone card once it's backed up?"
     a: "Use Clear Card, not Finder. It looks only in the card's DCIM folder and deletes only the clips whose organized copy it has read back in full and found to match. A file no project imported is kept."
 ---
@@ -66,7 +66,7 @@ Yes. Import, the checksum check, Organize Media and Also copy to all run on your
 
 ## Do I still need the cloud for the off-site copy?
 
-No. The third, off-site copy is the one MediaFlowSwift leaves to you. A drive you keep at another location counts just as well as your own cloud storage. MediaFlowSwift doesn't make or check this copy for you either way; it's a step you do yourself, the same as the third leg of 3-2-1 backup for any footage. [The 3-2-1 Backup Rule for Video Footage](/guides/321-backup-rule-for-video-footage/) covers that third copy in full.
+No. Cloud storage is one way to keep a copy somewhere other than where you fly and edit, but it isn't the only way. A drive you carry to another location, or leave at a second site, counts just as well. MediaFlowSwift doesn't make or check this copy for you either way; it's a step you do yourself, the same as the third leg of 3-2-1 backup for any footage. [The 3-2-1 Backup Rule for Video Footage](/guides/321-backup-rule-for-video-footage/) covers that third copy in full, and [How to Get an Off-Site Backup of Your Video Footage on a Mac](/guides/off-site-backup-for-video-footage-mac/) covers the ways to actually get a drive there.
 
 ## Can I erase the drone card once it's backed up?
 
@@ -83,6 +83,7 @@ Use Clear Card, not Finder. It looks only in the card's DCIM folder and deletes 
 
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — importing and filing a drone card, before you worry about the second copy.
 - [The 3-2-1 Backup Rule for Video Footage](/guides/321-backup-rule-for-video-footage/) — three copies, two media types, one off-site, and the one leg that's still on you.
+- [How to Get an Off-Site Backup of Your Video Footage on a Mac](/guides/off-site-backup-for-video-footage-mac/) — a drive you carry or mail, a second location, or your own cloud account.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — Also copy to in full, or a second copy made later.
 - [Is My Footage Backed Up? How to Find Video That Lives on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/) — the list that shows which projects still need a second copy.
 - [How to Organize Footage While Traveling With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) — what works with no signal at all, and what doesn't.
