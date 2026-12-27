@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize a Weekend of Youth Sports Game Footage on a Mac"
 description: "Import a weekend of games from several parents' phones and a camcorder with every copy checked, keep each game apart, and find one kid's plays fast."
 published: "2026-12-24"
-updated: "2026-12-24"
+updated: "2026-12-27"
 permalink: /guides/organize-youth-sports-game-footage-on-mac/
 howto_name: "How to import a weekend of game footage from several phones and a camcorder without mixing it up"
 howto_steps:
@@ -23,7 +23,7 @@ faq:
 ---
 # How to Organize a Weekend of Youth Sports Game Footage on a Mac
 
-To organize a weekend of youth or school sports footage on a Mac, import each phone and the camcorder's card into MediaFlowSwift with its own camera name, give each game its own category, and name the players under People in the Edit tab. Organize Media then files everything by game and by device, and once the players are named, the search field finds one kid's plays out of however many phones, games and cards the weekend produced.
+To organize a weekend of youth or school sports footage on a Mac, import each phone and the camcorder's card into MediaFlowSwift with its own camera name, give each game its own category, and name the players under People in the Edit tab.
 
 Next: why a tournament weekend is a harder problem than a single game, how to import from several phones and a camcorder without mixing them up, how to tell one game from another, how to mark and find one player's plays, and what happens to the footage still sitting on everyone's phones.
 
@@ -68,7 +68,7 @@ If you'd rather not retype a category list for every tournament, the date does t
 
 ## How do I sort the clips into folders?
 
-Once clips are categorized, choose Workflow → Organize Media… and confirm. MediaFlowSwift copies each clip into this layout at the project's destination, checking every copy as it goes:
+Organize Media files everything by game and by device. Once clips are categorized, choose Workflow → Organize Media… and confirm. MediaFlowSwift copies each clip into this layout at the project's destination, checking every copy as it goes:
 
 > The layout is Destination / Category / Camera / Filename.
 
@@ -76,7 +76,7 @@ So a clip from Game 2, shot on the coach's camcorder, ends up in a path like `Fa
 
 ## How do I mark and find one kid's plays?
 
-Select a clip your kid is in, open the Edit tab and type their name under People, then press Enter. Do this once per clip they're in, from whichever phone or camcorder shot it; a clip with more than one kid in frame can carry more than one name. For the plays worth keeping, rate them with stars or mark them Hero, Maybe or Reject, the same way whatever game or device they came from.
+Once a player is named, the search field finds their plays out of however many phones, games and cards the weekend produced. Select a clip your kid is in, open the Edit tab and type their name under People, then press Enter. Do this once per clip they're in, from whichever phone or camcorder shot it; a clip with more than one kid in frame can carry more than one name. For the plays worth keeping, rate them with stars or mark them Hero, Maybe or Reject, the same way whatever game or device they came from.
 
 The toolbar search field (Cmd+F) then narrows the whole project to exactly what you're after, and chips of different kinds all have to match:
 
