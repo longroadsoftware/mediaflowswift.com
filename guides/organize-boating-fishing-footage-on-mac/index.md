@@ -81,14 +81,14 @@ Use the toolbar search field (Cmd+F). Chips of different kinds all have to match
 
 - `camera:drone` finds every camera whose name holds "drone"
 - `shot:2026-06-10..2026-06-10` finds clips shot that day
-- `place:norris-lake` finds clips whose place name holds that word
-- `tag:the-big-one` finds everything you marked with that tag
+- `place:norris` finds clips whose place name has "norris" anywhere in it
+- `tag:"the big one"` finds everything you marked with that exact tag. Put quotes around a tag or place name that has spaces
 
-`camera:drone tag:north-cove` finds only the drone's clips from one cove, out of a whole season's footage.
+`camera:drone tag:"north cove"` finds only the drone's clips from one cove, out of a whole season's footage.
 
 ## Working with no signal on the water
 
-Most of a day on the water happens out of range of a signal. Import, the checksum check, Organize Media and Free Up Space all run on your Mac and need nothing from the network. A day with no signal doesn't stop you from importing, checking and clearing a card once you're back at the dock.
+A lot of a day on the water can be out of range of a signal. Import, the checksum check, Organize Media and Free Up Space all run on your Mac and need nothing from the network. A day with no signal doesn't stop you from importing, checking and clearing a card once you're back at the dock.
 
 Two weeks is the limit to plan around. Once you enter a license key, MediaFlowSwift checks it once a day when it can, and without a signal the last answer holds for two weeks. After that, importing and Organize pause until it can check again. Your projects still open, and nothing you made is taken away. If you're away longer than that, connect once within each two weeks, even briefly, and click Check now in Settings › Plan.
 
