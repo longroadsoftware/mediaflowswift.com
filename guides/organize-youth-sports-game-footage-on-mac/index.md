@@ -76,9 +76,9 @@ So a clip from Game 2, shot on the coach's camcorder, ends up in a path like `Fa
 
 ## How do I mark and find one kid's plays?
 
-Once a player is named, the search field finds their plays out of however many phones, games and cards the weekend produced. Select a clip your kid is in, open the Edit tab and type their name under People, then press Enter. Do this once per clip they're in, from whichever phone or camcorder shot it; a clip with more than one kid in frame can carry more than one name. For the plays worth keeping, rate them with stars or mark them Hero, Maybe or Reject, the same way whatever game or device they came from.
+Select a clip your kid is in, open the Edit tab and type their name under People, then press Enter. Do this once per clip they're in, from whichever phone or camcorder shot it; a clip with more than one kid in frame can carry more than one name. For the plays worth keeping, rate them with stars or mark them Hero, Maybe or Reject, the same way whatever game or device they came from.
 
-The toolbar search field (Cmd+F) then narrows the whole project to exactly what you're after, and chips of different kinds all have to match:
+Once a player is named, the toolbar search field (Cmd+F) finds their plays out of however many phones, games and cards the weekend produced. It narrows the whole project to exactly what you're after, and chips of different kinds all have to match:
 
 - `person:maya` finds every clip Maya is named on
 - `cat:"Game 2 vs Eagles"` finds one game
