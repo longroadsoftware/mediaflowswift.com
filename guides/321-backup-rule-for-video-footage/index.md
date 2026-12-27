@@ -56,7 +56,7 @@ MediaFlowSwift's part is making the import copy and the second copy, and checkin
 
 MediaFlowSwift doesn't do the "1 off-site" leg. It has no cloud backup, and it doesn't sync your footage to another place. What it gives you is two copies, each checked when it was made, on two drives you choose. Also copy to can write to a network share as well as a drive, but MediaFlowSwift has no idea whether that share is across the room or across town, so it won't tell you that you're covered off-site.
 
-Getting a third copy somewhere else is on you: carry a drive to a second location, mail one, or use your own cloud service. MediaFlowSwift doesn't make that copy for you and doesn't check what arrives. If that matters for a shoot, plan for it before the day, the way you'd plan a drive or a card. [How to Back Up Drone Footage Without Cloud Storage on a Mac](/guides/back-up-drone-footage-without-cloud-storage/) walks through this same gap for a day of flights, and why cloud storage isn't the only way to close it.
+Getting a third copy somewhere else is on you: carry a drive to a second location, mail one, or use your own cloud service. MediaFlowSwift doesn't make that copy for you and doesn't check what arrives. If that matters for a shoot, plan for it before the day, the way you'd plan a drive or a card. [How to Get an Off-Site Backup of Your Video Footage on a Mac](/guides/off-site-backup-for-video-footage-mac/) walks through the choices for that third copy and how to trust a drive again once it's travelled. [How to Back Up Drone Footage Without Cloud Storage on a Mac](/guides/back-up-drone-footage-without-cloud-storage/) covers this same gap for a day of flights, and why cloud storage isn't the only way to close it.
 
 ## How do I set up 3-2-1 with MediaFlowSwift?
 
@@ -78,6 +78,7 @@ To find out whether an archive drive still holds its files, use Drive Checkup. I
 
 ## Other guides
 
+- [How to Get an Off-Site Backup of Your Video Footage on a Mac](/guides/off-site-backup-for-video-footage-mac/): a drive you carry or mail, a second location, or your own cloud account.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/): two checked copies in one import, or a second one later.
 - [Is My Footage Backed Up? How to Find Video That Lives on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/): the list that shows which projects still need a second copy.
 - [Do Archive Drives Go Bad Sitting on a Shelf? How to Check Yours](/guides/do-archive-drives-go-bad-on-a-shelf/): why a second or third copy still needs a yearly read-back.
