@@ -6,7 +6,7 @@ updated: "2026-12-27"
 og_image: "/images/blog/find-all-video-files-on-mac.png"
 title: "How to Find All Video Files on Mac (and Verify Them)"
 seo_title: "Why Can't I Find All My Video Files on a Mac?"
-description: "Finder's Kind Is Movie search misses .braw, .r3d, .mts, .mxf and GoPro .360 files, plus anything inside a Photos or Final Cut library. Here's where they hide."
+description: "Finder's Kind is Movie search can miss .braw, .r3d, .mxf and .360 files, AVCHD folders, and clips inside Photos or Final Cut. Here's how to find them."
 slug: "find-all-video-files-on-mac"
 category: "organization"
 tags: ["finder", "spotlight", "inventory", "checksums", "folder-structure", "archive"]

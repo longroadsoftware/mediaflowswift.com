@@ -6,7 +6,7 @@ updated: "2026-12-27"
 og_image: "/images/blog/clear-memory-card-without-losing-footage.png"
 title: "How to Clear a Memory Card Without Losing Footage"
 seo_title: "Deleting Clips Doesn't Actually Erase Your Memory Card"
-description: "Delete and quick format just hide your footage — it stays recoverable until something overwrites it. Here's how to clear a card safely, with steps for Sony, GoPro and DJI."
+description: "Delete and quick format only hide your footage. It stays recoverable until something overwrites it. How to clear a card safely on Sony, GoPro and DJI."
 slug: "clear-memory-card-without-losing-footage"
 category: "workflow"
 tags: ["card-offload", "formatting", "exfat", "data-recovery", "workflow"]
