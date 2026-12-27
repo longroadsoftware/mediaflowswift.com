@@ -125,7 +125,7 @@ A file no project imported reads "Not imported" and is kept. [Is It Safe to Eras
 - [How to Organize DJI Osmo Pocket and Osmo Action Footage on a Mac](/guides/organize-dji-osmo-pocket-action-footage-on-mac/) — the same DJI brand, but the handheld gimbal and action camera line, not a drone.
 - [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) — the same routine for a GoPro card, with long recordings kept together.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders for every camera, and templates that chain the routine.
-- [How to Back Up Drone Footage Without a Subscription on a Mac](/guides/back-up-drone-footage-without-a-subscription/) — once a flight is imported and filed, two checked copies without an account or a monthly fee.
+- [How to Back Up Drone Footage Without Cloud Storage on a Mac](/guides/back-up-drone-footage-without-cloud-storage/) — once a flight is imported and filed, two checked copies on drives you already own, with no cloud upload.
 - [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — the same drone-import routine as part of a whole road trip's footage.
 - [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — keeping a venue drone's clips apart from the ceremony and reception cameras.
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — exactly what counts as a match when you re-import a card after another flight.
