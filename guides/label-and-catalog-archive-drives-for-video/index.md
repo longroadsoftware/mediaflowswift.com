@@ -3,7 +3,7 @@ layout: guide
 title: "How to Label and Catalog Your Archive Drives for Video"
 description: "MediaFlowSwift numbers every archive drive and keeps a record of what's on it, so labeling your shelf of USB drives takes one sticker, not a spreadsheet."
 published: "2026-10-13"
-updated: "2026-12-21"
+updated: "2026-12-28"
 permalink: /guides/label-and-catalog-archive-drives-for-video/
 faq:
   - q: "When does a drive get numbered?"
@@ -15,9 +15,9 @@ faq:
 ---
 # How to Label and Catalog Your Archive Drives for Video
 
-Let MediaFlowSwift number the drives and keep the catalog. Archive to USB gives each drive a permanent number (USB #0001, USB #0002, and so on) when you set it up. MediaFlowSwift then records which project landed on which drive. File → Manage Archive Volumes shows that catalog, and one sticker with the number goes on the case.
+To label and catalog archive drives for video, let MediaFlowSwift do both instead of a spreadsheet. Archive to USB gives each drive a permanent number (USB #0001, USB #0002, and so on) the first time you use it, and records which project landed on which drive. File → Manage Archive Volumes shows that catalog any time; one sticker with the number on the case is the only labeling you still do by hand.
 
-The catalog you need already exists in the app, so no spreadsheet is required. Numbering a drive and keeping a record of what's on it is the same instinct behind the production industry's own [ASC Media Hash List specification](https://github.com/ascmitc/mhl-specification). ASC MHL formalizes how footage is tracked from one checked copy to the next.
+Numbering a drive and keeping a record of what's on it is the same instinct behind the production industry's own [ASC Media Hash List specification](https://github.com/ascmitc/mhl-specification). ASC MHL formalizes how footage is tracked from one checked copy to the next.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
