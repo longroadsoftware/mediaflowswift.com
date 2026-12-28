@@ -4,11 +4,14 @@
 # The GitHub Release v<version> is the only copy of the zip; the Worker (cloudflare/worker.js) streams it back from
 # https://mediaflowswift.com/downloads/<zip> with status 200, because the app's updater refuses redirects.
 # Nothing under downloads/ is written unless all of this holds, so a failed run publishes nothing and is safe to re-run:
-#   1. the Release exists, or is made now with the zip (a Release already there is left alone);
+#   1. the Release exists, or is made now with the zip; a draft or a missing or half-uploaded zip left by a failed
+#      upload is finished (tools/release-asset.sh), but a zip already uploaded is never replaced;
 #   2. its asset downloads back; latest.json's size and sha256 are taken from those bytes, not the local zip;
 #   3. the site address answers 200 itself (no redirect) with the same sha256.
 # The Worker caches the GitHub fetch for a day (cacheTtl in worker.js). If a Release asset is ever replaced, check 3
 # fails until that cache expires: that is the old bytes still cached, not a Worker fault.
+
+source "$(dirname "${BASH_SOURCE[0]}")/release-asset.sh" || return 1
 
 # release_zip_publish SITE REPO VERSION BUILD ZIP LOG WORK: publishes ZIP as above, copies LOG to
 # downloads/CHANGELOG.md and writes downloads/latest.json. Prints why and returns 1 if any step fails.
@@ -25,6 +28,7 @@ release_zip_publish() {
       --notes "Build $build. Notarized. What is new: https://mediaflowswift.com/changes/#v${version//./-}" \
       || { echo "the GitHub Release could not be made; nothing was published"; return 1; }
   fi
+  release_asset_finish "$repo" "$tag" "$zip" || { echo "nothing was published"; return 1; }
   curl -fsSL --max-time 600 "$asset" -o "$work/served.zip" \
     || { echo "could not download $asset back; nothing was published"; return 1; }
   size=$(wc -c < "$work/served.zip" | tr -d ' ')

@@ -1,9 +1,18 @@
 ---
 layout: guide
 title: "How to Organize Scuba Diving and Underwater Footage on a Mac"
-description: "Import a dive card with every copy checked, keep one GoPro or Insta360 camera's many dives apart with tags instead of GPS, and sort the clips into Category and Camera folders."
+description: "Import a dive card with every copy checked, keep one camera's many dives apart with tags instead of GPS, and sort the clips into Category and Camera folders."
 published: "2026-12-06"
+updated: "2026-12-27"
 permalink: /guides/organize-underwater-scuba-diving-footage-on-mac/
+howto_name: "How to import footage from a day of diving on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the housing''s camera. If it isn''t listed, click New camera… and name it, for example "GoPro Dive Housing"'
+  - 'Click Import Selected'
 faq:
   - q: "Does MediaFlowSwift tag underwater clips with the dive site automatically?"
     a: "No. GPS needs a clear view of the sky, and a camera underwater has none, so there is no fix at depth. A dive clip has either no GPS data at all, or only a fix taken at the surface, so the Shoot Map and Place names show it at the boat or shore, not the dive site. Tag each dive with the site's name yourself after import."
@@ -16,7 +25,7 @@ faq:
 ---
 # How to Organize Scuba Diving and Underwater Footage on a Mac
 
-To organize scuba diving or underwater footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to your housing's camera, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and every copy is checked against the card. Because GPS doesn't reach underwater, you tag each dive by hand instead of relying on the map; the rest of the routine is the same checked import and organize as any other card.
+To organize scuba diving or underwater footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to your housing's camera, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and every copy is checked against the card.
 
 Next: what's on a dive card, how to import several dives from one trip without mixing them up, why there's no GPS to rely on at depth, and how to clear the card safely between dives.
 
@@ -111,6 +120,7 @@ If you haven't organized a dive yet, its clips read as not yet verified and Clea
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — what counts as a match if a card comes back out after a second day of diving.
 - [How to Find Where Each Clip in Your Project Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) — the Shoot Map, and what it needs that an underwater clip doesn't have.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging dive clips once they're in.
+- [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second copy to make on the boat before a card goes back in the housing.
 
 [All guides](/guides/) — the full list.
 

@@ -2,6 +2,18 @@
 
 What's new in each version of MediaFlowSwift, newest first.
 
+## 1.13 · December 21, 2026
+
+**Link clips between projects, see footage with only one copy, and Drive Checkup.**
+
+- **Link clips from another project.** Use a clip from another project where it already is, even on an archive drive, without copying it. You can make it this project's own copy later.
+- **See which footage has only one copy.** Only One Copy lists the clips that live on a single drive, and you can make a second copy right from there.
+- **Drive Checkup.** Check that your archive drives are still whole, so a drive on the shelf can't fail without you knowing.
+- **Fix the transcript first.** In Prepare for YouTube, open the transcript in its own window and correct it before the SEO Agent writes from it.
+- **Support & Feedback.** One window for questions, feature ideas, comments and problems, and you can ask for an email when a new version is out.
+- **GoPro HiLights.** HiLights show on each clip, a filter finds them, and one click marks a HiLight as a select.
+- **Bug fixes.** Archive and Restore, the free trial, network shares, Clear Card and Organize, plus updated terms of use and small improvements throughout.
+
 ## 1.12.3 · November 30, 2026
 
 **The inspector's clip name and tabs stay in view.**

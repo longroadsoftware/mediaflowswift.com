@@ -1,9 +1,18 @@
 ---
 layout: guide
 title: "How to Organize Dash Cam and RV Backup Camera Footage on a Mac"
-description: "Dash cams and RV backup cameras loop and overwrite old footage. MediaFlowSwift copies clips off the card with a checksum, sorts them by camera, and only lets you erase a card once the copy is proved."
+description: "MediaFlowSwift copies dash cam and RV backup camera clips off the card so the loop can't overwrite them, checks each copy and sorts them by camera."
 published: "2026-12-06"
+updated: "2026-12-24"
 permalink: /guides/organize-dash-cam-rv-backup-camera-footage-mac/
+howto_name: "How to copy and sort a dash cam or RV backup camera card after each drive"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Pick the card under Cards & drives, or use the Folder option and browse to it if it doesn''t show up there'
+  - 'Set the Camera picker to the camera that shot the footage, or click New camera… to add one, such as Front, Rear or Cabin'
+  - 'Click Import Selected. Clips already in the project are marked Duplicate and skipped'
+  - 'Run Organize Media to file each clip into a folder for its category and its camera'
+  - 'Run Clear Card before you reuse the card. If the card has no DCIM folder, check it in Finder yourself before formatting it from the camera''s menu'
 faq:
   - q: "Why does dash cam or RV backup camera footage disappear so fast?"
     a: "Most dash cams and RV backup camera systems record in short clips onto one card and keep going until the card is full, then overwrite the oldest clip first. There's usually no warning when that happens. The only safe copy is one you've already pulled off onto a Mac or a drive before the loop reaches it."
@@ -16,9 +25,7 @@ faq:
 ---
 # How to Organize Dash Cam and RV Backup Camera Footage on a Mac
 
-A dash cam or RV backup camera doesn't wait for you. It keeps recording in short clips until the card is full, then starts overwriting the oldest ones. If something worth keeping happened three days ago and the card has looped past it since, that clip is gone — not deleted, just written over.
-
-This guide covers getting clips off that card before the loop reaches them, telling one camera's footage from another's, and knowing when the card is actually safe to put back.
+To organize dash cam or RV footage on a Mac, import the card in MediaFlowSwift before the loop overwrites it. Set the Camera picker to the camera that shot it (click New camera… to add one, such as Front, Rear or Cabin), then run Organize Media to file each clip into a folder for its category and camera. A dash cam or RV backup camera doesn't wait for you: it keeps recording in short clips until the card is full, then starts overwriting the oldest ones. If something worth keeping happened three days ago and the card has looped past it since, that clip is gone — not deleted, just written over.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -70,6 +77,15 @@ One thing worth checking before you trust this on a dash cam or RV camera card: 
 
 ## A routine for every trip
 
+Each time you pull the card:
+
+1. Choose File → Import…
+2. Pick the card under Cards & drives, or use the Folder option and browse to it if it doesn't show up there
+3. Set the Camera picker to the camera that shot the footage, or click New camera… to add one, such as Front, Rear or Cabin
+4. Click Import Selected. Clips already in the project are marked Duplicate and skipped
+5. Run Organize Media to file each clip into a folder for its category and its camera
+6. Run Clear Card before you reuse the card. If the card has no DCIM folder, check it in Finder yourself before formatting it from the camera's menu
+
 For a card you pull after every drive, Workflow Templates chain the whole routine into one command instead of running each step by hand:
 
 > A workflow template runs several operations in order, so you do not have to find each command yourself... One-click Organize — Re-check files, check format conformance, organize all media, then show a summary.
@@ -88,6 +104,7 @@ Open it with Cmd+Shift+R, or Workflow → Run Workflow Template.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what proves a copy is safe before you format anything.
 - [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — a camera name per device, Category and Camera folders, and finding one stop's clips by date, place or tag.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders, sorted the same way every time.
+- [How to Organize Trail and Wildlife Camera Footage on a Mac](/guides/organize-trail-wildlife-camera-footage-on-mac/) — another camera that fills a card on its own, with a duration-based check to skip false triggers.
 
 [All guides](/guides/) — the full list.
 

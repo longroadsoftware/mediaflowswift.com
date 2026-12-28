@@ -3,8 +3,14 @@ layout: guide
 title: "How to Review Footage and Pick Your Selects on a Mac"
 description: "Review plays, rates and rejects clips by keyboard. Smart Selects scores each one first, so you review in quality order, not import order."
 published: "2026-10-13"
-updated: "2026-12-20"
+updated: "2026-12-22"
 permalink: /guides/review-and-pick-selects-on-a-mac/
+howto_name: "How to review footage and pick your selects on a Mac"
+howto_steps:
+  - 'Narrow the queue first: filter by category, scene or camera, or show only unrated clips'
+  - 'Run Smart Selects if you want a head start. It scores sharpness, exposure, audio, stability and composition, then sorts clips by overall quality. No rating is set until you accept it'
+  - 'Open Review (Workflow → Review, or Cmd+Opt+R) and work by keyboard: J/K/L to shuttle, 1–5 to rate, F to toggle Hero, X to reject, C for a circle take'
+  - 'When you are done, sort by star rating or select status, or filter to just your Heroes or just your Rejects'
 faq:
   - q: "What are the keyboard shortcuts for reviewing footage in MediaFlowSwift?"
     a: "J/K/L shuttle reverse, stop and forward, speeding up each time you press them again. 1–5 sets a star rating and 0 clears it. F toggles Hero, X toggles Reject, C toggles circle take, A accepts the category MediaFlowSwift proposed at import, and R marks the clip a reject candidate. Press ? inside Review for the full on-screen list."
@@ -26,6 +32,15 @@ Review sets the star rating, the Hero and Reject tags and the circle take. Only 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
 </div>
+
+## How to pick your selects, step by step
+
+Each step has its own section below.
+
+1. Narrow the queue first: filter by category, scene or camera, or show only unrated clips
+2. Run Smart Selects if you want a head start. It scores sharpness, exposure, audio, stability and composition, then sorts clips by overall quality. No rating is set until you accept it
+3. Open Review (Workflow → Review, or Cmd+Opt+R) and work by keyboard: J/K/L to shuttle, 1–5 to rate, F to toggle Hero, X to reject, C for a circle take
+4. When you are done, sort by star rating or select status, or filter to just your Heroes or just your Rejects
 
 ## What is Review for?
 
@@ -114,8 +129,10 @@ Its sharpness check samples a single frame near the start of the clip. A clip th
 
 ## Other guides
 
-- [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) — circle takes and ratings, laid out by shooting day.
+- [How to Import Footage into Final Cut Pro with Keywords on a Mac](/guides/import-footage-into-final-cut-pro-with-keywords/) — send your rated clips to Final Cut with ratings, select status and tags as keywords.
+- [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — circle takes and ratings, laid out by shooting day.
 - [How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/) — finding a clip by a line in it, not just its filename.
+- [How to Play Footage Smoothly From a NAS or Network Drive on a Mac](/guides/play-footage-smoothly-from-network-drive-mac/) — make a proxy first so Review doesn't stutter on footage that lives on a network drive.
 - [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto stops once a copy is verified; this is the review step MediaFlowSwift adds after it.
 - [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO's pages are about tape archiving; see where frame-accurate review fits in MediaFlowSwift instead.
 - [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/) — Premiere's Ingest copies a card; MediaFlowSwift rates and sorts clips with the keyboard above before you ever open an editor.

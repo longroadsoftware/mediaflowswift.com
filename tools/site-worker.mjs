@@ -4,11 +4,12 @@
    Pages come from _site when Jekyll has built it, otherwise from the repo root.
 
    Without _site, startSiteWorker({ markdown: true }) also answers each Jekyll page (Markdown or HTML with front
-   matter) with a stand-in: its layout around its body, Markdown links made into <a href> and headings given the
-   ids kramdown gives them (as tools/check-links.py reads them). The layout is rendered by a real Liquid engine
-   (liquidjs) with the page's front matter, site.data from _data and Jekyll's filters, so what a layout adds (such as
-   the Other camera guides list in _layouts/guide.html) is on the page; Liquid inside the page's own text is dropped,
-   and site.pages is empty. Enough to follow links and land on headings; not the real look of the page.
+   matter) with a stand-in: its layout around its body, Markdown links made into <a href>, headings given the
+   ids kramdown gives them (as tools/check-links.py reads them), **bold** made into <strong> as kramdown does, and
+   each run of "1. " lines (blank lines between them or not) made into an <ol> of <li>. The layout is rendered by a
+   real Liquid engine (liquidjs) with the page's front matter, site.data from _data and Jekyll's filters, so what a
+   layout adds (such as the Other camera guides list in _layouts/guide.html) is on the page; Liquid inside the page's
+   own text is dropped, and site.pages is empty. Enough to follow links and land on headings; not the real look of the page.
 
    Needs Miniflare, liquidjs and yaml (free, from npm); see loadPackage below. */
 import fs from "node:fs";
@@ -60,10 +61,11 @@ export function kramdownId(text) {
 const LIQUID = /{%[\s\S]*?%}|{{[\s\S]*?}}/g;
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-/** File Jekyll would write (/guides/index.html) -> { file, fields, h1, html } for every Jekyll page in the repo: its
-    source file, front matter, the text of its own "# " heading (null if the layout makes the H1), and its stand-in
-    HTML (see the note at the top). Without `liquid` (from jekyllLiquid()) the stand-in HTML is rougher: {{ page.x }}
-    is filled in from the front matter and other Liquid is dropped. */
+/** File Jekyll would write (/guides/index.html) -> { file, fields, front, h1, html } for every Jekyll page in the repo:
+    its source file, front matter (fields: its one-line keys; front: all of it parsed, only with `liquid`), the text
+    of its own "# " heading (null if the layout makes the H1), and its stand-in HTML (see the note at the top).
+    Without `liquid` (from jekyllLiquid()) the stand-in HTML is rougher: {{ page.x }} is filled in from the front
+    matter and other Liquid is dropped. */
 export function jekyllPages(liquid = null) {
   const pages = new Map();
   const skip = new Set(["node_modules", "tools", "cloudflare", "docs"]);
@@ -86,15 +88,21 @@ export function jekyllPages(liquid = null) {
         if (h[1] === "#" && h1 === null) h1 = h[2];
         const base = kramdownId(h[2]), n = seen[base] = (seen[base] ?? -1) + 1;
         return `<h${h[1].length} id="${n ? `${base}-${n}` : base}">${h[2]}</h${h[1].length}>`;
-      }).join("\n").replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+      }).join("\n").replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/\*\*(\S(?:.*?\S)?)\*\*/g, "<strong>$1</strong>")
+        .replace(/(?:^\d+\. .*\n?(?:\n(?=\d+\. ))?)+/gm, (list) => {  // blank lines between items: still one list,
+          const loose = /\n\n/.test(list.trim());                         // each item a <p>, as kramdown does
+          return `<ol>\n${list.trim().split("\n").filter(Boolean).map((l) => l.replace(/^\d+\. /, ""))
+            .map((l) => `<li>${loose ? `<p>${l}</p>` : l}</li>`).join("\n")}\n</ol>\n`;
+        });
       const layoutFile = path.join("_layouts", (fields.layout || "") + ".html");
       const layout = fields.layout && fs.existsSync(layoutFile) ? fs.readFileSync(layoutFile, "utf8") : "{{ content }}";
+      const front = liquid ? liquid.yaml.parse(text.slice(4, end)) : null;
       const html = liquid
         ? liquid.engine.parseAndRenderSync(layout, { content: body.replace(LIQUID, ""), site: { url: SITE, data: liquid.data, pages: [] },
-          page: { ...liquid.yaml.parse(text.slice(4, end)), url } })
+          page: { ...front, url } })
         : layout.replace("{{ content }}", () => body).replace(/{{ site\.url }}{{ page\.url }}/g, SITE + url)
           .replace(/{{\s*page\.(\w+)(?:\s*\|\s*escape)?\s*}}/g, (_, k) => escapeHtml(fields[k] ?? "")).replace(LIQUID, "");
-      pages.set(url.endsWith("/") ? url + "index.html" : url, { file: rel, fields, h1, html });
+      pages.set(url.endsWith("/") ? url + "index.html" : url, { file: rel, fields, front, h1, html });
     }
   };
   walk(".");

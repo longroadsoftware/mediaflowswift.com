@@ -2,13 +2,15 @@
    LRS-8865, review of #316): tools/import-guide.py's RETIRED. In a real browser (headless Chrome), every request
    answered by the site Worker (tools/site-worker.mjs), so the redirect script on /manual/ really runs.
 
-   Into a scratch copy of this repo (this checkout is not touched) it imports a small sample guide that uses the
-   new names (US spelling, the YouTube upload headings), then opens each old address a customer may have saved or
-   followed, and checks where the browser ends up: the right chapter page, scrolled to the heading in the old
-   one's place. Both kinds of old address: /manual/#id from the one-page manual, and /manual/<chapter>/#id from the
-   chapter pages, including the FAQ's link to the license key, clicked on /faq.html. Then the same guide in its old
-   names: the old addresses land on those headings themselves and nothing is added. Then a guide where a heading in
-   RETIRED's place is missing too: the import stops and writes nothing.
+   First the manual as committed: every old address lands on the heading in its place (or on its own heading, where
+   that was not renamed), and the test lists the ones that forward. Then into a scratch copy of this repo (this
+   checkout is not touched) it imports a small sample guide that uses the new names (US spelling, the YouTube
+   upload headings), then opens each old address a customer may have saved or followed, and checks where the
+   browser ends up: the right chapter page, scrolled to the heading in the old one's place. Both kinds of old
+   address: /manual/#id from the one-page manual, and /manual/<chapter>/#id from the chapter pages, including the
+   FAQ's link to the license key, clicked on /faq.html. Then the same guide in its old names: the old addresses
+   land on those headings themselves and nothing is added. Then a guide where a heading in RETIRED's place is
+   missing too: the import stops and writes nothing.
 
      node tools/manual-anchor-path-test.mjs
 
@@ -133,6 +135,19 @@ const LICENCE = `a[href="/manual/settings-preferences/#your-licence-key"]`;
 const FAQ_LINK = [`details:has(${LICENCE}) > summary`, LICENCE];  // open the question, then follow its link
 
 try {
+  // 0 The manual as committed (no sample import): each old address lands on the heading in its place where the
+  //   chapter page carries the old id (a renamed heading), and on the heading of that name otherwise.
+  await serve();
+  const forwarded = [];
+  for (const [old, chapter, id] of OLD_LINKS) {
+    const renamed = fs.readFileSync(`manual/${chapter}/index.md`, "utf8").includes(`<div id="${old}"`);
+    if (renamed) forwarded.push(`#${old} -> #${id}`);
+    await lands(`/manual/#${old}`, chapter, renamed ? id : old);
+    await lands(`/manual/${chapter}/#${old}`, chapter, renamed ? id : old);
+  }
+  console.log(`committed manual: ${forwarded.length} old addresses forward to renamed headings`
+    + (forwarded.length ? ": " + forwarded.join(", ") : ""));
+
   // 1 The guide in its new names: every old address lands on the heading in the old one's place.
   let run = importGuide(NEW);
   ok("new names: the import succeeds", run.status === 0, run.stderr);

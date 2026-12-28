@@ -1,9 +1,9 @@
 ---
 layout: guide
 title: "How to Keep a Digital Shot List and Scene Log on a Mac"
-description: "Build a shot list before you shoot, log each clip's scene, shot type, take and camera angle as you capture it, then run the Continuity pass to see what's still missing before you leave."
+description: "Build a shot list before you shoot, log each clip's scene and take as you capture it, then run Continuity to see what's still missing before you leave."
 published: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-28"
 permalink: /guides/digital-shot-list-and-scene-log-on-mac/
 faq:
   - q: "What goes in a shot list?"
@@ -13,15 +13,15 @@ faq:
   - q: "How do I match captured clips back to the plan?"
     a: "Auto-Match Clips links clips whose Scene Log scene and/or shot type match each uncaptured item and marks it Captured. At the end of a shoot day, Mark Remaining as Missing flips every Pending item to Missing, giving you a plain record of what was shot and what wasn't."
   - q: "How do I check I got every angle before I leave a location?"
-    a: "Run the Continuity pass: choose Workflow → Analyze… and click Run on the Continuity row. It builds a grid of scenes against cameras from the Scene Log data on your clips and counts the takes in each cell, so a scene with no close-up, or an angle nobody covered, turns up while you can still get it."
+    a: "Run the Continuity pass: choose Workflow → Analyze… and click Run on the Continuity row. It builds a grid of scenes against cameras from the Scene Log data on your clips and counts the takes in each cell, so a scene with no footage from one angle, or far fewer takes from one camera, turns up while you can still get it."
   - q: "Can I find clips by scene later?"
     a: "Yes. Scene is one more way to filter and search the project, alongside category, camera and tags, and the search field reaches the same data with a scene:\"Scene 4\" chip."
 ---
 # How to Keep a Digital Shot List and Scene Log on a Mac
 
-To manage a shoot's paperwork without paper, build a shot list in MediaFlowSwift before you shoot, log each clip's scene, shot type, take and camera angle in the Scene Log tab as you capture it, then run the Continuity pass to see which angles are still missing before you leave a location. Matching captured clips back to the plan, and checking coverage, both happen inside the project, not in a separate spreadsheet or a clipboard.
+To keep a digital shot list and scene log on a Mac, build your shot list in MediaFlowSwift before you shoot, log each clip's scene, shot type, take and camera angle in the Scene Log tab as you capture it, then run the Continuity pass to see which angles are still missing before you leave a location. Matching captured clips back to the plan, and checking coverage, both happen inside the project.
 
-Here's each piece: planning the shots, logging as you go, matching clips back to the plan, and checking you got everything.
+A lot of shoots still run this on paper instead: a shot list on a clipboard, a scene log in someone's notebook. MediaFlowSwift keeps it with the footage it belongs to, with no spreadsheet or clipboard.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -65,7 +65,7 @@ A shot list tells you what you planned; the Continuity pass tells you what your 
 
 > The Continuity pass shows whether every scene is covered from every angle, so you can decide on a pickup before you leave a location. Choose Workflow → Analyze… and click Run on the Continuity row. MediaFlow builds a grid of scenes (rows) against cameras (columns) from the Scene Log data on your clips and counts the takes in each cell. The column for a clip comes from its Camera angle in the Scene Log; when that is empty, its camera is used.
 
-That's the moment to notice a scene with no close-up, or an angle nobody covered, while the location and the cast or crew are still in front of you.
+That's the moment to notice a scene with no footage from one angle, or far fewer takes from one camera, while the location and the cast or crew are still in front of you.
 
 ## Can I find clips by scene later?
 
@@ -105,9 +105,10 @@ Double-check a scene, take or camera angle before you move to the next clip. The
 
 ## Other guides
 
-- [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) — a by-day report for a director, and a separate export for your editor's software.
+- [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — a by-day report for a director, and a separate export for your editor's software.
 - [How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/) — tagging subjects and finding an answer later by what was said.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping a main camera, a GoPro and a drone apart by camera angle.
+- [How to Manage Film Production Paperwork Digitally on a Mac](/guides/manage-film-production-paperwork-digitally-mac/) — call sheets, release forms and the rest of the paperwork a shoot runs on, and which of it MediaFlowSwift tracks.
 
 [All guides](/guides/) — the full list.
 

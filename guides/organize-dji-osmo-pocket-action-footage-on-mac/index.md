@@ -3,7 +3,16 @@ layout: guide
 title: "How to Organize DJI Osmo Pocket and Osmo Action Footage on a Mac"
 description: "What an Osmo Pocket or Osmo Action card writes, including the Osmo 360's .OSV and .LRF pair and the D-Log M color profile, and how to import, file and clear it safely."
 published: "2026-12-20"
+updated: "2026-12-27"
 permalink: /guides/organize-dji-osmo-pocket-action-footage-on-mac/
+howto_name: "How to import a DJI Osmo Pocket or Osmo Action card on a Mac"
+howto_steps:
+  - 'Choose File → Import…'
+  - 'Under Source, pick Cards & drives. A single connected card is picked for you'
+  - 'MediaFlowSwift scans the card, including its subfolders, for video, photo and audio files'
+  - 'Review the file list and untick anything you don''t want'
+  - 'Set the Camera picker to the gimbal or action camera. If it isn''t listed, click New camera… and name it, for example "Osmo Pocket 3" or "Osmo Action 5"'
+  - 'Click Import Selected'
 faq:
   - q: "Is an Osmo Pocket or Osmo Action card the same as a DJI drone card?"
     a: "Close, but they're a different product line. Both write into a DCIM folder, so they get the same plain DCIM rule in MediaFlowSwift. See How to Organize DJI Drone Footage on a Mac if you're after the drone line instead."
@@ -18,7 +27,7 @@ faq:
 ---
 # How to Organize DJI Osmo Pocket and Osmo Action Footage on a Mac
 
-To organize Osmo Pocket or Osmo Action footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the gimbal or action camera, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card. An Osmo Pocket or Osmo Action card writes into a plain DCIM folder, the same as a GoPro or a phone, so it gets the ordinary Clear Card rule, the same as a DJI drone's card.
+To organize Osmo Pocket or Osmo Action footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the gimbal or action camera, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card.
 
 Next: what's on an Osmo card, the Osmo 360's .OSV and .LRF pair, the D-Log M color profile, how to import and file the clips, and when the card is safe to format.
 
@@ -80,7 +89,7 @@ Chips of different kinds must all match, so `camera:osmo cat:broll` finds only t
 
 ## When is the card safe to format?
 
-Use Clear Card, not Finder. Because an Osmo card isn't laid out with a camera-owned clip list, Clear Card falls back to its ordinary rule:
+Use Clear Card, not Finder. Because an Osmo card isn't laid out with a camera-owned clip list, Clear Card falls back to its ordinary rule, the same one a DJI drone's card gets:
 
 > Only the card's DCIM folder is scanned. Nothing else on the card is read or touched.
 
