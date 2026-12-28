@@ -115,4 +115,4 @@ Pick Backblaze if you want your whole Mac, including documents and everyday file
   <li><a href="/manual/importing-media/#importing-from-a-card-drive-or-folder">Importing from a Card, Drive or Folder, MediaFlowSwift manual</a></li>
 </ul>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs Carbon Copy Cloner](/vs/carbon-copy-cloner/) &middot; [MediaFlowSwift vs ChronoSync](/vs/chronosync/) &middot; [MediaFlowSwift vs Dropbox](/vs/dropbox/) &middot; [MediaFlowSwift vs Google Photos](/vs/google-photos/) &middot; [MediaFlowSwift vs FreeFileSync](/vs/freefilesync/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs Carbon Copy Cloner](/vs/carbon-copy-cloner/) &middot; [MediaFlowSwift vs ChronoSync](/vs/chronosync/) &middot; [MediaFlowSwift vs Time Machine](/vs/time-machine/) &middot; [MediaFlowSwift vs Dropbox](/vs/dropbox/) &middot; [MediaFlowSwift vs Google Photos](/vs/google-photos/) &middot; [MediaFlowSwift vs FreeFileSync](/vs/freefilesync/)
