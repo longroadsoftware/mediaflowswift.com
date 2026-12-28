@@ -127,7 +127,7 @@ Whatever the card, .CRM, .MXF and CR3 files are never covered by MediaFlowSwift'
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — Sony's PRIVATE/M4ROOT card next to a Canon one, if you shoot both makers.
 - [How to Organize Sony FX3 and FX30 Footage on a Mac](/guides/organize-sony-fx3-fx30-footage-on-mac/) — Sony's cinema-line bodies, with proxies and two-card recording.
 - [How to Organize Blackmagic Camera Footage on a Mac](/guides/organize-blackmagic-camera-footage-on-mac/) — another raw format MediaFlowSwift doesn't import, and how to work around it.
-- [How to Organize Nikon Z Camera Footage on a Mac](/guides/organize-nikon-z-camera-footage-on-mac/) — a plain DCIM card, like the R5 Mark II's photos, with N-RAW and ProRes RAW on the Z8 and Z9 left out the same way CRM and MXF are here.
+- [How to Organize Nikon Z Camera Footage on a Mac](/guides/organize-nikon-z-camera-footage-on-mac/) — a plain DCIM card, like the R5 Mark II's photos, with N-RAW on the Z8 and Z9 left out the same way CRM and MXF are here.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — two checked copies before the card goes back in the camera.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping a Canon A-cam apart from a GoPro or a drone on the same day.
 

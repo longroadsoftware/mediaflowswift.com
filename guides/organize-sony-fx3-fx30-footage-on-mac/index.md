@@ -79,7 +79,7 @@ Use Clear Card, not Finder. An FX3 or FX30 card has the PRIVATE/M4ROOT folder, s
 ## Other guides
 
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — the same card layout, for a Sony or Canon stills body.
-- [How to Organize Nikon Z Camera Footage on a Mac](/guides/organize-nikon-z-camera-footage-on-mac/) — a DCIM card instead of a camera-owned one, with N-RAW and ProRes RAW on the Z8 and Z9 left out of the import.
+- [How to Organize Nikon Z Camera Footage on a Mac](/guides/organize-nikon-z-camera-footage-on-mac/) — a DCIM card instead of a camera-owned one, with N-RAW on the Z8 and Z9 left out of the import.
 - [How to Organize Canon EOS R and Cinema EOS Footage on a Mac](/guides/organize-canon-eos-r-footage-on-mac/) — if your second body is a Canon, where its clips end up and which of its formats MediaFlowSwift leaves out.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second checked copy before the card goes back in the camera.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — an FX3 alongside other bodies on the same shoot, lined up for an edit.
