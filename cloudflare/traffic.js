@@ -166,7 +166,7 @@ export async function recordVisit(db, site, day, v) {
 }
 
 // First-launch count (LRS-7627). Mike's decision is board task LRS-7620 (2026-12-13), which replaces LON-1646's
-// "skip the anonymous daily count" for this one count; the app sends it only after the person says yes (house rule).
+// "skip the anonymous daily count" for this one count; from 1.14 the app sends it once without asking (Mike, LRS-7639).
 // MediaFlowSwift sends one POST the first time a new copy opens, with its version number. The day's total goes up
 // by one and that is all. Never stored: IP address (only compared in memory with EXCLUDE_IPS, like visits), user
 // agent, country, any header, any id, or anything else the sender chooses (`source` is always "" for now, so no

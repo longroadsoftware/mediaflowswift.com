@@ -1,9 +1,10 @@
-/* Customer-path checks for what the FAQ and support pages say about privacy (LRS-7900). No install:
-     node tools/privacy-path-test.mjs            (from the repo root)
+/* Customer-path checks for what the FAQ and support pages say about privacy (LRS-7900):
+     node tools/privacy-path-test.mjs            (from the repo root; Miniflare from npm, see tools/site-worker.mjs)
    Serves this folder on a local port, loads each page the way a browser asks for it, follows its
    links into the privacy page to their final answer (a 200 and the named section), checks the places
    the pages say we ask first in match mustAsk() in cloudflare/traffic.js, and checks the
-   Send to Support wording matches the privacy page. Also walks the download page's links to the
+   Send to Support wording matches the privacy page, and that the first-launch count reads the same everywhere.
+   The comparison page is Jekyll's, so it is opened at /vs/card-offload/ through the site Worker (tools/site-worker.mjs). Also walks the download page's links to the
    Trial check row and checks every page says how the 1.13 trial starts (LRS-9361), and
    follows the privacy page's own links and checks what it says 1.13 Support & Feedback and the
    email-list box send (LRS-9375). */
@@ -11,6 +12,8 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { mustAsk } from "../cloudflare/traffic.js";
+import { startSiteWorker } from "./site-worker.mjs";
+import { lander } from "./path-walk.mjs";
 
 let pass = 0, fail = 0;
 function ok(name, cond) { if (cond) { pass++; } else { fail++; console.log("FAIL:", name); } }
@@ -190,6 +193,27 @@ for (const where of ["privacy.html", "faq.html", "faq.html JSON-LD"]) {
   const links = [...pages["/support.html"].html.matchAll(/href="\/manual\/troubleshooting\/#([^"]+)"/g)].map(m => m[1]);
   ok("support.html links into the manual", links.length >= 2);
   for (const id of links) ok(`support.html -> manual #${id} is a heading`, ids.includes(id));
+}
+
+// 9. First-launch count (LRS-7936; Mike, LRS-7639: no switch): from 1.14 it goes without asking. The privacy page
+// row says so, the FAQ (page and JSON-LD) and the comparison page agree, and none still says it waits for a yes.
+const countRow = (pages["/privacy.html"].html.match(/<tr id="counting-new-copies">[\s\S]*?<\/tr>/) || [""])[0];
+ok("privacy page has the Counting new copies row", countRow !== "");
+ok("Counting new copies row says without asking", /without asking/.test(visible(countRow)));
+ok("FAQ links to Counting new copies on the privacy page", pages["/faq.html"].html.includes('href="/privacy.html#counting-new-copies"'));
+const { mf } = await startSiteWorker({ markdown: true });
+const vs = await lander(mf, "privacy-path-test")("/vs/card-offload/").finally(() => mf.dispose());
+ok("/vs/card-offload/ answers 200 at its own address", vs.status === 200 && vs.url.pathname === "/vs/card-offload/");
+const vsText = { "vs/card-offload": visible(vs.html), "vs/card-offload JSON-LD": jsonLd(vs.html) };
+ok("vs/card-offload says the count is the one exception", /collects no usage data, apart from one count of new copies from version 1\.14/.test(vsText["vs/card-offload"]));
+ok("vs/card-offload table row excepts the count", /No usage data collected \(one count of new copies aside\)/.test(vsText["vs/card-offload"]));
+ok("vs/card-offload JSON-LD says the same as the page",
+  /collects no usage data, apart from one count of new copies from version 1\.14 \(once per Mac, with only the version number\), so there is nothing to sign up for or switch off/.test(vsText["vs/card-offload JSON-LD"]));
+const COUNT = { ...texts, ...vsText };
+const ASKS = /asks whether it may send us its version number|sends it only if you say yes|only if you say yes when the app asks|no usage data unless you say yes|no usage data collected without asking/i;
+for (const [where, text] of Object.entries(COUNT)) {
+  ok(`${where} does not say the count waits for a yes`, !ASKS.test(text));
+  if (where.startsWith("faq")) ok(`${where} says the count goes without asking first`, (text.match(/doesn[’']t ask first/g) || []).length === 2);
 }
 
 server.close();
