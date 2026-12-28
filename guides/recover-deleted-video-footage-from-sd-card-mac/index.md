@@ -3,6 +3,7 @@ layout: guide
 title: "How to Recover Deleted Video Footage from an SD Card on Mac"
 description: "Deleted or erased footage before you copied it off the card? Stop using the card, check the Trash, then try a recovery app. What recovery can and can't do, and how to stop it happening again."
 published: "2026-12-08"
+updated: "2026-12-27"
 permalink: /guides/recover-deleted-video-footage-from-sd-card-mac/
 howto_name: "How to try to recover deleted footage on a Mac"
 howto_steps:
