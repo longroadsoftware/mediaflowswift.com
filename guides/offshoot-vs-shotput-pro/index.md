@@ -3,7 +3,7 @@ layout: guide
 title: "OffShoot vs ShotPut Pro: Comparing the Two Card Offload Tools"
 description: "OffShoot and ShotPut Pro both offload and verify camera cards. A neutral look at what each one checks, what each adds, and what each costs, with MediaFlowSwift as a third option at the end."
 published: "2026-12-24"
-updated: "2026-12-24"
+updated: "2026-12-27"
 permalink: /guides/offshoot-vs-shotput-pro/
 faq:
   - q: "Do OffShoot and ShotPut Pro verify card copies the same way?"
@@ -17,7 +17,7 @@ faq:
 ---
 # OffShoot vs ShotPut Pro: Comparing the Two Card Offload Tools
 
-OffShoot (from Hedge) and ShotPut Pro (from Imagine Products) are both built to do one job well: copy a camera card to one or more drives and prove the copy is good before anyone trusts it. This page compares the two of them to each other, not to MediaFlowSwift. It mentions MediaFlowSwift once, at the end, as a third option for anyone whose job doesn't stop at the offload.
+OffShoot (from Hedge) and ShotPut Pro (from Imagine Products) both copy a camera card to one or more drives and verify the copy by checksum before anyone trusts it; the real difference is what's included at the base price. ShotPut Pro writes ASC MHL files at its base $169 license; with OffShoot, ASC MHL, S3 transfers and scripting are Pro-tier features, not part of the base $169 license. This page compares the two of them to each other, not to MediaFlowSwift, which gets one mention at the end as a third option for anyone whose job doesn't stop at the offload.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
