@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/11/sd-card-as-backup/
 published: "2026-11-03"
-updated: "2026-11-03"
+updated: "2026-12-28"
 og_image: "/images/blog/sd-card-as-backup.png"
 title: "SD Card as Backup for Video Footage: What to Buy, How to Spot Fakes, and How to Verify Copies"
-seo_title: "SD Card as Backup for Footage: Buy, Test, Verify"
-description: "Using an SD card as backup for video footage: which speed class and capacity to buy, how to test for fake cards on a Mac, and how to verify every copy."
+seo_title: "Should You Use an SD Card as a Backup? Test It First"
+description: "An SD card is fine as a short-term backup, never the only copy. Here's the speed class to buy, how to test for a fake card, and how to verify every copy."
 slug: "sd-card-as-backup"
 category: "storage-backup"
 tags: ["sd-cards", "backup", "card-offload", "checksums", "fake-cards"]

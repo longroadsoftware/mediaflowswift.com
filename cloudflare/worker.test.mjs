@@ -100,6 +100,34 @@ test("the Windows installer is streamed from its windows-v Release, never redire
   }
 });
 
+test("the Mac zip is streamed from its v Release, never redirected, and only from 1.12.2 on (#141, LRS-8850)", async () => {
+  const real = globalThis.fetch;
+  const asked = [];
+  globalThis.fetch = async (url) => {
+    asked.push(String(url));
+    return String(url).endsWith("/v1.14/MediaFlowswift-1.14.zip")
+      ? new Response("zip bytes", { status: 200, headers: { "Content-Length": "9" } })
+      : new Response("missing", { status: 404 });
+  };
+  try {
+    const res = await get("/downloads/MediaFlowswift-1.14.zip", []);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("Location"), null);
+    assert.equal(res.headers.get("Content-Type"), "application/zip");
+    assert.equal(await res.text(), "zip bytes");
+    // A version with no Release (GitHub answers non-200) is a 404.
+    assert.equal((await get("/downloads/MediaFlowswift-1.15.zip", [])).status, 404);
+    // Versions before 1.12.2 are no longer offered (#130), and are refused before any GitHub fetch.
+    assert.equal((await get("/downloads/MediaFlowswift-1.12.1.zip", [])).status, 404);
+    assert.deepEqual(asked, [
+      "https://github.com/longroadsoftware/mediaflowswift.com/releases/download/v1.14/MediaFlowswift-1.14.zip",
+      "https://github.com/longroadsoftware/mediaflowswift.com/releases/download/v1.15/MediaFlowswift-1.15.zip",
+    ]);
+  } finally {
+    globalThis.fetch = real;
+  }
+});
+
 test("exact paths only: the zip, latest.json and CHANGELOG under /downloads/ keep working as before", async () => {
   const files = ["/downloads/latest.json", "/downloads/CHANGELOG.md"];
   for (const path of files) {

@@ -77,7 +77,14 @@ fresh fails signer key livesig
 update_signing_check "$SITE" "$TREE" >/dev/null
 export STUB_FAIL=1
 OUT=$(update_signing_sign "$SITE")
-check "a failed signing stops and leaves no signature, old or half-written" '[[ $? -eq 1 && "$OUT" == *"signing latest.json failed"* && ! -e "$(SIG)" ]]'
+check "a failed signing stops and puts the old signature back, not a half-written one" '[[ $? -eq 1 && "$OUT" == *"signing latest.json failed"* && "$(cat "$(SIG)")" == old ]]'
+check "a failed signing warns that the old signature does not match the new latest.json" '[[ "$OUT" == *"does not match the new latest.json"* ]]'
+
+fresh fails-first signer key
+update_signing_check "$SITE" "$TREE" >/dev/null
+export STUB_FAIL=1
+OUT=$(update_signing_sign "$SITE")
+check "a failed first signing stops and leaves no signature" '[[ $? -eq 1 && "$OUT" == *"signing latest.json failed"* && ! -e "$(SIG)" ]]'
 
 if [[ -n "${REAL_SIGNER:-}" ]]; then
   fresh real "" ""

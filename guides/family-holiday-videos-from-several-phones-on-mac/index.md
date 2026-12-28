@@ -1,10 +1,17 @@
 ---
 layout: guide
 title: "How to Put Family Holiday Videos from Several Phones onto One Mac"
-description: "Bring a holiday week of video from three or four family phones into one place on a Mac, keep each phone's clips apart, find any day or moment again, and only then clear the phones."
+description: "Bring a holiday week of video from several family phones onto one Mac, keep each phone's clips apart, and find any day again before anyone clears a phone."
 published: "2026-12-19"
 updated: "2026-12-19"
 permalink: /guides/family-holiday-videos-from-several-phones-on-mac/
+howto_name: "How to get each phone's holiday videos onto a Mac"
+howto_steps:
+  - 'Connect it to the Mac by USB. Unlock it and tap Trust if it asks'
+  - 'Choose File → Import… and choose iPhone in the Source picker'
+  - 'Pick this phone in the Device picker under it'
+  - 'Untick Photos under Bring in: if you only want the videos'
+  - 'Click Import Selected'
 faq:
   - q: "Can I import videos from several iPhones into the same project?"
     a: "Yes. Connect one phone at a time by USB, unlock it and tap Trust, then choose File → Import… and pick iPhone under Source and that phone under Device. Every phone's videos go into the same project, and each copy is read back and checked as it comes across."
@@ -106,6 +113,7 @@ MediaFlowSwift never deletes anything from a phone. Deleting is up to each perso
 
 - [How to Organize iPhone Video on a Mac](/guides/organize-iphone-video-on-mac/): one phone in depth, with HEVC, ProRes, iCloud Photos and Cinematic videos.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/): several cameras at one event, kept apart and lined up by their sound.
+- [How to Organize a Weekend of Youth Sports Game Footage on a Mac](/guides/organize-youth-sports-game-footage-on-mac/): the same several-phones problem, with a tournament weekend of games instead of a holiday week.
 - [How to Empty Your Memory Cards and Archive the Year's Footage on a Mac](/guides/empty-memory-cards-and-archive-the-year-mac/): if there's a camera card in the mix too, the year-end routine for it.
 
 [All guides](/guides/): the full list.
