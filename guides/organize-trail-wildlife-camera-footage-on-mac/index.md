@@ -69,7 +69,7 @@ Run Clear Card before the card goes back out to the field:
 
 > Clear Card empties a memory card safely. It lists every clip on the card, works out which ones already have an organized copy it can vouch for, and lets you delete only those.
 
-One thing worth checking on a trail camera card specifically: Clear Card looks inside the card's DCIM folder, the layout most cameras use. If your camera stores clips under a different folder name, Import will still find them, since it scans every subfolder, but Clear Card's automatic deletion is scoped to DCIM. Check the card in Finder before you format it from the camera's own menu if you're not sure.
+One thing worth checking on a trail camera card specifically: Clear Card looks inside the card's DCIM folder, the layout most cameras use. If your camera stores clips under a different folder name, Import will still find them, since it scans every subfolder, but Clear Card only looks inside DCIM, so clips stored anywhere else never show up there. Check the card in Finder before you format it from the camera's own menu if you're not sure.
 
 ## A routine for every card you pull
 
