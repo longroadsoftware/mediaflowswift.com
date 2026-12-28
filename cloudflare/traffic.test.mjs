@@ -5,8 +5,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { getLink } from "../tools/download-get-link.mjs";
 import { mustAsk, sourceOf, mapHost, landingFor, whoIs, isPageLink, tagHref, carryParams, guideParams, deviceOf, launchFor, launchFromRequest, recordLaunch, stats } from "./traffic.js";
 
-const HOME = "50.42.107.18/32,2001:1960:6800:88df::/64";
-const ENV = { EXCLUDE_IPS: HOME };
+const HOME = "192.0.2.7/32,2001:db8:1:2::/64";
+const ENV = { HOME_IPS: HOME };
 const PHONE = "Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36";
 const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
 const req = (path, h = {}) => {
@@ -97,8 +97,8 @@ test("bots, scripts and the family are kept apart from humans", () => {
   assert.equal(whoIs(req("/", { "User-Agent": "curl/8.4" }), ENV), "bot");
   assert.equal(whoIs(req("/", { "User-Agent": "" }), ENV), "bot");
   assert.equal(whoIs(req("/", { "Accept-Language": "" }), ENV), "bot");
-  assert.equal(whoIs(req("/", { "CF-Connecting-IP": "50.42.107.18" }), ENV), "us");
-  assert.equal(whoIs(req("/", { "CF-Connecting-IP": "2001:1960:6800:88df:6108:3cc:a6cd:a2f" }), ENV), "us");
+  assert.equal(whoIs(req("/", { "CF-Connecting-IP": "192.0.2.7" }), ENV), "us");
+  assert.equal(whoIs(req("/", { "CF-Connecting-IP": "2001:db8:1:2::9" }), ENV), "us");
 });
 
 test("a landing records source, path, country and device; internal clicks with src are not counted again", () => {
@@ -169,7 +169,7 @@ const post = (body, h = {}) => new Request("https://mediaflowswift.com/api/first
 test("a first launch counts the version only; junk becomes other", async () => {
   assert.deepEqual(await launchFromRequest(post('{"v":"1.14.0"}'), ENV), { who: "human", version: "1.14.0", source: "" });
   assert.deepEqual(await launchFromRequest(post('{"v":"1.14.0","src":"install-1234abcd"}'), ENV), { who: "human", version: "1.14.0", source: "" });
-  assert.equal((await launchFromRequest(post('{"v":"1.14.0"}', { "CF-Connecting-IP": "50.42.107.18" }), ENV)).who, "us");
+  assert.equal((await launchFromRequest(post('{"v":"1.14.0"}', { "CF-Connecting-IP": "192.0.2.7" }), ENV)).who, "us");
   for (const bad of ['{"v":"1.14.0; DROP"}', '{"v":"1"}', '{"v":"1.2.3.4.5"}', '{"v":14}', "not json", "[1]", "", '"x"'])
     assert.equal((await launchFromRequest(post(bad), ENV)).version, "other", bad);
   assert.equal((await launchFromRequest(post('{"v":"1.14.0","pad":"' + "x".repeat(2000) + '"}'), ENV)).version, "other");
