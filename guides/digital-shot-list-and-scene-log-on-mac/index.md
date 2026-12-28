@@ -3,7 +3,7 @@ layout: guide
 title: "How to Keep a Digital Shot List and Scene Log on a Mac"
 description: "Build a shot list before you shoot, log each clip's scene and take as you capture it, then run Continuity to see what's still missing before you leave."
 published: "2026-12-19"
-updated: "2026-12-24"
+updated: "2026-12-28"
 permalink: /guides/digital-shot-list-and-scene-log-on-mac/
 faq:
   - q: "What goes in a shot list?"
@@ -19,7 +19,9 @@ faq:
 ---
 # How to Keep a Digital Shot List and Scene Log on a Mac
 
-A lot of shoots still run this paperwork on paper: a shot list on a clipboard, a scene log in someone's notebook. MediaFlowSwift keeps all of it in the project instead. Build your shot list before you shoot, log each clip's scene, shot type, take and camera angle in the Scene Log tab as you capture it, then run the Continuity pass to see which angles are still missing before you leave a location. Matching captured clips back to the plan, and checking coverage, both happen inside the project, with no spreadsheet or clipboard.
+To keep a digital shot list and scene log on a Mac, build your shot list in MediaFlowSwift before you shoot, log each clip's scene, shot type, take and camera angle in the Scene Log tab as you capture it, then run the Continuity pass to see which angles are still missing before you leave a location. Matching captured clips back to the plan, and checking coverage, both happen inside the project.
+
+A lot of shoots still run this on paper instead: a shot list on a clipboard, a scene log in someone's notebook. MediaFlowSwift keeps it with the footage it belongs to, with no spreadsheet or clipboard.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
