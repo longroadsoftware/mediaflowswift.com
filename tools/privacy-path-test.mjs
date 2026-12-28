@@ -6,7 +6,8 @@
    Send to Support wording matches the privacy page. Also walks the download page's links to the
    Trial check row and checks every page says how the 1.13 trial starts (LRS-9361), and
    follows the privacy page's own links and checks what it says 1.13 Support & Feedback and the
-   email-list box send (LRS-9375). */
+   email-list box send (LRS-9375). Follows the FAQ's link to the
+   Counting new copies row and checks both pages say 1.14 sends that count without asking (LRS-11164). */
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -190,6 +191,42 @@ for (const where of ["privacy.html", "faq.html", "faq.html JSON-LD"]) {
   const links = [...pages["/support.html"].html.matchAll(/href="\/manual\/troubleshooting\/#([^"]+)"/g)].map(m => m[1]);
   ok("support.html links into the manual", links.length >= 2);
   for (const id of links) ok(`support.html -> manual #${id} is a heading`, ids.includes(id));
+}
+
+// 9. The first-launch count (LRS-11164): from 1.14 the app sends it once without asking (Mike, LRS-7639).
+//    The FAQ's link lands on the privacy page's row, and the row, the intro and both FAQ answers (on the
+//    page and in the JSON-LD) say so. None goes back to promising that the app asks first.
+{
+  const href = "/privacy.html#counting-new-copies";
+  ok("faq.html links to Counting new copies", pages["/faq.html"].html.includes(`href="${href}"`));
+  const target = await load(href);
+  ok(`/faq.html -> ${href} answers 200`, target.status === 200);
+  ok(`/faq.html -> ${href} lands on one section`, target.html.split('id="counting-new-copies"').length === 2);
+  const countRow = visible((target.html.match(/<tr id="counting-new-copies">[\s\S]*?<\/tr>/) || [""])[0]);
+  const intro = visible((target.html.match(/<h2>The short version<\/h2>\s*<p>[\s\S]*?<\/p>/) || [""])[0]);
+
+  const questions = (pages["/faq.html"].html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) || [])
+    .map(s => JSON.parse(s.replace(/<\/?script[^>]*>/g, ""))).flatMap(d => d.mainEntity || []);
+  const details = [...pages["/faq.html"].html.matchAll(/<details[^>]*>[\s\S]*?<\/details>/g)].map(m => visible(m[0]).trim());
+  const answers = { "privacy.html row": countRow };
+  for (const q of ["Does it collect usage data?", "Does the app phone home?"]) {
+    answers[`faq.html "${q}"`] = details.find(d => d.startsWith(q)) || "";
+    answers[`faq.html JSON-LD "${q}"`] = questions.find(e => e.name === q)?.acceptedAnswer.text || "";
+  }
+  for (const [where, text] of Object.entries(answers)) {
+    ok(`${where} has the first-launch count from 1.14`, /from version 1\.14[,:] (once, )?the first time a new copy opens/i.test(text));
+    ok(`${where} says it goes without asking`, /The app doesn’t ask first\b|its version number, once and without asking\b/.test(text));
+    ok(`${where} says there is no switch`, /there is no switch\b/i.test(text));
+    ok(`${where} says Settings › Privacy lists it`, /Settings › Privacy lists it\./.test(text));
+  }
+  ok("privacy.html intro says the count goes without asking", /sends us one note, without asking/.test(intro));
+  for (const [where, text] of Object.entries({ ...answers, "privacy.html intro": intro })) {
+    // The count's own sentences only: the update check really does wait for a yes.
+    const about = text.split(/(?<=[.;]) /).filter(s => /new cop(y|ies)|that one count|version number/i.test(s)).join(" ");
+    ok(`${where} does not promise to ask before the count`, about !== ""
+      && !/only if you (say|said) yes|if you say no|asks whether it may/i.test(about));
+  }
+  ok("privacy.html row does not say 'If you say no'", countRow !== "" && !/if you say no|only if you say yes/i.test(countRow));
 }
 
 server.close();
