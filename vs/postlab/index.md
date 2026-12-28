@@ -91,4 +91,4 @@ Pick PostLab if several editors work on the same projects and you need locking a
 
 <p>Looking at other apps too? See <a href="/alternatives/hedge-offshoot/">six Hedge and OffShoot alternatives for Mac</a>.</p>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs Hedge (OffShoot)](/vs/hedge/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs Organizing in Final Cut Pro Libraries](/vs/final-cut-pro-libraries/) &middot; [MediaFlowSwift vs ChronoSync](/vs/chronosync/)
+[All guides](/guides/) &middot; [MediaFlowSwift vs Hedge (OffShoot)](/vs/hedge/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs Organizing in Final Cut Pro Libraries](/vs/final-cut-pro-libraries/) &middot; [MediaFlowSwift vs ChronoSync](/vs/chronosync/) &middot; [MediaFlowSwift vs Frame.io](/vs/frame-io/)
