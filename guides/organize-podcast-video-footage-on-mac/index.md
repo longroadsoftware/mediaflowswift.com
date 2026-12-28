@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize Podcast Video Footage on a Mac"
 description: "Keep host, guest and screen-share recordings apart across episodes, line up cameras that weren't synced on set, and find a quote for a highlight clip fast."
 published: "2026-12-12"
-updated: "2026-12-21"
+updated: "2026-12-27"
 permalink: /guides/organize-podcast-video-footage-on-mac/
 howto_name: "How to import a podcast's video and audio sources without mixing them up"
 howto_steps:
@@ -58,10 +58,11 @@ The Import sheet sets each clip's camera, not its category, so give clips their 
 
 ## How do I keep one episode apart from the next?
 
-Camera folders keep the host, the guest and the screen share apart within an episode. Keeping episode 42 apart from episode 43 is a separate question, and the answer depends on how you work:
+Camera folders keep the host, the guest and the screen share apart within an episode. Keeping episode 42 apart from episode 43 is a separate question, and the answer depends on how you work.
 
-- **One project per episode** — name the project for the episode, such as "Ep042 — Guest Name". Nothing from one episode is ever in the same project as another, so there's no tag to remember
-- **One library across episodes, with a shared database** — tag every clip from an episode with its number, for example `ep042`, right after import. A `tag:"ep042"` chip in the toolbar search field (Cmd+F) then brings together that episode's host, guest and screen-share clips in the open project. To find them in every project connected to the same database, choose Edit → Search All Projects… (Cmd+Shift+F), or choose All Projects under the search field, and add the same `tag:"ep042"` filter
+One option is one project per episode: name the project for the episode, such as "Ep042 — Guest Name". Nothing from one episode is ever in the same project as another, so there's no tag to remember.
+
+The other is one library across episodes, with a shared database: tag every clip from an episode with its number, for example `ep042`, right after import. A `tag:"ep042"` chip in the toolbar search field (Cmd+F) then brings together that episode's host, guest and screen-share clips in the open project. To find them in every project connected to the same database, choose Edit → Search All Projects… (Cmd+Shift+F), or choose All Projects under the search field, and add the same `tag:"ep042"` filter.
 
 Either way, Organize Media's folders stay Destination / Category / Camera / Filename: the episode number doesn't become a folder on its own unless your project naming puts it there.
 
@@ -104,6 +105,7 @@ Once an episode is cut and exported, [How to Write Your YouTube Title, Chapters 
 
 - [How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/) — tagging by subject and finding any answer later by what was said, the same way.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — lining up cameras that weren't started together with Audio Sync, in more detail.
+- [How to Organize Livestream and VOD Recording Footage on a Mac](/guides/organize-livestream-vod-footage-on-mac/) — one long recording instead of several short sources, with Shorts Finder suggesting moments worth clipping.
 - [How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/) — searching every clip's transcript from the Transcript tab.
 - [How to Write Your YouTube Title, Chapters and Tags](/guides/write-youtube-title-description-chapters-tags/) — turning a finished episode's transcript into a title, description, chapters and tags.
 

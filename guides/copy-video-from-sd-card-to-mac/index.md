@@ -96,6 +96,7 @@ A checked import is the first step, not the last. Once your clips are organized,
 
 ## Other guides
 
+- [Where Does My SD Card Show Up on a Mac?](/guides/where-does-my-sd-card-show-up-on-a-mac/) — once it's mounted, where to find it in Finder, Photos and Disk Utility.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what has to be true before formatting the card is safe.
 - [SD Card Not Showing Up on Mac? Here's the Fix](/guides/sd-card-not-showing-up-on-mac/) — tell a reader problem from a card problem, without reformatting.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second checked copy, at import or later.

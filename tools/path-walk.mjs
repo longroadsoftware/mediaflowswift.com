@@ -18,9 +18,12 @@ export function plainText(html) {
     .replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
 }
 
-/** land(href) for this Worker: follows redirects like a browser. Returns { status, url, html, hops }, cached by address. */
-export function lander(mf, agent) {
-  const headers = { "User-Agent": `Mozilla/5.0 ${agent}` };  // a person, so the Worker tags links with ?src= as it does live
+/** land(href) for this Worker: follows redirects like a browser. Returns { status, url, html, hops }, cached by address.
+    `extra` headers (such as Referer) go with every request. */
+export function lander(mf, agent, extra = {}) {
+  // A person, so the Worker tags links with ?src= as it does live: whoIs() in cloudflare/traffic.js takes a visitor
+  // with no Accept-Language for a bot. (Node's fetch would send "*" by itself; said here so no test leans on that.)
+  const headers = { "User-Agent": `Mozilla/5.0 ${agent}`, "Accept-Language": "en-US", ...extra };
   const cache = new Map();
   return async function land(href) {
     const start = new URL(href, SITE);
