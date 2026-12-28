@@ -20,7 +20,7 @@ faq:
   - q: "What about the drone? It didn't pick up any sound I can match."
     a: "Most camera drones, DJI's included, don't record sound at all, so there's nothing for Audio Sync to compare. It lists that clip as Couldn't Be Compared, and you line it up by eye instead, against a moment you can see in frame. Two clips that do have sound but don't share enough of it get the same result: Audio Sync needs at least five seconds of shared sound, or half the shorter clip if it's under ten seconds, and without that it says Couldn't find a confident match. You line those up by eye the same way."
   - q: "Can I erase all the cards once that stop's footage is organized?"
-    a: "It depends on the card. A GoPro's or a drone's card has a DCIM folder, and Clear Card deletes only the clips there whose organized copy it has read back in full and matched. A camera that keeps its own list of clips, such as a dedicated mirrorless body, isn't touched file by file; Clear Card checks the whole card and tells you when it's safe to format from the camera's menu."
+    a: "It depends on the card. A GoPro's or a drone's card has a DCIM folder, and Clear Card deletes only the clips there whose organized copy it has read back in full and matched. A camera that keeps its own list of clips, such as a Sony mirrorless body, isn't touched file by file; Clear Card checks the whole card and tells you when it's safe to format from the camera's menu."
 ---
 # How to Organize RV Trip Footage from Multiple Cameras on a Mac
 
@@ -53,7 +53,7 @@ Each file is checked as it's copied:
 
 > As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two.
 
-For your phone, connect it by USB and unlock it, choose File → Import…, pick iPhone under Source, select your phone in the Device picker, tick the clips you want and click Import Selected. A phone import has no Camera picker, so once it's done, select those clips, right-click and choose Set Camera, then pick or add "Phone." Importing never deletes anything from the card or the phone.
+For your phone, connect it by USB and unlock it, choose File → Import…, pick iPhone under Source, select your phone in the Device picker, tick the clips you want and click Import Selected. A phone import has no Camera picker, so once it's done, select those clips, right-click and choose Set Camera, then pick "Phone." Set Camera only offers names the project already has, so if it isn't there, add it first in Settings › Cameras. Importing never deletes anything from the card or the phone.
 
 Keep using the same camera name for the same device for the whole trip, even across stops. That's what keeps the GoPro's footage together with the GoPro's, and the drone's with the drone's, no matter how many times the three of them happened to be running together.
 
@@ -73,7 +73,7 @@ MediaFlowSwift doesn't build a multicam timeline, but Audio Sync works out how f
 
 > Use it to line up several cameras, or a sound recorder's file (a .WAV, for example) with your camera clips, before you set up a multi-camera edit in your NLE.
 
-Select the clips you want lined up, for example the GoPro and the phone from that one overlook, then choose Workflow → Analyze… → Audio Sync. With fewer than two clips selected, it compares every clip with sound in the project instead. Each pair gets an offset, such as "GOPR0040.MP4 starts 3.4s after IMG_5521.MOV," and you carry those offsets into your editing app to set up the multicam edit.
+Select the clips you want lined up, for example the GoPro and the phone from that one overlook, then choose Workflow → Analyze… → Audio Sync. With fewer than two clips selected, it compares every clip with sound in the project instead. Each pair gets an offset, such as "GOPR0040.MP4 starts 3.412s after IMG_5521.MOV," and you carry those offsets into your editing app to set up the multicam edit.
 
 Most camera drones, DJI's included, don't record sound, so a drone clip from the same moment has nothing to compare. Audio Sync lists it as Couldn't Be Compared, and you line that one up by eye instead, against a moment you can see in frame. The same goes for two clips that do have sound but don't share enough of it: Audio Sync needs at least five seconds of shared sound, or half the shorter clip if it's under ten seconds, and without that it says Couldn't find a confident match.
 
@@ -96,7 +96,7 @@ On a card with a DCIM folder, such as a GoPro's or a drone's, Clear Card deletes
 
 > "Verified at destination" — the clip is organized, a checksum was recorded, the organized copy is present and the same size, and the card file passed the check below. The only state that can be deleted; it is checked for you.
 
-On a card where the camera keeps its own list of clips, such as a dedicated mirrorless body, Clear Card deletes nothing file by file, because that would leave the camera's own list wrong. It checks every clip on the whole card instead, and once every clip has a matching organized copy, it says "Safe to format this card in the camera." [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) explains what each check proves.
+On a card where the camera keeps its own list of clips, such as a Sony mirrorless body, Clear Card deletes nothing file by file, because that would leave the camera's own list wrong. It checks every clip on the whole card instead, and once every clip has a matching organized copy, it says "Safe to format this card in the camera." [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) explains what each check proves.
 
 ## Read more
 
