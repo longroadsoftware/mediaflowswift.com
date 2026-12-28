@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-27"
+updated: "2026-12-28"
 permalink: /guides/
 ---
 # Guides
@@ -38,6 +38,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Sort GoPro clips and keep long recordings together | [Organize GoPro Footage](/guides/organize-gopro-footage-on-mac/) |
 | Sort drone clips and find them by date and place | [Organize Drone Footage](/guides/organize-drone-footage-on-mac/) |
 | Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
+| Line up a GoPro, a drone and a phone that all caught the same stop on an RV trip | [Organize RV Trip Footage from Multiple Cameras](/guides/rv-footage-multiple-cameras-mac/) |
 | Sort footage from a national park or hiking trip across several trailheads | [Organize National Park and Hiking Trip Footage](/guides/organize-national-park-hiking-footage-mac/) |
 | Sort footage from a day of boating or fishing across several launches | [Organize Boating and Fishing Trip Footage](/guides/organize-boating-fishing-footage-on-mac/) |
 | Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
@@ -151,6 +152,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/)**
   Import from a phone, a GoPro and a drone on the same trip, keep each one's folder straight, and find one stop's clips later by date, place or tag.
+
+- **[How to Organize RV Trip Footage from Multiple Cameras on a Mac](/guides/rv-footage-multiple-cameras-mac/)**
+  For the moments two or three cameras caught the same stop: keep each one in its own folder, then line up the ones with sound using Audio Sync before you cut a multicam scene.
 
 - **[How to Organize National Park and Hiking Trip Footage on a Mac](/guides/organize-national-park-hiking-footage-mac/)**
   Import from a phone, an action camera and a drone across several trailheads, tag each trail or park, and keep working through a day with no signal.
