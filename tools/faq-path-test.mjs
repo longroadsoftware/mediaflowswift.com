@@ -1,7 +1,8 @@
-/* Customer-path check for the FAQ's answer about a plan that has ended (LRS-9638, review of #381), through the site
-   Worker (tools/site-worker.mjs). Opens /faq.html as a browser does and checks that its FAQPage data asks the same
+/* Customer-path check for the FAQ's answers about a plan that has ended (LRS-9638, review of #381) and a project saved
+   by a newer version (LRS-10949, review of #423), through the site Worker (tools/site-worker.mjs). Opens /faq.html as a browser does and checks that its FAQPage data asks the same
    questions, in order, as the page; that the plan-ended answer reads the same in both; that the answer it points to
-   "above" is above it; and that its plans link lands on the plans section with a plan to choose.
+   "above" is above it; and that its plans link lands on the plans section with a plan to choose. The newer-version answer must read the same in
+   both too, and its link must land on the manual's section, which shows the strip's words and how to fix it.
 
      node tools/faq-path-test.mjs        exit 0 = all passed
 
@@ -11,6 +12,8 @@ import { followLinks, lander, plainText } from "./path-walk.mjs";
 
 const ENDED = "My plan ended. Do I keep my work, and does my old key still work?";
 const PAUSES = "What happens when a plan ends?";
+const NEWER = "A strip at the top says my project was saved by a newer version, and I can't change anything";
+const NEWER_MANUAL = "/manual/troubleshooting/#a-project-saved-by-a-newer-version";
 
 let pass = 0, fail = 0;
 const ok = (name, cond, more = "") => { if (cond) pass++; else { fail++; console.log("FAIL:", name, more); } };
@@ -44,6 +47,23 @@ try {
     if (plans) {
       const section = ((await land(plans.href)).html.match(/<section id="plans">([^]*?)<\/section>/) ?? ["", ""])[1];
       ok("the plans section offers Studio and Studio Pro", /Studio Pro/.test(text(section)) && /Studio(?! Pro)/.test(text(section)));
+    }
+  }
+
+  const newer = shown.findIndex(({ q }) => q === NEWER);
+  ok("the newer-version question is on the page", newer >= 0);
+  if (newer >= 0) {
+    const { html } = shown[newer];
+    ok("its answer is the same in FAQPage", listed[newer]?.a === text(html), `\n  page ${text(html)}\n  data ${listed[newer]?.a}`);
+    const link = (await followLinks("/faq.html", html, land, ok))
+      .find((l) => { const u = new URL(l.url); return u.pathname + u.hash === NEWER_MANUAL; });  // the Worker adds ?src=
+    ok("it links to the manual's section", !!link);
+    if (link) {
+      const manual = await land(link.url);
+      // From the heading the link names to the next one of its level.
+      const section = text((manual.html.split(/(?=<h2[\s>])/).find((h) => /^<h2[^>]*id="a-project-saved-by-a-newer-version"/.test(h))) ?? "");
+      ok("the section shows the strip's words", section.includes("This project was saved by a newer MediaFlowSwift."), manual.url.pathname);
+      ok("the section says how to fix it", section.includes("How to fix it") && section.includes("Check for Updates…"));
     }
   }
 } finally {
