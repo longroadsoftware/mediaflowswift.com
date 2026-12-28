@@ -41,6 +41,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Line up a GoPro, a drone and a phone that all caught the same stop on an RV trip | [Organize RV Trip Footage from Multiple Cameras](/guides/rv-footage-multiple-cameras-mac/) |
 | Sort footage from a national park or hiking trip across several trailheads | [Organize National Park and Hiking Trip Footage](/guides/organize-national-park-hiking-footage-mac/) |
 | Sort footage from a day of boating or fishing across several launches | [Organize Boating and Fishing Trip Footage](/guides/organize-boating-fishing-footage-on-mac/) |
+| Sort footage from a headcam, a stand camera and a scouting drone across a hunting season | [Organize Hunting Trip Footage](/guides/organize-hunting-trip-footage-on-mac/) |
 | Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
 | Pull trail or wildlife camera clips off a card without watching every false trigger | [Organize Trail and Wildlife Camera Footage](/guides/organize-trail-wildlife-camera-footage-on-mac/) |
 | Import a Sony or Canon card without breaking its folders | [Organize Sony and Canon Footage](/guides/organize-sony-canon-camera-footage-on-mac/) |
@@ -161,6 +162,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize Boating and Fishing Trip Footage on a Mac](/guides/organize-boating-fishing-footage-on-mac/)**
   Import from a phone, a bow-mounted action camera and a drone across a season of launches, tag each lake or ramp, and find one trip again by date, place or tag.
+
+- **[How to Organize Hunting Trip Footage on a Mac](/guides/organize-hunting-trip-footage-on-mac/)**
+  Import from a headcam, a stand-mounted camera and a scouting drone across a hunting season, tag each stand or lease, and find one hunt again by date, place or tag.
 
 - **[How to Organize Trail and Wildlife Camera Footage on a Mac](/guides/organize-trail-wildlife-camera-footage-on-mac/)**
   A motion-triggered camera fills a card with false triggers along with real sightings. Flag the short ones automatically, then tag and find every real sighting by what's in it.
