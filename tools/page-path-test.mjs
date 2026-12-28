@@ -51,7 +51,7 @@ const RELATED = {
   "/vs/backblaze/": ["/vs/time-machine/"],
   "/vs/time-machine/": ["/guides/time-machine-backup-video-footage-mac/", "/vs/backblaze/", "/vs/chronosync/"],
   "/guides/time-machine-backup-video-footage-mac/": ["/vs/time-machine/"],
-  "/guides/321-backup-rule-for-video-footage/": ["/blog/2026/12/trip-footage-without-the-mess/"],
+  "/guides/321-backup-rule-for-video-footage/": ["/blog/2026/12/trip-footage-without-the-mess/", "/vs/backblaze/"],
   "/guides/organize-trail-wildlife-camera-footage-on-mac/": ["/guides/organize-dash-cam-rv-backup-camera-footage-mac/", "/guides/organize-national-park-hiking-footage-mac/", "/guides/organize-hunting-trip-footage-on-mac/"],
   "/vs/freefilesync/": ["/vs/chronosync/"],
   "/guides/organize-rv-trip-footage-on-mac/": ["/guides/organize-boating-fishing-footage-on-mac/"],

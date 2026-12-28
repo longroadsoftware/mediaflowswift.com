@@ -104,7 +104,7 @@ One small habit makes every later checkup more useful: check a drive right after
 - [How to Empty Your Memory Cards and Archive the Year's Footage on a Mac](/guides/empty-memory-cards-and-archive-the-year-mac/) — getting the year onto numbered drives in the first place.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — the second copy that lets you restore a file a checkup finds damaged.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — how a checksum proves a copy, from the card onward.
-- [Is It Safe to Delete Raw Video Footage on a Mac?](/guides/safe-to-delete-raw-footage-mac/) — when each copy can go, and why the archive copy is the one to keep checking.
+- [Is It Safe to Delete Raw Video Footage on a Mac?](/guides/safe-to-delete-raw-footage-mac/) — when each copy can go, and why one archive drive on a shelf isn't enough on its own.
 
 [All guides](/guides/) — the full list.
 
