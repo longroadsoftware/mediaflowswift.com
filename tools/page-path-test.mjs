@@ -38,8 +38,8 @@ const RELATED = {
   "/guides/dailies-report-and-hand-off-file-for-editor/": ["/guides/manage-film-production-paperwork-digitally-mac/"],
   "/guides/organize-insta360-footage-on-mac/": ["/guides/organize-livestream-vod-footage-on-mac/"],
   "/vs/hedge/": ["/guides/organize-livestream-vod-footage-on-mac/"],
-  "/vs/offshoot/": ["/guides/organize-youth-sports-game-footage-on-mac/", "/vs/dropbox/", "/guides/offshoot-vs-shotput-pro/"],
-  "/vs/shotput-pro/": ["/guides/organize-youth-sports-game-footage-on-mac/", "/guides/offshoot-vs-shotput-pro/"],
+  "/vs/offshoot/": ["/guides/organize-youth-sports-game-footage-on-mac/", "/vs/dropbox/", "/guides/offshoot-vs-shotput-pro/", "/vs/stow/"],
+  "/vs/shotput-pro/": ["/guides/organize-youth-sports-game-footage-on-mac/", "/guides/offshoot-vs-shotput-pro/", "/vs/stow/"],
   "/vs/silverstack/": ["/guides/321-backup-rule-for-video-footage/", "/vs/dropbox/"],
   "/guides/two-checked-copies-of-a-card-on-a-mac/": ["/guides/321-backup-rule-for-video-footage/"],
   "/blog/2026/12/trip-footage-without-the-mess/": ["/guides/321-backup-rule-for-video-footage/"],
@@ -52,6 +52,10 @@ const RELATED = {
   "/guides/organize-rv-trip-footage-on-mac/": ["/guides/organize-boating-fishing-footage-on-mac/"],
   "/guides/organize-gopro-footage-on-mac/": ["/guides/organize-boating-fishing-footage-on-mac/"],
   "/guides/organize-drone-footage-on-mac/": ["/guides/organize-boating-fishing-footage-on-mac/"],
+  "/guides/organize-panasonic-lumix-footage-on-mac/": ["/guides/organize-fujifilm-footage-on-mac/"],
+  "/guides/organize-sony-canon-camera-footage-on-mac/": ["/guides/organize-fujifilm-footage-on-mac/"],
+  "/guides/organize-canon-eos-r-footage-on-mac/": ["/guides/organize-nikon-z-camera-footage-on-mac/"],
+  "/guides/organize-sony-fx3-fx30-footage-on-mac/": ["/guides/organize-nikon-z-camera-footage-on-mac/"],
 };
 
 const args = process.argv.slice(2);
