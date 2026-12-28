@@ -130,6 +130,15 @@ for (const [where, text] of Object.entries(TRIAL)) {
 }
 const trialRow = visible((pages["/privacy.html"].html.match(/<tr id="trial-check">[\s\S]*?<\/tr>/) || [""])[0]);
 ok("Trial check row: nothing until Start Free Trial", /nothing until you click Start Free Trial/.test(trialRow));
+// Once the row describes the 1.14 checkout (mediaflowswift.com#450, release day), it must say all of it: the
+// charge in the words Mike approved, the one-time code, where the code goes and what the service keeps.
+if (/version 1\.14/.test(trialRow)) {
+  ok("Trial check row: 1.14 says when the card is charged",
+    trialRow.includes("Unless you cancel first, Paddle charges that card for the plan shown at checkout when the 14 days end."));
+  ok("Trial check row: 1.14 names the one-time code and where it goes", /random one-time code/.test(trialRow) && /passes it to Paddle/.test(trialRow));
+  ok("Trial check row: 1.14 says what the service keeps", /hands the key over once/.test(trialRow)
+    && /keeps the code and which subscription it came with/.test(trialRow) && /can never hand out a second key/.test(trialRow));
+}
 ok("Trial check row: says what is sent and what is kept", /one-way code/.test(trialRow) && /The license service keeps the code/.test(trialRow));
 const count = (text) => (text.match(/\b(\w+) things only/) || [])[1]?.toLowerCase();
 const said = count(privacyText);
