@@ -2,12 +2,12 @@
 layout: post
 permalink: /blog/2026/10/evaluating-video-file-management-software/
 published: "2026-10-21"
-updated: "2026-12-22"
+updated: "2026-12-27"
 og_image: "/images/blog/evaluating-video-file-management-software.png"
 title: "Evaluating Video File Management Software: A Pass/Fail Checklist for Mac"
 # seo_title is the search-result <title> only; title stays the full headline (H1, Open Graph, JSON-LD, blog listings, OG image).
-seo_title: "Video File Management Software for Mac: How to Evaluate It"
-description: "A pass/fail checklist for video file management software on Mac: test verified offloads, drive tracking, search and relinking, then compare the main tools."
+seo_title: "5 Tests to Evaluate Video File Management Software"
+description: "Offload a full card, move a clip, eject a drive, then search without the file name. Five pass/fail tests for video file management software on a Mac."
 slug: "evaluating-video-file-management-software"
 category: "software"
 tags: ["card-offload", "checksums", "dam", "archive", "backup"]

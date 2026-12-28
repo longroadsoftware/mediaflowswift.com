@@ -3,8 +3,19 @@ layout: guide
 title: "6 OffShoot (Hedge) Alternatives for Mac in 2026"
 description: "Six Mac apps that verify a card copy with a checksum like OffShoot (Hedge) does: what each costs, who it's for, and what we don't do compared to it."
 published: "2026-11-05"
-updated: "2026-12-11"
+updated: "2026-12-22"
 permalink: /alternatives/hedge-offshoot/
+faq:
+  - q: "Is Hedge the same app as OffShoot?"
+    a: "Yes. Hedge is the company, and OffShoot is its copy app. A lot of people still call the app Hedge."
+  - q: "What is a good alternative to OffShoot?"
+    a: "It depends on the job. For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro. To browse and convert footage on Mac or Windows, look at Kyno. For a light offload tool, look at habitat flow. If you shoot and edit your own footage on a Mac and want one app from card to archive, look at MediaFlowSwift, which we make."
+  - q: "Is there a free alternative to OffShoot?"
+    a: "habitat flow has a free plan for up to 150 GB a week, as of 5 November 2026, and it checks every copy with xxHash64. You can also copy a card in Finder for nothing, but Finder alone doesn't run a checksum, so a damaged file can slip through."
+  - q: "Which OffShoot alternatives run on Windows?"
+    a: "ShotPut Pro and Kyno both run on Mac and Windows, and so does OffShoot itself. MediaFlowSwift is Mac only."
+  - q: "Does MediaFlowSwift do everything OffShoot does?"
+    a: "No. MediaFlowSwift copies a card to at most two places per import, and it doesn't write a DIT-style transfer report. OffShoot copies many sources to many destinations in one job. Both can write an ASC MHL list, the film industry's standard record of a copy: OffShoot in its Pro edition, and MediaFlowSwift when it makes a second copy (Also copy to, Finish Second Copy or Make a Second Copy) or catalogs an archive drive. What MediaFlowSwift adds is the work after the copy: sorting, reviewing, searching and archiving your clips."
 itemlist:
   - name: "MediaFlowSwift"
     url: "https://mediaflowswift.com/"
@@ -34,7 +45,7 @@ OffShoot is a fast, well-made offload tool. It copies many sources to many desti
 
 MediaFlowSwift proves every copy with SHA-256, then keeps going. It gives each clip a category, files it into Category and Camera folders, and lets you review clips with star ratings and tags. It frees up space only after every clip is proved copied ([how every copy is proved](/proof/)). You can search clips by what was said in them, and it archives to numbered drives with a record of what went where. Studio Pro drafts YouTube titles, descriptions, chapters and tags.
 
-- **Not for you if:** you need an MHL file or a DIT-style transfer report, or you work on Windows. MediaFlowSwift is Mac only. It also copies a card to at most two places per import, with Also copy to, not many sources to many drives in one job. A second copy can come later, when you archive.
+- **Not for you if:** you need a DIT-style transfer report, or you work on Windows. MediaFlowSwift is Mac only. It also copies a card to at most two places per import, with Also copy to, not many sources to many drives in one job. An import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its receipt, but an import to one place doesn't. A second copy can also come later, when you archive.
 - **Price:** Studio is $49.99 a year and Studio Pro is $99.99 a year, or $4.99 and $9.99 a month. There's a 14-day free trial with no card, and one key covers up to three Macs.
 
 ## 2. ShotPut Pro: a long-standing offload tool for Mac and Windows
@@ -86,7 +97,7 @@ You can copy a card in Finder and check it by hand. Finder alone doesn't run a c
 <div class="tablewrap">
 <table class="compare">
   <tr><th>App</th><th>Mac and Windows</th><th>MHL</th><th>Sorts and reviews clips</th><th>Lowest price to keep</th></tr>
-  <tr><td>MediaFlowSwift</td><td>Mac only (Apple silicon and Intel)</td><td>&mdash;</td><td>&#10003;</td><td>$49.99 a year</td></tr>
+  <tr><td>MediaFlowSwift</td><td>Mac only (Apple silicon and Intel)</td><td>With a second copy or a cataloged archive drive</td><td>&#10003;</td><td>$49.99 a year</td></tr>
   <tr><td>OffShoot</td><td>&#10003;</td><td>Pro</td><td>&mdash;</td><td>$169 once</td></tr>
   <tr><td>ShotPut Pro</td><td>&#10003;</td><td>&#10003;</td><td>&mdash;</td><td>$169 once</td></tr>
   <tr><td>Offload Manager</td><td>Mac</td><td>&#10003;</td><td>&mdash;</td><td>$199 a year</td></tr>
@@ -97,6 +108,18 @@ You can copy a card in Finder and check it by hand. Finder alone doesn't run a c
 </div>
 
 A dash means the feature is not offered, or is not listed on that app's own pages.
+
+## Questions people ask
+
+**Is Hedge the same app as OffShoot?** Yes. Hedge is the company, and OffShoot is its copy app. A lot of people still call the app Hedge.
+
+**What is a good alternative to OffShoot?** It depends on the job. For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro. To browse and convert footage on Mac or Windows, look at Kyno. For a light offload tool, look at habitat flow. If you shoot and edit your own footage on a Mac and want one app from card to archive, look at MediaFlowSwift, which we make.
+
+**Is there a free alternative to OffShoot?** habitat flow has a free plan for up to 150 GB a week, as of 5 November 2026, and it checks every copy with xxHash64. You can also copy a card in Finder for nothing, but Finder alone doesn't run a checksum, so a damaged file can slip through.
+
+**Which OffShoot alternatives run on Windows?** ShotPut Pro and Kyno both run on Mac and Windows, and so does OffShoot itself. MediaFlowSwift is Mac only.
+
+**Does MediaFlowSwift do everything OffShoot does?** No. MediaFlowSwift copies a card to at most two places per import, and it doesn't write a DIT-style transfer report. OffShoot copies many sources to many destinations in one job. Both can write an ASC MHL list, the film industry's standard record of a copy: OffShoot in its Pro edition, and MediaFlowSwift when it makes a second copy (Also copy to, Finish Second Copy or Make a Second Copy) or catalogs an archive drive. What MediaFlowSwift adds is the work after the copy: sorting, reviewing, searching and archiving your clips.
 
 ## Which one should you pick?
 

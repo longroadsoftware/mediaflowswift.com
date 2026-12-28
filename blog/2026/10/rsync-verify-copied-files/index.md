@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/10/rsync-verify-copied-files/
 published: "2026-10-28"
-updated: "2026-12-22"
+updated: "2026-12-27"
 og_image: "/images/blog/rsync-verify-copied-files.png"
 title: "Does rsync Verify Copied Files? What It Checks and What It Misses"
-seo_title: "rsync Verifies Copies — But Misses These Gaps"
-description: "rsync checks the files it copies — but skips unchanged ones and never rereads the copy. Here's what it misses, and the shasum fix for Mac."
+seo_title: "rsync Never Rereads Your Copy From the Drive"
+description: "rsync checks what it sends, but never rereads the finished copy from the drive. Here's what it misses, and the shasum fix for Mac."
 slug: "rsync-verify-copied-files"
 category: "workflow"
 tags: ["rsync", "checksums", "card-offload", "backup"]

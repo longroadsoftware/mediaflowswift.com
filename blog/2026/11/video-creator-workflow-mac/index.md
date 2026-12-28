@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/11/video-creator-workflow-mac/
 published: "2026-11-24"
-updated: "2026-12-22"
+updated: "2026-12-27"
 og_image: "/images/blog/video-creator-workflow-mac.png"
 title: "Video Creator Workflow on a Mac: From Memory Card to YouTube to Archive"
-seo_title: "Video Creator Workflow on a Mac: Card to YouTube to Archive"
-description: "A video creator workflow for the Mac, step by step: import, sort, review, organize, hand off to the editor, write the YouTube details, then archive."
+seo_title: "Mac Video Workflow: 8 Jobs Around the Edit, Card to Archive"
+description: "Check the card, sort, review, organize, hand off, write the YouTube details, clear, archive. A strip in the app tracks seven steps, from import to eject."
 slug: "video-creator-workflow-mac"
 category: "workflow"
 tags: ["workflow", "card-offload", "review", "youtube", "archive"]

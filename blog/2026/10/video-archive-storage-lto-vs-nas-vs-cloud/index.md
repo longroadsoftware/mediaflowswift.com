@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/10/video-archive-storage-lto-vs-nas-vs-cloud/
 published: "2026-10-21"
-updated: "2026-10-21"
+updated: "2026-12-27"
 og_image: "/images/blog/video-archive-storage-lto-vs-nas-vs-cloud.png"
 title: "Video Archive Storage: LTO vs NAS vs Cloud, With Real Five-Year Costs"
-seo_title: "Video Archive Storage: LTO vs NAS vs Cloud Costs"
-description: "Video archive storage compared: five-year cost per TB and restore times for LTO tape, NAS, drives and cloud, using October 2026 prices in US dollars."
+seo_title: "LTO Tape vs NAS vs Cloud: Real Five-Year Costs"
+description: "Hard drives, NAS, LTO tape or cloud: what 50 TB of footage actually costs to archive for five years, with real October 2026 prices."
 slug: "video-archive-storage-lto-vs-nas-vs-cloud"
 category: "storage-backup"
 tags: ["archive", "lto", "nas", "cloud-storage", "backup"]

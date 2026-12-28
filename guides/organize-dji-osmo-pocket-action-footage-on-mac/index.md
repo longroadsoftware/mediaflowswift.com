@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize DJI Osmo Pocket and Osmo Action Footage on a Mac"
 description: "What an Osmo Pocket or Osmo Action card writes, including the Osmo 360's .OSV and .LRF pair and the D-Log M color profile, and how to import, file and clear it safely."
 published: "2026-12-20"
+updated: "2026-12-27"
 permalink: /guides/organize-dji-osmo-pocket-action-footage-on-mac/
 howto_name: "How to import a DJI Osmo Pocket or Osmo Action card on a Mac"
 howto_steps:
@@ -26,7 +27,7 @@ faq:
 ---
 # How to Organize DJI Osmo Pocket and Osmo Action Footage on a Mac
 
-To organize Osmo Pocket or Osmo Action footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the gimbal or action camera, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card. An Osmo Pocket or Osmo Action card writes into a plain DCIM folder, the same as a GoPro or a phone, so it gets the ordinary Clear Card rule, the same as a DJI drone's card.
+To organize Osmo Pocket or Osmo Action footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the gimbal or action camera, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with every copy checked against the card.
 
 Next: what's on an Osmo card, the Osmo 360's .OSV and .LRF pair, the D-Log M color profile, how to import and file the clips, and when the card is safe to format.
 
@@ -88,7 +89,7 @@ Chips of different kinds must all match, so `camera:osmo cat:broll` finds only t
 
 ## When is the card safe to format?
 
-Use Clear Card, not Finder. Because an Osmo card isn't laid out with a camera-owned clip list, Clear Card falls back to its ordinary rule:
+Use Clear Card, not Finder. Because an Osmo card isn't laid out with a camera-owned clip list, Clear Card falls back to its ordinary rule, the same one a DJI drone's card gets:
 
 > Only the card's DCIM folder is scanned. Nothing else on the card is read or touched.
 

@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize Dash Cam and RV Backup Camera Footage on a Mac"
 description: "MediaFlowSwift copies dash cam and RV backup camera clips off the card so the loop can't overwrite them, checks each copy and sorts them by camera."
 published: "2026-12-06"
-updated: "2026-12-20"
+updated: "2026-12-24"
 permalink: /guides/organize-dash-cam-rv-backup-camera-footage-mac/
 howto_name: "How to copy and sort a dash cam or RV backup camera card after each drive"
 howto_steps:
@@ -25,7 +25,7 @@ faq:
 ---
 # How to Organize Dash Cam and RV Backup Camera Footage on a Mac
 
-A dash cam or RV backup camera doesn't wait for you. It keeps recording in short clips until the card is full, then starts overwriting the oldest ones. If something worth keeping happened three days ago and the card has looped past it since, that clip is gone — not deleted, just written over. Pull it off before the loop gets there and you keep it.
+To organize dash cam or RV footage on a Mac, import the card in MediaFlowSwift before the loop overwrites it. Set the Camera picker to the camera that shot it (click New camera… to add one, such as Front, Rear or Cabin), then run Organize Media to file each clip into a folder for its category and camera. A dash cam or RV backup camera doesn't wait for you: it keeps recording in short clips until the card is full, then starts overwriting the oldest ones. If something worth keeping happened three days ago and the card has looped past it since, that clip is gone — not deleted, just written over.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -104,6 +104,7 @@ Open it with Cmd+Shift+R, or Workflow → Run Workflow Template.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what proves a copy is safe before you format anything.
 - [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — a camera name per device, Category and Camera folders, and finding one stop's clips by date, place or tag.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders, sorted the same way every time.
+- [How to Organize Trail and Wildlife Camera Footage on a Mac](/guides/organize-trail-wildlife-camera-footage-on-mac/) — another camera that fills a card on its own, with a duration-based check to skip false triggers.
 
 [All guides](/guides/) — the full list.
 

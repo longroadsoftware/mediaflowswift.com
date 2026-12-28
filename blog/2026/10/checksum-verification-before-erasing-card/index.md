@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/10/checksum-verification-before-erasing-card/
 published: "2026-10-22"
-updated: "2026-12-22"
+updated: "2026-12-27"
 og_image: "/images/blog/checksum-verification-before-erasing-card.png"
 title: "Checksum Verification: Prove Your Card Copy Before Erasing"
-seo_title: "Checksum Verification: Prove a Card Copy Before Erasing"
-description: "Checksum verification for video: how SHA-256, MD5 and xxHash prove a card copy, how to check one on a Mac, and what a failed check means."
+seo_title: "Your Card Copy Finished. Is It Actually Correct?"
+description: "A finished copy in Finder isn't proof it's right. Here's how a checksum proves every byte matches before you erase the card."
 slug: "checksum-verification-before-erasing-card"
 category: "workflow"
 tags: ["checksums", "card-offload", "backup", "rsync"]
