@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize DJI Drone Footage on a Mac"
 description: "Import a DJI or other drone card with every copy checked, file the clips by category and camera, and find them later by date, place or tag."
 published: "2026-12-05"
-updated: "2026-12-19"
+updated: "2026-12-27"
 permalink: /guides/organize-drone-footage-on-mac/
 howto_name: "How to import a drone card on a Mac"
 howto_steps:
@@ -82,11 +82,13 @@ So an aerial clip from a Smoky Mountains trip ends up in a path like `Smokies Tr
 
 ## How do I tag drone clips by place and date?
 
-Drone footage often carries GPS data in the file. Select a clip and open the Full Metadata tab to see it, with the drone's own data, when the clip has them. With that data, three things help:
+Drone footage often carries GPS data in the file. Select a clip and open the Full Metadata tab to see it, with the drone's own data, when the clip has them. With that data, three things help.
 
-- **Place names.** Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names. Each clip gets a readable place name instead of coordinates. This sends each clip's coordinates, or the middle of a group shot close together, rounded to about 110 m, to Apple, and nothing else about the clip
-- **Scenes by location.** Choose Workflow → Analyze… → GPS Scenes and click Run. Clips shot near the same spot are grouped into suggested scenes. Accept, rename or reject each one, then click Apply. A time gap setting splits a morning flight and an afternoon flight at the same spot into separate scenes
-- **Tags.** Select clips, open the Edit tab and type a tag such as "sunset" or "lake". With several clips selected, Add Tags adds it to all of them
+To get readable place names, turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names. Each clip then shows a place instead of coordinates. This sends each clip's coordinates, or the middle of a group shot close together, rounded to about 110 m, to Apple, and nothing else about the clip.
+
+To group clips by where you flew, choose Workflow → Analyze… → GPS Scenes and click Run. Clips shot near the same spot are grouped into suggested scenes. Accept, rename or reject each one, then click Apply. A time gap setting splits a morning flight and an afternoon flight at the same spot into separate scenes.
+
+To tag clips yourself, select them, open the Edit tab and type a tag such as "sunset" or "lake". With several clips selected, Add Tags adds it to all of them.
 
 The date a clip was shot comes from the file, so there's nothing to type for it.
 
