@@ -33,7 +33,7 @@ MediaFlowSwift has none of this. It does not lock or version editing projects, a
 
 PostLab's pages are about the project files you edit, not about getting footage off a card. MediaFlowSwift covers that work:
 
-- **Prove the copy.** MediaFlowSwift checks every copy with a SHA-256 checksum and a full read-back from the drive, checking again right before Clear Card deletes anything from the card ([how MediaFlowSwift proves every copy](/proof/)). See [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/).
+- **Prove the copy.** MediaFlowSwift checks every file it imports with a SHA-256 checksum and a full read-back from the drive, and checks again right before Clear Card deletes anything from the card ([how MediaFlowSwift proves every copy](/proof/)). See [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/).
 - **Everything after the copy.** It categorizes and reviews clips, searches by what was said, archives to numbered drives, and, with Studio Pro, drafts YouTube metadata. See [what MediaFlowSwift does after the copy](/guides/what-mediaflowswift-does-after-the-copy/).
 
 ## What are the limits on each side?
