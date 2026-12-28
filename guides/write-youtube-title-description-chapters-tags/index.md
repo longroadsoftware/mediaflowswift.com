@@ -1,12 +1,32 @@
 ---
 layout: guide
-title: "How to Write Your YouTube Title, Chapters and Tags"
+title: "How to Write a YouTube Title, Description, Chapters and Tags"
 description: "MediaFlowSwift transcribes your finished video and drafts a title, description, chapters and tags from it. You edit the draft before anything goes live."
 published: "2026-10-13"
-updated: "2026-12-08"
+updated: "2026-12-20"
 permalink: /guides/write-youtube-title-description-chapters-tags/
+howto_name: "How to write a YouTube title, description, chapters and tags with Prepare for YouTube"
+howto_steps:
+  - 'Choose Workflow → Prepare for YouTube…'
+  - 'Click Choose Video… and pick the exported video — the file is only read, never changed or sent anywhere'
+  - 'Click Transcribe. A long video takes a few minutes'
+  - 'Fill in Your brief: who the video is for and the tone you want. Add anything the description must include, one item per line, such as links, credits or a call to action'
+  - 'Click Write with the SEO Agent'
+  - 'Edit anything you like. Click one of the other four titles to use it instead'
+  - 'Upload the video in YouTube Studio, then apply what you wrote to it'
+faq:
+  - q: "What does Prepare for YouTube work on?"
+    a: "It works on the finished video you exported from your editor, not on the project's clips. MediaFlowSwift reads the file, transcribes what is said in it, and an SEO agent writes the title, description, chapters and tags that go with it. You edit them before anything is applied."
+  - q: "What does the agent actually do?"
+    a: "The SEO agent reads the transcript and works out what the video is, who it's for, and the main phrase someone would most likely type to find it. It then drafts five titles that take different approaches, a description, chapters at the points where the subject changes, tags, and three thumbnail-text suggestions. It checks the draft against the checklist, revises at least once, and again if something that must be fixed remains; a revision that makes the draft worse is never used. Anything still wrong when it's done shows up in the checklist for you to fix yourself."
+  - q: "Where does the transcript go while it's writing?"
+    a: "Writing the draft is off until you turn it on in Settings › Privacy. With the model that runs on this Mac, the transcript never leaves the Mac, unless you've pointed that local model at another computer on your network, in which case the transcript, video length, your brief, the channel voice and the drafts go only as far as that computer. A paid provider (Claude, ChatGPT or Gemini, with your own API key) receives the transcript, the video's length, your brief, the names of your links (never their web addresses), the channel voice you chose (but not its sign-off, hashtags, link addresses or affiliate disclosure), and then the agent's own drafts for revision. The video itself, its file name and anything else in the project never go anywhere."
+  - q: "What has to be true before YouTube will show it?"
+    a: "The checklist's red items cover what YouTube enforces, what would break a feature, and what you asked for in your brief. They include these: the title and description can't be empty, the title is no more than 100 characters and the description no more than 5,000, and neither uses the characters < or >. Every line under Must include appears in the description word for word, and tags total no more than 500 characters counted the way YouTube counts them. Chapters start at 0:00, there are at least three, each is 10 seconds or longer and none starts after the video ends. If any chapter rule fails, YouTube shows no chapters at all."
+  - q: "How do I get the words onto the video?"
+    a: "You upload the video yourself in YouTube Studio, with the visibility you choose there. Once it's up, Apply to the Video I Uploaded… finds it on your channel and sets the title, the description with chapters at its end, and the tags; you can also choose to set the thumbnail and the transcript as captions. Apply reads the video first, so nothing else on it changes unless you choose to, and it's off until you turn on Sending to YouTube in Settings › Privacy and sign in with Google."
 ---
-# How to Write Your YouTube Title, Chapters and Tags
+# How to Write a YouTube Title, Description, Chapters and Tags
 
 To write a YouTube title, description, chapters and tags in MediaFlowSwift, choose Workflow → Prepare for YouTube…, pick your exported video, and click Transcribe. Then click Write with the SEO Agent. The agent drafts five titles, a description, chapters and tags from the transcript and a short brief you fill in.
 
@@ -52,13 +72,13 @@ In MediaFlowSwift, writing the draft is off until you turn it on. What gets sent
 
 > This is off until you turn it on. In Settings › Privacy, switch on “A model that writes your YouTube title, description and tags”. While it is off and a paid provider is chosen, Write with the SEO Agent tells you where the switch is and sends nothing.
 
-With the model that runs on this Mac, the transcript never leaves the Mac. One exception applies: if you've pointed that local model at another computer on your network, the transcript, the video's length and your brief go only as far as that computer.
+With the model that runs on this Mac, the transcript never leaves the Mac. One exception applies: if you've pointed that local model at another computer on your network, the transcript, the video's length, your brief, the channel voice and the drafts go only as far as that computer.
 
-A paid provider (Claude, ChatGPT or Gemini, with your own API key) receives more. The transcript, the video's length, your brief, and then the agent's own drafts for revision all go to that provider. The video itself, and its file name, never do.
+A paid provider (Claude, ChatGPT or Gemini, with your own API key) receives more. The transcript, the video's length, your brief, the names of your links (never their web addresses), the channel voice you chose (but not its sign-off, hashtags, link addresses or affiliate disclosure), and then the agent's own drafts for revision all go to that provider. The video itself, its file name and anything else in the project never do.
 
 ## What has to be true before YouTube will show it?
 
-The checklist beside the editor runs on whatever's in the fields, whether you wrote the words or the agent did. The red items are things YouTube enforces or that break a feature. The red items match what [YouTube's own help center documents for video titles and descriptions](https://support.google.com/youtube/answer/57404) and for [chapters](https://support.google.com/youtube/answer/9884579):
+The checklist beside the editor runs on whatever's in the fields, whether you wrote the words or the agent did. The red items are things YouTube enforces, that break a feature, or that you asked for in your brief. The red items match what [YouTube's own help center documents for video titles and descriptions](https://support.google.com/youtube/answer/57404) and for [chapters](https://support.google.com/youtube/answer/9884579):
 
 > - Title — not empty, and no more than 100 characters
 > - Description — not empty, and no more than 5,000 characters, links and chapters included
@@ -69,7 +89,7 @@ The checklist beside the editor runs on whatever's in the fields, whether you wr
 
 The tag count follows the [YouTube Data API's videos reference](https://developers.google.com/youtube/data/reference/rest/v3/videos). That reference gives tags a 500-character limit, counts the commas between tags, and counts a tag with a space as if it were wrapped in quotation marks. The same reference caps a title at 100 characters and rules out &lt; and > in a title or description.
 
-Past the red items, the rest of the checklist is advice, not a YouTube rule. The grey items flag a title cut off in search past about 60 characters. They also check that your main phrase sits early in the title and within the first 150 characters of the description. Capitals that make a title harder to scan, and repeated tags, are flagged too.
+Past the red items, the rest of the checklist is advice, not a YouTube rule. The gray items flag a title cut off in search past about 60 characters. They also check that your main phrase sits early in the title and within the first 150 characters of the description. Capitals that make a title harder to scan, and repeated tags, are flagged too.
 
 ## How do I get the words onto the video?
 
@@ -77,7 +97,7 @@ The main way to publish is to upload the video yourself, in YouTube Studio:
 
 > That is how the video goes public: uploaded by you, in YouTube Studio, with the visibility you choose there.
 
-Once the video is up, Apply to the Video I Uploaded… finds it on your channel, and you confirm which one. Apply sets the title, the description with chapters at its end, and the tags, and you can choose to set the thumbnail and the transcript as captions too. Apply reads the video first, so nothing else on the video changes. Copy Title, Copy Description and Copy Tags are there too, if you'd rather paste the words in by hand.
+Once the video is up, Apply to the Video I Uploaded… finds it on your channel, and you confirm which one. Apply sets the title, the description with chapters at its end, and the tags, and you can choose to set the thumbnail and the transcript as captions too. Apply reads the video first, so nothing else on the video changes unless you choose to. Copy Title, Copy Description and Copy Tags are there too, if you'd rather paste the words in by hand.
 
 Applying is off until you turn on Sending to YouTube in Settings › Privacy. Then click Sign in with Google on the Upload tab: there is nothing to set up. A [Google client of your own](/manual/publishing/#setting-up-your-google-client) is optional.
 
@@ -93,13 +113,16 @@ The manual's warning about the SEO agent's draft:
 
 - [Preparing a Video for YouTube](/manual/publishing/#preparing-a-video-for-youtube) — the full workflow, step by step
 - [The SEO Agent](/manual/publishing/#the-seo-agent) — what it does, which model writes it, and what's sent where
-- [The Publishing Checklist](/manual/publishing/#the-publishing-checklist) — every check, red and grey, in full
+- [The Publishing Checklist](/manual/publishing/#the-publishing-checklist) — every check, red and gray, in full
 - [Applying Your Details to the Video You Uploaded](/manual/publishing/#applying-your-details-to-the-video-you-uploaded) — what Apply changes on the video, and what it never touches
 
 ## Other guides
 
 - [How to Find a Clip by What Was Said in It on a Mac](/guides/search-video-by-what-was-said/) — the same on-this-Mac transcription that feeds this draft.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — pick your best clips before you cut and export the video you'll transcribe here.
+- [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto's own README lists no YouTube publishing feature; Studio Pro drafts this from the finished video's transcript.
+- [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO's pages are about tape archiving, not publishing; see what Studio Pro adds instead.
+- [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/) — Ingest gets footage into your edit; this draft happens once the finished video is exported.
 
 [All guides](/guides/) — the full list.
 

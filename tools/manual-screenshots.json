@@ -1,12 +1,12 @@
 {
-  "about": "Screenshots for the online manual. tools/import-guide.py puts each picture after the first paragraph under its heading (chapter = the page's address under /manual/, heading = the id of the heading on that page). A picture whose file is not in images/manual/ yet is skipped, so a shot can be listed before it is taken. Real screenshots of the demo project only. 'shot' says what to capture; correct 'alt' if the picture shows something else. After adding files, run tools/import-guide.sh and commit images/manual/, manual/ and sitemap.xml together.",
+  "about": "Screenshots for the online manual. tools/import-guide.py puts each picture after the first paragraph under its heading (chapter = the page's address under /manual/, heading = the id of the heading on that page). A picture whose file is not in images/manual/ yet is skipped, so a shot can be listed before it is taken. Real screenshots only, from a project with real footage. The built-in Demo (Try the Demo) has no video, so its clips show as Missing: use it only for shots that show no clips, such as Prepare for YouTube. 'shot' says what to capture; correct 'alt' if the picture shows something else. After adding files, run tools/import-guide.sh and commit images/manual/, manual/ and sitemap.xml together.",
   "screenshots": [
     {
       "chapter": "getting-started",
       "heading": "understanding-the-interface",
       "image": "/images/manual/main-window.png",
       "shot": "Whole main window, demo project open in Table view, one video clip selected so the preview and metadata panel are filled, sidebar showing Library and Smart Groups.",
-      "alt": "The MediaFlowSwift main window with a project open: the pipeline strip across the top, the sidebar on the left, the clip table in the middle, and the video preview and metadata panel on the right.",
+      "alt": "The MediaFlowSwift main window with a project open: the pipeline strip across the top, the sidebar on the left, the clip table in the middle, and below it the metadata panel and the video preview.",
       "caption": "The main window: pipeline strip, sidebar, media list, preview panel and metadata panel."
     },
     {
@@ -14,7 +14,7 @@
       "heading": "understanding-the-pipeline-strip",
       "image": "/images/manual/pipeline-strip.png",
       "shot": "Crop to the pipeline strip only, mid-project: some clips uncategorized, some unrated, some not yet organized, so the segments show real counts and buttons.",
-      "alt": "The pipeline strip: seven segments, Import, Categorize, Review, Organize, Free up space, Archive and Eject, each with a count of the work left and a button.",
+      "alt": "The pipeline strip: seven segments, Import, Categorize, Review, Organize, Free up space, Archive and Eject, each with a count of the work left or its status, and the button for the next action at the right.",
       "caption": "The pipeline strip shows how far the project has come and offers the next action."
     },
     {
@@ -93,8 +93,8 @@
       "chapter": "tags-categories",
       "heading": "working-with-categories",
       "image": "/images/manual/category-picker.png",
-      "shot": "Several clips selected, the Edit tab's Category picker open showing the default categories, and the Apply Category button.",
-      "alt": "The Category picker open in the Edit tab, listing categories such as A-roll, B-roll, Interview and Skip (don't copy), with the Apply Category button below.",
+      "shot": "Several clips selected, the Edit tab's Category picker open showing the default categories, one of them ticked.",
+      "alt": "The Category picker open in the Edit tab for five selected clips, with B-roll ticked among categories such as A-roll, Establishing Shot, Close-Up and Interview.",
       "caption": "Choosing a category for the selected clips."
     },
     {
@@ -109,8 +109,8 @@
       "chapter": "publishing",
       "heading": "preparing-a-video-for-youtube",
       "image": "/images/manual/prepare-for-youtube.png",
-      "shot": "Prepare for YouTube after Write with the SEO Agent on the demo video: chosen video, title options, description, chapters, tags and the checklist.",
-      "alt": "The Prepare for YouTube window with a finished video chosen, suggested titles, a description with chapters, tags, and the publishing checklist.",
+      "shot": "Prepare for YouTube after Write with the SEO Agent on the demo video: the transcript and brief on the left; the main phrase, the chosen title with the other title ideas, and the description on the right.",
+      "alt": "The Prepare for YouTube window on the demo project after Write with the SEO Agent: the transcript on the left, the brief below it, and on the right the main phrase, the chosen title with four other title ideas, and the description, with Apply to the Video I Uploaded and the Copy buttons at the top.",
       "caption": "Prepare for YouTube: the words drafted for the finished video, ready to edit."
     },
     {

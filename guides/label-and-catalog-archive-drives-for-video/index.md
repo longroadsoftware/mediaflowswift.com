@@ -3,8 +3,15 @@ layout: guide
 title: "How to Label and Catalog Your Archive Drives for Video"
 description: "MediaFlowSwift numbers every archive drive and keeps a record of what's on it, so labeling your shelf of USB drives takes one sticker, not a spreadsheet."
 published: "2026-10-13"
-updated: "2026-11-27"
+updated: "2026-12-21"
 permalink: /guides/label-and-catalog-archive-drives-for-video/
+faq:
+  - q: "When does a drive get numbered?"
+    a: "When you plug it in and choose Workflow → Archive to USB… on a drive that's never been used. Give it an optional label, click Set Up, and MediaFlowSwift assigns the next number and writes it into a hidden marker file on the drive. The number stays with the drive even if you reinstall or move to a new Mac."
+  - q: "Where can I see what's on each drive?"
+    a: "File → Manage Archive Volumes lists every registered drive with its number, label, used space, and whether it's connected. Select a drive to see its capacity, creation date, and every project archived on it with its size, without needing to connect the drive."
+  - q: "What doesn't the catalog cover?"
+    a: "Anything outside the project folder. Archive to USB copies only the project folder, so media organized to a destination outside the project folder, such as a separate network share or RAID, won't be on the numbered drive, even though the project that references it is. The Archive sheet shows a count and size of anything outside the project folder before archiving goes ahead."
 ---
 # How to Label and Catalog Your Archive Drives for Video
 
@@ -62,7 +69,11 @@ Your project's destination can be any folder: a network share, an external drive
 
 > 3 clips (12.4 GB) are organized outside this project's folder and will not be on the archive drive.
 
-The outside-the-folder count can include clips that are imported but not yet organized, or missing, not only clips organized elsewhere on purpose. The Archive sheet gives you a count and a size, not a list of names. Check the count before you label a drive and shelve it.
+Clips you imported but haven't organized yet can be outside the folder too, because they stay where the import put them. The sheet words those differently:
+
+> 12 clips (1.13 GB) were imported and not organized yet, so they are outside this project’s folder and will not be on the archive drive.
+
+The count can also include clips that are missing from a place outside the folder. The Archive sheet gives you a count and a size, not a list of names. Check the count before you label a drive and shelve it.
 
 ## Projects too large for one drive still get tracked
 
@@ -96,10 +107,15 @@ If you don't have a database set up yet, Archive to USB offers to make a plain d
 
 ## Other guides
 
+- [Do Archive Drives Go Bad Sitting on a Shelf? How to Check Yours](/guides/do-archive-drives-go-bad-on-a-shelf/) — the yearly check that reads every file on a drive again, and what to do if one comes back damaged.
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders, sorted the same way every time.
-- [Footage Missing After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — why clips show as missing, and the command that repoints them.
+- [Footage Missing on a Mac After Moving to an External Drive?](/guides/footage-missing-after-moving-to-external-drive/) — why clips show as missing, and the command that repoints them.
 - [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — two checked copies on the road, then space cleared on your Mac.
 - [MediaFlowSwift vs NeoFinder](/vs/neofinder/) — NeoFinder catalogs an unplugged drive too, across any file type; what checking, sorting and review add before a drive goes on the shelf.
+- [MediaFlowSwift vs Ingesto](/vs/ingesto/) — Ingesto stops at the verified copy and its report; it keeps no record of archive drives.
+- [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO archives to LTO tape but, by its own announcement, keeps no database of tapes; MediaFlowSwift keeps a record of what went to each numbered hard drive.
+- [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/) — Premiere's Ingest stops at the copy; archiving to a numbered drive is one of the steps MediaFlowSwift adds after it.
+- [Best Mac Video Library App](/blog/2026/11/best-mac-video-library-app/) — Photos, Final Cut Pro, disk catalogers and footage managers compared for footage you already have.
 
 [All guides](/guides/) — the full list.
 

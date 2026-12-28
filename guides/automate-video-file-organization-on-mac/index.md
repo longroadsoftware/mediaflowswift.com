@@ -3,8 +3,17 @@ layout: guide
 title: "How to Automate Video File Organization on Your Mac"
 description: "MediaFlowSwift sorts clips into Category and Camera folders automatically, and Workflow Templates chain that with other steps into one command."
 published: "2026-10-13"
-updated: "2026-11-03"
+updated: "2026-12-21"
 permalink: /guides/automate-video-file-organization-on-mac/
+faq:
+  - q: "Does Organize Media copy files automatically, or do I confirm it first?"
+    a: "You run it yourself, either from the Workflow menu or as a step inside a Workflow Template, and MediaFlowSwift shows what it's about to do before anything happens. What's automatic is the folder logic inside that step: once you confirm, every clip goes into the same Destination / Category / Camera / Filename layout without you choosing a folder for each one. Nothing is copied, moved or deleted until you've confirmed the step itself."
+  - q: "If I change a clip's category or camera later, do I need to run Organize again?"
+    a: "No. MediaFlowSwift re-files the clip's copy into the matching folder on its own, in the background, the moment you change its category or camera. It keeps any edit you're in the middle of, and only interrupts you if the move fails or you switch to another project before it could finish."
+  - q: "Can I build my own workflow template, or only use the three built-in ones?"
+    a: "Only the three built-in ones for now: One-click Organize, End of Day Wrap, and Relink & Repair. There's no screen yet for putting together your own sequence of steps. If none of the three fits your routine, run the steps on their own instead, straight from the Workflow menu. Re-check files, Organize Media, Free Up Space and the rest all work by themselves, in whatever order you want."
+  - q: "Does Organize Media rename my clip files?"
+    a: "Normally, no. It sorts each clip into a folder for its category and one for its camera, and the copy keeps the name your camera gave it, like C0042.MP4. The one exception is a name clash: if a different file with the same name is already in the target folder (say, an unfinished copy an older version left behind), the new copy gets a number added to its name, like C0042_1.MP4, so the file that was already there is never written over."
 ---
 # How to Automate Video File Organization on Your Mac
 
@@ -48,6 +57,8 @@ Open the picker with Cmd+Shift+R, or choose Workflow → Run Workflow Template. 
 
 A workflow template doesn't skip your confirmations. When a step needs you to confirm a copy, choose a folder, or read a result, the template's own window steps aside. That step's ordinary window appears instead, same as if you'd run it on its own.
 
+There's no fourth option for building your own sequence yet. If your routine doesn't match one of the three, run the individual commands from the Workflow menu instead, in whatever order you need.
+
 <figure class="guide-figure"><img src="/images/guides/automate-video-file-organization-on-mac.svg" width="720" height="260" style="max-width:100%;height:auto" alt="Diagram in two rows. Top row: the One-click Organize workflow template runs Re-check files, Check format conformance, Organize all media, then Show a summary, in order. Bottom row: the folder layout Organize Media builds, Destination / Category / Camera / Filename. A note says changing a clip's category or camera later re-files its copy in the background." loading="lazy"><figcaption>The One-click Organize template's steps, and the folder layout its Organize step writes.</figcaption></figure>
 
 ## Batch tools for the busywork around organizing
@@ -76,6 +87,20 @@ A paid provider sees a little more, and the manual is upfront that it costs mone
 
 Either way, nothing is applied to a clip automatically. Suggestions arrive as proposals you confirm yourself.
 
+## Questions people ask
+
+**Does Organize Media copy files automatically, or do I confirm it first?**
+You run it yourself, either from the Workflow menu or as a step inside a Workflow Template, and MediaFlowSwift shows what it's about to do before anything happens. What's automatic is the folder logic inside that step: once you confirm, every clip goes into the same Destination / Category / Camera / Filename layout without you choosing a folder for each one. Nothing is copied, moved or deleted until you've confirmed the step itself.
+
+**If I change a clip's category or camera later, do I need to run Organize again?**
+No. MediaFlowSwift re-files the clip's copy into the matching folder on its own, in the background, the moment you change its category or camera. It keeps any edit you're in the middle of, and only interrupts you if the move fails or you switch to another project before it could finish.
+
+**Can I build my own workflow template, or only use the three built-in ones?**
+Only the three built-in ones for now: One-click Organize, End of Day Wrap, and Relink & Repair. There's no screen yet for putting together your own sequence of steps. If none of the three fits your routine, run the steps on their own instead, straight from the Workflow menu. Re-check files, Organize Media, Free Up Space and the rest all work by themselves, in whatever order you want.
+
+**Does Organize Media rename my clip files?**
+Normally, no. It sorts each clip into a folder for its category and one for its camera, and the copy keeps the name your camera gave it, like C0042.MP4. The one exception is a name clash: if a different file with the same name is already in the target folder (say, an unfinished copy an older version left behind), the new copy gets a number added to its name, like C0042_1.MP4, so the file that was already there is never written over.
+
 ## Read more
 
 - [Organizing Media to Storage](/manual/organizing-media/#organizing-media-to-storage) — the Category/Camera folder layout and what Organize actually does
@@ -88,6 +113,7 @@ Either way, nothing is applied to a clip automatically. Suggestions arrive as pr
 
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — numbered drives, and a record of what went where.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what the checksum check proves before you format.
+- [How to Organize Dash Cam and RV Backup Camera Footage on a Mac](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) — the same Category and Camera folders, for a card that loops and overwrites if you don't pull it off first.
 
 [All guides](/guides/) — the full list.
 

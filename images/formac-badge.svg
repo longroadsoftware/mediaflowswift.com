@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="54" viewBox="0 0 200 54" role="img" aria-label="Featured on formac.app">
+  <rect x="0.5" y="0.5" width="199" height="53" rx="13" fill="#ffffff" stroke="#d2d2d7"/>
+  <rect x="12" y="11" width="15" height="15" rx="4" fill="#4f46f5"/>
+  <rect x="29" y="11" width="15" height="15" rx="4" fill="#7fa2ff"/>
+  <rect x="12" y="28" width="15" height="15" rx="4" fill="#1c1a5e"/>
+  <text x="55" y="23" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" font-weight="500" letter-spacing="0.6" fill="#6e6e73">FEATURED ON</text>
+  <text x="55" y="40" font-family="-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="-0.2" fill="#1c1a5e">formac<tspan fill="#4f46f5">.app</tspan></text>
+</svg>

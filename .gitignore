@@ -3,3 +3,10 @@ _site/
 .wrangler/
 vendor/
 .bundle/
+# Built by tools/build-ask-index.py on every deploy (wrangler build command); never committed.
+cloudflare/ask-index.js
+__pycache__/
+cloudflare/ask-index.js.*.tmp
+# The app zip lives on its GitHub Release only; the Worker streams it (#141, docs/release-zip-hosting.md).
+# Ignoring does not untrack: downloads/MediaFlowswift-1.12.3.zip stays tracked until Mike approves deleting it.
+downloads/*.zip

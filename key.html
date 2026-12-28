@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- This page can be opened as ?transaction_id=txn_..., and that number can be
-     exchanged for the licence key. Send only the bare origin as the referrer, so the
-     number does not travel on in document.referrer. "origin" rather than "no-referrer":
-     no-referrer also makes the Origin header null on cross-origin requests, and the
-     licence service matches Origin against this site, so the key fetch would be refused. -->
-<meta name="referrer" content="origin">
+<!-- This page can be opened as ?transaction_id=txn_..., and that number can be exchanged for the
+     license key together with the buyer's email (LON-7267, audit M3). No referrer at all leaves this page, and the script below
+     takes the number out of the address bar as soon as it has read it (keeping sandbox=1). A CORS
+     request sends this site's Origin whatever the referrer policy, which the license service checks;
+     the key fetch also sends an origin-only Referer, as a precaution, not a fix. -->
+<meta name="referrer" content="no-referrer">
 <title>Lost your key? — MediaFlowSwift</title>
-<meta name="description" content="Find your MediaFlowSwift licence key again from the transaction number on your Paddle receipt.">
+<meta name="description" content="Find your MediaFlowSwift license key again from the transaction number on your Paddle receipt and the email address you bought with.">
 <link rel="canonical" href="https://mediaflowswift.com/key.html">
 <meta property="og:site_name" content="MediaFlowSwift">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lost your key? — MediaFlowSwift">
-<meta property="og:description" content="Find your MediaFlowSwift licence key again from the transaction number on your Paddle receipt.">
+<meta property="og:description" content="Find your MediaFlowSwift license key again from the transaction number on your Paddle receipt and the email address you bought with.">
 <meta property="og:url" content="https://mediaflowswift.com/key.html">
 <meta property="og:image" content="https://mediaflowswift.com/images/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -57,18 +57,22 @@
 <main class="wrap">
 <article class="doc">
   <h1>Lost your key?</h1>
-  <p>Your licence key is on the thank-you page you saw after buying. If that page is gone, the receipt Paddle emailed you has a <strong>transaction number</strong> that starts with <code>txn_</code>. Paste it here and the key comes back.</p>
+  <p>Your license key is on the thank-you page you saw after buying. If that page is gone, the receipt Paddle emailed you has a <strong>transaction number</strong> that starts with <code>txn_</code>. Paste it here with the email address you bought with, and the key comes back.</p>
 
   <form id="lookup" class="keyform">
     <label for="txn">Transaction number from your receipt</label>
     <div class="row">
       <input id="txn" name="transaction_id" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="txn_01k9ppwf885xk7azx0xgnp6kp1" required pattern="^\s*txn_[a-z0-9]{26}\s*$">
+    </div>
+    <label for="email" style="margin-top: 0.9rem">Email address you bought with</label>
+    <div class="row">
+      <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" required>
       <button type="submit" class="cta" id="find">Find my key</button>
     </div>
   </form>
 
   <div class="keybox" id="keybox" hidden>
-    <span class="tag">Your licence key</span>
+    <span class="tag">Your license key</span>
     <p class="key"><code id="key"></code></p>
     <button type="button" class="cta" id="copy">Copy key</button>
     <span class="copied" id="copied" hidden>Copied</span>
@@ -92,12 +96,15 @@
   </div>
 </footer>
 
+<script src="url-params.js"></script>
+<script src="key-lookup.js"></script>
 <script src="paddle-config.js"></script>
 <script>
 (function () {
   var cfg = window.MediaFlowPaddle;
   var form = document.getElementById("lookup");
   var input = document.getElementById("txn");
+  var emailEl = document.getElementById("email");
   var status = document.getElementById("status");
   var keybox = document.getElementById("keybox");
   var keyEl = document.getElementById("key");
@@ -113,32 +120,34 @@
     });
   });
 
-  var preset = new URLSearchParams(window.location.search).get("transaction_id");
+  var preset = window.MediaFlowUrl.takeParams(["transaction_id"]).transaction_id;
   if (preset) input.value = preset;
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     var txn = input.value.trim();
+    var email = emailEl.value.trim();
     keybox.hidden = true;
     if (!/^txn_[a-z0-9]{26}$/.test(txn)) return say("That is not a Paddle transaction number. It starts with txn_ and is on your receipt.");
+    if (!window.MediaFlowKey.isEmail(email)) return say("Enter the email address you used at checkout.");
     var base = cfg.environment().licenceService;
     if (!base) return say("Key lookup is not available yet. Email support@mediaflowswift.com with transaction " + txn + ".");
     find.disabled = true;
     say("Looking it up…");
-    fetch(base + "/key?transaction_id=" + encodeURIComponent(txn), { cache: "no-store" })
-      .then(function (r) { return r.json().then(function (body) { return { status: r.status, body: body }; }); })
+    window.MediaFlowKey.lookup(base, txn, email)
       .then(function (res) {
         find.disabled = false;
         if (res.body && res.body.ok && res.body.key) {
           keyEl.textContent = res.body.key;
           keybox.hidden = false;
-          return say(res.body.status === "lapsed" ? "This licence has ended. The key is shown for your records; choose a plan to go on." : "");
+          return say(res.body.status === "lapsed" ? "This license has ended. The key is shown for your records; choose a plan to go on." : "");
         }
+        if (res.status === 404) return say("No purchase matches that transaction number and email address. Check both against your receipt. If they match, email support@mediaflowswift.com with transaction " + txn + ".");
         say((res.body && res.body.message) || "The key could not be found. Email support@mediaflowswift.com with transaction " + txn + ".");
       })
       .catch(function () {
         find.disabled = false;
-        say("The licence service did not answer. Try again in a minute, or email support@mediaflowswift.com with transaction " + txn + ".");
+        say("The license service did not answer. Try again in a minute, or email support@mediaflowswift.com with transaction " + txn + ".");
       });
   });
 })();

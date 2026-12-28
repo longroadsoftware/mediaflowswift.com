@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/10/find-all-video-files-on-mac/
 published: "2026-10-31"
-updated: "2026-12-07"
+updated: "2026-12-27"
 og_image: "/images/blog/find-all-video-files-on-mac.png"
 title: "How to Find All Video Files on Mac (and Verify Them)"
-seo_title: "Find All Video Files on a Mac - Even the Ones Finder Hides"
-description: "Finder's Kind is Movie search can miss BRAW, R3D and GoPro .360 files, and it can't see clips inside Photos or Final Cut libraries. Find every video first."
+seo_title: "Why Can't I Find All My Video Files on a Mac?"
+description: "Finder's Kind is Movie search can miss .braw, .r3d, .mxf and .360 files, AVCHD folders, and clips inside Photos or Final Cut. Here's how to find them."
 slug: "find-all-video-files-on-mac"
 category: "organization"
 tags: ["finder", "spotlight", "inventory", "checksums", "folder-structure", "archive"]
@@ -48,7 +48,7 @@ sources:
 ---
 To find all video files on a Mac, start with a Finder search for Kind is Movie, then widen it. Search camera formats by extension, look inside Photos, iMovie and Final Cut libraries, and filter out proxies and render files. Then check the list with file counts, byte totals and checksums before you move or delete anything.
 
-The steps below work for one Mac or a stack of archive drives. Most of them use tools already on your Mac: Finder, Spotlight and Terminal.
+The steps below work for one Mac or a stack of archive drives. Most of them use tools already on your Mac: Finder, Spotlight and Terminal. If you're trying to locate the SD card itself rather than search the files already on your Mac, see [Where Does My SD Card Show Up on a Mac?](/guides/where-does-my-sd-card-show-up-on-a-mac/) instead.
 
 ## How do I search for all video files in Finder on a Mac?
 
@@ -97,6 +97,8 @@ Photos, iMovie and Final Cut Pro keep media inside a library file. Finder shows 
 ### Photos library: originals and Optimize Mac Storage
 
 The Photos library holds your originals in its own internal folders, named in a way that is not meant for people. To get a clip out, select it in Photos and export the unmodified original. If iCloud Photos is on with Optimize Mac Storage, the Mac may keep only smaller versions. Apple's page on [optimizing storage in Photos](https://support.apple.com/guide/photos/optimize-storage-in-photos-on-mac-phta9b4673b4/mac) explains the setting. Choose Download Originals to this Mac before you count the library as a complete copy.
+
+If the video is still on an iPhone rather than in a Mac library, [how to organize iPhone video on a Mac](/guides/organize-iphone-video-on-mac/) covers copying it straight off the phone, with a checked copy, instead of routing it through Photos first.
 
 ### Final Cut Pro and iMovie libraries
 

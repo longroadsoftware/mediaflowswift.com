@@ -2,12 +2,12 @@
 layout: post
 permalink: /blog/2026/10/evaluating-video-file-management-software/
 published: "2026-10-21"
-updated: "2026-11-24"
+updated: "2026-12-27"
 og_image: "/images/blog/evaluating-video-file-management-software.png"
 title: "Evaluating Video File Management Software: A Pass/Fail Checklist for Mac"
 # seo_title is the search-result <title> only; title stays the full headline (H1, Open Graph, JSON-LD, blog listings, OG image).
-seo_title: "Video File Management Software for Mac: How to Evaluate It"
-description: "A pass/fail checklist for video file management software on Mac: test verified offloads, drive tracking, search and relinking, then compare the main tools."
+seo_title: "5 Tests to Evaluate Video File Management Software"
+description: "Offload a full card, move a clip, eject a drive, then search without the file name. Five pass/fail tests for video file management software on a Mac."
 slug: "evaluating-video-file-management-software"
 category: "software"
 tags: ["card-offload", "checksums", "dam", "archive", "backup"]
@@ -16,8 +16,8 @@ takeaways:
   - "Good video file management software compares a checksum of each source file with its copy before anything is erased."
   - "A free trial with a real card, a moved file and an ejected drive tells you more than any feature list."
   - "Offload tools such as OffShoot, ShotPut Pro and habitat flow stop at a verified, reported copy; Silverstack XT and MediaFlowSwift also catalog the footage afterward."
-  - "Several of these tools have a free plan or a one-time licence, so weigh price model as well as features."
-  - "MediaFlowSwift runs only on Macs (Apple silicon and Intel) with macOS 13 or later, copies to up to two places per import with Also copy to, and writes no MHL file."
+  - "Several of these tools have a free plan or a one-time license, so weigh price model as well as features."
+  - "MediaFlowSwift runs only on Macs (Apple silicon and Intel) with macOS 13 or later, copies to up to two places per import with Also copy to, and leaves no ASC MHL list after an import to one place."
 faq:
   - q: "Is it safe to erase my memory card after importing on a Mac?"
     a: "Only after the copy has been checked. A Finder drag does not compare checksums, so a damaged copy can look fine. Use software that computes a checksum of each file on the card and on the copy and compares them. Keep the card unformatted until that check passes, and ideally until a second copy exists on another drive."
@@ -144,7 +144,7 @@ Score each tool yourself during a trial. The table below comes from each vendor'
 
 A few details from the vendors' pages help with the price model. [OffShoot](https://hedge.co/products/offshoot) is $169 per activation, or $249 for OffShoot Pro, each perpetual with a year of updates. A 30-day Pro rental costs $49. [ShotPut Pro for Mac](https://www.imagineproducts.com/product/shotput-pro/mac) is $169 perpetual, or $60 for a 30-day rental. [ShotPut Studio](https://www.imagineproducts.com/product/shotput-studio/mac) is $299 perpetual, or $99 for 30 days.
 
-[Silverstack XT](https://pomfort.com/silverstackxt/features/) is sold as a yearly subscription or a 10-day temporary licence. Pomfort aims it at DITs on professional sets. [habitat flow](https://habitat-flow.com/) has a Pro plan by the year or a one-time licence. [MediaTools Pro](https://mediatoolspro.com/) is a one-time licence priced in euros, and its site says purchase opens soon. MediaFlowSwift's plans are listed on [the plans section](/#plans).
+[Silverstack XT](https://pomfort.com/silverstackxt/features/) is sold as a yearly subscription or a 10-day temporary license. Pomfort aims it at DITs on professional sets. [habitat flow](https://habitat-flow.com/) has a Pro plan by the year or a one-time license. [MediaTools Pro](https://mediatoolspro.com/) is a one-time license priced in euros, and its site says purchase opens soon. MediaFlowSwift's plans are listed on [the plans section](/#plans).
 
 ### Which tool fits which job?
 
@@ -157,7 +157,7 @@ MediaFlowSwift fits a creator who wants each card to become an organized, review
 - It runs only on Macs (Apple silicon and Intel) with macOS 13 or later. A Windows version is coming.
 - It copies to at most two places per import, not to several drives in one job.
 - It copies to drives and network shares, not to S3 or other cloud storage.
-- It writes no ASC MHL file. If a client asks for [ASC MHL](https://theasc.com/mitc/asc-media-hash-list/), OffShoot Pro or habitat flow covers it.
+- An import to one place leaves no [ASC MHL](https://theasc.com/mitc/asc-media-hash-list/) list. Since 1.13, an import with Also copy to [does](/manual/importing-media/#asc-mhl-lists).
 - A file moved outside the app reads Missing until you relink it.
 - Clear Card works on one card at a time.
 - There is no free plan after the 14-day trial.
@@ -168,7 +168,7 @@ Ask four questions before you pay.
 
 **Is the trial long enough for one full cycle?** You should be able to offload, organize, archive and clear a real card. OffShoot and Silverstack XT offer 10-day trials. MediaFlowSwift's trial runs 14 days with no card.
 
-**Do you prefer a subscription or a one-time licence?** OffShoot, ShotPut and MediaTools Pro sell one-time licences. Silverstack XT and MediaFlowSwift are subscriptions. habitat flow offers both.
+**Do you prefer a subscription or a one-time license?** OffShoot, ShotPut and MediaTools Pro sell one-time licenses. Silverstack XT and MediaFlowSwift are subscriptions. habitat flow offers both.
 
 **What is the exit?** Ask where your metadata lives and what still works if you stop paying. MediaFlowSwift files clips as ordinary files in folders on your own drives. When a plan ends, it still opens every project and shows where every clip is. Restoring from an archive and copying footage out keep working. Its [reports](/manual/reports/) export PDF, HTML, CSV and FCPXML for an editor.
 

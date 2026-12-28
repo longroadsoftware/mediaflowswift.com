@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/11/video-creator-workflow-mac/
 published: "2026-11-24"
-updated: "2026-12-09"
+updated: "2026-12-27"
 og_image: "/images/blog/video-creator-workflow-mac.png"
 title: "Video Creator Workflow on a Mac: From Memory Card to YouTube to Archive"
-seo_title: "Video Creator Workflow on a Mac: Card to YouTube to Archive"
-description: "A video creator workflow for the Mac, step by step: import, sort, review, organize, hand off to the editor, write the YouTube details, then archive."
+seo_title: "Mac Video Workflow: 8 Jobs Around the Edit, Card to Archive"
+description: "Check the card, sort, review, organize, hand off, write the YouTube details, clear, archive. A strip in the app tracks seven steps, from import to eject."
 slug: "video-creator-workflow-mac"
 category: "workflow"
 tags: ["workflow", "card-offload", "review", "youtube", "archive"]
@@ -25,7 +25,7 @@ faq:
   - q: "Does MediaFlowSwift upload my video to YouTube?"
     a: "It can. Since version 1.12.1 the Upload tab sends your finished video to your channel with the visibility and publish time you choose. It is part of Studio Pro and needs Sending to YouTube turned on in Settings › Privacy; MediaFlowSwift's own Google sign-in needs no setup. The usual way is still to upload in YouTube Studio, then let MediaFlowSwift apply the title, description, chapters, tags and thumbnail, or paste them in."
   - q: "Does my footage leave my Mac?"
-    a: "No. MediaFlowSwift has no account and collects no usage data. Your media and projects stay on your Mac and your own network, in ordinary folders. A few optional features use a service run by another company, such as a paid model that writes YouTube text. Each one is off until you turn it on in Settings, under Privacy."
+    a: "No. MediaFlowSwift has no account and collects no usage data without asking you first. Your media and projects stay on your Mac and your own network, in ordinary folders. A few optional features use a service run by another company, such as a paid model that writes YouTube text. Each one is off until you turn it on in Settings, under Privacy."
   - q: "Can I try the workflow without my own footage?"
     a: "Yes. The app includes a demo project, a made-up shoot called Bakery Opening Day, with six clips, what was said in them, and a YouTube draft. Its clips are words only, so nothing plays, but you can rate clips, search by what was said and read the draft. It is kept apart from your own projects."
 sources:
@@ -91,7 +91,7 @@ Import takes common video, photo and audio formats, and it counts [what it leave
 
 ### Sorting happens as suggestions
 
-After an import, MediaFlowSwift proposes a category, a camera and a scene for each new clip. A [proposal](/manual/organizing-media/#proposals-what-import-analysis-suggests) is only a suggestion. It shows in grey italics, and the clip keeps its real category until you accept. The basic pass runs on the Mac. A model can refine the proposals, but that is optional and off by default.
+After an import, MediaFlowSwift proposes a category, a camera and a scene for each new clip. A [proposal](/manual/organizing-media/#proposals-what-import-analysis-suggests) is only a suggestion. It shows in gray italics, and the clip keeps its real category until you accept. The basic pass runs on the Mac. A model can refine the proposals, but that is optional and off by default.
 
 ## How do you pick the good clips quickly?
 
@@ -162,16 +162,16 @@ MediaFlowSwift covers the jobs around the edit, not the edit. The limits are wor
 - Uploading from the app is an optional extra. The usual way is still to upload in YouTube Studio and let MediaFlowSwift add the details.
 - The richest hand-off file is for Final Cut Pro. Premiere Pro has no export target yet.
 - Import leaves out some formats, including BRAW, R3D, MXF and most camera raw stills.
-- No ASC MHL file is written, the format some clients and post houses ask for.
+- An import to one place leaves no ASC MHL list, the format some clients and post houses ask for. Since 1.13, an import with Also copy to [does](/manual/importing-media/#asc-mhl-lists).
 - Nothing is copied to cloud storage.
 - The app runs on macOS 13 or later, on Apple silicon and Intel Macs. A Windows version is coming.
 
-Crews that move many cards to many drives, or that owe a client an MHL file, are better served by an offload tool. [MediaFlowSwift vs OffShoot](/vs/offshoot/) compares the two honestly. [Best Mac Video Library App](/blog/2026/11/best-mac-video-library-app/) covers the wider field.
+Crews that move many cards to many drives are better served by an offload tool. [MediaFlowSwift vs OffShoot](/vs/offshoot/) compares the two honestly. [Best Mac Video Library App](/blog/2026/11/best-mac-video-library-app/) covers the wider field.
 
 ## How can you try the workflow without a shoot?
 
 The demo project lets you try the review, search and YouTube steps with no footage of your own. It is a made-up shoot called Demo: Bakery Opening Day, with six clips, what was said in them, and a YouTube draft. Its clips are words only, so nothing plays. It is kept apart from your own projects.
 
-Your own cards are the better test. The [download page](/download.html) has a 14-day trial with no card needed, and [plans](/#plans) lists what each plan includes. MediaFlowSwift has no account and collects no usage data. Your footage stays in ordinary folders on your own drives.
+Your own cards are the better test. The [download page](/download.html) has a 14-day trial with no card needed, and [plans](/#plans) lists what each plan includes. MediaFlowSwift has no account and collects no usage data without asking you first. Your footage stays in ordinary folders on your own drives.
 
 Whatever tools you use, the order is the part worth keeping: copy and check, sort, review, file, hand off, publish, then clear and archive.

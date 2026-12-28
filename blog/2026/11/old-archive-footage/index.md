@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/11/old-archive-footage/
 published: "2026-11-02"
-updated: "2026-11-02"
+updated: "2026-12-28"
 og_image: "/images/blog/old-archive-footage.png"
 title: "Old Archive Footage: Where to Find It and How to License It"
-seo_title: "Old Archive Footage: Where to Find and License It"
-description: "Where to find old archive footage, free or licensed: Library of Congress, National Archives, Prelinger, CriticalPast, Historic Films, and how rights work."
+seo_title: "Is That 'Public Domain' Footage Actually Free to Use?"
+description: "The Library of Congress, National Archives and Prelinger offer old footage free. Here's what's actually public domain, and when you still need a license."
 slug: "old-archive-footage"
 category: "workflow"
 tags: ["archive-footage", "public-domain", "licensing", "stock-footage", "archive"]

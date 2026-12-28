@@ -219,11 +219,13 @@ Choose Projects → Browse Projects… to show the Projects list, right-click a 
 
 Delete Folder… does not act at once. MediaFlow first counts what is in the folder and shows a second confirmation with the number of files and their total size, and whether the folder goes to the Trash or is deleted for good. You must tick the box before the confirm button works: “I understand this moves the folder and everything in it to the Trash” for a disk in this Mac, or “I understand this cannot be undone” for a network share. Pressing Return does not confirm; click the red button.
 
+Delete Folder… is refused for a folder that holds a file another project uses: a clip another project links to (see Searching All Projects), or any clip of a project made with Duplicate › Share Media. Nothing is deleted, the message names those projects, and Remove from List Only still takes the project off the list and keeps its folder. When a project links to clips of the open project, the message offers Turn into a Copy…, which gives that project a checked copy of its own; then the folder can be deleted.
+
 After you confirm, a progress window shows the folder being deleted. Clicking its Cancel in the moment before the deleting starts keeps the folder; the project is still taken off the list. Once the deleting has started it runs to the end.
 
 > **Warning:** The project folder usually holds media files as well as the project file. On a disk in this Mac the folder goes to the Trash, where you can still recover it. A network share has no Trash, so the folder is deleted outright and cannot be recovered.
 
-See also: [Moving a Project](#moving-a-project), [Opening an Existing Project](/manual/getting-started/#opening-an-existing-project)
+See also: [Moving a Project](#moving-a-project), [Opening an Existing Project](/manual/getting-started/#opening-an-existing-project), [Duplicating a Project](#duplicating-a-project), [Searching All Projects](/manual/shared-database/#searching-all-projects)
 
 ## Moving Clips Between Projects
 
@@ -239,9 +241,11 @@ The clips go as they are at the moment they move, with any note, rating or tag y
 
 If you open another project while the clips move, that project is not changed: the clips are taken out of this project’s own file instead. If another project is opened before the move starts, nothing is moved. If the clips can’t be taken out of this project safely (its file has gone, holds another project, or the project is shared), MediaFlow says they are now in both projects; open this project and use Remove from Project on them there. The move is never undone without telling you.
 
+When other projects link to a clip you move (see Searching All Projects), the summary names them, and their links follow the clip to its new project. To bring clips into the open project from another project, use Search All Projects: Use in This Project… links, copies or moves them.
+
 > **Tip:** Both projects are saved automatically. The target project’s file is changed only while it is as MediaFlow read it, so a save made there from another Mac is never written over. If the database is connected, both are synced.
 
-See also: [Selecting Clips](/manual/managing-clips/#selecting-clips), [Saving Projects](#saving-projects)
+See also: [Selecting Clips](/manual/managing-clips/#selecting-clips), [Saving Projects](#saving-projects), [Searching All Projects](/manual/shared-database/#searching-all-projects)
 
 ## Duplicating a Project
 
@@ -251,9 +255,10 @@ Duplicate gives you a second project that starts as a copy of this one: the same
 
 ### Share Media
 
-A second project over the same files. It is quick and takes no space, and it suits a second edit of the same shoot. But the files are shared: deleting or moving a clip in either project affects both.
+A second project over the same files. It is quick and takes no space, and it suits a second edit of the same shoot. But the files are shared, so MediaFlowSwift deletes them from neither project.
 
-- Both projects are marked, each naming the other. Before anything that deletes or moves media — Free Up Space, deleting the original after Move Project, deleting the project folder, deleting the organized copy after an archive — the confirmation says which project uses the same files
+- Both projects are marked, each naming the other. Shared files are never deleted: Free Up Space and Move to Cleanup leave a shared clip’s file, and its copy on this Mac, where they are, name the project that uses them, and go on with the other files. A project folder that holds shared files is not deleted either — by Delete Project, after Move Project or after an archive — and the message names the other project
+- When one of the two projects is deleted with its folder, the other is no longer marked, and its files are its own again
 - Shared files are never re-filed. Changing a clip’s category still changes the category, but the file stays where it is, because moving it would make it go missing from the other project. Re-file folders by category does nothing for the same reason, and says why
 - Notes, ratings, categories and tags are separate from then on. A change in one project does not appear in the other
 
@@ -282,9 +287,11 @@ See also: [Saving Projects](#saving-projects), [Moving a Project](#moving-a-proj
 
 *Copy a finished project folder to a numbered USB drive for long-term storage, with every file checked before the original may go.*
 
+<figure class="guide-figure"><img src="/images/manual/archive-to-usb.png" width="1136" height="976" style="max-width:100%;height:auto" alt="The Archive to USB sheet listing a numbered archive drive marked Recommended, with its free space and the Archive button." loading="lazy"><figcaption>Archive to USB copies the finished project to a numbered drive and checks every file.</figcaption></figure>
+
 Archive to USB frees your working storage by copying a finished project to a drive you can put on a shelf. It copies the whole project folder to a removable drive, checks the copy, and records where it went in the shared database. Archive volumes are numbered (USB #0001, USB #0002, …) so a project can always be found again. Only the project folder is copied; media organized to a destination outside the project folder is not included.
 
-If any of the project’s clips are outside its folder (organized to a destination outside it, imported but not yet organized, or Missing from a place outside it), the Archive sheet says so before you archive: “3 clips (12.4 GB) are organized outside this project’s folder and will not be on the archive drive.” The archive still goes ahead, and those clips stay where they are. To put them on the drive too, bring them into the project folder first (organize into a destination inside it, or move them there and relink), then archive. A project with nothing outside its folder shows no such line.
+If any of the project’s clips are outside its folder (organized to a destination outside it, imported but not yet organized, or Missing from a place outside it), the Archive sheet says so before you archive: “3 clips (12.4 GB) are organized outside this project’s folder and will not be on the archive drive.” An imported clip stays where the import put it (the place chosen in Settings › Storage › Imports go to: this Mac, an external drive, or the drive your organized media goes to) until you organize it, so clips imported and not organized yet are said that way: “12 clips (1.13 GB) were imported and not organized yet, so they are outside this project’s folder and will not be on the archive drive.” A mix says how many were imported and how many are Brand Kit clips, for example: “2 clips (2.4 GB) are outside this project’s folder (1 was imported and not organized yet; 1 is a Brand Kit clip that was not copied) and will not be on the archive drive.” The archive still goes ahead, and those clips stay where they are. To put them on the drive too, bring them into the project folder first (organize into a destination inside it, or move them there and relink), then archive. A project with nothing outside its folder shows no such line.
 
 ### Archiving
 
@@ -387,6 +394,8 @@ See also: [Archiving a Project to USB](#archiving-a-project-to-usb), [Managing A
 
 File → Manage Archive Volumes lists every registered drive with its number, label, used space, and whether it is currently connected. Select a volume to edit its label, see capacity and creation date, and view the projects archived on it with their sizes. A drive that carries a marker but is missing from the database is registered automatically the next time it appears in the archive sheet.
 
+The Last checked column shows when each drive’s last Drive Checkup finished, or Never, and says Due when a drive is due one. Select a drive and click Check This Drive… to read every file MediaFlow has recorded on it again and compare it with its checksum; a drive registered long ago also gets a suggestion to replace it. See Checking Your Archive Drives (Drive Checkup).
+
 File → Catalog Archive Drive brings in a drive you filled by hand: its clips become archived projects on a numbered drive listed here, so Search finds them, and nothing on the drive is moved, renamed, changed or deleted. Bringing Your Existing Archive Drives into MediaFlow explains each choice in its sheet.
 
 File → Catalog a Stack of Drives does the same for many drives, one after another: plug in a drive, check its projects, and MediaFlow catalogs it and ejects it, then takes the next. Cataloging a Stack of Drives explains it.
@@ -395,7 +404,7 @@ A drive’s used space counts the clips the shared database records on it. An ea
 
 > **Tip:** Label each drive on the outside with its USB number so the numbers in the app match the shelf.
 
-See also: [Archiving a Project to USB](#archiving-a-project-to-usb), [Restoring an Archived Project](#restoring-an-archived-project), [Bringing Your Existing Archive Drives into MediaFlow](#bringing-your-existing-archive-drives-into-mediaflow), [Cataloging a Stack of Drives](#cataloging-a-stack-of-drives)
+See also: [Archiving a Project to USB](#archiving-a-project-to-usb), [Restoring an Archived Project](#restoring-an-archived-project), [Bringing Your Existing Archive Drives into MediaFlow](#bringing-your-existing-archive-drives-into-mediaflow), [Cataloging a Stack of Drives](#cataloging-a-stack-of-drives), [Checking Your Archive Drives (Drive Checkup)](#checking-your-archive-drives-drive-checkup)
 
 ## Bringing Your Existing Archive Drives into MediaFlow
 
@@ -430,15 +439,15 @@ With Let MediaFlow write a small marker to this drive on, MediaFlow writes a sma
 
 ### Proof Copy receipts
 
-A receipt is a small file, Proof Copy Receipt.json, that Proof Copy leaves in a folder it copies into. It lists every file with its size and checksum, so the folder can be checked later: a file changed or missing since then shows up. MediaFlow checks it when it catalogs the drive with Take checksums now on.
+A receipt is a small file, Proof Copy Receipt.json, that Proof Copy leaves in a folder it copies into, and that MediaFlow leaves in an import’s folders when the import also copies to a second place (Also copy to on the Import sheet). It lists every file with its size and checksum, so the folder can be checked later: a file changed or missing since then shows up. MediaFlow checks it when it catalogs the drive with Take checksums now on.
 
 With Take checksums now on, MediaFlow compares the receipt at the top of each project’s folder with the clips it has just read. When they don’t agree, or a clip couldn’t be read to check it, the finished sheet names up to five such folders and says how many of their clips don’t match the receipt, aren’t on the drive any more or couldn’t be read to check them, and how many of the receipt’s entries point outside the folder; it counts any more folders. Clips are always cataloged with the checksums read now, never the receipt’s, so a receipt doesn’t make cataloging quicker. With Take checksums now off, receipts aren’t read.
 
 Only a receipt at the top of a project’s folder is read: in a folder at the top of the drive, in a folder in the Projects folder of a drive MediaFlow already archived to, or at the top of the drive itself. With one project for each top folder, a receipt at the top of the drive, or in that Projects folder itself, covers only the clips lying loose there. A receipt further inside, such as one in a card’s folder within a shoot’s folder, isn’t read, and its clips are cataloged as if it weren’t there. Files inside another app’s library or an archive MediaFlow made aren’t counted against a receipt.
 
-With Take checksums now on and MediaFlow let write to the drive (the marker switch, or the note switch on a drive that has its marker already), a project’s folder that has no receipt gets one, listing the clips just read with their checksums, so Proof Copy can check the folder later. It is written only when every clip in the folder was read, never over anything already there, not when a folder inside it already has one, and never at the top of the drive or in the Projects folder of a drive MediaFlow already archived to. When it is done, the sheet says how many folders got a receipt, and in how many a receipt couldn’t be written.
+With Take checksums now on and MediaFlow let write to the drive (the marker switch, or the note switch on a drive that has its marker already), a project’s folder that has no receipt gets one, listing the clips just read with their checksums, so Proof Copy can check the folder later. It is written only when every clip in the folder was read, never over anything already there, not when a folder inside it already has one, and never at the top of the drive or in the Projects folder of a drive MediaFlow already archived to. Beside each receipt it writes goes an ASC MHL list, a folder named ascmhl, so an editor, a post house or a DIT can check the folder with ASC MHL tools: each clip’s XXH64 checksum is taken in the same read as its SHA-256, so no clip is read again for it (see ASC MHL Lists in Where Imports Go; turn lists off in Settings › Storage). When it is done, the sheet says how many folders got a receipt, and in how many a receipt couldn’t be written, and whether a list was written beside each.
 
-An import that also copies to a second place writes a receipt in each copy’s folder, whatever Take checksums now and the marker switch are set to, listing the clips it copied there, never over anything already there. None goes in the folder where imports go when it already holds files this import didn’t copy, such as an earlier import’s from a camera of the same name in the same second, or when a folder in it can’t be read: a receipt there would say the folder is all there. A receipt goes in the second place’s folder only when every clip has a checked second copy there and that drive stayed connected and answering through the import. The finished card says for each folder whether a receipt was written; the one where imports go covers that copy only.
+An import that also copies to a second place (Also copy to on the Import sheet) writes a receipt in each copy’s folder, whatever Take checksums now and the marker switch are set to, listing the clips it copied there, never over anything already there. Each import gets a folder of its own, even two from cameras of the same name started in the same second. None goes in the folder where imports go when it holds files this import didn’t copy, such as ones put there while it ran (a Thumbs.db or desktop.ini that Windows makes doesn’t count), or when a folder in it can’t be read: a receipt there would say the folder is all there. When that drive stops answering while the receipt is being written, the import doesn’t wait for it, or for the drive to be flushed after it, and the finished card says none was written there; if the drive answers later, that receipt may still appear. A receipt goes in the second place’s folder only when every clip has a checked second copy there and that drive stayed connected and answering through the import. The finished card says for each folder whether a receipt was written; the one where imports go covers that copy only. Free Up Space leaves that receipt as it is when it reclaims the import’s copies, so a check of that folder afterwards finds those files missing: the organized copies hold those clips now, and the second place’s receipt still covers its copy.
 
 ### A drive cataloged before
 
@@ -452,13 +461,13 @@ Before it records the rest, MediaFlow checks the drive is as it was. If a folder
 
 A clip the database already has, from another drive, another folder of the same drive or one of your projects, is not added twice. It is recorded once, with this place as a copy, and the finished sheet says how many it found. Only a clip one of your projects keeps in a folder MediaFlow works from on the very drive being cataloged is left as it is, with no copy recorded, and the sheet says how many of those it found too. Search lists such a clip once (or, if it is in no project any more, once under each project holding a copy of it), with an Also on line naming each other drive and project it is on, such as USB #0012 (Hawaii 2019), and so does the clip’s Metadata tab. Searching for the name of a project it is also on finds it too. Manage Archive Volumes counts each copy in the size of the project whose folder holds it. If two Macs catalog two drives holding the same clip at the same time, each may record it as a clip of its own, so catalog such drives one after another. Without checksums, two clips are the same when their name, size and date match, to the second. A drive formatted as MS-DOS (FAT), and sometimes one formatted as ExFAT, can show its files’ times moved by whole hours with the Mac’s time zone, so its clips may not be found on another drive by their date: they are then recorded again, and Search lists them twice. Clips are matched by their contents instead when both have a checksum: cataloged with Take checksums now on, or brought in by MediaFlow’s own import, which takes one.
 
-A cataloged project lists only the clips recorded in it. The copies its folder holds of clips kept elsewhere aren’t listed in it, so it opens with fewer clips than its folder holds, and a folder whose clips are all copies opens with none. Search lists each of them under the project the clip is kept in, and finds it by this project’s name too. Only when the clip kept is in no project any more is it listed under this project; Open Its Project then opens this project and says the clip isn’t listed in it.
+A cataloged project lists only the clips recorded in it. The copies its folder holds of clips kept elsewhere aren’t listed in it, so it opens with fewer clips than its folder holds, and a folder whose clips are all copies opens with none. Search lists each of them under the project the clip is kept in, and finds it by this project’s name too. Only when the clip kept is in no project any more is it listed under this project; Open Its Project then opens this project and says the clip isn’t listed in it. When the project is restored, the copies come back with it as clips of its own; see Bringing a cataloged project back, below.
 
 When more than one Mac shares the database, update each of them. A Mac on an older version of MediaFlow doesn’t know about these copies. Copying records between the file and the server on it can drop a clip’s Also on line. Its tidying of empty projects, each time it connects, goes further: a cataloged project named Untitled Project or Test whose clips are all copies looks empty to it, so it deletes that whole project from the database, with its copies. Nothing on any drive is changed, and each clip is still recorded where it is kept, but a project or copy lost this way doesn’t come back by cataloging the drive again.
 
 ### Bringing a cataloged project back
 
-To bring a cataloged project back, connect its drive, right-click the project in the project browser and choose Restore from Archive…. MediaFlow copies only the clips the catalog recorded into a folder you choose, checks each copy, and changes nothing on the drive. It uses the drive only when it is the one recorded, by its marker or its own ID and files. A cataloged project can’t come back as a new project, because MediaFlow didn’t archive its folder. A cataloged project whose folder holds copies of clips kept elsewhere doesn’t come back: MediaFlow says so, and restores nothing rather than restore the project without them. Once a Mac on an older version, copying records between the file and the server, has dropped those copies’ Also on lines (see above), MediaFlow no longer knows they were there, and the project comes back with only its own clips.
+To bring a cataloged project back, connect its drive, right-click the project in the project browser and choose Restore from Archive…. MediaFlow copies only the clips the catalog recorded into a folder you choose, checks each copy, and changes nothing on the drive. It uses the drive only when it is the one recorded, by its marker or its own ID and files. A cataloged project can’t come back as a new project, because MediaFlow didn’t archive its folder. A cataloged project whose folder holds copies of clips kept elsewhere comes back whole. Each copy is copied and checked like the project’s own clips: against the checksum of the clip it is a copy of when that clip has one, and against the folder’s Proof Copy receipt when it lists the file. Each copy brought back becomes a clip of the restored project, so that footage is then listed under both projects, like any footage two projects have; the other project and its clip are left as they were. If a copy is no longer on the drive, has changed or doesn’t match, MediaFlow says which one and restores nothing rather than restore the project without it. Once a Mac on an older version, copying records between the file and the server, has dropped those copies’ Also on lines (see above), MediaFlow no longer knows they were there, and the project comes back with only its own clips.
 
 A clip cataloged without a checksum is checked by its size and its date first, and if either has changed the restore stops before copying anything. The date is when the clip’s file was created, which editing a file doesn’t change, so a clip changed where it is, at the same size, looks unchanged and comes back without being noticed. On a drive that doesn’t record when a file was created, the date is when it was last changed, and there an edit usually stops the restore. A clip whose date can’t be read is checked by its size alone. The date check also allows for a drive formatted as MS-DOS (FAT), whose files’ times move with the Mac’s time zone: dates apart by whole quarter hours, up to 26 hours, count as the same. As each such clip is copied, the copy is read back and checked against the drive, and the SHA-256 checksum read then is recorded with the restored project.
 
@@ -486,7 +495,7 @@ Skip This Drive, beside Catalog Drive, leaves a drive connected and untouched, s
 
 ### Ejecting
 
-Ejecting a drive ejects its whole disk, so every volume on that disk is ejected with it, a skipped one too. A drive on the same disk as one MediaFlow organizes media to, edits from or keeps a library copy on is never ejected: it is cataloged and left connected, and the window says why. A drive unplugged while it is read is left with nothing written, and the batch goes on with the next drive. A drive unplugged once its records are being written is still cataloged, though its notes may not all be written, and the window says it was disconnected before MediaFlow could eject it.
+Ejecting a drive ejects its whole disk, so every volume on that disk is ejected with it, a skipped one too. A drive on the same disk as one MediaFlow organizes media to, edits from or keeps a library copy on is never ejected: it is cataloged and left connected, and the window says why. So is a drive when the Mac can’t tell which disk it, or a drive MediaFlow works from, is on: eject it in Finder before you unplug it. A drive unplugged while it is read is left with nothing written, and the batch goes on with the next drive. A drive unplugged once its records are being written is still cataloged, though its notes may not all be written, and the window says it was disconnected before MediaFlow could eject it.
 
 ### Counting, and picking up later
 
@@ -499,6 +508,50 @@ Stop works at any time: before MediaFlow starts writing a drive, nothing is writ
 > **Tip:** Write each drive’s USB number on the outside as it comes out, so the numbers in the app match the shelf.
 
 See also: [Bringing Your Existing Archive Drives into MediaFlow](#bringing-your-existing-archive-drives-into-mediaflow), [Managing Archive Volumes](#managing-archive-volumes), [Restoring an Archived Project](#restoring-an-archived-project)
+
+## Checking Your Archive Drives (Drive Checkup)
+
+*Once a year, plug in each archive drive and let MediaFlow read every file again, so a drive losing files on the shelf is found while another copy still exists.*
+
+A drive that sits on a shelf can lose files without anyone noticing, until the day you need them. Drive Checkup reads every file MediaFlow has recorded on an archive drive again and compares it with the checksum recorded for it, a fingerprint of its contents. Then it says, in plain words, whether everything is still perfect or which files are damaged, and where another copy of each one is kept. It only reads the drive: nothing on it is moved, renamed, changed or deleted, whatever it finds.
+
+### Checking a drive
+
+1. Connect the drive and choose File → Manage Archive Volumes…. The Last checked column shows when each drive was last checked; a drive due a checkup says Due
+2. Select the drive and click Check This Drive…. If MediaFlow can’t see the drive by its marker (a drive cataloged without one), it asks you to choose the drive
+3. MediaFlow first makes sure the drive connected is that drive: by its marker and its own ID and size, or, cataloged without a marker, by its own ID or a few of its files. Another drive, even one with the same name, is not checked
+4. The sheet shows how far it has got. Reading a large drive whole takes as long as copying it. You can click Stop at any time, or pull the drive: what was checked is kept, and the next Check This Drive carries on where it stopped
+5. When every file has been read, the sheet shows the result and what to do next
+
+A file is perfect when it is there, the size recorded, and its checksum matches. It is damaged when its size or checksum is different, missing when it isn’t on the drive where it should be, and couldn’t be read when the drive failed to give back all of it. The files checked are the clips of the projects archived or cataloged on the drive, the copies Catalog Archive Drive found on it of clips kept elsewhere, and the files listed in any Proof Copy receipts at the top of the drive, in each folder at its top and in each folder of its Projects folder.
+
+A drive cataloged with Take checksums now off has no checksums recorded. Its first checkup reads each file whole, keeps the checksum it read, and says so; every checkup after that compares with it. The first checkup can’t tell a file that was already damaged before it, so check a drive like that soon after you catalog it.
+
+### When something is wrong
+
+The result lists each damaged, missing or unreadable file and, beside it, where else MediaFlow knows it is kept: on another archive drive the catalog found it on, at the destination, where it was imported or where it was found, or its second copy made by an import with Also copy to. MediaFlow doesn’t look at those places during the checkup, so check the copy is there when you use it.
+
+- Copy the files that are still good onto a new drive soon: a drive that has begun to lose files can lose more. In Finder, copy the drive’s folders to the new drive, then catalog the new drive with File → Catalog Archive Drive…
+- Restore each damaged or missing file from the other copy listed with it: copy that file onto the new drive, into the same folder
+- A file with no other copy MediaFlow knows of may still have one somewhere MediaFlow doesn’t know about. Keep the old drive until the new one is checked
+- A missing file may only have been moved or renamed on the drive. If you did that, put it back where it was and check the drive again
+- A file that couldn’t be read may read on another try: connect the drive straight to the computer, not through a hub, and check it again
+
+### The reminder
+
+A drive is due its checkup once the time set in Settings has passed since it was last checked, or, if it was never checked, since it was registered: a year to begin with. When any drive is due, Checkup Due shows in the window’s toolbar. Click it to see which drives are due, and choose Manage Archive Volumes… to go and check them. Not Now hides it for a week.
+
+### Old drives
+
+Drives fail more often as they age. When a drive was registered five years ago or more, Manage Archive Volumes and its checkup result suggest replacing it: copy its folders to a new drive, catalog the new drive, and check it. MediaFlow counts a drive’s age from the day it was registered in MediaFlow, so a drive older than that is older than it says.
+
+### Settings
+
+Settings → Storage → Archive Drives sets how many months apart each drive is checked (12 to begin with) and after how many years replacing a drive is suggested (5 to begin with). The checkups are kept in the shared database, so every Mac that shares it sees when each drive was last checked; the two settings are this Mac’s own.
+
+> **Tip:** Check each drive straight after you catalog it: from then on, a checkup can say for sure whether anything on it has changed.
+
+See also: [Managing Archive Volumes](#managing-archive-volumes), [Bringing Your Existing Archive Drives into MediaFlow](#bringing-your-existing-archive-drives-into-mediaflow), [Restoring an Archived Project](#restoring-an-archived-project), [How MediaFlow Verifies Copies](/manual/organizing-media/#how-mediaflow-verifies-copies)
 
 <div class="chapter-nav" role="navigation" aria-label="Chapters">
 <a rel="prev" href="/manual/publishing/">&larr; Publishing</a>
