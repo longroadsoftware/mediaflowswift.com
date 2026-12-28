@@ -105,6 +105,7 @@ Formatting the card in the camera after that is your call. Before you do, make s
 
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — a Sony mirrorless card keeps its own clip list (PRIVATE/M4ROOT) and gets Clear Card's camera-owned rule, while a Canon mirrorless card is cleared inside DCIM, like a Lumix one.
 - [How to Organize Blackmagic Camera Footage on a Mac](/guides/organize-blackmagic-camera-footage-on-mac/) — a card with no DCIM folder at all, so Clear Card can't help there, and a raw format MediaFlowSwift doesn't import yet.
+- [How to Organize Fujifilm Footage on a Mac](/guides/organize-fujifilm-footage-on-mac/) — another plain DCIM mirrorless card, with F-Log baked into the clip the same way V-Log is here.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second checked copy before the card goes back in the camera.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in.
 
