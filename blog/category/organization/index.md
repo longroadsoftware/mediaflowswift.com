@@ -27,7 +27,7 @@ Folder structures, naming, drive labels and routines that keep footage findable 
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/organization/">Footage Organization</a> &middot; <time datetime="2026-10-31">October 31, 2026</time> &middot; 9 min read</p>
 <h2><a href="/blog/2026/10/find-all-video-files-on-mac/">How to Find All Video Files on Mac (and Verify Them)</a></h2>
-<p>Finder&#x27;s search misses BRAW, R3D and GoPro .360 files, plus clips inside Photos or Final Cut. Find every video before you delete anything.</p>
+<p>Finder&#x27;s Kind is Movie search can miss .braw, .r3d, .mxf and .360 files, AVCHD folders, and clips inside Photos or Final Cut. Here&#x27;s how to find them.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/organization/">Footage Organization</a> &middot; <time datetime="2026-10-24">October 24, 2026</time> &middot; 9 min read</p>
@@ -37,7 +37,7 @@ Folder structures, naming, drive labels and routines that keep footage findable 
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/organization/">Footage Organization</a> &middot; <time datetime="2026-10-21">October 21, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/external-hard-drive-organization-for-video/">External Hard Drive Organization for Video Creators</a></h2>
-<p>How to organize an external hard drive for video: a folder tree, naming rules, the right Mac file system, verified card offloads and safe backups.</p>
+<p>Start each shoot with 01-cards for untouched offloads, then 02-selects, 03-project, 04-proxies and 05-exports. Plus naming, file systems and backups.</p>
 </article>
 </div>
 

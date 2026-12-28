@@ -14,12 +14,12 @@ items: [{"title": "Video Creator Workflow on a Mac: From Memory Card to YouTube 
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-11-24">November 24, 2026</time> &middot; 11 min read</p>
 <h2><a href="/blog/2026/11/video-creator-workflow-mac/">Video Creator Workflow on a Mac: From Memory Card to YouTube to Archive</a></h2>
-<p>A video creator workflow for the Mac, step by step: import, sort, review, organize, hand off to the editor, write the YouTube details, then archive.</p>
+<p>Check the card, sort, review, organize, hand off, write the YouTube details, clear, archive. A strip in the app tracks seven steps, from import to eject.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> &middot; <time datetime="2026-11-04">November 4, 2026</time> &middot; 9 min read</p>
 <h2><a href="/blog/2026/11/external-hard-drives-for-video-mac/">External Hard Drives for Video Storage: A Mac Buyer&#x27;s Guide</a></h2>
-<p>How to choose external hard drives for video storage on a Mac: SSD or hard drive, which port, how much capacity per camera, and what two drives cost.</p>
+<p>A 12TB desktop hard drive runs about $55 a terabyte, and a 2TB portable SSD about $240 a terabyte. Here&#x27;s which one you need, and how to size both.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> &middot; <time datetime="2026-11-03">November 3, 2026</time> &middot; 9 min read</p>
@@ -34,7 +34,7 @@ items: [{"title": "Video Creator Workflow on a Mac: From Memory Card to YouTube 
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/software/">Choosing Software</a> &middot; <time datetime="2026-11-01">November 1, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/11/best-mac-video-library-app/">Best Mac Video Library App: Photos, Final Cut, Catalogers and Footage Managers Compared</a></h2>
-<p>The best Mac video library app for footage you already have: Photos, Final Cut Pro, NeoFinder, offload tools, Silverstack XT and MediaFlowSwift compared.</p>
+<p>Apple Photos and Final Cut Pro lose track of files once the drive they&#x27;re on is disconnected. See which Mac video apps can still find them.</p>
 </article>
 </div>
 
