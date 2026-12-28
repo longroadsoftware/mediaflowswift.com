@@ -3,6 +3,7 @@ layout: guide
 title: "How to Tell If a Memory Card Is Failing on a Mac"
 description: "Slow recording, playback glitches, repeated disconnects: the warning signs a camera card is starting to fail, what to do the moment you see one, and when to stop using the card for good."
 published: "2026-12-12"
+updated: "2026-12-28"
 permalink: /guides/is-your-memory-card-failing/
 faq:
   - q: "What are the warning signs that a memory card is failing?"
@@ -16,9 +17,9 @@ faq:
 ---
 # How to Tell If a Memory Card Is Failing on a Mac
 
-A camera card doesn't usually fail all at once. It fails by degrees: a slow write here, a glitchy clip there, a disconnect during a copy that didn't happen last week. None of those on its own proves anything. The same card doing it a second time is the moment to stop recording on it and get the footage off, before a bad day turns into a lost one.
+A memory card is failing if the camera reports a write or record error, a clip plays back with glitches or frozen frames, or the card disconnects during a copy, especially if the same card does it more than once. One of those on its own could be a one-off. The same card doing it twice is the moment to stop recording on it and get the footage off, before a bad day turns into a lost one.
 
-The checks below need nothing but your Mac and the card. MediaFlowSwift comes in once the card still mounts, to get a checked copy off it while that's still possible.
+A card doesn't usually fail all at once; it fails by degrees, a slow write here, a glitchy clip there. The checks below need nothing but your Mac and the card. MediaFlowSwift comes in once the card still mounts, to get a checked copy off it while that's still possible.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
