@@ -3,7 +3,7 @@ layout: guide
 title: "Hedge Alternative for Mac: MediaFlowSwift vs Hedge (OffShoot)"
 description: "Looking for a Hedge alternative for Mac? See how MediaFlowSwift compares to Hedge's OffShoot: what each verifies, what each does better, and which fits how you work."
 published: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-22"
 permalink: /vs/hedge/
 ---
 <script type="application/ld+json">
@@ -30,17 +30,11 @@ OffShoot is built to move a lot of footage at once. Point it at three cards and 
 
 ## What does MediaFlowSwift do better?
 
-OffShoot's own pages are about moving and checking files. Its presets can rename and sort into folders, but review, speech search and archiving all live outside it. We built MediaFlowSwift to handle that in one app:
-
-- **Categorize and review.** It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
-- **Free up space only after a proved copy.** Clear Card and Free Up Space delete nothing until every clip is proved copied. See [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/).
-- **Search by what was said.** It transcribes speech on your Mac, so you can find a clip by a word someone said in it. See [how to find a clip by what was said](/guides/search-video-by-what-was-said/).
-- **Archive to numbered drives.** It records which clip went to which numbered drive. See [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/).
-- **YouTube drafting.** Studio Pro drafts the title, description, chapters and tags from the finished video. See [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/).
+OffShoot's own pages are about moving and checking files. Its presets can rename and sort into folders, but review, speech search and archiving all live outside it. We built MediaFlowSwift to handle that in one app. It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects (see [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/)). Clear Card and Free Up Space delete nothing until every clip is proved copied (see [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/)). It also transcribes speech on your Mac, so you can find a clip by a word someone said in it (see [how to find a clip by what was said](/guides/search-video-by-what-was-said/)), and when you archive, it keeps a record of which clip went to which numbered drive (see [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/)). Studio Pro goes a step further and drafts the YouTube title, description, chapters and tags from the finished video (see [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/)).
 
 ## What are the limits on each side?
 
-- If a client or studio asks for ASC MHL, OffShoot Pro covers it. MediaFlowSwift writes no MHL file.
+- If a client or studio asks for ASC MHL, OffShoot Pro covers it. MediaFlowSwift can too, for a card copied to two places: since 1.13, an import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt. An import to one place doesn't.
 - MediaFlowSwift copies a card to two places in one import, with Also copy to on the Import sheet, not many sources to many destinations in one job. See [how to keep two checked copies of a card](/guides/two-checked-copies-of-a-card-on-a-mac/).
 - MediaFlowSwift copies to drives and network shares, not to S3 or other cloud storage.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later. OffShoot runs on both macOS and Windows.
@@ -88,4 +82,4 @@ Pick OffShoot if your job is moving large volumes of footage to several drives o
 
 <p>Looking at other apps too? See <a href="/alternatives/hedge-offshoot/">six Hedge and OffShoot alternatives for Mac</a>, with prices.</p>
 
-[All guides](/guides/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs Photo Mechanic](/vs/photo-mechanic/)
+[All guides](/guides/) &middot; [How to Organize Livestream and VOD Recording Footage on a Mac](/guides/organize-livestream-vod-footage-on-mac/) &middot; [MediaFlowSwift vs OffShoot](/vs/offshoot/) &middot; [MediaFlowSwift vs ShotPut Pro](/vs/shotput-pro/) &middot; [MediaFlowSwift vs Offload Manager](/vs/offload-manager/) &middot; [MediaFlowSwift vs Silverstack](/vs/silverstack/) &middot; [MediaFlowSwift vs Kyno](/vs/kyno/) &middot; [MediaFlowSwift vs YoYotta](/vs/yoyotta/) &middot; [MediaFlowSwift vs Adobe Bridge](/vs/adobe-bridge/) &middot; [MediaFlowSwift vs Photo Mechanic](/vs/photo-mechanic/)

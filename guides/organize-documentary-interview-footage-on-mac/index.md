@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize Documentary Interview Footage on a Mac"
 description: "Tag interviews by subject, keep A-roll apart from B-roll, and find any answer later by searching what was said, all in MediaFlowSwift."
 published: "2026-12-12"
-updated: "2026-12-21"
+updated: "2026-12-27"
 permalink: /guides/organize-documentary-interview-footage-on-mac/
 faq:
   - q: "Does MediaFlowSwift transcribe interviews automatically?"
@@ -49,10 +49,7 @@ Select a subject's interview clips, open the Edit tab, and type their name into 
 
 ## How do I find a specific answer again later?
 
-Once the day is tagged and transcribed, the toolbar search field (Cmd+F) answers both questions you'd ask:
-
-- **"Which clips are these?"** — typed words match file name, notes, tags, category, camera and scene, and a chip such as `tag:"maria chen"` or `cat:interview` asks for one value exactly
-- **"What did she actually say?"** — a spoken-word chip such as `said:"grew up"` finds the clips whose transcript has those words in that order
+Once the day is tagged and transcribed, the toolbar search field (Cmd+F) answers both questions you'd ask. Typed words match file name, notes, tags, category, camera and scene, and a chip such as `tag:"maria chen"` or `cat:interview` asks for one value exactly, for "which clips are these?" For "what did she actually say?", a spoken-word chip such as `said:"grew up"` finds the clips whose transcript has those words in that order.
 
 Transcribe the day's interviews first, either the whole project with Workflow → Analyze… → Transcribe, or one clip at a time from its Transcript tab. Transcription runs on this Mac by default:
 
@@ -72,11 +69,13 @@ Hero marks the strongest answers, Maybe the ones worth a second look, and Reject
 
 ## How do I hand interviews off to an editor with the organization intact?
 
-A dailies report is for a producer to read; Workflow → Plan & Deliver → Generate Dailies builds one by shooting day, with ratings and notes included. For your editor's software, the file and the fields it carries depend on the target:
+A dailies report is for a producer to read; Workflow → Plan & Deliver → Generate Dailies builds one by shooting day, with ratings and notes included. For your editor's software, the file and the fields it carries depend on the target.
 
-- **Final Cut Pro** — NLE Template Export, Final Cut Pro target. Tags, star ratings and select status travel as keywords, events and keyword collections are built from the fields you choose, such as category for events and camera for keyword collections, and 4-star-and-up or Hero clips arrive as Final Cut favorites, so a subject's name and their best answers are still findable inside Final Cut
-- **DaVinci Resolve** — the same FCPXML with Create timeline of all clips left on (Resolve's File → Import → Timeline brings in a timeline with every clip, linked to its file), or the DaVinci Resolve target's EDL, which carries no tags or select status: "An EDL carries no file paths, so the editor must already have the clips to match the cuts against. Tags, select status and audio flags are not in the file at all"
-- **Any other tool** — NLE Template Export's CSV target, or Report → CSV
+For Final Cut Pro, use NLE Template Export with the Final Cut Pro target. Tags, star ratings and select status travel as keywords, events and keyword collections are built from the fields you choose, such as category for events and camera for keyword collections, and 4-star-and-up or Hero clips arrive as Final Cut favorites, so a subject's name and their best answers are still findable inside Final Cut.
+
+For DaVinci Resolve, use the same FCPXML with Create timeline of all clips left on (Resolve's File → Import → Timeline brings in a timeline with every clip, linked to its file), or the DaVinci Resolve target's EDL, which carries no tags or select status: "An EDL carries no file paths, so the editor must already have the clips to match the cuts against. Tags, select status and audio flags are not in the file at all."
+
+For any other tool, use NLE Template Export's CSV target, or Report → CSV.
 
 If your subject tags and ratings matter to the edit, use NLE Template Export, not an EDL.
 

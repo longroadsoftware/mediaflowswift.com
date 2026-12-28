@@ -3,7 +3,7 @@ layout: post
 noindex: true
 permalink: /blog/2026/10/how-to-organize-video-footage/
 published: "2026-10-24"
-updated: "2026-10-26"
+updated: "2026-12-22"
 og_image: "/images/blog/how-to-organize-video-footage.png"
 title: "How to Organize Video Footage: Pick a Model First"
 seo_title: "How to Organize Video Footage: Choose a Folder Model"
@@ -188,7 +188,7 @@ Three rules cover most small teams:
 
 MediaFlowSwift can share projects across Macs. The [shared database](/manual/shared-database/) that several Macs use at once is a Studio Pro feature. A single database file also works, one Mac at a time.
 
-Shared projects need a destination every Mac can see. To organize a shared project from any Mac, keep its destination on a network share that every Mac reaches. The [setup chapter](/manual/setup-network/) walks through choosing the share and the database. Crews that need ASC MHL files or copies to several drives in one offload are better served by a dedicated offload tool.
+Shared projects need a destination every Mac can see. To organize a shared project from any Mac, keep its destination on a network share that every Mac reaches. The [setup chapter](/manual/setup-network/) walks through choosing the share and the database. Crews that need copies to three or more drives in one offload are better served by a dedicated offload tool.
 
 ## Which Mac tools can enforce your model?
 

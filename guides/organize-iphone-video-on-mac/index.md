@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize iPhone Video on a Mac (HEVC, ProRes and Cinematic)"
 description: "Copy iPhone videos to your Mac without Apple Photos, keep the phone's original files with their dates and places, and know every copy is checked before you delete anything from the phone."
 published: "2026-12-06"
+updated: "2026-12-27"
 permalink: /guides/organize-iphone-video-on-mac/
 howto_name: "How to get videos off an iPhone onto a Mac without Apple Photos"
 howto_steps:
@@ -71,11 +72,11 @@ Some Macs have no video hardware for the 10-bit HEVC that iPhones record for HDR
 
 ## How do I keep each video's date and place?
 
-The date and the place are stored inside each video file, so keep the file as the phone recorded it (Keep Originals, above). MediaFlowSwift reads them from the file:
+The date and the place are stored inside each video file, so keep the file as the phone recorded it (Keep Originals, above). MediaFlowSwift reads them from the file. To find clips by date, filter by Date shot, or type `shot:2026-10-01..2026-10-31` in the search field (Cmd+F).
 
-- **Date.** Filter by Date shot, or type `shot:2026-10-01..2026-10-31` in the search field (Cmd+F)
-- **Place.** Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names. Clips get a readable place name instead of raw coordinates, and `place:gatlinburg` finds them. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip
-- **Map.** With Maps on in Settings › Privacy, the Shoot Map pins every clip that carries GPS data. [Find Where Your Footage Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) covers it
+To find them by place, turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names; clips get a readable place name instead of raw coordinates, and `place:gatlinburg` finds them. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip.
+
+To see them on a map, turn on Maps in Settings › Privacy. The Shoot Map pins every clip that carries GPS data; [Find Where Your Footage Was Filmed](/guides/find-where-footage-was-filmed-shoot-map/) covers it.
 
 Organize Media doesn't re-encode anything. Each organized copy must match the checksum taken from the phone, byte for byte, so the date and place inside it come along unchanged.
 
@@ -91,11 +92,9 @@ Then choose Workflow → Organize Media… and confirm. Each clip is filed as De
 
 ## Can I delete the videos from my iPhone once they're on the Mac?
 
-Wait until the copies are checked. MediaFlowSwift never deletes or changes anything on the phone, so deleting is up to you, in the Photos app on the iPhone. Before you do:
+Wait until the copies are checked. MediaFlowSwift never deletes or changes anything on the phone, so deleting is up to you, in the Photos app on the iPhone. Before you do, read the end of the import: it ends with a line such as "All 12 clips copied from the phone and checked." Each video's checksum was taken as it came across, and the whole copy was read back from the drive and compared. If any check fails, the import stops and names the item. Then run Organize Media, which checks each organized copy against that checksum again.
 
-1. **Read the end of the import.** It ends with a line such as "All 12 clips copied from the phone and checked." Each video's checksum was taken as it came across, and the whole copy was read back from the drive and compared. If any check fails, the import stops and names the item
-2. **Organize them.** Organize Media checks each organized copy against that checksum again
-3. **Make a second copy.** An iPhone import makes one copy: Also copy to, which writes a second copy as you import from a card, doesn't apply to a phone. Archive the organized clips to a second drive before you delete the originals from the phone. [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) shows how
+Make a second copy too. An iPhone import makes one copy, since Also copy to, which writes a second copy as you import from a card, doesn't apply to a phone. Archive the organized clips to a second drive before you delete the originals from the phone. [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) shows how.
 
 If you use iCloud Photos, deleting a video on the iPhone deletes it from iCloud and your other devices too. Check that before you delete.
 

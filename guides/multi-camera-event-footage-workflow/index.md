@@ -107,6 +107,7 @@ On a card where the camera keeps its own list of clips, such as a Sony or Canon 
 - [How to Organize Podcast Video Footage on a Mac](/guides/organize-podcast-video-footage-on-mac/) — lining up a host and a guest camera with Audio Sync the same way, episode after episode.
 - [How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/) — logging each camera's angle as you shoot, and a Continuity pass to check every camera got its coverage.
 - [How to Put Family Holiday Videos from Several Phones onto One Mac](/guides/family-holiday-videos-from-several-phones-on-mac/) — the same several-cameras-at-once problem, with phones instead of production cameras.
+- [How to Organize RV Trip Footage from Multiple Cameras on a Mac](/guides/rv-footage-multiple-cameras-mac/) — the same per-camera folders and Audio Sync offsets, for an RV trip instead of an event.
 
 [All guides](/guides/) — the full list.
 

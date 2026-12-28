@@ -113,6 +113,7 @@ MediaFlowSwift never deletes anything from a phone. Deleting is up to each perso
 
 - [How to Organize iPhone Video on a Mac](/guides/organize-iphone-video-on-mac/): one phone in depth, with HEVC, ProRes, iCloud Photos and Cinematic videos.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/): several cameras at one event, kept apart and lined up by their sound.
+- [How to Organize a Weekend of Youth Sports Game Footage on a Mac](/guides/organize-youth-sports-game-footage-on-mac/): the same several-phones problem, with a tournament weekend of games instead of a holiday week.
 - [How to Empty Your Memory Cards and Archive the Year's Footage on a Mac](/guides/empty-memory-cards-and-archive-the-year-mac/): if there's a camera card in the mix too, the year-end routine for it.
 
 [All guides](/guides/): the full list.

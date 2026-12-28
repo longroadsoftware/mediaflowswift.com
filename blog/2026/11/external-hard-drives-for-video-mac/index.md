@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/11/external-hard-drives-for-video-mac/
 published: "2026-11-04"
-updated: "2026-11-24"
+updated: "2026-12-27"
 og_image: "/images/blog/external-hard-drives-for-video-mac.png"
 title: "External Hard Drives for Video Storage: A Mac Buyer's Guide"
-seo_title: "External Hard Drives for Video on a Mac: Buyer's Guide"
-description: "How to choose external hard drives for video storage on a Mac: SSD or hard drive, which port, how much capacity per camera, and what two drives cost."
+seo_title: "$55 vs. $240 a Terabyte: External Drives for Video on Mac"
+description: "A 12TB desktop hard drive runs about $55 a terabyte, and a 2TB portable SSD about $240 a terabyte. Here's which one you need, and how to size both."
 slug: "external-hard-drives-for-video-mac"
 category: "storage-backup"
 tags: ["external-drives", "ssd", "backup", "archive", "card-offload", "checksums"]
@@ -187,7 +187,7 @@ MediaFlowSwift checks every copy during import. It computes a SHA-256 checksum f
 
 Erasing is a separate step. [Clear Card](/manual/organizing-media/#clear-card) deletes only clips already organized and verified at the destination. On a card laid out by the camera, it deletes nothing and says when the card is safe to format in the camera.
 
-MediaFlowSwift's limits are real. It copies to at most two places per import, with Also copy to, and writes no ASC MHL file, so a crew that needs more destinations or an MHL file should look at the tools above. It runs on Apple silicon and Intel Macs with macOS 13 or later. A Windows version is coming.
+MediaFlowSwift's limits are real. It copies to at most two places per import, with Also copy to, so a crew that needs more destinations should look at the tools above. Since 1.13, an import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt. An import to one place doesn't. It runs on Apple silicon and Intel Macs with macOS 13 or later. A Windows version is coming.
 
 ## How do you keep track of several archive drives?
 

@@ -58,26 +58,45 @@ SIZE=$(python3 -c 'import os,sys; print(os.path.getsize(sys.argv[1]))' "$MSI") &
 TAG="windows-v$VERSION"
 URL="https://mediaflowswift.com/downloads/windows/$NAME"
 ASSET="https://github.com/$REPO/releases/download/$TAG/$NAME"
+NOTES="Build $BUILD. SHA-256 $SHA. Download it from $URL and check that its SHA-256 matches before you run it."
 
 # The only copy anyone downloads. An existing release is not made again; it is finished below and must hold this file.
 if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
-  gh release create "$TAG" "$MSI" --repo "$REPO" --title "MediaFlowSwift for Windows $VERSION" \
-    --notes "Build $BUILD. SHA-256 $SHA. Download it from $URL and check that its SHA-256 matches before you run it." \
+  gh release create "$TAG" "$MSI" --repo "$REPO" --title "MediaFlowSwift for Windows $VERSION" --notes "$NOTES" \
     || { echo "the GitHub Release could not be made; nothing was published"; exit 1; }
 fi
 # gh makes the Release as a draft, uploads, then publishes it, so a failed upload leaves a draft without the
 # installer, or with a half-uploaded one (state not "uploaded"). A re-run finishes that: it uploads the installer
-# (replacing a broken one) unless a complete one is there, and publishes a draft. Tested in publish-windows-release-tests.sh.
+# (replacing a broken one, or a draft's different one) unless this one is there, rewrites the notes, and publishes a
+# draft. Tested in publish-windows-release-tests.sh.
 INFO=$(gh release view "$TAG" --repo "$REPO" --json isDraft,assets \
   --jq '(.isDraft | tostring), (.assets[] | select(.state == "uploaded") | .name)') \
   || { echo "could not read the GitHub Release $TAG; nothing was published"; exit 1; }
-if ! tail -n +2 <<<"$INFO" | grep -qxF "$NAME"; then
+UPLOAD=yes
+if tail -n +2 <<<"$INFO" | grep -qxF "$NAME"; then
+  UPLOAD=no
+  # A draft's complete installer may be from an earlier run with other bytes (LRS-9717). Publishing it first would put
+  # the wrong installer live before the check below, so its hash is checked now, while nobody can download it, and a
+  # different one is replaced. gh signs in, so it can fetch a draft's asset; curl cannot.
+  if [[ "$(head -n 1 <<<"$INFO")" == true ]]; then
+    gh release download "$TAG" --repo "$REPO" --pattern "$NAME" --dir "$WORK/draft" \
+      || { echo "could not download $NAME from the draft Release $TAG to check it; nothing was published"; exit 1; }
+    DRAFT_SHA=$(sha256_of "$WORK/draft/$NAME") || { echo "could not hash $NAME from the draft $TAG"; exit 1; }
+    if [[ "$DRAFT_SHA" != "$SHA" ]]; then
+      echo "the draft Release $TAG holds a different $NAME ($DRAFT_SHA, not $SHA); replacing it"
+      UPLOAD=yes
+    fi
+  fi
+fi
+if [[ "$UPLOAD" == yes ]]; then
   gh release upload "$TAG" "$MSI" --repo "$REPO" --clobber \
     || { echo "could not upload $NAME to the GitHub Release $TAG; nothing was published"; exit 1; }
 fi
-if [[ "$(head -n 1 <<<"$INFO")" == true ]]; then
-  gh release edit "$TAG" --repo "$REPO" --draft=false \
-    || { echo "the GitHub Release $TAG is still a draft; nothing was published"; exit 1; }
+# The notes tell people which SHA-256 to check, and an earlier run wrote them for its own installer. So they are
+# rewritten for this one in the same call that publishes a draft, and also when a published Release just got its file.
+if [[ "$(head -n 1 <<<"$INFO")" == true || "$UPLOAD" == yes ]]; then
+  gh release edit "$TAG" --repo "$REPO" --notes "$NOTES" --draft=false \
+    || { echo "could not update the notes of the GitHub Release $TAG and publish it; latest-windows.json was not written"; exit 1; }
 fi
 curl -fsSL --max-time 600 "$ASSET" -o "$WORK/served.msi" || { echo "could not download $ASSET back to check it"; exit 1; }
 SERVED=$(sha256_of "$WORK/served.msi") || { echo "could not hash the downloaded $ASSET"; exit 1; }
