@@ -8,6 +8,7 @@ howto_name: "How to import footage from a day on the mountain"
 howto_steps:
   - 'Choose File → Import…'
   - 'Under Source, pick Cards & drives'
+  - 'Choose the card from the Choose Card… menu (a single connected card is picked for you)'
   - 'MediaFlowSwift scans the card for video, photo and audio files, including subfolders'
   - 'Review the file list and untick anything you don''t want'
   - 'Set the Camera picker to the device this card came from. If it isn''t listed yet, click New camera… and name it, for example "Helmet Cam" or "Drone"'
@@ -16,7 +17,7 @@ faq:
   - q: "Can I fly a drone at a ski resort for some of these shots?"
     a: "That's up to the resort, not MediaFlowSwift. Many resorts restrict or ban drones on the mountain, especially near lifts and groomed runs, so check the resort's own rules before you launch. If you do fly, import and checking work the same as any other card."
   - q: "My helmet camera's battery dies fast in the cold. Does that affect the import?"
-    a: "No. Cold just means more batteries and more cards to get through the day, and more imports back at the lodge or the car. Each import is checked on its own, so a short, cold-shortened card imports and checks exactly the same way a full one would."
+    a: "No. Cold just means more batteries and more cards to get through the day, and more imports back at the lodge or the car. Each import is checked on its own, so a card with only a few minutes on it imports and checks the same way a full one does."
   - q: "How do I keep one day on the mountain separate from the next?"
     a: "Tags, dates and place names do that job, not folder names. Select a day's clips, open the Edit tab and add a tag such as the mountain or run's name. The shot date is already on every clip, so a date-range search splits a multi-day trip on its own."
   - q: "Does MediaFlowSwift know which mountain or run a clip is from?"
@@ -42,10 +43,11 @@ For a card from a helmet camera or a drone, follow these steps from the manual:
 
 1. Choose File → Import…
 2. Under Source, pick Cards & drives
-3. MediaFlowSwift scans the card for video, photo and audio files, including subfolders
-4. Review the file list and untick anything you don't want
-5. Set the Camera picker to the device this card came from. If it isn't listed yet, click New camera… and name it, for example "Helmet Cam" or "Drone"
-6. Click Import Selected
+3. Choose the card from the Choose Card… menu (a single connected card is picked for you)
+4. MediaFlowSwift scans the card for video, photo and audio files, including subfolders
+5. Review the file list and untick anything you don't want
+6. Set the Camera picker to the device this card came from. If it isn't listed yet, click New camera… and name it, for example "Helmet Cam" or "Drone"
+7. Click Import Selected
 
 Each file is checked as it's copied:
 
@@ -91,7 +93,7 @@ Use Clear Card, not Finder. Its review opens as soon as you click Done after Org
 
 > "Verified at destination" — the clip is organized, a checksum was recorded, the organized copy is present and the same size, and the card file passed the check below. The only state that can be deleted; it is checked for you.
 
-A file no project imported reads "Not imported" and is kept. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) explains what each check proves. Cold fingers and gloves make it easy to mix up which card is which; Clear Card checking the actual contents against what's organized means a mislabeled card doesn't cost you a day's footage.
+A file no project imported reads "Not imported" and is kept. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) explains what each check proves. Cold fingers and gloves make it easy to mix up which card is which; Clear Card checks what's actually on the card, and keeps anything it can't match to an organized copy.
 
 ## Read more
 
