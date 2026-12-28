@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/11/external-hard-drives-for-video-mac/
 published: "2026-11-04"
-updated: "2026-12-22"
+updated: "2026-12-27"
 og_image: "/images/blog/external-hard-drives-for-video-mac.png"
 title: "External Hard Drives for Video Storage: A Mac Buyer's Guide"
-seo_title: "External Hard Drives for Video on a Mac: Buyer's Guide"
-description: "How to choose external hard drives for video storage on a Mac: SSD or hard drive, which port, how much capacity per camera, and what two drives cost."
+seo_title: "$55 vs. $240 a Terabyte: Hard Drive or SSD for Video?"
+description: "A 12TB desktop hard drive runs about $55 a terabyte. A 2TB portable SSD runs about $240. Here's which one you actually need, and how to size both."
 slug: "external-hard-drives-for-video-mac"
 category: "storage-backup"
 tags: ["external-drives", "ssd", "backup", "archive", "card-offload", "checksums"]
