@@ -22,11 +22,11 @@ faq:
   - q: "Can both teams search across both weddings later, say by venue?"
     a: "Yes, if you used one shared project with a tag per couple, or a shared database across two separate projects. With a shared database, choose Edit → Search All Projects… (Cmd+Shift+F) and add your tag, camera or category chip, and it searches every project connected to that database, not just the open one. On a single Mac, the Setup Wizard makes that database for you unless you say no. Either way the two projects stay separate, and an ordinary search stays in the open one. Search All Projects only reaches across them when you choose it."
   - q: "Can I erase both teams' cards once each wedding is organized?"
-    a: "Use Clear Card, not Finder, in whichever project that card was imported into. A card with a DCIM folder, such as a GoPro's or a drone's, has Clear Card delete only the clips it has read back in full from the organized copy and matched. A card where the camera keeps its own list of clips, such as a Sony or Canon body, isn't touched file by file; Clear Card checks the whole card and tells you when it's safe to format from the camera's menu. With the shared database connected, Clear Card matches a card against the clips of every project. Without it, only the open project is searched, and a card from the other wedding reads \"Not imported\" and is kept."
+    a: "Use Clear Card, not Finder. A card with a DCIM folder, such as a GoPro's or a drone's, has Clear Card delete only the clips it has read back in full from the organized copy and matched. A card where the camera keeps its own list of clips, such as a Sony or Canon body, isn't touched file by file; Clear Card checks the whole card and tells you when it's safe to format from the camera's menu. With the shared database connected, Clear Card matches a card against the clips of every project. Without it, only the open project is searched, so open the project that card was imported into first. A card from the other wedding reads \"Not imported\" and is kept."
 ---
 # How to Keep Two Weddings Shot the Same Day Apart on a Mac
 
-To keep two weddings shot on the same Saturday apart on a Mac, give each wedding its own MediaFlowSwift project, named for the couple, and import each team's cards into that couple's project rather than one shared one. Date search alone can't tell two same-day weddings apart, because shot:2026-06-13 finds every clip from that Saturday regardless of which couple it belongs to.
+To keep two weddings shot on the same Saturday apart on a Mac, give each wedding its own MediaFlowSwift project, named for the couple, and import each team's cards into that couple's project. A shared project with a tag for each couple works too, if you want to search both later. Date search alone can't tell two same-day weddings apart, because shot:2026-06-13 finds every clip from that Saturday regardless of which couple it belongs to.
 
 Next: why the date chip doesn't solve this, how to set up one project per wedding, the shared-database option if you'd rather search both weddings together later, and how to keep a second shooter's card from landing in the wrong one.
 
@@ -70,7 +70,7 @@ After that, `tag:smith-wedding cat:ceremony` finds only Smith's ceremony clips o
 
 ## How do I keep a second shooter's card from landing in the wrong wedding?
 
-The risk isn't in the import itself, it's in having the wrong project open when a card goes in. A few habits make that hard to get wrong even on a day with two teams and four or five cards each:
+The risk is having the wrong project open when a card goes in. A few habits make that hard to get wrong even on a day with two teams and four or five cards each:
 
 - Name both projects for their couples before either team shoots a frame, so there's never a moment where you're deciding what to call a project while a card is already in the reader.
 - Glance at the title bar before clicking Import Selected, the same way you'd check which folder you're saving a file into.
@@ -80,11 +80,11 @@ Importing never deletes anything from a card, so if a card does go into the wron
 
 ## Can I erase both teams' cards once each wedding is organized?
 
-Use Clear Card, not Finder, from inside the project that card belongs to. What it does depends on the card. On a card with a DCIM folder, such as a GoPro's or a drone's, Clear Card deletes only the clips it has read back in full from the organized copy and found to match:
+Use Clear Card, not Finder. If you don't have the shared database connected, open the project that card was imported into first. What it does depends on the card. On a card with a DCIM folder, such as a GoPro's or a drone's, Clear Card deletes only the clips it has read back in full from the organized copy and found to match:
 
 > "Verified at destination" — the clip is organized, a checksum was recorded, the organized copy is present and the same size, and the card file passed the check below. The only state that can be deleted; it is checked for you.
 
-On a card where the camera keeps its own list of clips, such as a Sony A7III's or a Canon FX3's, Clear Card deletes nothing file by file, because that would leave the camera's own list wrong. It checks every clip on the whole card instead, and once every clip has a matching organized copy, it says "Safe to format this card in the camera." Which projects Clear Card checks depends on the shared database. With it connected, a card is matched against the clips of every project, so a Jones card can read "Verified at destination" even while Smith's project is open. Don't count on Clear Card to tell you the wrong project is open. What it will delete doesn't change: only clips with an organized copy that reads back in full and matches. Without the database, only the open project is searched, so a Jones card reads "Not imported" from Smith's project and every clip on it is kept.
+On a card where the camera keeps its own list of clips, such as a Sony A7III's or FX3's, Clear Card deletes nothing file by file, because that would leave the camera's own list wrong. It checks every clip on the whole card instead, and once every clip has a matching organized copy, it says "Safe to format this card in the camera." Which projects Clear Card checks depends on the shared database. With it connected, a card is matched against the clips of every project, so a Jones card can read "Verified at destination" even while Smith's project is open. Don't count on Clear Card to tell you the wrong project is open. What it will delete doesn't change: only clips with an organized copy that reads back in full and matches. Without the database, only the open project is searched, so a Jones card reads "Not imported" from Smith's project and every clip on it is kept.
 
 ## Read more
 
