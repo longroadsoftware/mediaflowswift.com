@@ -3,8 +3,13 @@ layout: guide
 title: "Is My Footage Backed Up? How to Find Video That Lives on Only One Drive"
 description: "Find out which of your video projects sit on a single drive, where that one copy is, and make a checked second copy on another drive before a drive fails."
 published: "2026-12-19"
-updated: "2026-12-21"
+updated: "2026-12-26"
 permalink: /guides/is-my-footage-backed-up-only-one-drive-mac/
+howto_name: "How to make a second checked copy of a project with only one copy on a Mac"
+howto_steps:
+  - 'Choose Workflow → Only One Copy…'
+  - 'Click Make a Second Copy… on the project''s row'
+  - 'Choose a folder on a different drive from the one the footage is on'
 faq:
   - q: "How do I know if my video footage is backed up?"
     a: "In MediaFlowSwift 1.13 or later, choose Workflow → Only One Copy…. It lists every project with clips that MediaFlowSwift knows of in one place only, the most footage first, with how many clips, how much footage, and where that one copy is. Clips still only on their memory card, and clips whose file can't be found, aren't on the list, so a project missing from it isn't proof that everything is backed up."
@@ -86,9 +91,11 @@ For drives you've already got on a shelf, [Label and Catalog Archive Drives](/gu
 
 ## Other guides
 
+- [The 3-2-1 Backup Rule for Video Footage](/guides/321-backup-rule-for-video-footage/): where this list fits in the bigger backup picture.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/): two checked copies in one import, or a second one later.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/): know what's on every drive on the shelf.
 - [How to Empty Your Memory Cards and Archive the Year's Footage on a Mac](/guides/empty-memory-cards-and-archive-the-year-mac/): the year-end routine, card by card.
+- [How to Back Up Drone Footage Without Cloud Storage on a Mac](/guides/back-up-drone-footage-without-cloud-storage/): making the second copy as the card comes off a flight, instead of catching it later on this list.
 
 [All guides](/guides/): the full list.
 
