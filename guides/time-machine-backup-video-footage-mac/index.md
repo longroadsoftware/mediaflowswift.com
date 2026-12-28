@@ -6,11 +6,11 @@ published: "2026-12-28"
 permalink: /guides/time-machine-backup-video-footage-mac/
 faq:
   - q: "Does Time Machine back up an external footage drive automatically?"
-    a: "Not by default. macOS puts every connected external drive on Time Machine's exclude list until you remove it yourself, in System Settings › General › Time Machine › Options. Plugging in a Time Machine drive only guarantees your Mac's own startup disk gets backed up."
+    a: "Usually not. macOS normally puts external drives on Time Machine's exclude list, and they stay there until you take them off in System Settings › General › Time Machine › Options. Check that list on your own Mac before you count on it."
   - q: "Will Time Machine delete old backups of my footage?"
-    a: "Yes, once the backup disk runs low on space. Time Machine keeps hourly backups for a day, daily backups for a month, then thins to weekly backups and deletes the oldest one when the disk is full. It does this automatically, with no checksum check and no prompt, because it's built to recover your Mac, not to archive footage forever."
+    a: "Yes, once the backup disk runs low on space. Time Machine keeps hourly backups for a day, daily backups for a month, then thins to weekly backups and deletes the oldest one when the disk is full. Footage that's still on your drive stays in the newest backup. Footage you've deleted from the drive goes for good once the last backup holding it is cleared out."
   - q: "Is it fine to use Time Machine as one of my backup copies?"
-    a: "For your Mac itself, yes: your system, apps, and the MediaFlowSwift database file are exactly what Time Machine is for. For camera originals you want to keep for years, treat it as a bonus, not one of your real copies, since it can quietly drop the oldest footage it's holding whenever the disk fills up."
+    a: "For your Mac itself, yes: your system, apps, and the MediaFlowSwift database file are exactly what Time Machine is for. For camera originals you want to keep for years, treat it as a bonus, not one of your real copies, since anything you've cleared off your working drive only lasts until the old backups are deleted to make room."
   - q: "What should I use instead for footage I don't want to lose?"
     a: "A second drive you checked at the time of copying, kept separate from your working drive, plus a copy somewhere off-site. MediaFlowSwift checks each copy by reading it back and comparing it to the original, so you know at the moment of copying whether it's safe, rather than finding out years later when you go looking for a clip."
 ---
@@ -24,15 +24,15 @@ On its own, no. Time Machine is built to get your Mac back to where it was yeste
 
 ## Your footage drive might not even be in it
 
-Plugging in a drive and turning on Time Machine doesn't mean everything connected to your Mac gets backed up. By default, macOS puts every external drive on the exclude list, so a drive full of camera footage sits right next to the drives Time Machine is quietly skipping, unless you go into System Settings › General › Time Machine › Options and take it off that list yourself.
+Plugging in a drive and turning on Time Machine doesn't mean everything connected to your Mac gets backed up. macOS normally puts external drives on the exclude list, so a drive full of camera footage sits right next to the drives Time Machine is quietly skipping, unless you go into System Settings › General › Time Machine › Options and take it off that list yourself.
 
-It's an easy thing to assume is covered and never check. If your footage lives on an external drive, open that Options list and see whether the drive is actually in there before you count on it.
+It's an easy thing to assume is covered and never check. If your footage lives on an external drive, open Options and look. If the drive is on the exclude list, Time Machine is skipping it.
 
 ## Even turned on, it isn't built to keep forever
 
-Say you do add your footage drive to Time Machine. It still isn't an archive. Time Machine keeps hourly backups for the past day, daily backups for the past month, then thins down to weekly backups after that. Once the backup disk runs low on room, it deletes the oldest backup to make space for the next one. Apple calls this normal behavior, and for your system and documents, it is: you want yesterday's version, not one from three years ago.
+Say you do add your footage drive to Time Machine. It still isn't an archive. Time Machine keeps hourly backups for the past day, daily backups for the past month, then thins down to weekly backups after that. Once the backup disk runs low on room, it deletes the oldest backup to make space for the next one. For your system and documents that's fine: you want yesterday's version, not one from three years ago.
 
-For a shoot from two years ago that you're not actively editing, that's the opposite of what you want. The moment the backup disk gets tight, Time Machine starts clearing out the oldest things it's holding, with no checksum check and nothing asking whether that's all right. It's thinning a rolling window, not keeping a permanent copy.
+Footage that's still on your drive stays in the newest backup, so it's covered for now. The trouble starts when you clear an old shoot off the drive to free up space. From then on, the only copies are in the older backups, and those are the ones Time Machine deletes first when the disk gets tight. If you were counting on it as your archive, that's how a shoot disappears.
 
 ## What it's genuinely good for in a footage workflow
 
@@ -44,9 +44,9 @@ Camera originals you can't reshoot are a different problem, and they need a copy
 
 MediaFlowSwift doesn't back up your whole Mac. It checks footage the moment it's copied, before a card ever gets erased. From the manual:
 
-> As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two. A copy that doesn't match is made once more; if it fails again, the import stops and names the file.
+> As each file copies, MediaFlowSwift computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive and compares the two. A copy that doesn't match is made once more; if it fails again, the import stops and names the file. Nothing is ever deleted from the card during an import.
 
-That's the difference: you find out at the time of copying whether a file is safe, rather than discovering years later, while a drive thins its oldest backups, that the one you needed is already gone.
+That's the difference: you find out at the time of copying whether a file is safe, not years later when you go looking for it.
 
 ## Fitting Time Machine into a real plan
 
@@ -54,15 +54,15 @@ Keep Time Machine running for your Mac. For the footage itself, follow [the 3-2-
 
 ## Does Time Machine back up an external footage drive automatically?
 
-Not by default. macOS puts every connected external drive on Time Machine's exclude list until you remove it yourself, in System Settings › General › Time Machine › Options. Plugging in a Time Machine drive only guarantees your Mac's own startup disk gets backed up.
+Usually not. macOS normally puts external drives on Time Machine's exclude list, and they stay there until you take them off in System Settings › General › Time Machine › Options. Check that list on your own Mac before you count on it.
 
 ## Will Time Machine delete old backups of my footage?
 
-Yes, once the backup disk runs low on space. Time Machine keeps hourly backups for a day, daily backups for a month, then thins to weekly backups and deletes the oldest one when the disk is full. It does this automatically, with no checksum check and no prompt, because it's built to recover your Mac, not to archive footage forever.
+Yes, once the backup disk runs low on space. Time Machine keeps hourly backups for a day, daily backups for a month, then thins to weekly backups and deletes the oldest one when the disk is full. Footage that's still on your drive stays in the newest backup. Footage you've deleted from the drive goes for good once the last backup holding it is cleared out.
 
 ## Is it fine to use Time Machine as one of my backup copies?
 
-For your Mac itself, yes: your system, apps, and the MediaFlowSwift database file are exactly what Time Machine is for. For camera originals you want to keep for years, treat it as a bonus, not one of your real copies, since it can quietly drop the oldest footage it's holding whenever the disk fills up.
+For your Mac itself, yes: your system, apps, and the MediaFlowSwift database file are exactly what Time Machine is for. For camera originals you want to keep for years, treat it as a bonus, not one of your real copies, since anything you've cleared off your working drive only lasts until the old backups are deleted to make room.
 
 ## What should I use instead for footage I don't want to lose?
 
