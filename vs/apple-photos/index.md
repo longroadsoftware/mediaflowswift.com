@@ -12,7 +12,7 @@ permalink: /vs/apple-photos/
 
 # Apple Photos for Video on a Mac: MediaFlowSwift vs Keeping Videos in Photos
 
-<p class="vs-answer">Apple Photos is a good home for phone videos: it is already on your Mac, it puts the same library on your iPhone and iPad, and it can trim and adjust a clip. It gets harder once footage comes from cameras, outgrows the Mac's own drive and moves onto external drives. MediaFlowSwift is built for that: it checks every copy, files clips by camera and category, and keeps track of which drive holds each one.</p>
+<p class="vs-answer">Apple Photos is a good home for phone videos: it is already on your Mac, it puts the same library on your iPhone and iPad, and it can trim and adjust a clip. It gets harder once footage comes from cameras, outgrows the Mac's own drive and moves onto external drives. MediaFlowSwift is built for that: it checks every file it imports, files clips by camera and category, and keeps track of which drive holds each one.</p>
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

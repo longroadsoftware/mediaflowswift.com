@@ -12,7 +12,7 @@ permalink: /vs/google-photos/
 
 # Google Photos for Travel Video on a Mac: MediaFlowSwift vs Google Photos
 
-<p class="vs-answer">Google Photos is a good home for phone videos when you have a signal: turn on backup and it uploads automatically, and the same library follows you to any device you sign in to. It gets harder on a trip, once footage comes off a camera card instead of a phone, or the connection is weak or missing. MediaFlowSwift is built for that: it imports straight from a card, checks every copy and sorts the clips into folders, all on the Mac. There's no account, and it works offline for up to two weeks at a stretch.</p>
+<p class="vs-answer">Google Photos is a good home for phone videos when you have a signal: turn on backup and it uploads automatically, and the same library follows you to any device you sign in to. It gets harder on a trip, once footage comes off a camera card instead of a phone, or the connection is weak or missing. MediaFlowSwift is built for that: it imports straight from a card, checks every file it imports and sorts the clips into folders, all on the Mac. There's no account, and it works offline for up to two weeks at a stretch.</p>
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

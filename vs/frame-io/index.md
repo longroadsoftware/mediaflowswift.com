@@ -32,7 +32,7 @@ Frame.io is built around working with other people on a cut. Its [commenting fea
 
 Frame.io's own pages center on uploading, sharing and reviewing files that already exist somewhere. What happens to a card the moment it comes off a shoot, and whether anyone outside your Mac ever needs to see it, is MediaFlowSwift's job. It checksums every file on every card import by default, entirely on your Mac (see [every copy is checked](/manual/importing-media/#every-copy-is-checked)), and Clear Card and Free Up Space delete nothing until every clip is proved copied (see [how to check footage copied before erasing a card](/guides/verify-footage-copied-before-erasing-card/)).
 
-From there, with nothing uploaded anywhere, it categorizes and reviews clips, searches by what was said, archives to numbered drives, and, with Studio Pro, drafts YouTube metadata. See [what MediaFlowSwift does after the copy](/guides/what-mediaflowswift-does-after-the-copy/).
+From there, it categorizes and reviews clips, searches by what was said, archives to numbered drives, and, with Studio Pro, drafts YouTube metadata. See [what MediaFlowSwift does after the copy](/guides/what-mediaflowswift-does-after-the-copy/).
 
 ## What are the limits on each side?
 

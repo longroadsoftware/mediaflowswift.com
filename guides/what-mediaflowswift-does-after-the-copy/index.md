@@ -27,7 +27,7 @@ It also transcribes speech on your Mac (when macOS has a speech model for your l
 
 When the project is finished, you can archive it to a numbered drive. MediaFlowSwift records what went where, so you know which drive to pull off the shelf. The guide to [labeling and cataloging archive drives](/guides/label-and-catalog-archive-drives-for-video/) covers that part.
 
-If the video is going on YouTube, Studio Pro drafts the title, description, chapters and tags from the finished video. You can change any of it, and MediaFlowSwift sends nothing to YouTube until you click Apply. See [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/).
+If the video is going on YouTube, Studio Pro drafts the title, description, chapters and tags from the finished video. You can change any of it, and MediaFlowSwift sends none of it to YouTube until you click Apply or Upload. See [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/).
 
 ## Does MediaFlowSwift delete anything before the copy is proved?
 
