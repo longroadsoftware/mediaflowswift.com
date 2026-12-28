@@ -3,6 +3,7 @@ layout: guide
 title: "How to Organize Multi-Camera Event Footage on a Mac"
 description: "Import footage from a main camera, a GoPro and a drone at one event with every copy checked, keep each camera apart, then line them up for a multicam edit."
 published: "2026-12-06"
+updated: "2026-12-28"
 permalink: /guides/multi-camera-event-footage-workflow/
 howto_name: "How to import footage from every camera at an event without mixing them up"
 howto_steps:
@@ -49,7 +50,7 @@ Put each card in a reader, or the Mac's SD slot, and import it on its own. For e
 
 The camera name you pick becomes the camera folder later, so import each card under its own name rather than one generic "Camera" for the whole event. Each file is checked as it's copied:
 
-> As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac’s memory, and compares the two.
+> As each file is copied, MediaFlow computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two.
 
 Importing never deletes anything from the card, so a GoPro or a second shooter's card can be handed back the moment its import finishes. A GoPro's own small bookkeeping files, its LRV and THM, are left out of the import quietly, the same as a DJI drone's LRF and SRT; neither is footage, so neither is counted as left out. [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) and [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) cover what each camera's card holds in full.
 
@@ -103,6 +104,7 @@ On a card where the camera keeps its own list of clips, such as a Sony or Canon 
 - [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) — importing a GoPro card on its own, with long recordings kept together as one row.
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — importing a drone card on its own, with GPS Scenes and the Shoot Map in more detail.
 - [How to Organize Wedding and Event Videography Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — keeping ceremony, reception and toasts apart on top of the camera folders this guide covers.
+- [How to Keep Two Weddings Shot the Same Day Apart on a Mac](/guides/keep-two-weddings-same-day-apart-mac/) — for a studio booking two couples on the same Saturday, since the date search alone can't tell them apart.
 - [How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/) — keeping each interview apart from B-roll, and finding any quote later.
 - [How to Organize Podcast Video Footage on a Mac](/guides/organize-podcast-video-footage-on-mac/) — lining up a host and a guest camera with Audio Sync the same way, episode after episode.
 - [How to Keep a Digital Shot List and Scene Log on a Mac](/guides/digital-shot-list-and-scene-log-on-mac/) — logging each camera's angle as you shoot, and a Continuity pass to check every camera got its coverage.
