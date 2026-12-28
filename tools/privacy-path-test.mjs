@@ -129,7 +129,11 @@ for (const [where, text] of Object.entries(TRIAL)) {
     && !/\bIt starts when you agree/i.test(now));
 }
 const trialRow = visible((pages["/privacy.html"].html.match(/<tr id="trial-check">[\s\S]*?<\/tr>/) || [""])[0]);
-ok("Trial check row: nothing until Start Free Trial", /nothing until you click Start Free Trial/.test(trialRow));
+ok("Trial check row: nothing until Start Free Trial", /nothing until you click Start Free Trial/i.test(trialRow));
+// From 1.14 the trial starts at checkout with a one-time code (LRS-11208): the row says so, and what the service keeps.
+ok("Trial check row: the 1.14 checkout and its one-time code", /From version 1\.14, the click opens the plans/.test(trialRow)
+  && /random one-time code/.test(trialRow) && /passes it to Paddle/.test(trialRow) && /hands the key over once/.test(trialRow)
+  && /can never hand out a second key/.test(trialRow));
 ok("Trial check row: says what is sent and what is kept", /one-way code/.test(trialRow) && /The license service keeps the code/.test(trialRow));
 const count = (text) => (text.match(/\b(\w+) things only/) || [])[1]?.toLowerCase();
 const said = count(privacyText);
