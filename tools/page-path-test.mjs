@@ -29,15 +29,35 @@ import { followDownloads, followLinks, h1Of, lander, pathOf, plainText } from ".
 
 /** Links between related pages that must stay: page -> the pages it must link to. Add a line when a page gets one. */
 const RELATED = {
+  "/blog/2026/10/find-all-video-files-on-mac/": ["/guides/where-does-my-sd-card-show-up-on-a-mac/"],
   "/vs/google-photos/": ["/vs/dropbox/"],
   "/guides/family-holiday-videos-from-several-phones-on-mac/": ["/guides/organize-youth-sports-game-footage-on-mac/"],
   "/guides/organize-podcast-video-footage-on-mac/": ["/guides/organize-livestream-vod-footage-on-mac/"],
-  "/guides/sd-card-not-showing-up-on-mac/": ["/guides/321-backup-rule-for-video-footage/"],
+  "/guides/sd-card-not-showing-up-on-mac/": ["/guides/321-backup-rule-for-video-footage/", "/guides/where-does-my-sd-card-show-up-on-a-mac/"],
+  "/guides/copy-video-from-sd-card-to-mac/": ["/guides/where-does-my-sd-card-show-up-on-a-mac/"],
+  "/guides/where-does-my-sd-card-show-up-on-a-mac/": ["/blog/2026/11/sd-card-as-backup/"],
+  "/guides/digital-shot-list-and-scene-log-on-mac/": ["/guides/manage-film-production-paperwork-digitally-mac/"],
+  "/guides/dailies-report-and-hand-off-file-for-editor/": ["/guides/manage-film-production-paperwork-digitally-mac/", "/blog/2026/10/dailies-workflow-mac/"],
   "/guides/organize-insta360-footage-on-mac/": ["/guides/organize-livestream-vod-footage-on-mac/"],
   "/vs/hedge/": ["/guides/organize-livestream-vod-footage-on-mac/"],
-  "/vs/offshoot/": ["/guides/organize-youth-sports-game-footage-on-mac/", "/vs/dropbox/"],
-  "/vs/shotput-pro/": ["/guides/organize-youth-sports-game-footage-on-mac/"],
+  "/vs/offshoot/": ["/guides/organize-youth-sports-game-footage-on-mac/", "/vs/dropbox/", "/guides/offshoot-vs-shotput-pro/", "/vs/stow/"],
+  "/vs/shotput-pro/": ["/guides/organize-youth-sports-game-footage-on-mac/", "/guides/offshoot-vs-shotput-pro/", "/vs/stow/"],
   "/vs/silverstack/": ["/guides/321-backup-rule-for-video-footage/", "/vs/dropbox/"],
+  "/guides/two-checked-copies-of-a-card-on-a-mac/": ["/guides/321-backup-rule-for-video-footage/"],
+  "/blog/2026/12/trip-footage-without-the-mess/": ["/guides/321-backup-rule-for-video-footage/"],
+  "/guides/organize-dash-cam-rv-backup-camera-footage-mac/": ["/guides/organize-trail-wildlife-camera-footage-on-mac/"],
+  "/guides/organize-national-park-hiking-footage-mac/": ["/guides/organize-trail-wildlife-camera-footage-on-mac/", "/guides/organize-boating-fishing-footage-on-mac/"],
+  "/vs/chronosync/": ["/vs/freefilesync/"],
+  "/guides/321-backup-rule-for-video-footage/": ["/blog/2026/12/trip-footage-without-the-mess/"],
+  "/guides/organize-trail-wildlife-camera-footage-on-mac/": ["/guides/organize-dash-cam-rv-backup-camera-footage-mac/", "/guides/organize-national-park-hiking-footage-mac/", "/guides/organize-hunting-trip-footage-on-mac/"],
+  "/vs/freefilesync/": ["/vs/chronosync/"],
+  "/guides/organize-rv-trip-footage-on-mac/": ["/guides/organize-boating-fishing-footage-on-mac/"],
+  "/guides/organize-gopro-footage-on-mac/": ["/guides/organize-boating-fishing-footage-on-mac/"],
+  "/guides/organize-drone-footage-on-mac/": ["/guides/organize-boating-fishing-footage-on-mac/"],
+  "/guides/organize-panasonic-lumix-footage-on-mac/": ["/guides/organize-fujifilm-footage-on-mac/"],
+  "/guides/organize-sony-canon-camera-footage-on-mac/": ["/guides/organize-fujifilm-footage-on-mac/"],
+  "/guides/organize-canon-eos-r-footage-on-mac/": ["/guides/organize-nikon-z-camera-footage-on-mac/"],
+  "/guides/organize-sony-fx3-fx30-footage-on-mac/": ["/guides/organize-nikon-z-camera-footage-on-mac/"],
 };
 
 const args = process.argv.slice(2);
@@ -45,6 +65,8 @@ const verbose = args.includes("-v");
 const pages = jekyllPages(await jekyllLiquid());
 const faqLayouts = new Set(fs.readdirSync("_layouts").filter((f) => fs.readFileSync(`_layouts/${f}`, "utf8").includes('<section class="faq"'))
   .map((f) => f.replace(/\.html$/, "")));
+/** The H1 a page's source gives it: the one in its body, or its title where the layout writes it (blog posts). */
+const sourceH1 = (page) => plainText(page?.h1 ?? page?.fields.title ?? "");
 const urlOf = (key) => key.replace(/index\.html$/, "");
 let paths = args.filter((a) => a !== "-v");
 if (!paths.length) {
@@ -125,7 +147,7 @@ try {
     const source = pages.get(where.endsWith("/") ? where + "index.html" : where);
     const served = { h1: h1Of(page.html), title: plainText((page.html.match(/<title>([^]*?)<\/title>/) || ["", ""])[1]) };
     if (source) {
-      const h1 = plainText(source.h1 ?? source.fields.title ?? "");
+      const h1 = sourceH1(source);
       const title = plainText(source.fields.seo_title || source.fields.title || "");
       ok(`${where}: H1 is "${h1}"`, served.h1 === h1, `got "${served.h1}"`);
       if (served.title || ROOT !== ".") ok(`${where}: <title> has "${title}"`, served.title.includes(title), `got "${served.title}"`);
@@ -141,7 +163,7 @@ try {
       const link = links.find((l) => pathOf(l.url) === want);
       ok(`${where}: links to ${want}`, !!link);
       if (!link) continue;
-      const to = await land(link.url), h1 = plainText(pages.get(want + "index.html")?.h1 ?? "");
+      const to = await land(link.url), h1 = sourceH1(pages.get(want + "index.html"));
       ok(`${where} -> "${link.text}": lands on ${want}`, to.status === 200 && to.url.pathname === want && h1 !== "" && h1Of(to.html) === h1,
         `${to.status} ${to.url.pathname} "${h1Of(to.html)}"`);
       console.log(`  ${to.status} ${where} -> "${link.text}" -> ${to.url.pathname} "${h1Of(to.html)}"`);

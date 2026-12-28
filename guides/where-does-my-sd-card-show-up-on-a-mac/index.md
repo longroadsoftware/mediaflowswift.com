@@ -17,7 +17,7 @@ faq:
 ---
 # Where Does My SD Card Show Up on a Mac?
 
-To locate a memory card that's mounted and readable, check the Finder sidebar, the Desktop, Disk Utility or Photos — where it shows up depends on what you're looking at. In Finder, it's in the sidebar under Locations, and on the Desktop too if you've turned that on. In Disk Utility, it's listed on the left whether or not Finder shows it. In Photos, it may open on its own, ready to import, if the card has a DCIM folder. None of these assume anything is wrong with the card — if yours isn't showing up anywhere at all, see [SD Card Not Showing Up on Mac?](/guides/sd-card-not-showing-up-on-mac/) instead.
+A memory card that's mounted and readable shows up in a few places on a Mac. In Finder, it's in the sidebar under Locations, and on the Desktop too if you've turned that on. In Disk Utility, choose View → Show All Devices and it's in the list on the left, even when Finder doesn't show it. Photos may also open on its own if the card has a DCIM folder. If yours isn't showing up anywhere at all, see [SD Card Not Showing Up on Mac?](/guides/sd-card-not-showing-up-on-mac/) instead.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -75,6 +75,7 @@ Check the folder, not just the top level. Click into DCIM (and PRIVATE, on a Son
 - [SD Card Not Showing Up on Mac? Here's the Fix](/guides/sd-card-not-showing-up-on-mac/) — for a card that won't mount or won't read at all.
 - [How to Copy Video from an SD Card to a Mac (and Check It All Came Across)](/guides/copy-video-from-sd-card-to-mac/) — once the card shows up, how to copy it and know every file made it.
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — where each maker puts its clips, in more detail.
+- [SD Card as Backup for Video Footage](/blog/2026/11/sd-card-as-backup/) — which speed class and capacity to buy, how to spot a fake card, and how to verify every copy.
 
 [All guides](/guides/) — the full list.
 
