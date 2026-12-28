@@ -45,7 +45,7 @@ ShotPut Studio's own pages are about offloading, transcoding, uploading and repo
 ## What are the limits on each side?
 
 - MediaFlowSwift makes playback proxies of clips but has no transcode-to-delivery presets tied to the copy, and it does not upload to cloud storage such as S3. It copies to drives on the Mac or to a network share. If a production needs transcoding and S3 delivery handled in the same app as the offload, ShotPut Studio covers that and MediaFlowSwift does not.
-- MediaFlowSwift has no separate MHL tool like ShotPut Studio's, and it writes no TXT transfer log. Since 1.13, a MediaFlowSwift import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt. An import to one place doesn't. Its PDF, HTML and CSV reports list a project's clips, not a DIT-style record of each transfer.
+- MediaFlowSwift has no separate MHL tool like ShotPut Studio's, and it writes no TXT transfer log. Since 1.14, a MediaFlowSwift import from a card, drive or folder leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt, whether it goes to one place or two. Its PDF, HTML and CSV reports list a project's clips, not a DIT-style record of each transfer.
 - ShotPut Studio's own pages list no clip review, no categorize-and-file step, no star ratings or tags, no search by what was said, no numbered-archive-drive tracking and no YouTube publishing.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later (Intel support arrived in version 1.12; see the [system requirements](/manual/getting-started/#system-requirements)); ShotPut Studio's product page also offers a Mac download only, so this is not a platform difference between the two.
 

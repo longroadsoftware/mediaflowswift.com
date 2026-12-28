@@ -151,7 +151,7 @@ All of these features are in both Studio and Studio Pro. A shared database as a 
 - It runs only on Macs (Apple silicon and Intel). A Windows version is not out yet.
 - Import takes MP4, MOV, M4V and AVI video. MXF, BRAW, R3D and AVCHD files are left out, and the sheet says so.
 - Camera helper files such as Sony XML or DJI SRT files are not imported, and the manual describes no XMP support.
-- It copies to at most two places per import, with Also copy to. Since 1.13 an import like that leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its receipt; an import to one place doesn't.
+- It copies to at most two places per import, with Also copy to.
 - The manual describes no client review links or approval workflow. A team that needs those should look at a full DAM.
 
 If MediaFlowSwift sounds like a fit for your footage, the [download page](/download.html) has a 14-day trial, with [plans](/#plans) listed for after it ends.

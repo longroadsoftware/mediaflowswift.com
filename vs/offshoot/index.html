@@ -71,7 +71,7 @@
 
   <h2>What does each app actually verify?</h2>
   <p>MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder. It then reads the whole copy back from the drive and compares the two. SHA-256 is the hash function set out in the US government's <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf">Secure Hash Standard</a>. Right before Clear Card deletes anything from the card, it checks again from scratch.</p>
-  <p>OffShoot <a href="https://docs.hedge.video/offshoot/overview">performs verified transfers using checksums to and from any type of storage medium</a>. It can also write an MHL file that lists what it checked. That format is kept by the American Society of Cinematographers' <a href="https://theasc.com/mitc/asc-media-hash-list/">ASC Media Hash List</a> project. OffShoot's pricing page lists ASC MHL among the Pro edition's features. MediaFlowSwift keeps its record of what was checked inside the project. Since 1.13, an import with Also copy to also leaves an <a href="/manual/importing-media/#asc-mhl-lists">ASC MHL list</a> beside its Proof Copy receipt.</p>
+  <p>OffShoot <a href="https://docs.hedge.video/offshoot/overview">performs verified transfers using checksums to and from any type of storage medium</a>. It can also write an MHL file that lists what it checked. That format is kept by the American Society of Cinematographers' <a href="https://theasc.com/mitc/asc-media-hash-list/">ASC Media Hash List</a> project. OffShoot's pricing page lists ASC MHL among the Pro edition's features. MediaFlowSwift keeps its record of what was checked inside the project. Since 1.14, an import from a card, drive or folder also leaves an <a href="/manual/importing-media/#asc-mhl-lists">ASC MHL list</a> beside its Proof Copy receipt, whether it goes to one place or two.</p>
 
   <h2>What does OffShoot do better?</h2>
   <p>OffShoot multiplies sources by destinations. Point it at three cards and two drives, and one click adds all six transfers. That matters on a set with a dedicated DIT station. Its Pro edition adds S3 transfers, scripting and APIs, and Codex copy engines for cameras such as the Alexa 35. It also has Connect, a free browser companion for watching transfers, and it runs on Windows as well as Mac.</p>
@@ -95,7 +95,7 @@
   <ul>
     <li>MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later; OffShoot runs on both macOS and Windows.</li>
     <li>MediaFlowSwift copies to drives and network shares, not to S3 or other cloud storage.</li>
-    <li>A MediaFlowSwift import to one place leaves no ASC MHL list; one with Also copy to does. MediaFlowSwift writes no DIT-style transfer report.</li>
+    <li>MediaFlowSwift writes no DIT-style transfer report.</li>
     <li>MediaFlowSwift clears one card at a time. On a card laid out by the camera, such as a Sony card, it deletes nothing and tells you when the card is safe to format in the camera.</li>
     <li>OffShoot's own feature list has no clip review with star ratings, no record of numbered archive drives and no YouTube publishing.</li>
   </ul>

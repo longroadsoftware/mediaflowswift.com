@@ -17,7 +17,7 @@ takeaways:
   - "A free trial with a real card, a moved file and an ejected drive tells you more than any feature list."
   - "Offload tools such as OffShoot, ShotPut Pro and habitat flow stop at a verified, reported copy; Silverstack XT and MediaFlowSwift also catalog the footage afterward."
   - "Several of these tools have a free plan or a one-time license, so weigh price model as well as features."
-  - "MediaFlowSwift runs only on Macs (Apple silicon and Intel) with macOS 13 or later, copies to up to two places per import with Also copy to, and leaves no ASC MHL list after an import to one place."
+  - "MediaFlowSwift runs only on Macs (Apple silicon and Intel) with macOS 13 or later, and copies to at most two places per import, with Also copy to."
 faq:
   - q: "Is it safe to erase my memory card after importing on a Mac?"
     a: "Only after the copy has been checked. A Finder drag does not compare checksums, so a damaged copy can look fine. Use software that computes a checksum of each file on the card and on the copy and compares them. Keep the card unformatted until that check passes, and ideally until a second copy exists on another drive."
@@ -157,7 +157,6 @@ MediaFlowSwift fits a creator who wants each card to become an organized, review
 - It runs only on Macs (Apple silicon and Intel) with macOS 13 or later. A Windows version is coming.
 - It copies to at most two places per import, not to several drives in one job.
 - It copies to drives and network shares, not to S3 or other cloud storage.
-- An import to one place leaves no [ASC MHL](https://theasc.com/mitc/asc-media-hash-list/) list. Since 1.13, an import with Also copy to [does](/manual/importing-media/#asc-mhl-lists).
 - A file moved outside the app reads Missing until you relink it.
 - Clear Card works on one card at a time.
 - There is no free plan after the 14-day trial.

@@ -187,7 +187,7 @@ MediaFlowSwift checks every copy during import. It computes a SHA-256 checksum f
 
 Erasing is a separate step. [Clear Card](/manual/organizing-media/#clear-card) deletes only clips already organized and verified at the destination. On a card laid out by the camera, it deletes nothing and says when the card is safe to format in the camera.
 
-MediaFlowSwift's limits are real. It copies to at most two places per import, with Also copy to, so a crew that needs more destinations should look at the tools above. Since 1.13, an import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its Proof Copy receipt. An import to one place doesn't. It runs on Apple silicon and Intel Macs with macOS 13 or later. A Windows version is coming.
+MediaFlowSwift's limits are real. It copies to at most two places per import, with Also copy to, so a crew that needs more destinations should look at the tools above. It runs on Apple silicon and Intel Macs with macOS 13 or later. A Windows version is coming.
 
 ## How do you keep track of several archive drives?
 

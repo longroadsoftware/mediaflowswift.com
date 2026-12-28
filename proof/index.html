@@ -84,7 +84,7 @@
 
   <h2>What record does an import leave?</h2>
   <p>The card at the end of an import says what was proved, for example &ldquo;All 24 clips copied and checked against the card.&rdquo; With a second copy, it says how each place went. If the drive couldn&rsquo;t be asked to finish writing, it says that instead of claiming the copies are checked.</p>
-  <p>An import with Also copy to also leaves a receipt: a small file named Proof Copy Receipt.json that lists every file it copied there with its size and checksum. When every clip has both copies, a receipt goes in each place&rsquo;s folder; otherwise only where imports go, and the import names which folders got one. The receipt lets a folder be checked again later, on any drive: a file changed or missing since the import shows up. MediaFlowSwift reads it back when you catalog that drive with Take checksums now on. Since 1.13, an <a href="/manual/importing-media/#asc-mhl-lists">ASC MHL list</a> goes beside the receipt, so an editor or a post house can check the copy with their own tools.</p>
+  <p>Since 1.14, an import from a card, drive or folder leaves a receipt, to one place or two (before that, only an import with Also copy to did). It is a small file named Proof Copy Receipt.json that lists every file it copied there with its size and checksum. With Also copy to, a receipt goes in each place&rsquo;s folder when every clip has both copies; otherwise only where imports go, and the import names which folders got one. The receipt lets a folder be checked again later, on any drive: a file changed or missing since the import shows up. MediaFlowSwift reads it back when you catalog that drive with Take checksums now on. An <a href="/manual/importing-media/#asc-mhl-lists">ASC MHL list</a> goes beside the receipt, so an editor or a post house can check the copy with their own tools. Imports from an iPhone or a camera connected over USB don&rsquo;t leave either one yet.</p>
 
   <h2>When does MediaFlowSwift delete anything?</h2>
   <p>Only after a proof that it reads again at the time it deletes. Importing and organizing remove nothing from the card.</p>
@@ -97,7 +97,7 @@
 
   <h2>What doesn&rsquo;t it do?</h2>
   <ul>
-    <li>It writes no DIT-style transfer report, and an import to one place leaves no receipt or ASC MHL list. If a client or studio asks for a transfer report, <a href="/vs/shotput-pro/">ShotPut Pro</a> and <a href="/vs/offshoot/">OffShoot Pro</a> write them.</li>
+    <li>It writes no DIT-style transfer report. If a client or studio asks for a transfer report, <a href="/vs/shotput-pro/">ShotPut Pro</a> and <a href="/vs/offshoot/">OffShoot Pro</a> write them.</li>
     <li>It copies a card to at most two places in one import, not many sources to many drives in one job.</li>
     <li>Some formats are not imported, among them camera raw other than DNG, MTS and M2TS, MXF, BRAW, R3D, INSV and TIFF. Those files get no checked copy, so <a href="/guides/verify-footage-copied-before-erasing-card/">copy them yourself before you format the card</a>.</li>
     <li>It can&rsquo;t stop a drive failing later. What it promises is narrower: a copy is checked before it counts, and a file that fails its check is left where it is.</li>
