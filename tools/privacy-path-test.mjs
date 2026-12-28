@@ -7,7 +7,11 @@
    The comparison page is Jekyll's, so it is opened at /vs/card-offload/ through the site Worker (tools/site-worker.mjs). Also walks the download page's links to the
    Trial check row and checks every page says how the 1.13 trial starts (LRS-9361), and
    follows the privacy page's own links and checks what it says 1.13 Support & Feedback and the
-   email-list box send (LRS-9375). */
+   email-list box send (LRS-9375).
+   Section 4 (LRS-8236) loads the other pages that promise "no usage data", follows their privacy,
+   download, contact and support links to a 200, and checks each such promise points to the privacy page.
+   The FAQ and /vs/card-offload/ describe the count themselves and are checked in section 9 instead.
+   Jekyll pages come from _site when it is built, otherwise from their source. */
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -83,6 +87,49 @@ const SEND = { "privacy.html": texts["privacy.html"], "faq.html": texts["faq.htm
 for (const [where, text] of Object.entries(SEND)) {
   ok(`${where} gives the Sending to support rule`, text.toLowerCase().includes(RULE.toLowerCase()));
   ok(`${where} does not say it asks only the first time`, !/first time, the app asks before it sends/i.test(text));
+}
+
+// 4. "No usage data" promises point to the privacy page, which describes the 1.14 count (LRS-8236); the FAQ
+//    and /vs/card-offload/ describe it themselves and are checked in section 9.
+const SITE = fs.existsSync("_site/index.html") ? "/_site" : "";
+const md = (text) => text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 <a href="$2">');
+const PROMISE_PAGES = { "/index.html": "/index.html", "/about/": "/about/index.html", "/press/": "/press/index.html", "/llms.txt": "/llms.txt",
+  "/blog/2026/11/video-creator-workflow-mac/": SITE ? `${SITE}/blog/2026/11/video-creator-workflow-mac/index.html`
+    : "/blog/2026/11/video-creator-workflow-mac/index.md" };
+const FOLLOW = /^\/(privacy|download|contact|support)\.html/;
+for (const [page, file] of Object.entries(PROMISE_PAGES)) {
+  const got = await load(file);
+  ok(`${page} loads`, got.status === 200);
+  const html = file.endsWith(".md") ? md(got.html) : got.html.replace(/https:\/\/mediaflowswift\.com\/privacy\.html/g, '<a href="/privacy.html">');
+  const text = visible(html) + " " + jsonLd(html);
+  const promises = text.split(/(?<=[.?!])\s+/).filter(s => /no usage data/i.test(s));
+  ok(`${page} makes the no-usage-data promise`, promises.length > 0);
+  for (const s of promises) {
+    ok(`${page}: "${s.slice(0, 60)}…" points to the privacy page`, /privacy page/i.test(s));
+    ok(`${page}: "${s.slice(0, 60)}…" does not say "without asking"`, !/without asking/i.test(s));
+  }
+  ok(`${page} leaves the count's details to the privacy page`, !/version number,? once|doesn.t ask first/i.test(text));
+  ok(`${page} does not list the unasked connections and call the rest opt-in`, !/every other outside service/i.test(text));
+  const links = [...new Set([...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]).filter(h => FOLLOW.test(h)))];
+  ok(`${page} links to the privacy page`, links.some(h => h.startsWith("/privacy.html")));
+  for (const href of links) {
+    const [pathPart, anchor] = href.split("#");
+    const target = await load(pathPart);
+    ok(`${page} -> ${href} answers 200`, target.status === 200);
+    if (anchor) ok(`${page} -> ${href} lands on its section`, target.html.includes(`id="${anchor}"`));
+  }
+}
+
+// Any other page that makes the promise has to qualify it too, so a page missing from the list above
+// can't slip through. Skipped: privacy.html (it holds the details), faq.html and vs/card-offload (they
+// describe the count, section 9), README.md (not a page), and manual/ (generated from the app's user guide, so it is fixed there: LRS-8242).
+const SKIP = new Set(["_site", "manual", "node_modules", "privacy.html", "faq.html", "card-offload", "README.md"]);
+for (const file of fs.readdirSync(root, { recursive: true })) {
+  const parts = file.split(path.sep);
+  if (parts.some(p => p.startsWith(".") || SKIP.has(p)) || !/\.(html|md|txt)$/.test(file)) continue;
+  const raw = fs.readFileSync(path.join(root, file), "utf8");
+  for (const s of (visible(raw) + " " + jsonLd(raw)).split(/(?<=[.?!])\s+/).filter(s => /no usage data/i.test(s)))
+    ok(`${file}: "${s.trim().slice(0, 60)}…" is qualified by the privacy page`, /privacy page/i.test(s));
 }
 
 // 5. Downloads (LRS-8983): the privacy page says the counter notes the browser kind and system, one word
