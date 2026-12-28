@@ -3,11 +3,11 @@ layout: guide
 title: "Lightroom for Video Footage? MediaFlowSwift vs Adobe Lightroom"
 description: "Already paying for Adobe Lightroom? See what it does and doesn't do for your video, and how MediaFlowSwift's card-to-archive pipeline compares and fits alongside it."
 published: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-28"
 permalink: /vs/lightroom/
 ---
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","@id":"https://mediaflowswift.com/vs/lightroom/#faq","mainEntity":[{"@type":"Question","name":"Can Lightroom import video from an SD card?","acceptedAnswer":{"@type":"Answer","text":"Yes, through Lightroom Classic's Library module. It can copy video alongside photos from a card or reader, rename files and apply presets during import. Adobe's own help pages describe this as part of the photo-import workflow, not a dedicated video tool."}},{"@type":"Question","name":"Does Lightroom verify footage copies the way MediaFlowSwift does?","acceptedAnswer":{"@type":"Answer","text":"Adobe's help pages for Lightroom Classic's import process do not describe a checksum or any step that proves a copied file matches the original. MediaFlowSwift computes a SHA-256 checksum of every file it imports from a card, drive or folder, reads the whole copy back, and checks again right before Clear Card deletes anything."}},{"@type":"Question","name":"What does Lightroom do better?","acceptedAnswer":{"@type":"Answer","text":"Lightroom is a full RAW photo editor and catalog that syncs across desktop, mobile and web, with cloud storage included. If you already shoot stills, it keeps your photos and your video import in one app and one subscription."}},{"@type":"Question","name":"What does MediaFlowSwift do better?","acceptedAnswer":{"@type":"Answer","text":"MediaFlowSwift is built around the card: a proved copy before anything is deleted, automatic sorting into Category and Camera folders, frame-accurate review with star ratings, tags and selects, search by what was said in a clip, and archiving to numbered drives with a record of what went where. Lightroom can rate, flag and keyword video clips in its catalog, but Adobe's pages describe no checked copy, no safe card clearing, no speech search and no numbered archive drives."}},{"@type":"Question","name":"Can I use both?","acceptedAnswer":{"@type":"Answer","text":"Yes. If you shoot photos and video on the same shoot, you can keep Lightroom for RAW photo editing and add MediaFlowSwift for the footage: a checked copy, sorted clips, frame-accurate review and an archive you can search later."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","@id":"https://mediaflowswift.com/vs/lightroom/#faq","mainEntity":[{"@type":"Question","name":"Can Lightroom import video from an SD card?","acceptedAnswer":{"@type":"Answer","text":"Yes, through Lightroom Classic's Library module. It can copy video alongside photos from a card or reader, rename files and apply presets during import. Adobe's own help pages describe this as part of the photo-import workflow, not a dedicated video tool."}},{"@type":"Question","name":"Does Lightroom verify footage copies the way MediaFlowSwift does?","acceptedAnswer":{"@type":"Answer","text":"Adobe's help pages for Lightroom Classic's import process do not describe a checksum or any step that proves a copied file matches the original. MediaFlowSwift checks every file it imports with a SHA-256 checksum and a full read-back from the drive, and checks again right before Clear Card deletes anything from the card."}},{"@type":"Question","name":"What does Lightroom do better?","acceptedAnswer":{"@type":"Answer","text":"Lightroom is a full RAW photo editor and catalog that syncs across desktop, mobile and web, with cloud storage included. If you already shoot stills, it keeps your photos and your video import in one app and one subscription."}},{"@type":"Question","name":"What does MediaFlowSwift do better?","acceptedAnswer":{"@type":"Answer","text":"MediaFlowSwift is built around the card: a proved copy before anything is deleted, automatic sorting into Category and Camera folders, frame-accurate review with star ratings, tags and selects, search by what was said in a clip, and archiving to numbered drives with a record of what went where. Lightroom can rate, flag and keyword video clips in its catalog, but Adobe's pages describe no checked copy, no safe card clearing, no speech search and no numbered archive drives."}},{"@type":"Question","name":"Can I use both?","acceptedAnswer":{"@type":"Answer","text":"Yes. If you shoot photos and video on the same shoot, you can keep Lightroom for RAW photo editing and add MediaFlowSwift for the footage: a checked copy, sorted clips, frame-accurate review and an archive you can search later."}}]}
 </script>
 
 # Lightroom for Video Footage? MediaFlowSwift vs Adobe Lightroom
@@ -20,7 +20,11 @@ permalink: /vs/lightroom/
 
 ## What does Lightroom actually do with video?
 
-[Lightroom Classic's Library module](https://helpx.adobe.com/lightroom-classic/desktop/import-photos/photo-video-import-options.html) imports video alongside photos from a camera or card reader, with file renaming and "apply during import" presets available for both. Once imported, clips sit in the catalog with your photos, so you can rate, flag and keyword them the same way, and Lightroom Classic can [preview and scrub video clips](https://helpx.adobe.com/lightroom-classic/help/video-lightroom.html), set a poster frame, and pull a still frame out of a clip. Adobe's own help pages describe this as part of the photo workflow; they do not mention a checksum, a verified copy, or any step that proves a copied file matches the card.
+[Lightroom Classic's Library module](https://helpx.adobe.com/lightroom-classic/desktop/import-photos/photo-video-import-options.html) imports video alongside photos from a camera or card reader, with file renaming and "apply during import" presets available for both. Once imported, clips sit in the catalog with your photos, so you can rate, flag and keyword them the same way, and Lightroom Classic can [preview and scrub video clips](https://helpx.adobe.com/lightroom-classic/help/video-lightroom.html), set a poster frame, and pull a still frame out of a clip. Adobe's own help pages describe this as part of the photo workflow.
+
+## Does Lightroom verify footage copies the way MediaFlowSwift does?
+
+Adobe's help pages for Lightroom Classic's import process do not describe a checksum or any step that proves a copied file matches the original. MediaFlowSwift checks every file it imports with a SHA-256 checksum and a full read-back from the drive, and checks again right before Clear Card deletes anything from the card ([how MediaFlowSwift proves every copy](/proof/)).
 
 ## What does Lightroom do better?
 
@@ -28,13 +32,7 @@ permalink: /vs/lightroom/
 
 ## What does MediaFlowSwift do better?
 
-Lightroom Classic's video features center on import, preview, poster frames and still frames inside a photo catalog. MediaFlowSwift covers everything a shoot needs once the card comes off the camera:
-
-- **Prove the copy first.** Every file is checked with a SHA-256 checksum before you trust it, and checked again right before Clear Card deletes anything. See [how MediaFlow verifies copies](/manual/organizing-media/#how-mediaflow-verifies-copies).
-- **Categorize and review.** It gives each clip a category, files it into Category and Camera folders, and offers frame-accurate review with star ratings, tags and selects, and saves any frame as a PNG. See [how to review and pick selects on a Mac](/guides/review-and-pick-selects-on-a-mac/).
-- **Search by what was said.** It transcribes speech on your Mac, so you can find a clip by a word someone said in it. See [how to find a clip by what was said](/guides/search-video-by-what-was-said/).
-- **Archive to numbered drives.** It records which clip went to which numbered drive. See [how to label and catalog archive drives](/guides/label-and-catalog-archive-drives-for-video/).
-- **YouTube drafting.** Studio Pro drafts the title, description, chapters and tags from the finished video. See [how to write a YouTube title, description, chapters and tags](/guides/write-youtube-title-description-chapters-tags/).
+Lightroom Classic's video features center on import, preview, poster frames and still frames inside a photo catalog. MediaFlowSwift covers everything a shoot needs once the card comes off the camera: a proved copy, categorized and frame-accurate review that can save any frame as a PNG, search by what was said, archiving to numbered drives, and, with Studio Pro, YouTube drafting. See [what MediaFlowSwift does after the copy](/guides/what-mediaflowswift-does-after-the-copy/).
 
 ## What are the limits on each side?
 
@@ -50,7 +48,7 @@ Lightroom Classic's video features center on import, preview, poster frames and 
   <tr><th>What you can do</th><th>MediaFlowSwift</th><th>Lightroom</th></tr>
   <tr><td colspan="3" class="group">Getting footage off the card</td></tr>
   <tr><td>Import video from a camera card</td><td>&#10003;</td><td>&#10003;</td></tr>
-  <tr><td>Checksum check of every copy against the card</td><td>&#10003;</td><td>&mdash;</td></tr>
+  <tr><td>Checksum check of every imported file against the card</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td>Clear the card only after every clip is proved copied</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td colspan="3" class="group">Working with the footage</td></tr>
   <tr><td>Star ratings, flags or picks, and keywords or tags on clips</td><td>&#10003;</td><td>&#10003;</td></tr>
