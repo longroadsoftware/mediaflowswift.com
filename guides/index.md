@@ -41,6 +41,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
 | Line up a GoPro, a drone and a phone that all caught the same stop on an RV trip | [Organize RV Trip Footage from Multiple Cameras](/guides/rv-footage-multiple-cameras-mac/) |
 | Sort footage from a national park or hiking trip across several trailheads | [Organize National Park and Hiking Trip Footage](/guides/organize-national-park-hiking-footage-mac/) |
+| Sort footage from a multi-day ski or snowboard trip across several runs | [Organize Ski or Snowboard Trip Footage](/guides/organize-ski-snowboard-trip-footage-on-mac/) |
 | Sort footage from a day of boating or fishing across several launches | [Organize Boating and Fishing Trip Footage](/guides/organize-boating-fishing-footage-on-mac/) |
 | Sort footage from a headcam, a stand camera and a scouting drone across a hunting season | [Organize Hunting Trip Footage](/guides/organize-hunting-trip-footage-on-mac/) |
 | Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
@@ -164,6 +165,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize National Park and Hiking Trip Footage on a Mac](/guides/organize-national-park-hiking-footage-mac/)**
   Import from a phone, an action camera and a drone across several trailheads, tag each trail or park, and keep working through a day with no signal.
+
+- **[How to Organize Footage From a Multi-Day Ski or Snowboard Trip on a Mac](/guides/organize-ski-snowboard-trip-footage-on-mac/)**
+  Import from a phone, a helmet camera and a drone across several days on the mountain, tag each run or mountain, and keep each cold-weather battery swap's card in the same camera folder.
 
 - **[How to Organize Boating and Fishing Trip Footage on a Mac](/guides/organize-boating-fishing-footage-on-mac/)**
   Import from a phone, a bow-mounted action camera and a drone across a season of launches, tag each lake or ramp, and find one trip again by date, place or tag.
