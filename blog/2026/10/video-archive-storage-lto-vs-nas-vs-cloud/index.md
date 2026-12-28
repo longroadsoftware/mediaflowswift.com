@@ -1,5 +1,6 @@
 ---
 layout: post
+noindex: true
 permalink: /blog/2026/10/video-archive-storage-lto-vs-nas-vs-cloud/
 published: "2026-10-21"
 updated: "2026-12-27"
