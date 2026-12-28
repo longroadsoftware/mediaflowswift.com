@@ -6,7 +6,7 @@
   <atom:link href="https://mediaflowswift.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Articles on storing, organizing and archiving video footage: NAS and drive setups, backups, archive tiers, and choosing the right software for the job.</description>
   <language>en-us</language>
-  <lastBuildDate>Sun, 27 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
   <item>
     <title>Backing Up a Trip&#x27;s Footage Without the Mess</title>
     <link>https://mediaflowswift.com/blog/2026/12/trip-footage-without-the-mess/</link>
@@ -45,7 +45,7 @@
     <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/11/sd-card-as-backup/</guid>
     <pubDate>Tue, 03 Nov 2026 12:00:00 +0000</pubDate>
     <category>Storage &amp; Backup</category>
-    <description>Using an SD card as backup for video footage: which speed class and capacity to buy, how to test for fake cards on a Mac, and how to verify every copy.</description>
+    <description>An SD card is fine as a short-term backup, never the only copy. Here&#x27;s the speed class to buy, how to test for a fake card, and how to verify every copy.</description>
   </item>
   <item>
     <title>Old Archive Footage: Where to Find It and How to License It</title>
@@ -53,7 +53,7 @@
     <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/11/old-archive-footage/</guid>
     <pubDate>Mon, 02 Nov 2026 12:00:00 +0000</pubDate>
     <category>Workflow</category>
-    <description>Where to find old archive footage, free or licensed: Library of Congress, National Archives, Prelinger, CriticalPast, Historic Films, and how rights work.</description>
+    <description>The Library of Congress, National Archives and Prelinger offer old footage free. Here&#x27;s what&#x27;s actually public domain, and when you still need a license.</description>
   </item>
   <item>
     <title>Best Mac Video Library App: Photos, Final Cut, Catalogers and Footage Managers Compared</title>
@@ -77,7 +77,7 @@
     <guid isPermaLink="true">https://mediaflowswift.com/blog/2026/10/dailies-workflow-mac/</guid>
     <pubDate>Fri, 30 Oct 2026 12:00:00 +0000</pubDate>
     <category>Workflow</category>
-    <description>A dailies workflow for Mac shooters: organize the day&#x27;s footage, review and pick selects, write a dailies report, and hand off files your editor can open.</description>
+    <description>A dailies workflow runs in a fixed order: verified offload, second copy, organize and review, then the report and hand-off file an editor needs.</description>
   </item>
   <item>
     <title>Does rsync Verify Copied Files? What It Checks and What It Misses</title>

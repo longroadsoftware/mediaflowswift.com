@@ -27,7 +27,7 @@ NAS setups, RAID, archive tiers, backups and what each kind of storage really co
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> &middot; <time datetime="2026-11-03">November 3, 2026</time> &middot; 9 min read</p>
 <h2><a href="/blog/2026/11/sd-card-as-backup/">SD Card as Backup for Video Footage: What to Buy, How to Spot Fakes, and How to Verify Copies</a></h2>
-<p>Using an SD card as backup for video footage: which speed class and capacity to buy, how to test for fake cards on a Mac, and how to verify every copy.</p>
+<p>An SD card is fine as a short-term backup, never the only copy. Here&#x27;s the speed class to buy, how to test for a fake card, and how to verify every copy.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> &middot; <time datetime="2026-10-21">October 21, 2026</time> &middot; 10 min read</p>

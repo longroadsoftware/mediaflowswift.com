@@ -48,12 +48,12 @@ Looking for step-by-step help with the app itself? The [how-to guides](/guides/)
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> &middot; <time datetime="2026-11-03">November 3, 2026</time> &middot; 9 min read</p>
 <h3><a href="/blog/2026/11/sd-card-as-backup/">SD Card as Backup for Video Footage: What to Buy, How to Spot Fakes, and How to Verify Copies</a></h3>
-<p>Using an SD card as backup for video footage: which speed class and capacity to buy, how to test for fake cards on a Mac, and how to verify every copy.</p>
+<p>An SD card is fine as a short-term backup, never the only copy. Here&#x27;s the speed class to buy, how to test for a fake card, and how to verify every copy.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-11-02">November 2, 2026</time> &middot; 10 min read</p>
 <h3><a href="/blog/2026/11/old-archive-footage/">Old Archive Footage: Where to Find It and How to License It</a></h3>
-<p>Where to find old archive footage, free or licensed: Library of Congress, National Archives, Prelinger, CriticalPast, Historic Films, and how rights work.</p>
+<p>The Library of Congress, National Archives and Prelinger offer old footage free. Here&#x27;s what&#x27;s actually public domain, and when you still need a license.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/software/">Choosing Software</a> &middot; <time datetime="2026-11-01">November 1, 2026</time> &middot; 10 min read</p>
@@ -68,7 +68,7 @@ Looking for step-by-step help with the app itself? The [how-to guides](/guides/)
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-30">October 30, 2026</time> &middot; 10 min read</p>
 <h3><a href="/blog/2026/10/dailies-workflow-mac/">Dailies Workflow: Card Offload to Editor Hand-Off on Mac</a></h3>
-<p>A dailies workflow for Mac shooters: organize the day&#x27;s footage, review and pick selects, write a dailies report, and hand off files your editor can open.</p>
+<p>A dailies workflow runs in a fixed order: verified offload, second copy, organize and review, then the report and hand-off file an editor needs.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/software/">Choosing Software</a> &middot; <time datetime="2026-10-29">October 29, 2026</time> &middot; 10 min read</p>
