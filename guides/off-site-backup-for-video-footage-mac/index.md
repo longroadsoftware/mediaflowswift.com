@@ -96,6 +96,7 @@ Not immediately. A drive in transit can still be lost, and you won't know until 
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — keeping track of which numbered drive holds what, on-site or off.
 - [Do Archive Drives Go Bad Sitting on a Shelf? How to Check Yours](/guides/do-archive-drives-go-bad-on-a-shelf/) — why an off-site drive still needs a yearly read-back.
 - [Is My Footage Backed Up? How to Find Video That Lives on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/) — the list that shows which projects still need a second copy, before you worry about a third.
+- [MediaFlowSwift vs Backblaze](/vs/backblaze/) — Backblaze backs up a whole Mac to the cloud for an off-site copy; what it covers and misses next to a checked archive drive.
 
 [All guides](/guides/) — the full list.
 

@@ -116,6 +116,7 @@ If you don't have a database set up yet, Archive to USB offers to make a plain d
 - [MediaFlowSwift vs myLTO](/vs/mylto/) — myLTO archives to LTO tape but, by its own announcement, keeps no database of tapes; MediaFlowSwift keeps a record of what went to each numbered hard drive.
 - [MediaFlowSwift vs Adobe Premiere Pro's Ingest](/vs/premiere-pro-ingest/) — Premiere's Ingest stops at the copy; archiving to a numbered drive is one of the steps MediaFlowSwift adds after it.
 - [Best Mac Video Library App](/blog/2026/11/best-mac-video-library-app/) — Photos, Final Cut Pro, disk catalogers and footage managers compared for footage you already have.
+- [External Hard Drives for Video Storage: A Mac Buyer's Guide](/blog/2026/11/external-hard-drives-for-video-mac/) — which drive to put a number on in the first place, SSD or hard drive, and how to size it.
 
 [All guides](/guides/) — the full list.
 

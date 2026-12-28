@@ -43,7 +43,7 @@ const RELATED = {
   "/vs/offshoot/": ["/guides/organize-youth-sports-game-footage-on-mac/", "/vs/dropbox/", "/guides/offshoot-vs-shotput-pro/", "/vs/stow/"],
   "/vs/shotput-pro/": ["/guides/organize-youth-sports-game-footage-on-mac/", "/guides/offshoot-vs-shotput-pro/", "/vs/stow/"],
   "/vs/silverstack/": ["/guides/321-backup-rule-for-video-footage/", "/vs/dropbox/"],
-  "/guides/two-checked-copies-of-a-card-on-a-mac/": ["/guides/321-backup-rule-for-video-footage/"],
+  "/guides/two-checked-copies-of-a-card-on-a-mac/": ["/guides/321-backup-rule-for-video-footage/", "/guides/time-machine-backup-video-footage-mac/"],
   "/blog/2026/12/trip-footage-without-the-mess/": ["/guides/321-backup-rule-for-video-footage/"],
   "/guides/organize-dash-cam-rv-backup-camera-footage-mac/": ["/guides/organize-trail-wildlife-camera-footage-on-mac/"],
   "/guides/organize-national-park-hiking-footage-mac/": ["/guides/organize-trail-wildlife-camera-footage-on-mac/", "/guides/organize-boating-fishing-footage-on-mac/"],
@@ -58,6 +58,8 @@ const RELATED = {
   "/guides/organize-sony-canon-camera-footage-on-mac/": ["/guides/organize-fujifilm-footage-on-mac/"],
   "/guides/organize-canon-eos-r-footage-on-mac/": ["/guides/organize-nikon-z-camera-footage-on-mac/"],
   "/guides/organize-sony-fx3-fx30-footage-on-mac/": ["/guides/organize-nikon-z-camera-footage-on-mac/"],
+  "/guides/off-site-backup-for-video-footage-mac/": ["/vs/backblaze/"],
+  "/guides/label-and-catalog-archive-drives-for-video/": ["/blog/2026/11/external-hard-drives-for-video-mac/"],
 };
 
 const args = process.argv.slice(2);
