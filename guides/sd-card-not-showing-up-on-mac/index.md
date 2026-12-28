@@ -62,7 +62,7 @@ Open Disk Utility (in Applications → Utilities) and choose View → Show All D
 - The card is listed, but Mount fails: the Mac can reach the card, but can't read what's on it. That's a card problem. Try it in the camera that shot it: if the camera can still play the clips, the card isn't empty, and the steps below still apply.
 - The card isn't listed at all: the Mac can't reach the card. If Step 1 already ruled out the reader and port, the card itself may have failed.
 
-If the card is mounted in Disk Utility but you can't see it in Finder, check Finder → Settings. In General and Sidebar, External disks may be turned off.
+If the card is mounted in Disk Utility but you can't see it in Finder, check Finder → Settings. In General and Sidebar, External disks may be turned off. Once it's mounted, [Where Does My SD Card Show Up on a Mac?](/guides/where-does-my-sd-card-show-up-on-a-mac/) covers the other places to look.
 
 ## Step 3: Once it shows up, copy everything off it first
 
@@ -121,6 +121,7 @@ If Get Info shows space used but you can't find any files, don't format the card
 
 ## Other guides
 
+- [Where Does My SD Card Show Up on a Mac?](/guides/where-does-my-sd-card-show-up-on-a-mac/) — once it does mount, where to actually look for it in Finder, Photos and Disk Utility.
 - [How to Copy Video from an SD Card to a Mac (and Check It All Came Across)](/guides/copy-video-from-sd-card-to-mac/) — once the card mounts, how to copy it and know every file came across.
 - [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/) — warning signs to watch for once a card mounts and reads, but still isn't acting right.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — how to know a copy is good before the card is cleared.
