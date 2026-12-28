@@ -104,9 +104,9 @@ export default {
       });
     }
 
-    // First launch of a new copy of the app (LRS-7627; Mike's decision LRS-7620; the app sends it only after the
-    // person says yes). Always 204, even for junk, so the app has nothing to learn or retry. Only the day's total is
-    // kept; nothing about who sent it.
+    // First launch of a new copy of the app (LRS-7627; Mike's decisions LRS-7620 and LRS-7639; from 1.14 the app
+    // sends it once without asking, listed in Settings > Privacy). Always 204, even for junk, so the app has nothing
+    // to learn or retry. Only the day's total is kept; nothing about who sent it.
     if (path === "/api/first-launch") {
       if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
       try {
