@@ -20,7 +20,11 @@ permalink: /vs/lightroom/
 
 ## What does Lightroom actually do with video?
 
-[Lightroom Classic's Library module](https://helpx.adobe.com/lightroom-classic/desktop/import-photos/photo-video-import-options.html) imports video alongside photos from a camera or card reader, with file renaming and "apply during import" presets available for both. Once imported, clips sit in the catalog with your photos, so you can rate, flag and keyword them the same way, and Lightroom Classic can [preview and scrub video clips](https://helpx.adobe.com/lightroom-classic/help/video-lightroom.html), set a poster frame, and pull a still frame out of a clip. Adobe's own help pages describe this as part of the photo workflow; they do not mention a checksum, a verified copy, or any step that proves a copied file matches the card.
+[Lightroom Classic's Library module](https://helpx.adobe.com/lightroom-classic/desktop/import-photos/photo-video-import-options.html) imports video alongside photos from a camera or card reader, with file renaming and "apply during import" presets available for both. Once imported, clips sit in the catalog with your photos, so you can rate, flag and keyword them the same way, and Lightroom Classic can [preview and scrub video clips](https://helpx.adobe.com/lightroom-classic/help/video-lightroom.html), set a poster frame, and pull a still frame out of a clip. Adobe's own help pages describe this as part of the photo workflow.
+
+## Does Lightroom verify footage copies the way MediaFlowSwift does?
+
+Adobe's help pages for Lightroom Classic's import process do not describe a checksum or any step that proves a copied file matches the original. MediaFlowSwift checks every copy with a SHA-256 checksum and a full read-back from the drive, checking again right before Clear Card deletes anything from the card ([how MediaFlowSwift proves every copy](/proof/)).
 
 ## What does Lightroom do better?
 
