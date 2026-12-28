@@ -73,6 +73,7 @@ Check the folder, not just the top level. Click into DCIM (and PRIVATE, on a Son
 - [SD Card Not Showing Up on Mac? Here's the Fix](/guides/sd-card-not-showing-up-on-mac/) — for a card that won't mount or won't read at all.
 - [How to Copy Video from an SD Card to a Mac (and Check It All Came Across)](/guides/copy-video-from-sd-card-to-mac/) — once the card shows up, how to copy it and know every file made it.
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — where each maker puts its clips, in more detail.
+- [SD Card as Backup for Video Footage](/blog/2026/11/sd-card-as-backup/) — which speed class and capacity to buy, how to spot a fake card, and how to verify every copy.
 
 [All guides](/guides/) — the full list.
 
