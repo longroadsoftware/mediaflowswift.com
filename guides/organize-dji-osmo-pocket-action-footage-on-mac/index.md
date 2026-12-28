@@ -89,7 +89,7 @@ Chips of different kinds must all match, so `camera:osmo cat:broll` finds only t
 
 ## When is the card safe to format?
 
-Use Clear Card, not Finder. Because an Osmo card isn't laid out with a camera-owned clip list, Clear Card falls back to its ordinary rule:
+Use Clear Card, not Finder. Because an Osmo card isn't laid out with a camera-owned clip list, Clear Card falls back to its ordinary rule, the same one a DJI drone's card gets:
 
 > Only the card's DCIM folder is scanned. Nothing else on the card is read or touched.
 

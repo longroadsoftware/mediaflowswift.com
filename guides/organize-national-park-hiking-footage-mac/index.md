@@ -25,7 +25,7 @@ faq:
 ---
 # How to Organize National Park and Hiking Trip Footage on a Mac
 
-To organize footage from a national park or hiking trip on a Mac, import each day's clips in MediaFlowSwift with a camera name for your phone, your action camera and your drone, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and every copy is checked against the card or the phone.
+To organize footage from a national park or hiking trip on a Mac, import each day's clips in MediaFlowSwift with a camera name for your phone, your action camera, your drone, or whatever else you carried, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and every copy is checked against the card or the phone.
 
 Next: what's different about a trip spread across trails and days, how to import from more than one camera, how the folders end up laid out, how to tell one trail or park from another, and what still works once you're out of signal range.
 
@@ -68,7 +68,7 @@ So a summit clip from the drone ends up in a path like `Park Trip 2026/B-roll/Dr
 
 ## How do I keep one trail or park apart from the next?
 
-A multi-day trip through several trails or parks doesn't need its own folder for "day 3" or "the overlook at the top." Tags, dates and place names do that instead, and the search field finds them again. Three things tell one trailhead's footage from another's, and you can use more than one.
+A multi-day trip through several trails or parks doesn't need its own folder for "day 3" or "the overlook at the top." Three things tell one trailhead's footage from another's, and you can use more than one.
 
 The first is the date. Every clip already carries the date it was shot, so `shot:2026-06-10..2026-06-12` finds three days without any tagging.
 
