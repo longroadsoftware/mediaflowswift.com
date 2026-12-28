@@ -1,5 +1,6 @@
 ---
 layout: post
+noindex: true
 permalink: /blog/2026/10/external-hard-drive-organization-for-video/
 published: "2026-10-21"
 updated: "2026-12-27"
