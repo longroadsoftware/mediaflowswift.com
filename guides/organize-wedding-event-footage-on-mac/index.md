@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize Wedding and Event Footage on a Mac"
 description: "Import footage from several cameras at a wedding or event with every copy checked, keep each camera and part of the day apart, and get clips ready fast."
 published: "2026-12-05"
-updated: "2026-12-20"
+updated: "2026-12-28"
 permalink: /guides/organize-wedding-event-footage-on-mac/
 howto_name: "How to import wedding footage from several cameras on a Mac"
 howto_steps:
@@ -127,6 +127,7 @@ Any file no project imported, such as a clip you left out of the import, reads "
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-import a second shooter's card without doubling up on clips already in the project.
 - [How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/) — the same category-and-tag routine for interviews and B-roll, plus finding any answer by what was said.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — the camera-by-camera import and folder routine for any multi-camera event, not just weddings.
+- [How to Keep Two Weddings Shot the Same Day Apart on a Mac](/guides/keep-two-weddings-same-day-apart-mac/) — for a studio booking two couples on the same Saturday, since the date search alone can't tell them apart.
 
 [All guides](/guides/) — the full list.
 
