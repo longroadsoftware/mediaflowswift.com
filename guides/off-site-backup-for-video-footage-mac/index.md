@@ -27,7 +27,7 @@ faq:
 ---
 # How to Get an Off-Site Backup of Your Video Footage on a Mac
 
-To get an off-site backup of your video footage, make and check your first two copies on drives you own, then carry, mail or cloud-sync one of them somewhere a single fire, flood or theft at your edit location can't also reach. MediaFlowSwift makes and checks those first two copies for you; getting one of them off-site is still a step you do yourself, since the app has no cloud backup of its own.
+To get an off-site backup of your video footage, make and check your first two copies on drives you own, then carry or mail one of those drives, or copy the project to your own cloud account, somewhere a single fire, flood or theft at your edit location can't also reach. MediaFlowSwift makes and checks those first two copies for you; getting one of them off-site is still a step you do yourself, since the app has no cloud backup of its own.
 
 Next: what off-site actually means, why cloud storage is one option and not the only one, and how to check a drive is still good once it's travelled and come back.
 
