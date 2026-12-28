@@ -57,6 +57,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Keep one camera's dives apart with tags, since there's no GPS underwater | [Organize Scuba Diving and Underwater Footage](/guides/organize-underwater-scuba-diving-footage-on-mac/) |
 | Keep a wedding or event shoot's cameras and parts of the day apart | [Organize Wedding and Event Footage](/guides/organize-wedding-event-footage-on-mac/) |
 | Keep a main camera, a GoPro and a drone apart at any multi-camera event | [Organize Multi-Camera Event Footage](/guides/multi-camera-event-footage-workflow/) |
+| Keep two weddings booked for the same Saturday from mixing together | [Keep Two Weddings the Same Day Apart](/guides/keep-two-weddings-same-day-apart-mac/) |
 | Keep a listing's rooms, cameras and audio recorder apart | [Organize Real Estate and Airbnb Footage](/guides/organize-real-estate-airbnb-listing-footage-on-mac/) |
 | Keep an interview subject's answers apart from B-roll, and find any quote later | [Organize Documentary Interview Footage](/guides/organize-documentary-interview-footage-on-mac/) |
 | Pull the few minutes worth clipping out of a multi-hour stream recording | [Organize Livestream and VOD Footage](/guides/organize-livestream-vod-footage-on-mac/) |
@@ -208,6 +209,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/)**
   Import a main camera, a GoPro and a drone from one event with every copy checked, keep each camera in its own folder, then line them up with Audio Sync for a multicam edit.
+
+- **[How to Keep Two Weddings Shot the Same Day Apart on a Mac](/guides/keep-two-weddings-same-day-apart-mac/)**
+  A project for each couple, or a tag in a shared database, keeps two Saturday weddings from mixing, since the date search alone can't tell them apart.
 
 - **[How to Organize a Weekend of Youth Sports Game Footage on a Mac](/guides/organize-youth-sports-game-footage-on-mac/)**
   Import from several parents' phones and a camcorder with every copy checked, keep each game apart, and find one kid's plays fast by name.
