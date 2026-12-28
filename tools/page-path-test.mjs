@@ -51,7 +51,7 @@ const RELATED = {
   "/vs/backblaze/": ["/vs/time-machine/"],
   "/vs/time-machine/": ["/guides/time-machine-backup-video-footage-mac/", "/vs/backblaze/", "/vs/chronosync/"],
   "/guides/time-machine-backup-video-footage-mac/": ["/vs/time-machine/"],
-  "/guides/321-backup-rule-for-video-footage/": ["/blog/2026/12/trip-footage-without-the-mess/"],
+  "/guides/321-backup-rule-for-video-footage/": ["/blog/2026/12/trip-footage-without-the-mess/", "/vs/backblaze/"],
   "/guides/organize-trail-wildlife-camera-footage-on-mac/": ["/guides/organize-dash-cam-rv-backup-camera-footage-mac/", "/guides/organize-national-park-hiking-footage-mac/", "/guides/organize-hunting-trip-footage-on-mac/"],
   "/vs/freefilesync/": ["/vs/chronosync/"],
   "/guides/organize-rv-trip-footage-on-mac/": ["/guides/organize-boating-fishing-footage-on-mac/"],
@@ -63,6 +63,8 @@ const RELATED = {
   "/guides/organize-sony-fx3-fx30-footage-on-mac/": ["/guides/organize-nikon-z-camera-footage-on-mac/"],
   "/guides/off-site-backup-for-video-footage-mac/": ["/vs/backblaze/"],
   "/guides/label-and-catalog-archive-drives-for-video/": ["/blog/2026/11/external-hard-drives-for-video-mac/"],
+  "/guides/do-archive-drives-go-bad-on-a-shelf/": ["/guides/safe-to-delete-raw-footage-mac/"],
+  "/vs/postlab/": ["/vs/frame-io/"],
 };
 
 const args = process.argv.slice(2);

@@ -83,6 +83,7 @@ To find out whether an archive drive still holds its files, use Drive Checkup. I
 - [Is My Footage Backed Up? How to Find Video That Lives on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/): the list that shows which projects still need a second copy.
 - [Do Archive Drives Go Bad Sitting on a Shelf? How to Check Yours](/guides/do-archive-drives-go-bad-on-a-shelf/): why a second or third copy still needs a yearly read-back.
 - [How to Back Up Drone Footage Without Cloud Storage on a Mac](/guides/back-up-drone-footage-without-cloud-storage/): the same two checked copies and one off-site leg, for a day of drone flights.
+- [MediaFlowSwift vs Backblaze](/vs/backblaze/): what a whole-Mac cloud backup covers for footage, and where it stops once a drive is archived and put on a shelf.
 - [Backing Up a Trip's Footage Without the Mess](/blog/2026/12/trip-footage-without-the-mess/): where 3-2-1 fits once the trip's cards are copied and the day folders are in place.
 
 [All guides](/guides/): the full list.
