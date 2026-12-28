@@ -14,12 +14,12 @@ items: [{"title": "How to Find All Video Files on Mac (and Verify Them)", "url":
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/organization/">Footage Organization</a> &middot; <time datetime="2026-10-31">October 31, 2026</time> &middot; 9 min read</p>
 <h2><a href="/blog/2026/10/find-all-video-files-on-mac/">How to Find All Video Files on Mac (and Verify Them)</a></h2>
-<p>Finder misses GoPro, BRAW and drone footage. Find all video files on a Mac with Spotlight and Terminal, then verify copies before deleting anything.</p>
+<p>Finder&#x27;s Kind is Movie search can miss .braw, .r3d, .mxf and .360 files, AVCHD folders, and clips inside Photos or Final Cut. Here&#x27;s how to find them.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-30">October 30, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/dailies-workflow-mac/">Dailies Workflow: Card Offload to Editor Hand-Off on Mac</a></h2>
-<p>A dailies workflow for Mac shooters: organize the day&#x27;s footage, review and pick selects, write a dailies report, and hand off files your editor can open.</p>
+<p>A dailies workflow runs in a fixed order: verified offload, second copy, organize and review, then the report and hand-off file an editor needs.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/software/">Choosing Software</a> &middot; <time datetime="2026-10-29">October 29, 2026</time> &middot; 10 min read</p>
@@ -29,12 +29,12 @@ items: [{"title": "How to Find All Video Files on Mac (and Verify Them)", "url":
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-28">October 28, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/rsync-verify-copied-files/">Does rsync Verify Copied Files? What It Checks and What It Misses</a></h2>
-<p>rsync checks the files it copies — but skips unchanged ones and never rereads the copy. Here's what it misses, and the shasum fix for Mac.</p>
+<p>rsync checks what it sends, but never rereads the finished copy from the drive. Here&#x27;s what it misses, and the shasum fix for Mac.</p>
 </article>
 <article class="post-card">
-<p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-27">October 27, 2026</time> &middot; 9 min read</p>
+<p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-27">October 27, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/clear-memory-card-without-losing-footage/">How to Clear a Memory Card Without Losing Footage</a></h2>
-<p>Copy, verify, then format — the safe order to clear a memory card. In-camera steps for Sony, GoPro and DJI, plus recovery if you format too soon.</p>
+<p>Delete and quick format only hide your footage. It stays recoverable until something overwrites it. How to clear a card safely on Sony, GoPro and DJI.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-26">October 26, 2026</time> &middot; 10 min read</p>
@@ -44,7 +44,7 @@ items: [{"title": "How to Find All Video Files on Mac (and Verify Them)", "url":
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-25">October 25, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/cant-find-video-files-on-sd-card/">Can&#x27;t Find Video Files on SD Card? Why Footage Hides and Where to Look</a></h2>
-<p>Can&#x27;t find video files on an SD card? See where Sony, Canon, Nikon, GoPro and DJI cameras save clips, how to search a card, and what to do if it&#x27;s damaged.</p>
+<p>Sony hides video in PRIVATE/M4ROOT/CLIP, not DCIM. See the exact folder for Canon, Nikon, GoPro and DJI too, and what to do if a card still shows nothing.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/organization/">Footage Organization</a> &middot; <time datetime="2026-10-24">October 24, 2026</time> &middot; 9 min read</p>
@@ -54,17 +54,17 @@ items: [{"title": "How to Find All Video Files on Mac (and Verify Them)", "url":
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/software/">Choosing Software</a> &middot; <time datetime="2026-10-23">October 23, 2026</time> &middot; 9 min read</p>
 <h2><a href="/blog/2026/10/digital-asset-management-for-video-production/">Digital Asset Management for Video Production: What It Means on a Mac</a></h2>
-<p>Digital asset management for video production explained: DAM vs MAM vs footage managers, what a video catalog tracks, and how it fits shoot to archive.</p>
+<p>Digital asset management, media asset management, footage manager. The names overlap, so here&#x27;s what each one actually tracks, from shoot to archive.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-22">October 22, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/checksum-verification-before-erasing-card/">Checksum Verification: Prove Your Card Copy Before Erasing</a></h2>
-<p>Checksum verification for video: how SHA-256, MD5 and xxHash prove a card copy, how to check one on a Mac, and what a failed check means.</p>
+<p>A finished copy in Finder isn&#x27;t proof it&#x27;s right. Here&#x27;s how a checksum proves every byte matches before you erase the card.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> &middot; <time datetime="2026-10-21">October 21, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/video-archive-storage-lto-vs-nas-vs-cloud/">Video Archive Storage: LTO vs NAS vs Cloud, With Real Five-Year Costs</a></h2>
-<p>Video archive storage compared: five-year cost per TB and restore times for LTO tape, NAS, drives and cloud, using October 2026 prices in US dollars.</p>
+<p>Hard drives, NAS, LTO tape or cloud: what 50 TB of footage actually costs to archive for five years, with real October 2026 prices.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> &middot; <time datetime="2026-10-21">October 21, 2026</time> &middot; 11 min read</p>
@@ -74,12 +74,12 @@ items: [{"title": "How to Find All Video Files on Mac (and Verify Them)", "url":
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/organization/">Footage Organization</a> &middot; <time datetime="2026-10-21">October 21, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/external-hard-drive-organization-for-video/">External Hard Drive Organization for Video Creators</a></h2>
-<p>How to organize an external hard drive for video: a folder tree, naming rules, the right Mac file system, verified card offloads and safe backups.</p>
+<p>Start each shoot with 01-cards for untouched offloads, then 02-selects, 03-project, 04-proxies and 05-exports. Plus naming, file systems and backups.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/software/">Choosing Software</a> &middot; <time datetime="2026-10-21">October 21, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/evaluating-video-file-management-software/">Evaluating Video File Management Software: A Pass/Fail Checklist for Mac</a></h2>
-<p>A pass/fail checklist for video file management software on Mac: test verified offloads, drive tracking, search and relinking, then compare the main tools.</p>
+<p>Offload a full card, move a clip, eject a drive, then search without the file name. Five pass/fail tests for video file management software on a Mac.</p>
 </article>
 </div>
 

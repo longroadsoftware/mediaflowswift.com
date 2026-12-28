@@ -12,6 +12,9 @@ tools/import-guide.py keeps in _data/manual_dates.json. For every page:
 - every item (each object of a block, and each item of an @graph) has @context (https://schema.org) and @type;
 - a FAQPage has at least one Question, each with a non-empty name and an Answer with non-empty text;
 - no more than one FAQPage on a page (the page's own block and the layout's faq list would make two);
+- a HowTo has a name and at least one HowToStep, and every step's text is on the page itself (a numbered list item
+  word for word in the page's Markdown source, read without its ** bold markers as kramdown shows it; kramdown's
+  curly quotes on the rendered page aside), so the structured data never says something a reader can't see;
 - an Article (or TechArticle, BlogPosting) has datePublished and dateModified as YYYY-MM-DD, modified not before
   published;
 - a manual page has such an Article (a noindex forward from a renamed chapter is skipped).
@@ -82,7 +85,7 @@ def render(text, ctx):
         out = []
         for i, item in enumerate(items):
             body = re.sub(r"{% unless forloop\.last %}(.*?){% endunless %}", "" if i == len(items) - 1 else r"\1", m.group(3), flags=re.S)
-            out.append(render(body, {**ctx, m.group(1): item}))
+            out.append(render(body, {**ctx, m.group(1): item, "forloop": {"index": i + 1}}))
         return "".join(out)
     text = re.sub(r"{% for (\w+) in ([\w.]+) %}(.*?){% endfor %}", loop, text, flags=re.S)
     text = re.sub(r"{% if (.*?) %}(.*?)(?:{% else %}(.*?))?{% endif %}",
@@ -112,6 +115,22 @@ def check_faq(rel, faq):
             problems.append(f"{rel}: FAQPage question {n} needs @type Question and a non-empty name")
         if not isinstance(answer, dict) or answer.get("@type") != "Answer" or not str(answer.get("text", "")).strip():
             problems.append(f"{rel}: FAQPage question {n} needs an Answer with non-empty text")
+
+
+def check_howto(rel, howto, body):
+    steps = howto.get("step")
+    if not str(howto.get("name", "")).strip():
+        problems.append(f"{rel}: HowTo needs a non-empty name")
+    if not isinstance(steps, list) or not steps:
+        problems.append(f"{rel}: HowTo has no steps")
+        return
+    seen = body.replace("**", "")  # the page as a reader sees it: kramdown shows **bold** without the asterisks
+    for n, step in enumerate(steps, 1):
+        text = str(step.get("text", "")).strip() if isinstance(step, dict) else ""
+        if not isinstance(step, dict) or step.get("@type") != "HowToStep" or not text:
+            problems.append(f"{rel}: HowTo step {n} needs @type HowToStep and non-empty text")
+        elif not re.search(r"^\s*\d+\. " + re.escape(text) + r"\s*$", seen, re.M):
+            problems.append(f"{rel}: HowTo step {n} is not a numbered list item on the page: {text!r}")
 
 
 def check_article(rel, article):
@@ -153,7 +172,7 @@ for section in SECTIONS:
                 # The layouts put their JSON-LD in the head; only the head's Liquid is simple enough to fill in here.
                 page = render(layout.split("</head>")[0], ctx) + body
             else:
-                page = text
+                page = body = text
             checked += 1
             found = SCRIPT.findall(page)
             if not found:
@@ -180,6 +199,8 @@ for section in SECTIONS:
                     if item.get("@type") == "FAQPage":
                         faqs += 1
                         check_faq(rel, item)
+                    if item.get("@type") == "HowTo":
+                        check_howto(rel, item, body)
             if section == "manual" and not articles:
                 problems.append(f"{rel}: no Article JSON-LD")
             if faqs > 1:

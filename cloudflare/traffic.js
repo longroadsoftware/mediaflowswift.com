@@ -247,13 +247,28 @@ export function carryParams(url, landing) {
   return p.toString();
 }
 
-export function rewriteLinks(resp, params) {
-  if (!params) return resp;
+/** On a guide, what its links to the download page carry when nothing better is known (LRS-9690): the guide itself,
+    so a download can be counted against it. A visitor with a real source (an ad, a search engine, YouTube...) keeps
+    that source: "" here. `params` is what carryParams gave. */
+export function guideParams(path, params) {
+  const guide = path.match(/^\/guides\/([a-z0-9-]+)\/(index\.html)?$/);
+  const src = new URLSearchParams(params).get("src");
+  if (!guide || (src && src !== "direct")) return "";
+  return new URLSearchParams({ src: clean(`guide-${guide[1]}`, 60), med: "guide" }).toString();
+}
+
+const isDownloadPage = (href) => new URL(href, "https://mediaflowswift.com/").pathname === "/download.html";
+
+/** Adds `params` to every internal page link; links to the download page get `downloadParams` instead, if given. */
+export function rewriteLinks(resp, params, downloadParams = "") {
+  if (!params && !downloadParams) return resp;
   return new HTMLRewriter()
     .on("a[href]", {
       element(el) {
         const href = el.getAttribute("href");
-        if (isPageLink(href)) el.setAttribute("href", tagHref(href, params));
+        if (!isPageLink(href)) return;
+        const add = (downloadParams && isDownloadPage(href)) ? downloadParams : params;
+        if (add) el.setAttribute("href", tagHref(href, add));
       },
     })
     .transform(resp);
@@ -263,7 +278,18 @@ export async function stats(db, days) {
   const n = Math.min(Math.max(parseInt(days, 10) || 7, 1), 400);
   const since = new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
   const v = await db.prepare(`SELECT day, site, who, source, medium, campaign, landing, country, device, n FROM visits WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all();
-  const d = await db.prepare(`SELECT day, site, who, source, medium, campaign, country, device, n FROM downloads WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all();
+  // Downloads: the old table (no browser/os, "" here) plus downloads_v2 once Hermes has run its migration (LRS-8983).
+  const cols = "day, site, who, source, medium, campaign, country, device";
+  const d = await db.prepare(
+    `SELECT ${cols}, browser, os, n FROM downloads_v2 WHERE day >= ?1
+     UNION ALL SELECT ${cols}, '' AS browser, '' AS os, n FROM downloads WHERE day >= ?1 ORDER BY day, n DESC`
+  ).bind(since).all()
+    // UNION ALL, not GROUP BY: lrs-downloads writes only one of the two tables at a time, so no row is counted twice.
+    // Only a missing downloads_v2 falls back; any other error is real and is passed on.
+    .catch((e) => {
+      if (!/no such table: downloads_v2/.test(String(e && e.message))) throw e;
+      return db.prepare(`SELECT ${cols}, '' AS browser, '' AS os, n FROM downloads WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all();
+    });
   // Until Hermes runs the launches migration on lrs-traffic, the table is missing: report none rather than fail.
   const l = await db.prepare(`SELECT day, who, version, source, n FROM launches WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all()
     .catch(() => ({ results: [] }));

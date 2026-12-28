@@ -17,17 +17,36 @@ Prepare for YouTube works on the finished video you exported from your editor, n
 
 1. Choose Workflow → Prepare for YouTube…
 2. Click Choose Video… and pick the exported video. MediaFlow shows its length and format. The file is only read; it is never changed and never sent anywhere
-3. Click Transcribe, and allow speech recognition the first time macOS asks. A long video takes a few minutes. The line under the button says whether the audio stays on this Mac
-4. At the top of Your brief, choose your channel from the Channel menu, or None. The first time, click Save as New… and describe your channel once: see Your Channel’s Voice under The SEO Agent. A new video starts with the channel you chose last
-5. Fill in the rest of Your brief with what only you know about this video: who it is for, the tone for this video if it differs from the channel’s, and anything the description must include, one item per line, such as credits or a call to action. Under those, say what to say: the story of this video, the points to cover, and corrections for anything said wrong on camera; see What to Say under The SEO Agent. Each is a box under its name, with a grey example in it until you type; the example is never saved or sent
-6. Under Links under the description, add this video’s links: the products in it, the guests featured and related videos. See Links Under the Description, below
-7. Click Write with the SEO Agent. See The SEO Agent for what it does and what it sends. If a title, description or tags are already there, MediaFlow asks before replacing them
-8. Edit anything you like. Click one of the other titles to use it instead. The checklist updates as you type
-9. Click Open YouTube Studio… and upload the video there, with any title for now. Then click Apply to the Video I Uploaded…, confirm the video in the sheet, and click Apply. Or click Copy Title, Copy Description and Copy Tags in turn, or the small Copy beside each field, and paste each into the upload page; the links and chapters are added to the end of the description when you copy it
+3. Click Transcribe, and allow speech recognition the first time macOS asks. A long video takes a few minutes. The line under the button says whether the audio stays on this Mac. The Lines row shows how many lines the transcript has
+4. Click View and Edit Transcript… and read the transcript. Fix the words the speech recognition got wrong, then click Save. The agent writes from these words, and they go to YouTube as captions. See Fix the Transcript, below
+5. At the top of Your brief, choose your channel from the Channel menu, or None. The first time, click Save as New… and describe your channel once: see Your Channel’s Voice under The SEO Agent. A new video starts with the channel you chose last
+6. Fill in the rest of Your brief with what only you know about this video: who it is for, the tone for this video if it differs from the channel’s, and anything the description must include, one item per line, such as credits or a call to action. Under those, say what to say: the story of this video, the points to cover, and corrections for anything said wrong on camera; see What to Say under The SEO Agent. Each is a box under its name, with a grey example starting “e.g.” in it until you type; the example is never saved or sent
+7. Under Links under the description, add this video’s links: the products in it, the guests featured and related videos. See Links Under the Description, below
+8. Click Write with the SEO Agent. See The SEO Agent for what it does and what it sends. If a title, description or tags are already there, MediaFlow asks before replacing them
+9. Edit anything you like. Click one of the other titles to use it instead. The checklist updates as you type
+10. Click Open YouTube Studio… and upload the video there, with any title for now. Then click Apply to the Video I Uploaded…, confirm the video in the sheet, and click Apply. Or click Copy Title, Copy Description and Copy Tags in turn, or the small Copy beside each field, and paste each into the upload page; the links and chapters are added to the end of the description when you copy it
 
 Open YouTube Studio… only opens a page in your browser, when you click it; MediaFlow sends nothing. Apply needs a YouTube sign-in: with MediaFlowSwift’s own Google sign-in there is nothing to set up, or use a Google Cloud project of your own (see Setting Up Your Google Client). The Upload tab, last of the tabs and marked advanced, is a separate, optional path: it sends the video from MediaFlow, with the visibility and publish time you choose. See Uploading to YouTube.
 
-Your draft is saved in the project’s folder, in Publish/publish-draft.json, a moment after each change and when you close the window. It moves, archives and restores with the project. A project that has not been saved yet has no folder, and the window says the draft cannot be kept until it has one. Choosing a different video clears the transcript, the chapters and the thumbnail’s frame, because they belong to the video they came from.
+Your draft is saved in the project’s folder, in Publish/publish-draft.json, a moment after each change and when you close the window. To close the window, click Done or press Cmd+Return. Return on its own never closes it: it ends typing in a one-line field, and starts a new line in a box of several lines. It moves, archives and restores with the project. A project that has not been saved yet has no folder, and the window says the draft cannot be kept until it has one. Choosing a different video clears the transcript, the chapters and the thumbnail’s frame, because they belong to the video they came from. If you have corrected the transcript, MediaFlow asks first.
+
+### Fix the Transcript
+
+The agent writes the title, description and chapters from the transcript, and Apply sends the transcript to YouTube as captions. Speech recognition mishears names, places and technical words, such as Shawn for Sean, and a word it got wrong can end up in public. So read the transcript before you click Write with the SEO Agent. Click View and Edit Transcript…, beside Transcribe Again. The transcript opens in a window of its own, titled with the video’s name, so Prepare for YouTube stays in view beside it. You can resize the window, and it remembers its size. Clicking the button again brings the window to the front.
+
+Each line starts with its time in the video, such as [4:10], then the words said at that time. Change the words as you would in any text: select, copy, cut, paste, undo and redo all work, Return starts a new line, and while this window is in front Cmd+F finds a word in the transcript. Leave the times as they are, because a line keeps its place in the video by its time; times can’t be changed in this window. A line whose time you remove joins the line above it, so several lines pasted under a line stay with that line. A line with no words left is removed.
+
+- Replace All — most mistakes repeat through a whole video. Type the wrong word in Find and the right one in Replace with, such as Shawn and Sean, and click Replace All. It changes every whole word that matches, capitals included: Shawn does not change shawn or Shawns. The window says how many it replaced
+- Next Unsure Line — lines the speech recognition was not sure of are marked in light yellow until you correct them, and the button goes to the next one, so you know where to look first. A transcript may have none marked; read it all the same
+- Save — writes the corrected transcript into the draft straight away. From then on the agent writes from the corrected words, Apply sends them as captions, and the Lines row in Prepare for YouTube says Edited
+- Revert — goes back to the saved transcript
+- Copy All and Export… — Copy All copies the whole transcript as the window shows it. Export… saves it as SubRip subtitles (.srt), WebVTT subtitles (.vtt) or plain text with timecodes (.txt)
+
+Nothing changes until you click Save. While the window has changes that are not saved, Prepare for YouTube says so, because the agent and the captions use the saved words. If you close the window with changes not saved, MediaFlow asks whether to save them. The window closes when you click Done in Prepare for YouTube, and asks the same. While the agent is writing, or other work is under way in Prepare for YouTube, the transcript can’t be changed or saved until that has finished; what you typed before stays in the window. In a project that can only be read, the window shows the transcript and you can copy or export it, but not change it.
+
+Transcribe Again replaces the transcript and your corrections, so MediaFlow asks first once you have corrected it. Choosing a different video asks the same. To keep a copy of the corrected words, use Export… first.
+
+Fixing the transcript is not the same as Corrections in Your brief. Fix the transcript when the speech recognition wrote down a word you did not say. Use Corrections when you said the wrong thing on camera, such as Pine Lake for Cedar Lake: the transcript then has what you said, and the correction tells the agent the right fact. See What to Say under The SEO Agent.
 
 ### Links Under the Description
 
@@ -68,7 +87,7 @@ Apply signs in to YouTube as the Upload tab does. Turn on Sending to YouTube in 
 MediaFlow reads the video first and writes back what it read with only these changed: the title, the description with the chapters at its end, and the tags; the category too, if you tick it in the sheet. Tags you did not prepare are not cleared: with none in the draft, the video keeps its own. YouTube replaces every detail of a part it is sent, so reading first is what keeps the rest, such as the video’s default language, exactly as it was. The visibility, publish time and made-for-kids answer are sent only when you change the visibility in the sheet, and then the made-for-kids answer already on the video goes back as it was. The recording date is set only if you tick it. Nothing else on the video is sent: not the end screens, cards, playlists, comments, monetisation or translations, and MediaFlow never deletes a video, a comment or a rating.
 
 - The thumbnail: the frame and words from the Thumbnail tab, exactly as Export Thumbnail would make them. It replaces the video’s current thumbnail, including one you uploaded in YouTube Studio; the picture beside each video in the sheet is the current one. YouTube accepts custom thumbnails only from a channel verified by phone (youtube.com/verify); if it refuses, MediaFlow says so, and the words are still on the video
-- The captions: the transcript, line by line with its timings, as a caption track named MediaFlowSwift, in the language the transcript was made in, which is this Mac’s. The next Apply replaces that track; a track anybody added in YouTube Studio, or YouTube’s own automatic captions, is never touched. YouTube takes captions only once it has finished processing the video: if it refuses, wait a few minutes and click Apply again with only the captions ticked
+- The captions: the transcript, with any corrections you saved in its window, line by line with its timings, as a caption track named MediaFlowSwift, in the language the transcript was made in, which is this Mac’s. The next Apply replaces that track; a track anybody added in YouTube Studio, or YouTube’s own automatic captions, is never touched. YouTube takes captions only once it has finished processing the video: if it refuses, wait a few minutes and click Apply again with only the captions ticked
 - Read what the agent wrote before you apply it: a wrong name in a title is your name on a mistake
 
 ### Afterwards
@@ -103,7 +122,7 @@ The window shows each pass as it happens, whether the model is thinking or writi
 
 ### Your Channel’s Voice
 
-Every video on a channel is written the same way: who you are, how you talk, the segments you always do, the sign-off and the hashtags. Save that once as a channel voice and the agent writes every video in it. Click Save as New… at the top of Your brief, give the channel a name, and fill in what applies; every box but the name can be left empty. Edit… changes the voice chosen, for every video that uses it the next time it is written. Voices are kept on this Mac, for every project, in Channel Voices in MediaFlowSwift’s Application Support folder.
+Every video on a channel is written the same way: who you are, how you talk, the segments you always do, the sign-off and the hashtags. Save that once as a channel voice and the agent writes every video in it. Click Save as New… at the top of Your brief, give the channel a name, and fill in what applies; every box but the name can be left empty. Cmd+Return saves, as the button at the bottom of the sheet does; Return on its own does not, so the sheet stays open while you fill it in. Edit… changes the voice chosen, for every video that uses it the next time it is written. Voices are kept on this Mac, for every project, in Channel Voices in MediaFlowSwift’s Application Support folder.
 
 - Who we are — one or two sentences about the people on camera
 - How we talk — the channel’s usual tone. Tone for this video, in the brief, takes its place for one video
@@ -129,7 +148,7 @@ Write a correction as we said this; it’s that, or this → that, or this shoul
 
 ### Which Model
 
-The agent uses the model chosen under Writing for YouTube in Settings › Analysis: the model on this Mac, or Claude, ChatGPT or Gemini with your own API key. That is its own choice, apart from the model that sorts clips: writing reads text only, so it needs no model that sees pictures, and you can sort on this Mac and write with a paid provider, or the other way round. After an update from an earlier version it starts as the model you used before, until you change it. A paid provider writes noticeably better than a small model on this Mac, takes about a minute, and costs a few cents for a video. The model on this Mac is free and private but slow: allow ten to twenty minutes for a video, and longer for a long one, because the model reads the whole transcript before it writes and a slower Mac takes longer to read it. The window shows which pass it is on and the time so far. A small model sometimes cannot finish the revision. When that happens you get the latest draft, the window says so, and the checklist shows what is left to fix. The daily spending limit in Settings › Analysis applies, and the agent stops before a request that would pass it.
+The agent uses the model chosen under Writing for YouTube in Settings › Analysis: the model on this Mac, or Claude, ChatGPT or Gemini with your own API key. That is its own choice, apart from the model that sorts clips: writing reads text only, so it needs no model that sees pictures, and you can sort on this Mac and write with a paid provider, or the other way round. After an update from an earlier version it starts as the model you used before, until you change it. A paid provider writes noticeably better than a small model on this Mac, takes about a minute, and costs a few cents for a video. The model on this Mac is free and private. On a recent Mac with Apple silicon it takes about a minute for a video. On an older Mac, or a Mac with an Intel processor, it is much slower: allow half an hour or more for a long video, because the model reads the whole transcript before it writes and a slower Mac takes longer to read it. The window shows which pass it is on and the time so far. A small model sometimes cannot finish the revision. When that happens you get the latest draft, the window says so, and the checklist shows what is left to fix. The daily spending limit in Settings › Analysis applies, and the agent stops before a request that would pass it.
 
 If the model doesn’t answer, the window says which model it asked and what to do next. A pass has no time limit while the model is still thinking or writing: the agent gives up only when the model goes quiet, saying nothing for a minute, or before its first word, while it reads the transcript, for two minutes, or at least five with the model on this Mac, and longer for a long transcript, which a slower Mac takes longer to read. Gemini answers all at once rather than as it writes, so with Gemini each pass has three minutes. A thinking model on this Mac, such as qwen3-vl:8b, thinks at length before every answer, so a video takes many times longer: choose its instruct edition, such as qwen3-vl:8b-instruct, under Writing for YouTube in Settings › Analysis. If you choose the thinking edition of Qwen 3-VL there, a warning under Model says so, and the list of models on this Mac marks the other models that think first. To know before you start, click Test under Writing for YouTube: it asks the model one short question and says how quickly it answered, or that it thinks before every answer and which model to choose instead.
 
@@ -139,7 +158,7 @@ With the model on this Mac, nothing leaves it. If you have pointed the local mod
 
 This is off until you turn it on. In Settings › Privacy, switch on “A model that writes your YouTube title, description and tags”. While it is off and a paid provider is chosen, Write with the SEO Agent tells you where the switch is and sends nothing. Under the switch, Now says which provider and model writing is set to at the moment.
 
-> **Warning:** Read what it writes before you publish it. The agent works from a transcript, and speech recognition mishears names, places and technical words. A wrong name in a title is your name on a mistake.
+> **Warning:** Read what it writes before you publish it. The agent works from a transcript, and speech recognition mishears names, places and technical words. A wrong name in a title is your name on a mistake. Fix those words in the transcript before the agent writes: see Fix the Transcript under Preparing a Video for YouTube.
 
 Writing with the agent is part of Studio Pro; see Plans and Pricing. The plan puts no monthly limit on it: a paid provider bills your own account, within the daily spending limit you set, and a model on this Mac costs nothing.
 
@@ -156,7 +175,7 @@ The checklist beside the editor runs on whatever is in the fields, whether you o
 - Title — not empty, and no more than 100 characters
 - Description — not empty, and no more than 5,000 characters, links and chapters included
 - The characters &lt; and > — YouTube does not accept them in a title or a description
-- Your brief — every line under Must include appears in the description, word for word
+- Your brief — every line under Must include appears in the description, word for word. The agent is told to write each one only once; if it writes one again anyway, as a sentence or a line of its own, MediaFlow keeps the first and takes the other out
 - Links — every link under Links, and in the channel voice, has a web address that starts with https:// or http://, then a site name with a dot in it, with no spaces, &lt; or >. One that cannot be used is left out of the description
 - Corrections — the wrong words from a line under Corrections are not in the title or the description, chapters included, except your channel’s sign-off and hashtags at the end, which MediaFlow adds itself
 - Chapters — the first starts at 0:00, there are at least three, none is shorter than 10 seconds, and none starts after the video ends. If any of these fails, YouTube shows no chapters at all
@@ -216,6 +235,8 @@ The frame, the words and their style are saved with your draft, so reopening the
 
 See also: [Preparing a Video for YouTube](#preparing-a-video-for-youtube), [The SEO Agent](#the-seo-agent)
 
+<div id="a-private-copy-for-review"></div>
+
 ## Uploading to YouTube
 
 *Advanced and optional: send the finished video to your channel from the Upload tab, with the visibility and time you choose. Uploading in YouTube Studio, then Apply, stays the main way to publish.*
@@ -225,6 +246,8 @@ See also: [Preparing a Video for YouTube](#preparing-a-video-for-youtube), [The 
 The Upload tab is the advanced, optional path. Uploading goes through the Google project you signed in through, MediaFlowSwift’s own or yours if you use your own Google Cloud project. Since 2 November 2026 Google no longer holds uploads from a project that has not passed its audit Private: the video goes up with the visibility and publish time you choose. Google says your account’s own settings can still make an upload start Private; the Results tab shows the visibility YouTube really gave it.
 
 The public video is uploaded in YouTube Studio. Click Open YouTube Studio… in the Into YouTube Studio strip above the tabs of Prepare for YouTube, upload the file there, and paste in the title, description and tags that Copy puts on the clipboard. See Preparing a Video for YouTube.
+
+<div id="sending-the-private-copy"></div>
 
 ### Sending the Video
 
@@ -237,6 +260,8 @@ Uploading is off until you turn it on. Turn on Sending to YouTube in Settings �
 5. Choose the category. Turn on Send the thumbnail from the Thumbnail tab if you made one; left off, YouTube picks a frame itself
 6. Deal with anything listed in red. An upload does not start while the checklist on the Words tab has something that must be fixed
 7. Click Upload to YouTube…. MediaFlow shows what is going, how large it is and the visibility you asked for. Click Upload to send it
+
+<div id="if-your-uploads-come-out-private"></div>
 
 ### If an Upload Comes Out Private
 
@@ -272,7 +297,7 @@ An unfinished upload belongs to the Google account that began it. If you have si
 
 ### What Is Kept
 
-- Your sign-in is kept in the Keychain, never in a file. Sign Out forgets it, forgets any unfinished upload, and asks Google to cancel the permission. To add a permission or choose another account, use Sign In Again… instead, which keeps them. When an unfinished upload from about the last week is kept, in this project or another, Sign Out asks first and says how many would have to start again from the beginning; Cancel keeps them. Older ones are not counted: YouTube lets an unfinished upload go after about a week. If both YouTube switches are off in Settings › Privacy, Google is not contacted: MediaFlow says so, and you can remove it yourself at myaccount.google.com/permissions
+- Your sign-in is kept in the Keychain: never in a file, the shared database, MediaFlow’s log or a problem report. Sign Out forgets it, forgets any unfinished upload, and asks Google to cancel the permission. To add a permission or choose another account, use Sign In Again… instead, which keeps them. When an unfinished upload from about the last week is kept, in this project or another, Sign Out asks first and says how many would have to start again from the beginning; Cancel keeps them. Older ones are not counted: YouTube lets an unfinished upload go after about a week. If both YouTube switches are off in Settings › Privacy, Google is not contacted: MediaFlow says so, and you can remove it yourself at myaccount.google.com/permissions
 - Removing the client secret in Settings stops any upload, signs you out the same way, and then forgets the secret. When an unfinished upload from about the last week is kept, it asks first in the same way
 - Publish/upload-state.json in the project’s folder records which file went up, when, the video’s ID, and the words and settings it went up with, and, while an upload is unfinished, a random name for the sign-in that began it, which says nothing about your account. The address of an unfinished upload is kept in the Keychain, not in that file
 - Uploading a video that has already gone up asks first, because it makes a second copy on your channel
@@ -314,7 +339,7 @@ Google requires every app that changes anything on YouTube to identify itself wi
 7. Under Google Auth platform › Audience, click Publish app and confirm, so that the publishing status reads In production. For a project that only you sign in to, this needs no review from Google. Left in Testing, Google ends every sign-in after seven days. If you leave it in Testing, add your own account under Audience › Test users: otherwise Google refuses the sign-in, and MediaFlow says it was declined
 8. In MediaFlow, open Settings › Analysis. Under YouTube, paste the client ID, paste the secret and click Save
 
-The client ID is kept in MediaFlow’s settings. The secret is kept in the Keychain, never in a file, the saved setup or a log.
+The client ID is kept in MediaFlow’s settings. The secret is kept in the Keychain: never in a file, the saved setup, the shared database, MediaFlow’s log or a problem report.
 
 ### What to Expect at Sign-In
 

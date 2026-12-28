@@ -31,6 +31,9 @@
 {% if page.faq %}<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","@id":"{{ site.url }}{{ page.url }}#faq","mainEntity":[{% for f in page.faq %}{"@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
 </script>
+{% endif %}{% if page.howto_steps %}<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":{{ page.howto_name | jsonify }},"step":[{% for s in page.howto_steps %}{"@type":"HowToStep","position":{{ forloop.index }},"text":{{ s | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>
 {% endif %}{% if page.itemlist %}<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","@id":"{{ site.url }}{{ page.url }}#apps","name":{{ page.title | jsonify }},"itemListOrder":"https://schema.org/ItemListOrderAscending","numberOfItems":{{ page.itemlist.size }},"itemListElement":[{% for a in page.itemlist %}{"@type":"ListItem","position":{{ forloop.index }},"item":{"@type":"SoftwareApplication","name":{{ a.name | jsonify }},"url":{{ a.url | jsonify }},"applicationCategory":"MultimediaApplication"{% if a.os %},"operatingSystem":{{ a.os | jsonify }}{% endif %}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
 </script>
@@ -87,6 +90,15 @@
   <p class="updated">Published <time datetime="{{ published_date }}">{{ published_date | date: "%-d %B %Y" }}</time>{% if updated_date != published_date %} &middot; Updated <time datetime="{{ updated_date }}">{{ updated_date | date: "%-d %B %Y" }}</time>{% endif %} &middot; Written by <strong>Long Road Software LLC</strong>. AI writes this guide and checks it against the app and manual; Mike does not review each one. <a href="/about/#how-we-write-these-guides">How we write these guides</a>.</p>
   {% endunless %}
   {{ content }}
+  {% assign camera_urls = site.data.camera_guides | map: "url" %}{% if camera_urls contains page.url %}
+  <nav class="other-guides" aria-labelledby="other-camera-guides">
+    <h2 id="other-camera-guides">Other camera guides</h2>
+    <ul>
+      {% for g in site.data.camera_guides %}{% unless g.url == page.url %}<li><a href="{{ g.url }}">{{ g.name }}</a></li>
+      {% endunless %}{% endfor %}<li><a href="/download.html">Download MediaFlowSwift</a></li>
+    </ul>
+  </nav>
+  {% endif %}
 </article>
 </main>
 

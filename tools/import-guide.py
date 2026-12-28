@@ -36,6 +36,20 @@ SITEMAP_END = "<!-- end of manual -->"
 DESCRIPTION_LIMIT = 154  # characters, so it stays under the 155 search engines show
 SCREENSHOTS = "tools/manual-screenshots.json"  # pictures put under headings; the guide itself has none
 FAQS = "tools/manual-faqs.json"  # FAQPage data per chapter, for AI answer engines; the guide itself has none
+# Headings the guide has renamed or dropped: the id the old heading's name made -> the id of the heading in its
+# place. The old heading is counted just before each heading whose name makes the new id, so it gets back both its
+# ids: on the old one-page manual (/manual/#id, redirected) and on its chapter page (an empty element with the id).
+# An entry is used only while no heading of the guide still has the old name. Its new id must be a heading's.
+RETIRED = {
+    "your-licence-key": "your-license-key",  # linked from faq.html
+    "cancelling": "canceling",  # US spelling (VideoProductionManager#2223); two headings, one per chapter
+    "cancelling-a-long-operation": "canceling-a-long-operation",
+    "cancelling-a-cleanup-run": "canceling-a-cleanup-run",
+    "cancelling-or-failing-part-way": "canceling-or-failing-part-way",
+    "a-private-copy-for-review": "uploading-to-youtube",
+    "sending-the-private-copy": "sending-the-video",
+    "if-your-uploads-come-out-private": "if-an-upload-comes-out-private",
+}
 
 
 def fail(message):
@@ -298,7 +312,11 @@ def main():
         h = atx(line)
         if h:
             heading_id(escaped(h[1]), old_seen)
-    headings = []
+    bases = {heading_id(escaped(h[1]), {})[0] for h in map(atx, lines) if h}
+    in_place = {new: old for old, new in RETIRED.items() if old not in bases}  # new id -> retired name's id
+    for new in sorted(set(in_place) - bases):
+        fail(f"retired anchor #{in_place[new]} leads to no heading (#{new}); update RETIRED")
+    headings, retired = [], []  # retired: {"chapter", "old", "new", "to"}, "to" the new id of the heading in its place
     for n, c in enumerate(chapters):
         new_seen = {}
         c["headings"] = []
@@ -306,15 +324,20 @@ def main():
             h = atx(line)
             if not h:
                 continue
+            was = in_place.get(heading_id(escaped(h[1]), {})[0])
+            if was:
+                retired.append({"chapter": n, "old": heading_id(was, old_seen)[1], "new": heading_id(was, new_seen)[1]})
             base, old = heading_id(escaped(h[1]), old_seen)
             _, new = heading_id(escaped(h[1]), new_seen)
             entry = {"chapter": n, "level": h[0], "text": h[1], "base": base, "old": old, "new": new}
             headings.append(entry)
             c["headings"].append(entry)
+            if was:
+                retired[-1]["to"] = new
         h1s = [h for h in c["headings"] if h["level"] == 1]
         if len(h1s) != 1:
             fail(f"chapter '{c['title']}' would have {len(h1s)} headings of level 1")
-        new_ids = [h["new"] for h in c["headings"]]
+        new_ids = [h["new"] for h in c["headings"]] + [r["new"] for r in retired if r["chapter"] == n]
         if len(set(new_ids)) != len(new_ids):
             fail(f"chapter '{c['title']}' would have two headings with the same id")
 
@@ -358,6 +381,22 @@ def main():
     if unresolved:
         fail("links that lead to no heading: " + ", ".join(sorted(set(unresolved))))
 
+    # --- Retired anchors: the chapter page gets each old id just before the heading in its place -----------------
+    planted = {}  # (chapter, new id of the heading) -> old ids on that chapter page
+    for r in retired:
+        planted.setdefault((r["chapter"], r["to"]), []).append(r["new"])
+
+    def with_retired(lines, n):
+        out, seen = [], {}
+        for line in lines:
+            h = atx(line)
+            if h:
+                _, new = heading_id(h[1], seen)
+                for old in planted.get((n, new), []):
+                    out += [f'<div id="{old}"></div>', ""]
+            out.append(line)
+        return out
+
     # --- The pages ----------------------------------------------------------------------------------------------
     pictures, waiting = screenshots(root, chapters)
     faqs = faqs_for(root, slugs)
@@ -385,7 +424,7 @@ def main():
             ("generated", "tools/import-guide.sh"),
         ], extra=faq_front_matter(faqs[c["slug"]]) if c["slug"] in faqs else "")
         page = escaped(lines[starts[n]] + "\n" + "\n".join(c["body"])).split("\n")
-        text += "\n".join(with_pictures(page, c["slug"], pictures)) + "\n\n" + "\n".join(nav) + "\n"
+        text += "\n".join(with_retired(with_pictures(page, c["slug"], pictures), n)) + "\n\n" + "\n".join(nav) + "\n"
         pages[f"manual/{c['slug']}/index.md"] = text
 
     contents = [f"# {MANUAL_TITLE}", ""]
@@ -404,6 +443,10 @@ def main():
             moved[h["old"]] = h["chapter"]
         else:
             moved[h["old"]] = [h["chapter"], h["new"]]
+    for r in retired:
+        if r["old"] in moved:
+            fail(f"retired anchor #{r['old']} is also the old id of a heading the guide has; update RETIRED")
+        moved[r["old"]] = [r["chapter"], r["to"]]
     script = (
         "<script>\n"
         "/* The manual used to be one page. An old link to a heading on it (/manual/#heading) goes to the chapter\n"

@@ -1,9 +1,17 @@
 ---
 layout: guide
-title: "How to Sync a Separate Audio Recorder with Your Camera Footage on a Mac"
+title: "How to Sync an Audio Recorder with Camera Footage on a Mac"
 description: "Line up a Zoom, Tascam or other field recorder's file with your camera clips by sound, not timecode, using MediaFlowSwift's Audio Sync."
 published: "2026-12-13"
+updated: "2026-12-20"
 permalink: /guides/sync-audio-recorder-with-camera-footage-mac/
+howto_name: "How to find the offset between an audio recorder and the camera"
+howto_steps:
+  - 'Select the clips you want lined up (optional — with fewer than two selected, it compares every clip with sound in the project)'
+  - 'Choose Workflow → Analyze… → Audio Sync'
+  - 'Watch its progress in the panel at the bottom-right; click Cancel there to stop it at any time'
+  - 'Review each pair, for example "C0001.MOV starts 12.345s after ZOOM0001.WAV"'
+  - 'Carry the offset into your editing app when you line up the recorder''s track with the camera'
 faq:
   - q: "Do I need timecode or a clapperboard to sync a recorder with my camera?"
     a: "No. Audio Sync compares the sound each file actually recorded, not a timecode track or a clap. A clap or a slate still helps, because it gives Audio Sync something sharp to line up, but it isn't required."
@@ -14,11 +22,9 @@ faq:
   - q: "Does Audio Sync move, trim or change my files?"
     a: "No. It only reports how far apart two files started, for example an offset in seconds. Nothing about the clip or the recorder's file changes; you carry the offset into your editing app yourself."
 ---
-# How to Sync a Separate Audio Recorder with Your Camera Footage on a Mac
+# How to Sync an Audio Recorder with Camera Footage on a Mac
 
-To sync a separate audio recorder with your camera footage on a Mac, import the recorder's file into MediaFlowSwift alongside your camera clips, select them together, then choose Workflow → Analyze… → Audio Sync. MediaFlowSwift compares the sound in each file and reports how far apart they started, down to a fraction of a millisecond, with no timecode and no clapperboard needed.
-
-Next: why a recorder drifts out of sync with a camera in the first place, how to bring the recorder's file into a project, how to read the offset Audio Sync gives you, and what to do when it can't find a match.
+Audio Sync lines up a separate recorder with your camera by sound, with no timecode or clapperboard: import the recorder's file into MediaFlowSwift alongside your camera clips, select them together, then choose Workflow → Analyze… → Audio Sync. MediaFlowSwift compares the sound in each file and reports how far apart they started, down to a fraction of a millisecond.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -87,7 +93,9 @@ Sync needs at least five seconds of shared sound, or half the length of the shor
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — lining up a main camera, a GoPro and a drone the same way, at one event.
 - [How to Organize Podcast Video Footage on a Mac](/guides/organize-podcast-video-footage-on-mac/) — Audio Sync for a host camera, a guest camera and a screen share, episode after episode.
 - [How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/) — keeping a boom-mic'd interview's clips apart from B-roll, and finding any answer later by what was said.
-- [How to Create a Dailies Report and a Hand-Off File](/guides/dailies-report-and-hand-off-file-for-editor/) — handing an editor a file once your sources are organized and lined up.
+- [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — handing an editor a file once your sources are organized and lined up.
+- [How to Organize Wedding and Event Footage on a Mac](/guides/organize-wedding-event-footage-on-mac/) — lining up a ceremony camera, a reception camera and a recorder the same way.
+- [How to Organize Real Estate and Airbnb Footage on a Mac](/guides/organize-real-estate-airbnb-listing-footage-on-mac/) — lining up a walkthrough camera with a separate lav recorder on a listing shoot.
 
 [All guides](/guides/) — the full list.
 
