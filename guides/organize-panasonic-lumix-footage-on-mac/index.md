@@ -25,7 +25,7 @@ faq:
 ---
 # How to Organize Panasonic Lumix Footage on a Mac
 
-To organize Panasonic Lumix footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with each copy checked against the card. A Lumix card recording MOV or MP4 is a plain DCIM card, the same layout as a GoPro's or a phone's — not the Panasonic P2 format the manual also covers, so Clear Card handles it differently from a P2 camcorder card. (If your Lumix records AVCHD, that's the exception, covered below.)
+To organize Panasonic Lumix footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and each copy is checked as it's made. A Lumix card recording MOV or MP4 is a plain DCIM card, the same layout as a GoPro's or a phone's. That's not the Panasonic P2 format the manual also covers, so Clear Card handles it differently from a P2 camcorder card. (If your Lumix records AVCHD, that's the exception, covered below.)
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -83,7 +83,7 @@ Chips of different kinds must all match, so `camera:s5ii cat:interview` finds on
 
 ## When is the card safe to format?
 
-Use Clear Card, not Finder. Because a Lumix card recording MOV or MP4 isn't one of the cards a camera keeps its own clip list on, Clear Card falls back to its ordinary rule:
+Use Clear Card, not Finder. Organize never deletes anything from the card itself; clips come off only when you run Clear Card, or when you tick the card group in Free Up Space, which moves them into a Cleanup folder on your Mac instead. Both check each copy again first. Because a Lumix card recording MOV or MP4 isn't one of the cards a camera keeps its own clip list on, Clear Card falls back to its ordinary rule:
 
 > Only the card's DCIM folder is scanned. Nothing else on the card is read or touched.
 

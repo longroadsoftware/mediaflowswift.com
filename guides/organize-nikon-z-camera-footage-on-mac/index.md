@@ -25,7 +25,7 @@ faq:
 ---
 # How to Organize Nikon Z Camera Footage on a Mac
 
-To organize Nikon Z camera footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, with each copy checked against the card. A Nikon Z card writes into a plain DCIM folder, the same layout as a GoPro's or a phone's, with no clip list of its own the way a Sony or Canon XF card keeps — so unlike those cards, Clear Card can delete the copied clips straight from a Nikon Z card instead of only telling you it's safe to format.
+To organize Nikon Z camera footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and each copy is checked as it's made. A Nikon Z card writes into a plain DCIM folder, the same layout as a GoPro's or a phone's, with no clip list of its own the way a Sony or Canon XF card keeps. So unlike with those cards, Clear Card can delete the copied clips straight from a Nikon Z card instead of only telling you it's safe to format.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
