@@ -6,6 +6,8 @@ published: "2026-12-24"
 updated: "2026-12-27"
 permalink: /guides/where-does-my-sd-card-show-up-on-a-mac/
 faq:
+  - q: "How do I locate my SD card on a Mac?"
+    a: "Check the Finder sidebar under Locations first; that's where a mounted card normally shows up. If you've turned on External disks in Finder → Settings, it's also on the Desktop. Disk Utility (View → Show All Devices) lists it even when Finder doesn't, and if the card has a DCIM folder, Photos or Image Capture may open it on their own."
   - q: "Why don't I see my SD card on the Desktop?"
     a: "Finder only puts external disks on the Desktop when that's turned on. Choose Finder → Settings, open General, and turn on External disks under Show these items on the desktop. The Sidebar tab has the same switch for the sidebar list."
   - q: "Does Photos open by itself when I insert a card?"

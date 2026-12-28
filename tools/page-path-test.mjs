@@ -29,6 +29,7 @@ import { followDownloads, followLinks, h1Of, lander, pathOf, plainText } from ".
 
 /** Links between related pages that must stay: page -> the pages it must link to. Add a line when a page gets one. */
 const RELATED = {
+  "/blog/2026/10/find-all-video-files-on-mac/": ["/guides/where-does-my-sd-card-show-up-on-a-mac/"],
   "/vs/google-photos/": ["/vs/dropbox/"],
   "/guides/family-holiday-videos-from-several-phones-on-mac/": ["/guides/organize-youth-sports-game-footage-on-mac/"],
   "/guides/organize-podcast-video-footage-on-mac/": ["/guides/organize-livestream-vod-footage-on-mac/"],
