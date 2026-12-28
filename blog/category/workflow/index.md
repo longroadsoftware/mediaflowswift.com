@@ -32,12 +32,12 @@ From the card to the edit to the archive: shoot-day and post-production routines
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-11-02">November 2, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/11/old-archive-footage/">Old Archive Footage: Where to Find It and How to License It</a></h2>
-<p>Where to find old archive footage, free or licensed: Library of Congress, National Archives, Prelinger, CriticalPast, Historic Films, and how rights work.</p>
+<p>The Library of Congress, National Archives and Prelinger offer old footage free. Here&#x27;s what&#x27;s actually public domain, and when you still need a license.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-30">October 30, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/dailies-workflow-mac/">Dailies Workflow: Card Offload to Editor Hand-Off on Mac</a></h2>
-<p>A dailies workflow for Mac shooters: organize the day&#x27;s footage, review and pick selects, write a dailies report, and hand off files your editor can open.</p>
+<p>A dailies workflow runs in a fixed order: verified offload, second copy, organize and review, then the report and hand-off file an editor needs.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-28">October 28, 2026</time> &middot; 10 min read</p>
