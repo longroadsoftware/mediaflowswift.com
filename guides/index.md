@@ -84,6 +84,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[How MediaFlowSwift Proves Every Copy](/proof/)**
   What gets checksummed, read back and recorded at import, at organize, and right before a delete — in the version you can download today.
 
+- **[What MediaFlowSwift Does After the Copy](/guides/what-mediaflowswift-does-after-the-copy/)**
+  Once a card is proved copied: categorize and review, free up space, search by what was said, archive to numbered drives, and draft YouTube metadata.
+
 - **[Where Does My SD Card Show Up on a Mac?](/guides/where-does-my-sd-card-show-up-on-a-mac/)**
   For a card that mounts fine: the Finder sidebar and Desktop, Photos opening on its own, Disk Utility, and where the clip files actually sit.
 
