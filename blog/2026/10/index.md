@@ -19,7 +19,7 @@ items: [{"title": "How to Find All Video Files on Mac (and Verify Them)", "url":
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/workflow/">Workflow</a> &middot; <time datetime="2026-10-30">October 30, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/dailies-workflow-mac/">Dailies Workflow: Card Offload to Editor Hand-Off on Mac</a></h2>
-<p>A dailies workflow for Mac shooters: organize the day&#x27;s footage, review and pick selects, write a dailies report, and hand off files your editor can open.</p>
+<p>A dailies workflow runs in a fixed order: verified offload, second copy, organize and review, then the report and hand-off file an editor needs.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/software/">Choosing Software</a> &middot; <time datetime="2026-10-29">October 29, 2026</time> &middot; 10 min read</p>
