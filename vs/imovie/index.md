@@ -79,7 +79,7 @@ A dash means the feature is not offered, or is not described in that app's own g
 
 ## Which one should you pick?
 
-You don't have to pick. iMovie is free, it's already on your Mac, and it's a good place to cut a movie soon after you shoot it. If you shoot a little and finish editing on the same Mac before the footage piles up, iMovie alone may be all you need. Add MediaFlowSwift if you want a checked copy before you trust a card to be erased, footage in plain camera and category folders instead of an app-only library, and an archive you can still search once a project's drive is on a shelf. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see whether it fits around how you edit.
+You don't have to pick. iMovie is free, it's already on your Mac, and it's a good place to cut a movie soon after you shoot it. If you shoot a little and finish editing on the same Mac before the footage piles up, iMovie alone may be all you need. Add MediaFlowSwift if you want a checked copy before you trust a card to be erased, footage in plain camera and category folders instead of an app-only library, and an archive you can still search once a project's drive is on a shelf. [Try MediaFlowSwift free for 14 days](/download.html), and see whether it fits around how you edit.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

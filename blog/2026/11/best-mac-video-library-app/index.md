@@ -118,7 +118,7 @@ The table sums up each vendor's own pages, checked in November 2026. Test the fe
 | ShotPut Pro / Studio | Verified offload; Studio adds transcode and upload | Projects and reports | Not described | ShotPut Studio 7-day demo | macOS; ShotPut Pro also Windows |
 | habitat flow | Verified offload by shooting day | Projects and shooting days | Not described | Free plan up to 150 GB a week | macOS, free iPhone companion |
 | Silverstack XT | On-set data management and clip library | Tags, comments, 100+ fields, smart folders | Yes, asset information offline | 10-day free trial | Mac (Apple silicon or Intel) |
-| MediaFlowSwift | Copy, organize, review and archive | Notes, tags, category, camera, scene; transcripts | Yes, "Volume not connected"; archive drive list | 14-day trial, no card | Apple silicon and Intel Macs, macOS 13 or later |
+| MediaFlowSwift | Copy, organize, review and archive | Notes, tags, category, camera, scene; transcripts | Yes, "Volume not connected"; archive drive list | 14-day trial | Apple silicon and Intel Macs, macOS 13 or later |
 
 None of these tools covers every job. A cataloger knows your drives but won't verify a card copy. An offload tool proves the copy but won't help you browse last year's footage. Pick for the problem you have most often.
 

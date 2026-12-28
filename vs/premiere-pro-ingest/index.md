@@ -75,7 +75,7 @@ A dash means the feature is not offered, or is not described on that app's own p
 
 ## Which one should you pick?
 
-If you already edit in Premiere Pro and only need a single, MD5-checked copy landing straight in the project you have open, Ingest Settings is already there and may be all you need. Pick MediaFlowSwift if you want a card checksummed by default rather than a preset you have to remember, cleared safely, sorted into camera and category folders, reviewed and archived, without opening an editor or needing a Creative Cloud plan just to offload a card. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+If you already edit in Premiere Pro and only need a single, MD5-checked copy landing straight in the project you have open, Ingest Settings is already there and may be all you need. Pick MediaFlowSwift if you want a card checksummed by default rather than a preset you have to remember, cleared safely, sorted into camera and category folders, reviewed and archived, without opening an editor or needing a Creative Cloud plan just to offload a card. [Try MediaFlowSwift free for 14 days](/download.html), and see which one fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

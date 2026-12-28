@@ -203,4 +203,4 @@ Take the makers' list prices as of November 2026, in US dollars. A 2TB Samsung T
 
 Verification software ranges from free to paid. Finder is free but doesn't prove the copy. A Terminal checksum is free and does. MediaTools Lite and habitat flow's free plan cost nothing, while OffShoot and ShotPut sell one-time licenses. For a network option instead of a shelf of drives, see [how to choose NAS video storage](/blog/2026/10/nas-video-storage-how-to-choose/).
 
-Want verified imports, Clear Card and numbered archive drives in one Mac app? MediaFlowSwift has a [14-day trial](/download.html) with no card required. The [plans are listed here](/#plans). Whichever drives you buy, the rule stays the same: verify the copy first, then clear the card.
+Want verified imports, Clear Card and numbered archive drives in one Mac app? MediaFlowSwift has a [14-day trial](/download.html). The [plans are listed here](/#plans). Whichever drives you buy, the rule stays the same: verify the copy first, then clear the card.

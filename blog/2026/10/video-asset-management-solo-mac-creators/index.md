@@ -158,7 +158,7 @@ The table below comes from each vendor's own site, checked in October 2026. Scor
 | [Silverstack XT](https://pomfort.com/silverstackxt/features/) (Pomfort) | XXH64, MD5, SHA1 and more; ASC MHL | Searchable clip library, tags, smart folders, reports; viewable offline | Free 10-day trial | Mac, native on Apple silicon |
 | [habitat flow](https://habitat-flow.com/) | xxHash64 with an ASC MHL report | Project and shooting-day folders; only reads the card | Free plan up to 150 GB a week | macOS, free iPhone companion |
 | [MediaTools Pro](https://mediatoolspro.com/) | SHA-256 | Search across drives; DaVinci Resolve import in Pro | MediaTools Lite is free | macOS 12+, Windows 10+ |
-| MediaFlowSwift | SHA-256 with full read-back | Category and camera folders, ratings, selects, proxies, numbered archive drives, reports | 14-day trial, no card | Apple silicon and Intel, macOS 13+ |
+| MediaFlowSwift | SHA-256 with full read-back | Category and camera folders, ratings, selects, proxies, numbered archive drives, reports | 14-day trial | Apple silicon and Intel, macOS 13+ |
 
 Price models differ too. OffShoot and MediaTools Pro sell one-time licenses. Silverstack XT is a yearly subscription or a temporary license. habitat flow Pro comes by the year or as a one-time purchase. MediaFlowSwift's plans are on [the plans section](/#plans).
 

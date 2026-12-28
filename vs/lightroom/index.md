@@ -41,7 +41,7 @@ Lightroom Classic's video features center on import, preview, poster frames and 
 - MediaFlowSwift does no RAW photo editing and has no photo catalog. If stills are most of your work, Lightroom covers that job. For fast still-photo culling, see [MediaFlowSwift vs Photo Mechanic](/vs/photo-mechanic/).
 - MediaFlowSwift has no cloud storage and no phone or web app; your projects and archives stay on your own drives. Its optional shared database lets your own Macs share a record of each project and its clips, through a database file or server on your own network, not through a cloud service.
 - Adobe's Lightroom Classic help pages describe no checksum check on import, no safe card-clearing step, and no speech search.
-- Both are sold by subscription only, with no one-time-purchase option. Lightroom's plans come with a 7-day free trial; MediaFlowSwift's Studio and Studio Pro plans are monthly or yearly, and the full app runs free for 14 days with no card needed.
+- Both are sold by subscription only, with no one-time-purchase option. Lightroom's plans come with a 7-day free trial; MediaFlowSwift's Studio and Studio Pro plans are monthly or yearly, and the full app runs free for 14 days.
 
 ## Side by side
 
@@ -74,7 +74,7 @@ A dash means the feature is not offered, or is not listed on that app's own page
 
 ## Which one should you pick?
 
-Pick Lightroom if your main work is RAW photo editing and you want one subscription that also does light video import and triage. Pick MediaFlowSwift if footage is the job: a proved copy, sorted clips, frame-accurate review and an archive you can search later. If you shoot both, you can keep Lightroom for photos and add MediaFlowSwift for the footage. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick Lightroom if your main work is RAW photo editing and you want one subscription that also does light video import and triage. Pick MediaFlowSwift if footage is the job: a proved copy, sorted clips, frame-accurate review and an archive you can search later. If you shoot both, you can keep Lightroom for photos and add MediaFlowSwift for the footage. [Try MediaFlowSwift free for 14 days](/download.html), and see which one fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>

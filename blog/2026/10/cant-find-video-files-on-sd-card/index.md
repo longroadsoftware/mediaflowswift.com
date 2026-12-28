@@ -214,4 +214,4 @@ Import takes only MP4, MOV, M4V and AVI video, so AVCHD (.MTS, .M2TS), MXF, Cano
 
 On a card laid out by the camera, such as a Sony card, Clear Card deletes nothing. Instead, it says when the card is safe to format in the camera, once every clip has an organized copy that matches. Clips in formats it doesn't import have no verified copy there, so copy those yourself first. Its archive drives are numbered, and the app records which clips went to which drive. The guide to [checking footage before erasing a card](/guides/verify-footage-copied-before-erasing-card/) walks through it.
 
-If that matches how you work, the [download page](/download.html) has a 14-day trial that needs no payment card, and the [plans are here](/#plans). If most of your cards are AVCHD or XDCAM, a general offload tool fits better today. OffShoot, for example, verifies whatever files are on the card.
+If that matches how you work, the [download page](/download.html) has a 14-day trial, and the [plans are here](/#plans). If most of your cards are AVCHD or XDCAM, a general offload tool fits better today. OffShoot, for example, verifies whatever files are on the card.

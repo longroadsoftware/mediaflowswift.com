@@ -83,7 +83,7 @@ Making proxies is part of the Studio plan. See [Plans and Pricing](/#plans) for 
 
 ## Review your footage without the stutter
 
-Proxy generation, the Over the network badge and the Proxy queue are built into MediaFlowSwift's Studio plan. The full app runs free for 14 days, no card required, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
+Proxy generation, the Over the network badge and the Proxy queue are built into MediaFlowSwift's Studio plan. The full app runs free for 14 days, and it needs an Apple silicon or Intel Mac on macOS 13 or later.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
