@@ -60,7 +60,7 @@ The Import sheet sets each clip's camera, not its category, so give clips their 
 
 Camera folders keep the host, the guest and the screen share apart within an episode. Keeping episode 42 apart from episode 43 is a separate question, and the answer depends on how you work.
 
-One option is one project per episode: name the project for the episode, such as "Ep042 — Guest Name." Nothing from one episode is ever in the same project as another, so there's no tag to remember.
+One option is one project per episode: name the project for the episode, such as "Ep042 — Guest Name". Nothing from one episode is ever in the same project as another, so there's no tag to remember.
 
 The other is one library across episodes, with a shared database: tag every clip from an episode with its number, for example `ep042`, right after import. A `tag:"ep042"` chip in the toolbar search field (Cmd+F) then brings together that episode's host, guest and screen-share clips in the open project. To find them in every project connected to the same database, choose Edit → Search All Projects… (Cmd+Shift+F), or choose All Projects under the search field, and add the same `tag:"ep042"` filter.
 
