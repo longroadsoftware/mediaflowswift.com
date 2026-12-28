@@ -17,7 +17,7 @@ faq:
 ---
 # How to Manage Film Production Paperwork Digitally on a Mac
 
-To manage film production paperwork digitally on a Mac, split it by what it's about: call sheets and release forms are paperwork about people and scheduling, so they stay ordinary Mac documents — a Pages or Numbers template exported as a PDF, or a form signed on paper and scanned. Shot lists, scene logs and continuity notes are paperwork about the footage itself, and are worth keeping next to the clips they describe instead of in a separate file nobody opens again; that's what MediaFlowSwift's Shot List, Scene Log and Continuity pass are for.
+To manage film production paperwork digitally on a Mac, split it by what it's about. Call sheets and release forms are about people and scheduling, so they stay ordinary Mac documents: a Pages or Numbers template exported as a PDF, or a form signed on paper and scanned. Shot lists, scene logs and continuity notes are about the footage, so keep them next to the clips they describe instead of in a separate file nobody opens again. In MediaFlowSwift, that's what the Shot List, the Scene Log and Import Field Notes are for.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
