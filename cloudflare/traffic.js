@@ -6,7 +6,7 @@
 // about the visitor: only daily totals in the D1 database `lrs-traffic`.
 //
 // Never stored: IP address, full referrer URL or its path, user agent, any id. The IP is only
-// compared in memory with the family's home addresses (EXCLUDE_IPS), like lrs-downloads does.
+// compared in memory with the family's home addresses (HOME_IPS), like lrs-downloads does.
 //
 // Downloads by source: on a counted landing, internal links on the page get `src`/`med`/`cmp`
 // added, so the source rides along in the URL as the visitor moves around, and lrs-downloads
@@ -134,7 +134,7 @@ export function whoIs(request, env) {
   if (!ua || BOT_UA.test(ua)) return "bot";
   // Every real browser sends these; scripts and most scanners don't.
   if (!request.headers.get("Accept-Language")) return "bot";
-  if (ipExcluded(request.headers.get("CF-Connecting-IP") || "", env.EXCLUDE_IPS || "")) return "us";
+  if (ipExcluded(request.headers.get("CF-Connecting-IP") || "", env.HOME_IPS || "")) return "us";
   return "human";
 }
 
@@ -168,7 +168,7 @@ export async function recordVisit(db, site, day, v) {
 // First-launch count (LRS-7627). Mike's decision is board task LRS-7620 (2026-12-13), which replaces LON-1646's
 // "skip the anonymous daily count" for this one count; the app sends it only after the person says yes (house rule).
 // MediaFlowSwift sends one POST the first time a new copy opens, with its version number. The day's total goes up
-// by one and that is all. Never stored: IP address (only compared in memory with EXCLUDE_IPS, like visits), user
+// by one and that is all. Never stored: IP address (only compared in memory with HOME_IPS, like visits), user
 // agent, country, any header, any id, or anything else the sender chooses (`source` is always "" for now, so no
 // caller-picked value can become a per-install id).
 const VERSION = /^\d{1,3}(\.\d{1,3}){1,3}$/;
@@ -178,7 +178,7 @@ const LAUNCH_MAX_BYTES = 1024;
 export function launchFor(body, ip, env) {
   const b = body && typeof body === "object" && !Array.isArray(body) ? body : {};
   return {
-    who: ipExcluded(ip, env.EXCLUDE_IPS || "") ? "us" : "human",
+    who: ipExcluded(ip, env.HOME_IPS || "") ? "us" : "human",
     version: typeof b.v === "string" && VERSION.test(b.v) ? b.v : "other",
     source: "",
   };
