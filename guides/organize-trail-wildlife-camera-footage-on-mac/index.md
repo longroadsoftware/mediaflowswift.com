@@ -92,7 +92,7 @@ One thing worth checking on a trail camera card specifically: Clear Card looks i
 - [How to Organize Dash Cam and RV Backup Camera Footage on a Mac](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) — another camera that fills a card on its own, and the same Camera-picker-per-device pattern.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — the Review keys in full, for working through a large pile fast.
 - [How to Organize National Park and Hiking Trip Footage on a Mac](/guides/organize-national-park-hiking-footage-mac/) — tagging footage by trail or spot, for a camera that moves instead of one that's staked out.
-- [How to Organize Hunting Trip Footage on a Mac](/guides/organize-hunting-trip-footage-on-mac/) — a headcam, a stand camera and a scouting drone, for the camera that's with you instead of staked out on its own.
+- [How to Organize Hunting Trip Footage on a Mac](/guides/organize-hunting-trip-footage-on-mac/) — a headcam, a stand camera and a scouting drone, all running while you're out there, not left on their own for weeks.
 
 [All guides](/guides/) — the full list.
 
