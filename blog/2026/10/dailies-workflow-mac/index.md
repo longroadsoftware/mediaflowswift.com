@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/10/dailies-workflow-mac/
 published: "2026-10-30"
-updated: "2026-12-22"
+updated: "2026-12-28"
 og_image: "/images/blog/dailies-workflow-mac.png"
 title: "Dailies Workflow: Card Offload to Editor Hand-Off on Mac"
-seo_title: "Dailies Workflow on a Mac: From Card to Editor Hand-Off"
-description: "A dailies workflow for Mac shooters: organize the day's footage, review and pick selects, write a dailies report, and hand off files your editor can open."
+seo_title: "A Mac Dailies Workflow in the Right Order: Card to Hand-Off"
+description: "A dailies workflow runs in a fixed order: verified offload, second copy, organize and review, then the report and hand-off file an editor needs."
 slug: "dailies-workflow-mac"
 category: "workflow"
 tags: ["dailies", "selects", "editor-hand-off", "workflow", "card-offload"]

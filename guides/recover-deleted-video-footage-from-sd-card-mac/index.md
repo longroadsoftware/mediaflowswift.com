@@ -3,6 +3,7 @@ layout: guide
 title: "How to Recover Deleted Video Footage from an SD Card on Mac"
 description: "Deleted or erased footage before you copied it off the card? Stop using the card, check the Trash, then try a recovery app. What recovery can and can't do, and how to stop it happening again."
 published: "2026-12-08"
+updated: "2026-12-27"
 permalink: /guides/recover-deleted-video-footage-from-sd-card-mac/
 howto_name: "How to try to recover deleted footage on a Mac"
 howto_steps:
@@ -56,21 +57,18 @@ Video is also a harder case than a photo. A clip is large, so the card may have 
 
 ## How do I try to recover deleted footage on a Mac?
 
-1. **Use a card reader.** Put the card in a card reader or your Mac's SD slot, not in the camera over USB. The camera may write to the card when it powers on.
-2. **Pick a recovery app.** These scan a card for the remains of deleted files. Well-known names include PhotoRec (free and open source), Disk Drill, and the recovery tools some card makers offer for their own cards. We don't sell or recommend any one of them, and we can't say how well any one will do on your card.
-3. **Scan the whole card.** Choose the card itself, not a folder on it, and let the deep scan finish.
-4. **Save everything to a different drive.** Never to the card you're recovering from.
-5. **Play each recovered clip all the way through.** A clip can open, play a few seconds, and then stop. Check sound as well as picture.
-6. **Only then decide about the card.** Keep it untouched until you're sure you've got everything you can.
+1. Use a card reader. Put the card in a card reader or your Mac's SD slot, not in the camera over USB. The camera may write to the card when it powers on.
+2. Pick a recovery app. These scan a card for the remains of deleted files. Well-known names include PhotoRec (free and open source), Disk Drill, and the recovery tools some card makers offer for their own cards. We don't sell or recommend any one of them, and we can't say how well any one will do on your card.
+3. Scan the whole card. Choose the card itself, not a folder on it, and let the deep scan finish.
+4. Save everything to a different drive. Never to the card you're recovering from.
+5. Play each recovered clip all the way through. A clip can open, play a few seconds, and then stop. Check sound as well as picture.
+6. Only then decide about the card. Keep it untouched until you're sure you've got everything you can.
 
 If the card was cracked, bent, wet, or isn't seen by any Mac at all, no app can help. A professional data recovery service is the only option left, and it's worth asking them before you try anything else on the card.
 
 ## When won't recovery work?
 
-- **The card was used again.** New footage, or anything copied onto the card, may have landed on top of the deleted clips.
-- **The card had a full or secure format.** These overwrite the card rather than just clearing its list, so there's nothing left to find.
-- **The camera looped.** Dash cams and some action cameras record in a loop and write over their oldest clips on purpose. [How to Organize Dash Cam and RV Backup Camera Footage on a Mac](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) covers getting clips off before that happens.
-- **The card is physically damaged.** See above: that's a job for a recovery service, not an app. A card that's starting to fail, rather than already damaged, has its own warning signs; see [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/).
+Recovery can't help if the card was used again: new footage, or anything copied onto the card, may have landed on top of the deleted clips. It can't help after a full or secure format either, since those overwrite the card rather than just clearing its list, so there's nothing left to find. It can't help if the camera looped, the way dash cams and some action cameras record in a loop and write over their oldest clips on purpose ([How to Organize Dash Cam and RV Backup Camera Footage on a Mac](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) covers getting clips off before that happens). And it can't help if the card is physically damaged; that's a job for a recovery service, not an app. A card that's starting to fail, rather than already damaged, has its own warning signs; see [How to Tell If a Memory Card Is Failing on a Mac](/guides/is-your-memory-card-failing/).
 
 ## Which files did Clear Card erase?
 
@@ -82,9 +80,11 @@ If the clips were erased by MediaFlowSwift's Clear Card, it only deleted clips w
 
 Almost every lost clip comes down to one thing: the card was erased before anyone proved the copy was good. MediaFlowSwift is built around that moment.
 
-1. **Import checks every copy.** As each file is copied, MediaFlowSwift computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive and compares the two. Importing never deletes anything from the card.
-2. **Clear Card won't erase a clip it hasn't checked.** It reads each organized copy back in full and matches it against the recorded checksum immediately before it deletes the card file. A clip that fails stays on the card, with the reason listed.
-3. **Keep a second copy.** Also copy to writes a second checked copy to another folder or drive in the same import, so one failed drive doesn't take the footage with it.
+First, import checks every copy: as each file is copied, MediaFlowSwift computes its SHA-256 checksum from the card, writes the copy to the drive, then reads the whole copy back from the drive and compares the two. Importing never deletes anything from the card.
+
+Second, Clear Card won't erase a clip it hasn't checked: it reads each organized copy back in full and matches it against the recorded checksum immediately before it deletes the card file. A clip that fails stays on the card, with the reason listed.
+
+Third, keep a second copy: Also copy to writes a second checked copy to another folder or drive in the same import, so one failed drive doesn't take the footage with it.
 
 Clear Card only looks in certain places on a card, and import leaves some file formats out, so a few files on a card are never checked. [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) lists exactly what is and isn't covered, so you know what to copy by hand before you format.
 

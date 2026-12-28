@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize Livestream and VOD Recording Footage on a Mac"
 description: "Pull the few minutes worth clipping out of a multi-hour stream recording, check the recording's sound level, and keep one session apart from the next."
 published: "2026-12-24"
-updated: "2026-12-24"
+updated: "2026-12-27"
 permalink: /guides/organize-livestream-vod-footage-on-mac/
 howto_name: "How to find and pull a highlight clip out of a long stream or VOD recording"
 howto_steps:
@@ -26,7 +26,7 @@ faq:
 ---
 # How to Organize Livestream and VOD Recording Footage on a Mac
 
-To organize a livestream or VOD recording on a Mac, import it in MediaFlowSwift as a Folder source rather than a card, since streaming software saves straight to disk. It needs to be an MP4, MOV, M4V or AVI file, so convert an MKV or FLV first. Transcribe it, then either search the transcript with a said: chip or open the Workflow Tools tab's Shorts Finder for moments worth a second look. Mark the range and click Create Subclip to pull it out as a file of its own, ready to cut into a highlight reel.
+To organize a livestream or VOD recording on a Mac, import it in MediaFlowSwift as a Folder source rather than a card, since streaming software saves straight to disk. Transcribe it, then either search the transcript with a said: chip or open the Workflow Tools tab's Shorts Finder for moments worth a second look. Mark the range and click Create Subclip to pull it out as a file of its own, ready to cut into a highlight reel.
 
 Next: what makes a stream recording different from a camera's footage, importing it, finding the good minutes inside hours of recording, catching a mic problem before you build around it, and keeping one session apart from the next.
 
@@ -66,11 +66,11 @@ A multi-hour recording is often a large file. Give it a Category once it's impor
 
 ## How do I find the good minutes inside hours of recording?
 
-Two ways, and they work together:
+Two ways, and they work together.
 
-**Search for something you remember being said.** Transcribe the recording, either the whole project with Workflow → Analyze… → Transcribe or the one file from its Transcript tab, then type a `said:"the phrase"` chip into the toolbar search field (Cmd+F). It narrows the list to clips whose transcript has those words in that order; clicking the matching line's time in the Transcript tab's Read view jumps the preview straight there, so you're not scrubbing a four-hour file by eye.
+If you remember something being said, transcribe the recording, either the whole project with Workflow → Analyze… → Transcribe or the one file from its Transcript tab, then type a `said:"the phrase"` chip into the toolbar search field (Cmd+F). It narrows the list to clips whose transcript has those words in that order; clicking the matching line's time in the Transcript tab's Read view jumps the preview straight there, so you're not scrubbing a four-hour file by eye.
 
-**Let Shorts Finder suggest moments you didn't think to search for.** Select the recording and open the Workflow Tools tab. Under Shorts, MediaFlowSwift lists up to ten moments, 15 to 60 seconds long, that could stand on their own, strongest first, each with a reason.
+For moments you didn't think to search for, select the recording and open the Workflow Tools tab. Under Shorts, MediaFlowSwift lists up to ten moments, 15 to 60 seconds long, that could stand on their own, strongest first, each with a reason.
 
 The reasons come from what MediaFlowSwift already knows about the clip: GoPro HiLights, the transcript (laughter, a reaction such as "wow" or "no way", a line that ends in an exclamation mark, or a question), words from your own notes that were said in the clip, and whether you've marked it Hero, circle take, or four or five stars. It doesn't read anything new from the file, and nothing is sent anywhere.
 

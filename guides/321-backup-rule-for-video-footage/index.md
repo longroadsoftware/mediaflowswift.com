@@ -3,7 +3,7 @@ layout: guide
 title: "The 3-2-1 Backup Rule for Video Footage: What It Means on a Mac"
 description: "What 3-2-1 backup means for video footage, how MediaFlowSwift gets you two checked local copies, and the off-site copy that's still on you."
 published: "2026-12-26"
-updated: "2026-12-26"
+updated: "2026-12-27"
 permalink: /guides/321-backup-rule-for-video-footage/
 howto_name: "How to set up 3-2-1 backup for video footage on a Mac"
 howto_steps:
@@ -22,7 +22,7 @@ faq:
 ---
 # The 3-2-1 Backup Rule for Video Footage: What It Means on a Mac
 
-3-2-1 means three copies of your footage, on two different kinds of storage, with one of those copies kept somewhere other than where you shoot and edit. A copy only counts once something has actually checked it against the original. A folder you copied once and never looked at again doesn't count, even if it's been sitting there for years.
+3-2-1 means three copies of your footage, on two different kinds of storage, with one of those copies kept somewhere other than where you shoot and edit. A copy only counts once something has actually checked it against the original.
 
 Next: why "it's on two drives" isn't the same thing, what each of the three copies is for video, and the one leg MediaFlowSwift doesn't do for you.
 
@@ -32,7 +32,7 @@ Next: why "it's on two drives" isn't the same thing, what each of the three copi
 
 ## Why isn't "I have it on two drives" enough?
 
-Mike, who makes MediaFlowSwift, used to keep his footage on numbered USB sticks and track them in a notepad. A notepad can tell you which stick a clip is on. It can't tell you whether losing that one stick would lose the clip for good.
+Mike, who makes MediaFlowSwift, used to keep his footage on numbered USB sticks and track them in a notepad. A notepad can tell you which stick a clip is on. It can't tell you whether losing that one stick would lose the clip for good. A folder you copied once and never looked at again isn't a real copy either, even if it's been sitting there for years, because nothing has checked it.
 
 Two drives have the same problem if they're not really separate. A folder copied to another folder on the same drive isn't a second copy; the drive is the thing that can fail. Two drives sitting in the same bag are closer to one copy than two, if the bag is what gets left on a train or taken in a break-in. 3-2-1 is just a way of asking, plainly, what has to go wrong for you to lose this footage, and making sure the answer is "more than one thing."
 
@@ -56,7 +56,7 @@ MediaFlowSwift's part is making the import copy and the second copy, and checkin
 
 MediaFlowSwift doesn't do the "1 off-site" leg. It has no cloud backup, and it doesn't sync your footage to another place. What it gives you is two copies, each checked when it was made, on two drives you choose. Also copy to can write to a network share as well as a drive, but MediaFlowSwift has no idea whether that share is across the room or across town, so it won't tell you that you're covered off-site.
 
-Getting a third copy somewhere else is on you: carry a drive to a second location, mail one, or use your own cloud service. MediaFlowSwift doesn't make that copy for you and doesn't check what arrives. If that matters for a shoot, plan for it before the day, the way you'd plan a drive or a card.
+Getting a third copy somewhere else is on you: carry a drive to a second location, mail one, or use your own cloud service. MediaFlowSwift doesn't make that copy for you and doesn't check what arrives. If that matters for a shoot, plan for it before the day, the way you'd plan a drive or a card. [How to Get an Off-Site Backup of Your Video Footage on a Mac](/guides/off-site-backup-for-video-footage-mac/) walks through the choices for that third copy and how to trust a drive again once it's travelled. [How to Back Up Drone Footage Without Cloud Storage on a Mac](/guides/back-up-drone-footage-without-cloud-storage/) covers this same gap for a day of flights, and why cloud storage isn't the only way to close it.
 
 ## How do I set up 3-2-1 with MediaFlowSwift?
 
@@ -78,9 +78,12 @@ To find out whether an archive drive still holds its files, use Drive Checkup. I
 
 ## Other guides
 
+- [How to Get an Off-Site Backup of Your Video Footage on a Mac](/guides/off-site-backup-for-video-footage-mac/): a drive you carry or mail, a second location, or your own cloud account.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/): two checked copies in one import, or a second one later.
 - [Is My Footage Backed Up? How to Find Video That Lives on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/): the list that shows which projects still need a second copy.
 - [Do Archive Drives Go Bad Sitting on a Shelf? How to Check Yours](/guides/do-archive-drives-go-bad-on-a-shelf/): why a second or third copy still needs a yearly read-back.
+- [How to Back Up Drone Footage Without Cloud Storage on a Mac](/guides/back-up-drone-footage-without-cloud-storage/): the same two checked copies and one off-site leg, for a day of drone flights.
+- [Backing Up a Trip's Footage Without the Mess](/blog/2026/12/trip-footage-without-the-mess/): where 3-2-1 fits once the trip's cards are copied and the day folders are in place.
 
 [All guides](/guides/): the full list.
 

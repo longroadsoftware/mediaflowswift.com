@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize National Park and Hiking Trip Footage on a Mac"
 description: "MediaFlowSwift imports footage from your phone, action camera and drone on a park or trail trip, checks each copy, and lets you find one trail's clips again by date, place or tag."
 published: "2026-12-24"
-updated: "2026-12-24"
+updated: "2026-12-27"
 permalink: /guides/organize-national-park-hiking-footage-mac/
 howto_name: "How to import footage from a day on the trail"
 howto_steps:
@@ -25,7 +25,7 @@ faq:
 ---
 # How to Organize National Park and Hiking Trip Footage on a Mac
 
-To organize footage from a national park or hiking trip on a Mac, import each day's clips in MediaFlowSwift with a camera name for your phone, your action camera, your drone, or whatever else you carried, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and every copy is checked against the card or the phone. A multi-day trip through several trails or parks doesn't need its own folder for "day 3" or "the overlook at the top." Tags, dates and place names do that instead, and the search field finds them again.
+To organize footage from a national park or hiking trip on a Mac, import each day's clips in MediaFlowSwift with a camera name for your phone, your action camera, your drone, or whatever else you carried, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and every copy is checked against the card or the phone.
 
 Next: what's different about a trip spread across trails and days, how to import from more than one camera, how the folders end up laid out, how to tell one trail or park from another, and what still works once you're out of signal range.
 
@@ -68,11 +68,13 @@ So a summit clip from the drone ends up in a path like `Park Trip 2026/B-roll/Dr
 
 ## How do I keep one trail or park apart from the next?
 
-Three things tell one trailhead's footage from another's, and you can use more than one:
+A multi-day trip through several trails or parks doesn't need its own folder for "day 3" or "the overlook at the top." Three things tell one trailhead's footage from another's, and you can use more than one.
 
-- **Dates.** Every clip already carries the date it was shot, so `shot:2026-06-10..2026-06-12` finds three days without any tagging.
-- **Place names, for clips with GPS data.** Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names. Clips from your phone or drone get a readable place name instead of raw coordinates. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip.
-- **Tags, for everything else.** Select the clips from a trail or park, whatever camera they came from, open the Edit tab and add a tag such as the trail or park's name. Tags don't need GPS data, so they're the only option for an action camera that doesn't record it.
+The first is the date. Every clip already carries the date it was shot, so `shot:2026-06-10..2026-06-12` finds three days without any tagging.
+
+The second is the place name, for clips with GPS data. Turn on Place names in Settings › Privacy, then choose Workflow → Analyze… → Place names. Clips from your phone or drone get a readable place name instead of raw coordinates. This sends each clip's coordinates, rounded to about 110 m, to Apple, and nothing else about the clip.
+
+The third is a tag, for everything else. Select the clips from a trail or park, whatever camera they came from, open the Edit tab and add a tag such as the trail or park's name. Tags don't need GPS data, so they're the only option for an action camera that doesn't record it.
 
 ## How do I find one trail's footage again later?
 
@@ -119,6 +121,8 @@ A file no project imported reads "Not imported" and is kept. [Is It Safe to Eras
 - [How to Organize GoPro Footage on a Mac](/guides/organize-gopro-footage-on-mac/) — the same import and folder routine for an action camera card, with long recordings kept together.
 - [How to Organize DJI Drone Footage on a Mac](/guides/organize-drone-footage-on-mac/) — the same routine for a drone card, plus GPS Scenes and the Shoot Map in more detail.
 - [How to Organize iPhone Video on a Mac](/guides/organize-iphone-video-on-mac/) — the phone part of the trip in detail: original files, dates and places, and checked copies before you delete from the phone.
+- [How to Organize Trail and Wildlife Camera Footage on a Mac](/guides/organize-trail-wildlife-camera-footage-on-mac/) — tagging footage by what's in it instead of where you were, for a camera that's staked out instead of carried.
+- [How to Organize Boating and Fishing Trip Footage on a Mac](/guides/organize-boating-fishing-footage-on-mac/) — the same trip-spread-across-stops routine, out on the water instead of the trail.
 - [Find Where a Video Clip Was Filmed on Mac (Shoot Map)](/guides/find-where-footage-was-filmed-shoot-map/) — the Shoot Map's pins, clusters and privacy settings, in full.
 
 [All guides](/guides/) — the full list.

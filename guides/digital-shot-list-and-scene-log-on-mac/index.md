@@ -3,7 +3,7 @@ layout: guide
 title: "How to Keep a Digital Shot List and Scene Log on a Mac"
 description: "Build a shot list before you shoot, log each clip's scene and take as you capture it, then run Continuity to see what's still missing before you leave."
 published: "2026-12-19"
-updated: "2026-12-24"
+updated: "2026-12-28"
 permalink: /guides/digital-shot-list-and-scene-log-on-mac/
 faq:
   - q: "What goes in a shot list?"
@@ -19,7 +19,9 @@ faq:
 ---
 # How to Keep a Digital Shot List and Scene Log on a Mac
 
-A lot of shoots still run this paperwork on paper: a shot list on a clipboard, a scene log in someone's notebook. MediaFlowSwift keeps all of it in the project instead. Build your shot list before you shoot, log each clip's scene, shot type, take and camera angle in the Scene Log tab as you capture it, then run the Continuity pass to see which angles are still missing before you leave a location. Matching captured clips back to the plan, and checking coverage, both happen inside the project, with no spreadsheet or clipboard.
+To keep a digital shot list and scene log on a Mac, build your shot list in MediaFlowSwift before you shoot, log each clip's scene, shot type, take and camera angle in the Scene Log tab as you capture it, then run the Continuity pass to see which angles are still missing before you leave a location. Matching captured clips back to the plan, and checking coverage, both happen inside the project.
+
+A lot of shoots still run this on paper instead: a shot list on a clipboard, a scene log in someone's notebook. MediaFlowSwift keeps it with the footage it belongs to, with no spreadsheet or clipboard.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -106,6 +108,7 @@ Double-check a scene, take or camera angle before you move to the next clip. The
 - [How to Create a Dailies Report and Hand-Off File on a Mac](/guides/dailies-report-and-hand-off-file-for-editor/) — a by-day report for a director, and a separate export for your editor's software.
 - [How to Organize Documentary Interview Footage on a Mac](/guides/organize-documentary-interview-footage-on-mac/) — tagging subjects and finding an answer later by what was said.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping a main camera, a GoPro and a drone apart by camera angle.
+- [How to Manage Film Production Paperwork Digitally on a Mac](/guides/manage-film-production-paperwork-digitally-mac/) — call sheets, release forms and the rest of the paperwork a shoot runs on, and which of it MediaFlowSwift tracks.
 
 [All guides](/guides/) — the full list.
 

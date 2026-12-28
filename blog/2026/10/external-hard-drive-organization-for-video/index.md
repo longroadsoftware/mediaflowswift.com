@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/10/external-hard-drive-organization-for-video/
 published: "2026-10-21"
-updated: "2026-12-22"
+updated: "2026-12-27"
 og_image: "/images/blog/external-hard-drive-organization-for-video.png"
 title: "External Hard Drive Organization for Video Creators"
-seo_title: "External Hard Drive Organization for Video Creators"
-description: "How to organize an external hard drive for video: a folder tree, naming rules, the right Mac file system, verified card offloads and safe backups."
+seo_title: "External Drive for Video: 5 Numbered Folders per Shoot"
+description: "Start each shoot with 01-cards for untouched offloads, then 02-selects, 03-project, 04-proxies and 05-exports. Plus naming, file systems and backups."
 slug: "external-hard-drive-organization-for-video"
 category: "organization"
 tags: ["folder-structure", "card-offload", "checksums", "backup", "archive"]

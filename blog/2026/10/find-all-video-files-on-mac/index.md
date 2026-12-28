@@ -2,11 +2,11 @@
 layout: post
 permalink: /blog/2026/10/find-all-video-files-on-mac/
 published: "2026-10-31"
-updated: "2026-12-10"
+updated: "2026-12-27"
 og_image: "/images/blog/find-all-video-files-on-mac.png"
 title: "How to Find All Video Files on Mac (and Verify Them)"
-seo_title: "Find Every Video File on a Mac (Even BRAW, R3D, GoPro)"
-description: "Finder's search misses BRAW, R3D and GoPro .360 files, plus clips inside Photos or Final Cut. Find every video before you delete anything."
+seo_title: "Why Can't I Find All My Video Files on a Mac?"
+description: "Finder's Kind is Movie search can miss .braw, .r3d, .mxf and .360 files, AVCHD folders, and clips inside Photos or Final Cut. Here's how to find them."
 slug: "find-all-video-files-on-mac"
 category: "organization"
 tags: ["finder", "spotlight", "inventory", "checksums", "folder-structure", "archive"]

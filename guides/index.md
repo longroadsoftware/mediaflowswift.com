@@ -3,7 +3,7 @@ layout: guide
 title: "MediaFlowSwift Guides"
 published: "2026-10-13"
 description: "How-to answers for footage on a Mac: check a card copy before you erase it, keep two copies, find moved clips, label archive drives, publish to YouTube."
-updated: "2026-12-27"
+updated: "2026-12-28"
 permalink: /guides/
 ---
 # Guides
@@ -23,6 +23,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Have a second copy before the card goes back in the camera | [Two Checked Copies of a Card](/guides/two-checked-copies-of-a-card-on-a-mac/) |
 | Find out which projects would be lost if one drive failed | [Footage on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/) |
 | Know how many backup copies of your footage you actually need | [The 3-2-1 Backup Rule for Video Footage](/guides/321-backup-rule-for-video-footage/) |
+| Get a copy of your footage somewhere a fire or theft at home can't reach | [Get an Off-Site Backup of Your Footage](/guides/off-site-backup-for-video-footage-mac/) |
+| Find out if Time Machine actually covers your footage drive | [Is Time Machine Enough to Back Up Your Video Footage?](/guides/time-machine-backup-video-footage-mac/) |
+| Back up a day's drone flights on drives you already own | [Back Up Drone Footage Without Cloud Storage](/guides/back-up-drone-footage-without-cloud-storage/) |
 | Clear space on a travel Mac without risking footage | [Back Up RV Trip Footage](/guides/back-up-rv-footage-without-losing-mac-storage/) |
 | Offload and check cards with no signal, or a slow one | [Organize Footage With Slow or No Internet](/guides/organize-footage-traveling-no-internet-mac/) |
 | Get back clips deleted or erased from a card before they were copied | [Recover Deleted Footage from an SD Card](/guides/recover-deleted-video-footage-from-sd-card-mac/) |
@@ -36,7 +39,10 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Sort GoPro clips and keep long recordings together | [Organize GoPro Footage](/guides/organize-gopro-footage-on-mac/) |
 | Sort drone clips and find them by date and place | [Organize Drone Footage](/guides/organize-drone-footage-on-mac/) |
 | Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
+| Line up a GoPro, a drone and a phone that all caught the same stop on an RV trip | [Organize RV Trip Footage from Multiple Cameras](/guides/rv-footage-multiple-cameras-mac/) |
 | Sort footage from a national park or hiking trip across several trailheads | [Organize National Park and Hiking Trip Footage](/guides/organize-national-park-hiking-footage-mac/) |
+| Sort footage from a day of boating or fishing across several launches | [Organize Boating and Fishing Trip Footage](/guides/organize-boating-fishing-footage-on-mac/) |
+| Sort footage from a headcam, a stand camera and a scouting drone across a hunting season | [Organize Hunting Trip Footage](/guides/organize-hunting-trip-footage-on-mac/) |
 | Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
 | Pull trail or wildlife camera clips off a card without watching every false trigger | [Organize Trail and Wildlife Camera Footage](/guides/organize-trail-wildlife-camera-footage-on-mac/) |
 | Import a Sony or Canon card without breaking its folders | [Organize Sony and Canon Footage](/guides/organize-sony-canon-camera-footage-on-mac/) |
@@ -98,6 +104,15 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[The 3-2-1 Backup Rule for Video Footage: What It Means on a Mac](/guides/321-backup-rule-for-video-footage/)**
   Three copies, two media types, one off-site. What MediaFlowSwift gets you to and the one leg that's still on you.
 
+- **[How to Get an Off-Site Backup of Your Video Footage on a Mac](/guides/off-site-backup-for-video-footage-mac/)**
+  A drive you carry or mail, a second location, or your own cloud account. The one copy MediaFlowSwift doesn't make for you, and how to trust it when it comes back.
+
+- **[Is Time Machine Enough to Back Up Your Video Footage on a Mac?](/guides/time-machine-backup-video-footage-mac/)**
+  Your footage drive is off Time Machine's list by default, and once it's on, old backups still get thinned to make room. Where it fits next to a checked copy.
+
+- **[How to Back Up Drone Footage Without Cloud Storage on a Mac](/guides/back-up-drone-footage-without-cloud-storage/)**
+  Two checked copies on drives you already own, with no cloud upload and no account. The one off-site copy that's still on you.
+
 - **[How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/)**
   See when your drive will fill, keep two checked copies of each day's footage, then clear your Mac once the copies are proven.
 
@@ -143,8 +158,17 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/)**
   Import from a phone, a GoPro and a drone on the same trip, keep each one's folder straight, and find one stop's clips later by date, place or tag.
 
+- **[How to Organize RV Trip Footage from Multiple Cameras on a Mac](/guides/rv-footage-multiple-cameras-mac/)**
+  For the moments two or three cameras caught the same stop: keep each one in its own folder, then line up the ones with sound using Audio Sync before you cut a multicam scene.
+
 - **[How to Organize National Park and Hiking Trip Footage on a Mac](/guides/organize-national-park-hiking-footage-mac/)**
   Import from a phone, an action camera and a drone across several trailheads, tag each trail or park, and keep working through a day with no signal.
+
+- **[How to Organize Boating and Fishing Trip Footage on a Mac](/guides/organize-boating-fishing-footage-on-mac/)**
+  Import from a phone, a bow-mounted action camera and a drone across a season of launches, tag each lake or ramp, and find one trip again by date, place or tag.
+
+- **[How to Organize Hunting Trip Footage on a Mac](/guides/organize-hunting-trip-footage-on-mac/)**
+  Import from a headcam, a stand-mounted camera and a scouting drone across a hunting season, tag each stand or lease, and find one hunt again by date, place or tag.
 
 - **[How to Organize Trail and Wildlife Camera Footage on a Mac](/guides/organize-trail-wildlife-camera-footage-on-mac/)**
   A motion-triggered camera fills a card with false triggers along with real sightings. Flag the short ones automatically, then tag and find every real sighting by what's in it.
