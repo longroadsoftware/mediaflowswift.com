@@ -201,6 +201,16 @@ for (const where of ["privacy.html", "faq.html", "faq.html JSON-LD"]) {
   for (const id of links) ok(`support.html -> manual #${id} is a heading`, ids.includes(id));
 }
 
+// The short version says what the license service keeps, and the sections it points to say the same (LRS-9361).
+{
+  const p = visible(pages["/privacy.html"].html);
+  ok("privacy: the short version limits the license-service sentence to the app",
+    p.includes("From the app, our license service keeps only what is listed below: what it needs to check a trial or a license key, and a daily and a monthly total of how many Macs check a paid key, one total across all keys. Nothing about what you do in the app is kept."));
+  ok("privacy: the License check row lists those totals",
+    /count how many Macs check a paid key each day and each month: one total across all keys/.test(p));
+  ok("privacy: the school-email copy, which comes from the website, is still described", /keeps a scrambled copy of the address/.test(p));
+}
+
 server.close();
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

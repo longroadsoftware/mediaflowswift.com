@@ -143,5 +143,12 @@ await tick();
 ok("key: a wrong email shows no key", wrong.fetched.length === 1 && wrong.els.keybox.hidden && /No purchase matches/.test(wrong.els.status.textContent));
 ok("key: sandbox=1 stays in the address", load("key.html", `?sandbox=1&transaction_id=${TXN}`).loc.search === "?sandbox=1");
 
+// The Studio Pro card names what the app does: an upload keeps the visibility you pick (LRS-9045).
+const COMPARE_ROW = "with the visibility you choose (advanced";
+ok("plan card: the YouTube upload keeps the visibility you choose", cfgSrc.includes(`Upload to YouTube ${COMPARE_ROW}`));
+ok("plan card: no private-draft wording left", !/private draft/i.test(cfgSrc));
+for (const page of ["index.html", "compare/index.html"])
+  ok(`${page}: its plans table says the same as the card`, fs.readFileSync(page, "utf8").includes(COMPARE_ROW));
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
