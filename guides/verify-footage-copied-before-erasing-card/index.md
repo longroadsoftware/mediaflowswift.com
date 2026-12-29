@@ -3,7 +3,7 @@ layout: guide
 title: "Is It Safe to Erase Your Card After Importing on a Mac?"
 description: "Checksums, not playback, prove a copy is safe. See how MediaFlowSwift checks a copy at import, at organize, and once more before Clear Card erases a card."
 published: "2026-10-13"
-updated: "2026-12-27"
+updated: "2026-12-29"
 permalink: /guides/verify-footage-copied-before-erasing-card/
 faq:
   - q: "What actually proves a copy is good?"
@@ -34,6 +34,12 @@ You just finished a shoot and want the card back for tomorrow. Here's exactly wh
 A copy can land with the right file name and the right file size and still have different data inside. A few bits can get dropped somewhere along the way. The file will often still open and play for a few seconds. You might not notice anything wrong until you're editing weeks later and a clip stutters, won't open, or goes black partway through.
 
 Dragging files in Finder tells you the copy finished. It doesn't tell you the copy is intact, because Finder doesn't compare what landed on the drive against what's on the card.
+
+<figure class="guide-figure"><video controls playsinline preload="none" poster="/images/copy-complete-video-poster.jpg" width="1280" height="720" style="max-width:100%;height:auto" aria-label="Video: why &quot;copy complete&quot; doesn't mean your footage is safe" aria-describedby="copy-complete-caption"><source src="/videos/copy-complete-explained.mp4" type="video/mp4"></video><figcaption id="copy-complete-caption">74 seconds, with captions on screen: why "copy complete" doesn't prove a copy is good, and how a file fingerprint does. The voice is an AI clone of Mike's, who makes the app. The app screens are real, with test footage.</figcaption></figure>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoObject","name":"Why \"Copy Complete\" Doesn't Mean Your Footage Is Safe","description":"Why a finished copy can still be wrong, how a file fingerprint (checksum) proves it is good, and how MediaFlowSwift checks every clip it imports.","thumbnailUrl":"https://mediaflowswift.com/images/copy-complete-video-poster.jpg","uploadDate":"2026-12-29T12:00:00-06:00","duration":"PT1M14S","contentUrl":"https://mediaflowswift.com/videos/copy-complete-explained.mp4"}
+</script>
 
 ## What actually proves a copy is good?
 
