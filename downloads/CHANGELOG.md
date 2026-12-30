@@ -12,6 +12,7 @@ What's new in each version of MediaFlowSwift, newest first.
 - **Fix the transcript first.** In Prepare for YouTube, open the transcript in its own window and correct it before the SEO Agent writes from it.
 - **Support & Feedback.** One window for questions, feature ideas, comments and problems, and you can ask for an email when a new version is out.
 - **GoPro HiLights.** HiLights show on each clip, a filter finds them, and one click marks a HiLight as a select.
+- **See what a plan change costs.** In Settings › Plan, click Show Today's Prices to see what each change open to you costs today, with what you've already paid taken off. If Forever is offered for your plan, you can switch to it there, pay in your browser and keep the same key.
 - **Bug fixes.** Archive and Restore, the free trial, network shares, Clear Card and Organize, plus updated terms of use and small improvements throughout.
 
 ## 1.12.3 · November 30, 2026
