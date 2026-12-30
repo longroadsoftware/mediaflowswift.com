@@ -41,6 +41,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Sort footage from several cameras on a road trip | [Organize RV Trip Footage](/guides/organize-rv-trip-footage-on-mac/) |
 | Line up a GoPro, a drone and a phone that all caught the same stop on an RV trip | [Organize RV Trip Footage from Multiple Cameras](/guides/rv-footage-multiple-cameras-mac/) |
 | Sort footage from a national park or hiking trip across several trailheads | [Organize National Park and Hiking Trip Footage](/guides/organize-national-park-hiking-footage-mac/) |
+| Sort footage from a multi-day ski or snowboard trip across several runs | [Organize Ski or Snowboard Trip Footage](/guides/organize-ski-snowboard-trip-footage-on-mac/) |
 | Sort footage from a day of boating or fishing across several launches | [Organize Boating and Fishing Trip Footage](/guides/organize-boating-fishing-footage-on-mac/) |
 | Sort footage from a headcam, a stand camera and a scouting drone across a hunting season | [Organize Hunting Trip Footage](/guides/organize-hunting-trip-footage-on-mac/) |
 | Pull dash cam or backup camera clips off a looping card before they're overwritten | [Organize Dash Cam and RV Backup Camera Footage](/guides/organize-dash-cam-rv-backup-camera-footage-mac/) |
@@ -57,6 +58,7 @@ The guides are grouped by the moment you need them. That means before you erase 
 | Keep one camera's dives apart with tags, since there's no GPS underwater | [Organize Scuba Diving and Underwater Footage](/guides/organize-underwater-scuba-diving-footage-on-mac/) |
 | Keep a wedding or event shoot's cameras and parts of the day apart | [Organize Wedding and Event Footage](/guides/organize-wedding-event-footage-on-mac/) |
 | Keep a main camera, a GoPro and a drone apart at any multi-camera event | [Organize Multi-Camera Event Footage](/guides/multi-camera-event-footage-workflow/) |
+| Keep two weddings booked for the same Saturday from mixing together | [Keep Two Weddings the Same Day Apart](/guides/keep-two-weddings-same-day-apart-mac/) |
 | Keep a listing's rooms, cameras and audio recorder apart | [Organize Real Estate and Airbnb Footage](/guides/organize-real-estate-airbnb-listing-footage-on-mac/) |
 | Keep an interview subject's answers apart from B-roll, and find any quote later | [Organize Documentary Interview Footage](/guides/organize-documentary-interview-footage-on-mac/) |
 | Pull the few minutes worth clipping out of a multi-hour stream recording | [Organize Livestream and VOD Footage](/guides/organize-livestream-vod-footage-on-mac/) |
@@ -82,6 +84,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How MediaFlowSwift Proves Every Copy](/proof/)**
   What gets checksummed, read back and recorded at import, at organize, and right before a delete — in the version you can download today.
+
+- **[What MediaFlowSwift Does After the Copy](/guides/what-mediaflowswift-does-after-the-copy/)**
+  Once a card is proved copied: categorize and review, free up space, search by what was said, archive to numbered drives, and draft YouTube metadata.
 
 - **[Where Does My SD Card Show Up on a Mac?](/guides/where-does-my-sd-card-show-up-on-a-mac/)**
   For a card that mounts fine: the Finder sidebar and Desktop, Photos opening on its own, Disk Utility, and where the clip files actually sit.
@@ -164,6 +169,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 - **[How to Organize National Park and Hiking Trip Footage on a Mac](/guides/organize-national-park-hiking-footage-mac/)**
   Import from a phone, an action camera and a drone across several trailheads, tag each trail or park, and keep working through a day with no signal.
 
+- **[How to Organize Footage From a Multi-Day Ski or Snowboard Trip on a Mac](/guides/organize-ski-snowboard-trip-footage-on-mac/)**
+  Import from a phone, a helmet camera and a drone across several days on the mountain, tag each run or mountain, and keep each cold-weather battery swap's card in the same camera folder.
+
 - **[How to Organize Boating and Fishing Trip Footage on a Mac](/guides/organize-boating-fishing-footage-on-mac/)**
   Import from a phone, a bow-mounted action camera and a drone across a season of launches, tag each lake or ramp, and find one trip again by date, place or tag.
 
@@ -208,6 +216,9 @@ The guides are grouped by the moment you need them. That means before you erase 
 
 - **[How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/)**
   Import a main camera, a GoPro and a drone from one event with every copy checked, keep each camera in its own folder, then line them up with Audio Sync for a multicam edit.
+
+- **[How to Keep Two Weddings Shot the Same Day Apart on a Mac](/guides/keep-two-weddings-same-day-apart-mac/)**
+  A project for each couple, or a tag in a shared database, keeps two Saturday weddings from mixing, since the date search alone can't tell them apart.
 
 - **[How to Organize a Weekend of Youth Sports Game Footage on a Mac](/guides/organize-youth-sports-game-footage-on-mac/)**
   Import from several parents' phones and a camcorder with every copy checked, keep each game apart, and find one kid's plays fast by name.

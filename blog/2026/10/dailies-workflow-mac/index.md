@@ -1,5 +1,6 @@
 ---
 layout: post
+noindex: true
 permalink: /blog/2026/10/dailies-workflow-mac/
 published: "2026-10-30"
 updated: "2026-12-28"

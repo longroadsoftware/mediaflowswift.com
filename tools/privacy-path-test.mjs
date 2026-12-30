@@ -6,10 +6,12 @@
    Send to Support wording matches the privacy page. Also walks the download page's links to the
    Trial check row and checks every page says how the 1.13 trial starts (LRS-9361), and
    follows the privacy page's own links and checks what it says 1.13 Support & Feedback and the
-   email-list box send (LRS-9375). */
+   email-list box send (LRS-9375). Also walks the Download button's file from the download page through
+   the site Worker, to check it comes from this site and never sends the browser to GitHub (LRS-11546). */
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { mustAsk } from "../cloudflare/traffic.js";
 
 let pass = 0, fail = 0;
@@ -89,6 +91,43 @@ const downloadsPara = (privacyText.match(/For a download it also notes[^.]*\.[^.
 ok("privacy.html says a download notes the browser kind and system", /kind of browser and system/.test(downloadsPara));
 ok("privacy.html names one-word examples (Safari, macOS)", /Safari/.test(downloadsPara) && /macOS/.test(downloadsPara));
 ok("privacy.html says the browser version is never kept", /never the browser.s version/.test(downloadsPara));
+// The Download button hands out our own copy of the app, and finished downloads have their own daily total.
+ok("privacy.html says the button's file comes from this site", /sends you on to the file, which also comes from this site/.test(privacyText));
+ok("privacy.html says finished downloads are counted, and nothing about you is kept", /When the whole file has been sent, we add one to a second daily total[^]*?no IP address, no visitor id/.test(privacyText));
+ok("privacy.html says the app's own updates are in neither count", /Updates the app installs itself are in neither count/.test(privacyText));
+ok("privacy.html no longer sends the Download button to GitHub", !/on to the file on GitHub/.test(privacyText) && /pressing Download doesn.t connect your browser to GitHub/.test(privacyText));
+// The same promise, walked: download page -> the manifest its script reads -> the zip, asked of the real site
+// Worker. Only GitHub is a stand-in, and it redirects as GitHub does, so handing that on to the browser would show.
+// That finished downloads are counted, and updates are not, is walked in cloudflare/release-file.test.mjs.
+{
+  const page = await load("/download.html");
+  const manifestPath = (page.html.match(/fetch\("(\/downloads\/latest\.json)"/) || [])[1];
+  ok("download.html reads the manifest", page.status === 200 && !!manifestPath);
+  ok("the Download button goes to our own /get", /\bget\.href = "\/get"/.test(page.html));
+  const manifest = JSON.parse((await load(manifestPath)).html);
+  const zip = new URL(manifest.url);
+  ok("the manifest's zip address is on this site", zip.origin === "https://mediaflowswift.com");
+
+  execFileSync("python3", ["tools/build-ask-index.py"], { stdio: "pipe" }); // the Worker imports the search index
+  const { default: worker } = await import("../cloudflare/worker.js");
+  const realFetch = globalThis.fetch, FILE = "the whole zip", asked = [];
+  globalThis.fetch = async (url, init = {}) => {
+    asked.push(String(url));
+    return init.redirect === "follow"
+      ? new Response(FILE, { headers: { "Content-Type": "application/octet-stream", "Content-Length": String(FILE.length) } })
+      : new Response(null, { status: 302, headers: { Location: "https://release-assets.githubusercontent.com/x" } });
+  };
+  try {
+    for (const [who, query] of [["button download", "?via=get&src=test"], ["app update", ""]]) {
+      const res = await worker.fetch(new Request(zip.href + query), {}, { waitUntil() {} });
+      ok(`${who}: 200, not a redirect`, res.status === 200 && res.headers.get("Location") === null);
+      ok(`${who}: a zip`, res.headers.get("Content-Type") === "application/zip");
+      ok(`${who}: the whole file`, (await res.text()) === FILE);
+    }
+  } finally { globalThis.fetch = realFetch; }
+  ok("the Worker, not the browser, fetched the release from GitHub",
+    asked.length === 2 && asked.every((u) => u === manifest.download));
+}
 for (const [where, text] of Object.entries(SEND))
   ok(`${where} does not say downloads keep no browser details`, !/no browser details/i.test(text));
 
@@ -130,6 +169,15 @@ for (const [where, text] of Object.entries(TRIAL)) {
 }
 const trialRow = visible((pages["/privacy.html"].html.match(/<tr id="trial-check">[\s\S]*?<\/tr>/) || [""])[0]);
 ok("Trial check row: nothing until Start Free Trial", /nothing until you click Start Free Trial/.test(trialRow));
+// Once the row describes the 1.14 checkout (mediaflowswift.com#450, release day), it must say all of it: the
+// charge in the words Mike approved, the one-time code, where the code goes and what the service keeps.
+if (/version 1\.14/.test(trialRow)) {
+  ok("Trial check row: 1.14 says when the card is charged",
+    trialRow.includes("Unless you cancel first, Paddle charges that card for the plan shown at checkout when the 14 days end."));
+  ok("Trial check row: 1.14 names the one-time code and where it goes", /random one-time code/.test(trialRow) && /passes it to Paddle/.test(trialRow));
+  ok("Trial check row: 1.14 says what the service keeps", /hands the key over once/.test(trialRow)
+    && /keeps the code and which subscription it came with/.test(trialRow) && /can never hand out a second key/.test(trialRow));
+}
 ok("Trial check row: says what is sent and what is kept", /one-way code/.test(trialRow) && /The license service keeps the code/.test(trialRow));
 const count = (text) => (text.match(/\b(\w+) things only/) || [])[1]?.toLowerCase();
 const said = count(privacyText);
@@ -190,6 +238,16 @@ for (const where of ["privacy.html", "faq.html", "faq.html JSON-LD"]) {
   const links = [...pages["/support.html"].html.matchAll(/href="\/manual\/troubleshooting\/#([^"]+)"/g)].map(m => m[1]);
   ok("support.html links into the manual", links.length >= 2);
   for (const id of links) ok(`support.html -> manual #${id} is a heading`, ids.includes(id));
+}
+
+// The short version says what the license service keeps, and the sections it points to say the same (LRS-9361).
+{
+  const p = visible(pages["/privacy.html"].html);
+  ok("privacy: the short version limits the license-service sentence to the app",
+    p.includes("From the app, our license service keeps only what is listed below: what it needs to check a trial or a license key, and a daily and a monthly total of how many Macs check a paid key, one total across all keys. Nothing about what you do in the app is kept."));
+  ok("privacy: the License check row lists those totals",
+    /count how many Macs check a paid key each day and each month: one total across all keys/.test(p));
+  ok("privacy: the school-email copy, which comes from the website, is still described", /keeps a scrambled copy of the address/.test(p));
 }
 
 server.close();

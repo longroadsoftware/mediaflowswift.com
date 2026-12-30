@@ -124,7 +124,8 @@ try {
   ok("a link leads to Sending to support", links.some(l => l.href === "#sending-to-support"));
   for (const l of links) {
     await js(`history.replaceState(null, "", location.pathname); document.querySelector('[data-test-link="${l.i}"]').scrollIntoView({ block: "center", behavior: "instant" })`);
-    const at = await js(`(() => { const r = document.querySelector('[data-test-link="${l.i}"]').getBoundingClientRect(); return { x: r.left + Math.min(r.width / 2, 20), y: r.top + r.height / 2 }; })()`);
+    // The first line box: a link that wraps has a gap between its lines at the middle of its whole rectangle.
+    const at = await js(`(() => { const r = document.querySelector('[data-test-link="${l.i}"]').getClientRects()[0]; return { x: r.left + Math.min(r.width / 2, 20), y: r.top + r.height / 2 }; })()`);
     for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: at.x, y: at.y, button: "left", clickCount: 1 });
     let landed = null, still = 0;
     for (let i = 0; i < 100; i++) {   // smooth scrolling takes a moment: wait for the hash, then for 4 still readings

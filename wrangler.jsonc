@@ -26,14 +26,17 @@
   // pages on every deploy, so it always matches them. If this fails, nothing deploys and the live site stays as it was.
   "build": { "command": "python3 tools/build-ask-index.py" },
   // Questions per network address per minute, counted in memory at the edge; nothing is stored.
-  "ratelimits": [{ "name": "ASK_RATE", "namespace_id": "7798", "simple": { "limit": 6, "period": 60 } }],
+  "ratelimits": [
+    { "name": "ASK_RATE", "namespace_id": "7798", "simple": { "limit": 6, "period": 60 } },
+    // Finished downloads counted per address per minute, so a script can't pump the total. The file is still sent.
+    { "name": "FINISHED_RATE", "namespace_id": "7799", "simple": { "limit": 3, "period": 60 } }
+  ],
   "vars": {
     // Turnstile for the helper's first question: the site key of the mediaflowswift.com Managed widget (the one
     // the contact handoff uses; public, it is sent to every visitor). Its secret key is the Worker secret
     // TURNSTILE_SECRET. On since LRS-7985; empty = off.
-    "TURNSTILE_SITE_KEY": "0x4AAAAAAGvSNymoZRtOcQMg",
-    // Mike & Sheri's home internet, not counted as visitors (same list as lrs-downloads EXCLUDE_IPS).
-    "EXCLUDE_IPS": "50.42.107.18/32,2001:1960:6800:88df::/64"
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGvSNymoZRtOcQMg"
+    // The home addresses not counted as visitors are the Worker secret HOME_IPS (LRS-11174), never in this file.
   },
   "observability": { "enabled": false }
 }

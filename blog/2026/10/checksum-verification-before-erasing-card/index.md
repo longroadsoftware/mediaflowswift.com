@@ -1,5 +1,6 @@
 ---
 layout: post
+noindex: true
 permalink: /blog/2026/10/checksum-verification-before-erasing-card/
 published: "2026-10-22"
 updated: "2026-12-27"

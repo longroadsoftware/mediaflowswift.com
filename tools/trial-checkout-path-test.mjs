@@ -25,10 +25,10 @@ function plans(search, { without = [], state = null } = {}) {
   let callback = null;
   const notice = { textContent: "", hidden: true };
   const buttons = ["studio", "pro"].map(t => ({ listeners: [], getAttribute: () => t, disabled: true, addEventListener(e, f) { this.listeners.push(f); } }));
-  const choices = ["month", "year"].map(pd => ({ listeners: [], attrs: { "data-period": pd }, getAttribute(k) { return this.attrs[k]; },
+  const choices = ["month", "year", "forever"].map(pd => ({ listeners: [], attrs: { "data-period": pd }, getAttribute(k) { return this.attrs[k]; },
     setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(e, f) { this.listeners.push(f); } }));
   const loc = { search, pathname: "/", hash: "#plans", origin: "https://mediaflowswift.com", href: "" };
-  const history = { state, replaceState(st, t, u) { this.state = st; const q = u.indexOf("?"), h = u.indexOf("#");
+  const history = { state, replaceState(st, t, u) { this.state = st; if (u === undefined) return; const q = u.indexOf("?"), h = u.indexOf("#");
     loc.search = q < 0 ? "" : u.slice(q, h < 0 ? undefined : h); } };
   const storage = new Map();
   const win = { location: loc, history, matchMedia: () => ({ matches: false }),
@@ -44,7 +44,9 @@ function plans(search, { without = [], state = null } = {}) {
   return {
     loc, opened, notice, history,
     buy: (t) => buttons.find(b => b.getAttribute() === t).listeners.forEach(f => f()),
-    completed: () => callback({ name: "checkout.completed", data: { transaction_id: TXN, customer: { email: EMAIL }, totals: { total: 0 }, currency_code: "USD" } }),
+    pick: (pd) => choices.find(c => c.attrs["data-period"] === pd).listeners.forEach(f => f()),
+    offers: (pd) => !choices.find(c => c.attrs["data-period"] === pd).hidden,
+    completed: (more = {}) => callback({ name: "checkout.completed", data: { ...more, transaction_id: TXN, customer: { email: EMAIL }, totals: { total: 0 }, currency_code: "USD" } }),
     redirect: () => timers.splice(0).forEach(f => f()),
     complete() { this.completed(); this.redirect(); }
   };
@@ -123,6 +125,35 @@ ok("no token: Studio monthly opens at its ordinary price with no custom data",
   none.opened.length === 1 && none.opened[0].items[0].priceId === live.prices.studio.month && !("customData" in none.opened[0]));
 none.complete();
 ok("no token: the finished checkout says the payment is complete and no trial", /Payment complete/.test(none.notice.textContent) && !/trial=1/.test(none.loc.href));
+
+// Forever (one-time) is on sale on an ordinary visit only: the trial has no Forever price (LRS-11574).
+const once = plans("");
+once.pick("forever");
+once.buy("pro");
+ok("no token: Forever is offered and opens at its live one-time price",
+  once.offers("forever") && once.opened.length === 1 && /^pri_01/.test(live.prices.pro.forever) && once.opened[0].items[0].priceId === live.prices.pro.forever);
+const noForever = plans(`?claim=${CLAIM}`);
+ok("valid token: Forever is not offered, monthly and yearly are", !noForever.offers("forever") && noForever.offers("month") && noForever.offers("year"));
+
+// A plan change the app started (?_ptxn=): its own checkout opens, it ends on the "changed" page, and neither a
+// reload after paying nor Back opens it again. The token and the transaction are kept side by side.
+const change = plans(`?_ptxn=${TXN}`);
+ok("plan change: the link's own checkout opens, and its number leaves the address",
+  change.opened.length === 1 && change.opened[0].transactionId === TXN && !/txn_/.test(change.loc.search));
+ok("plan change: a reload before paying opens it again", plans("", { state: change.history.state }).opened.length === 1);
+change.completed({ custom_data: { plan_change: true } });
+change.redirect();
+ok("plan change: lands on the changed page, not the trial one", /[?&]changed=1/.test(change.loc.href) && !/trial=1/.test(change.loc.href) && change.loc.href.includes(TXN));
+ok("plan change: Back after paying opens nothing", plans("", { state: change.history.state }).opened.length === 0);
+const both = plans(`?_ptxn=${TXN}&claim=${CLAIM}&discount=SCHOOL1`);
+ok("discount, transaction and token are all kept for a reload, and none stays in the address",
+  both.history.state.taken.discount === "SCHOOL1" && both.history.state.taken._ptxn === TXN && both.history.state.taken.claim === CLAIM && both.loc.search === "");
+both.completed({ custom_data: { plan_change: true } });
+ok("a finished plan change forgets only its own number, not an unused token",
+  !("_ptxn" in both.history.state.taken) && both.history.state.taken.claim === CLAIM);
+const afterTrial = plans(`?claim=${CLAIM}`);
+afterTrial.buy("pro"); afterTrial.complete();
+ok("trial: Back after it opens nothing by itself", plans("", { state: afterTrial.history.state }).opened.length === 0);
 
 // A malformed token: no checkout at all, a plain message, and it still leaves the address.
 for (const bad of ["0123456789ABCDEF0123456789ABCDEF", "0123", "", "<script>"]) {

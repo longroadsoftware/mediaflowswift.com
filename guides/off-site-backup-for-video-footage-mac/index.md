@@ -3,7 +3,7 @@ layout: guide
 title: "How to Get an Off-Site Backup of Your Video Footage on a Mac"
 description: "A third copy of your footage somewhere other than where you shoot and edit: a drive you carry or mail, a second location, or your own cloud account."
 published: "2026-12-27"
-updated: "2026-12-27"
+updated: "2026-12-28"
 permalink: /guides/off-site-backup-for-video-footage-mac/
 howto_name: "How to make an off-site backup copy of your video footage"
 howto_steps:
@@ -27,7 +27,7 @@ faq:
 ---
 # How to Get an Off-Site Backup of Your Video Footage on a Mac
 
-An off-site backup is a third copy of your footage kept somewhere that a single fire, flood or theft can't also reach. MediaFlowSwift makes and checks your first two copies, on drives you choose, but getting one of them to a second location, or into your own cloud account, is still a step you do yourself.
+To get an off-site backup of your video footage, make and check your first two copies on drives you own, then carry or mail one of those drives, or copy the project to your own cloud account, somewhere a single fire, flood or theft at your edit location can't also reach. MediaFlowSwift makes and checks those first two copies for you; getting one of them off-site is still a step you do yourself, since the app has no cloud backup of its own.
 
 Next: what off-site actually means, why cloud storage is one option and not the only one, and how to check a drive is still good once it's travelled and come back.
 
@@ -96,6 +96,7 @@ Not immediately. A drive in transit can still be lost, and you won't know until 
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — keeping track of which numbered drive holds what, on-site or off.
 - [Do Archive Drives Go Bad Sitting on a Shelf? How to Check Yours](/guides/do-archive-drives-go-bad-on-a-shelf/) — why an off-site drive still needs a yearly read-back.
 - [Is My Footage Backed Up? How to Find Video That Lives on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/) — the list that shows which projects still need a second copy, before you worry about a third.
+- [MediaFlowSwift vs Backblaze](/vs/backblaze/) — Backblaze backs up a whole Mac to the cloud for an off-site copy; what it covers and misses next to a checked archive drive.
 
 [All guides](/guides/) — the full list.
 

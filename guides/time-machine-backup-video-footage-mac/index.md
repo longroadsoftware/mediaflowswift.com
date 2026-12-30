@@ -81,6 +81,7 @@ A second drive you checked at the time of copying, kept separate from your worki
 - [Is My Footage Backed Up? How to Find Video That Lives on Only One Drive](/guides/is-my-footage-backed-up-only-one-drive-mac/) — see every project with clips in one place only.
 - [How to Get an Off-Site Backup of Your Video Footage on a Mac](/guides/off-site-backup-for-video-footage-mac/) — a drive you carry or mail, or your own cloud account, for the one copy nothing local can replace.
 - [Do Archive Drives Go Bad Sitting on a Shelf?](/guides/do-archive-drives-go-bad-on-a-shelf/) — why a shelf drive needs checking too, not just a backup app.
+- [MediaFlowSwift vs Time Machine](/vs/time-machine/) — the two side by side, and why plenty of people run both.
 
 [All guides](/guides/) — the full list.
 

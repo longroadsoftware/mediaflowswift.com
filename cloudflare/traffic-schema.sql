@@ -28,3 +28,11 @@ CREATE TABLE IF NOT EXISTS launches (
   day TEXT NOT NULL, who TEXT NOT NULL, version TEXT NOT NULL, source TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, who, version, source)
 );
+-- Download-button downloads that were sent to the last byte (downloads above counts button presses). Written by the
+-- site Worker (cloudflare/release-file.js says when). who: human | us | bot. version: the zip's, e.g. "1.13".
+CREATE TABLE IF NOT EXISTS downloads_finished (
+  day TEXT NOT NULL, site TEXT NOT NULL, who TEXT NOT NULL, version TEXT NOT NULL,
+  source TEXT NOT NULL, medium TEXT NOT NULL, campaign TEXT NOT NULL,
+  country TEXT NOT NULL, device TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, site, who, version, source, medium, campaign, country, device)
+);

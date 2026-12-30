@@ -1,4 +1,4 @@
-/* Plans section: local prices from Paddle, a monthly/yearly toggle, and Buy buttons that open
+/* Plans section: local prices from Paddle, a monthly/yearly/forever toggle, and Buy buttons that open
  * Paddle's overlay checkout for exactly the price shown. Reads paddle-config.js.
  * Only Paddle's own formatted prices (before tax, matching the catalog) are displayed; nothing is calculated or reformatted here. */
 (function () {
@@ -9,6 +9,7 @@
   var pers = document.querySelectorAll("[data-per]");
   var choices = document.querySelectorAll(".billing-choice");
   var period = "month"; // monthly first (Mike, 2026-12-06)
+  var per = { month: "a month", year: "a year", forever: "once" };
   var prices = {}; // price id -> Paddle's formatted price before tax
   var ready = false;
 
@@ -23,13 +24,17 @@
   /* A link may carry ?discount=CODE (the /education/ page sends a one-time school code this way) and
    * ?period=year to start on the yearly prices, which that code is limited to. The app's Start Free Trial
    * (MediaFlowSwift 1.14, LON-6795) opens this page with ?claim=<32 hex>, a random one-time token: Paddle carries
-   * it to the license service, which hands the app the new key for it. Both leave the address bar for the same
-   * reason as the email, and stay in this tab's history entry so a reload keeps them (taken in one call: each
-   * call replaces what the last one kept). */
-  var linked = window.MediaFlowUrl.takeParams(["discount", "claim"], true);
-  var linkDiscount = linked.discount && /^[A-Za-z0-9]{1,32}$/.test(linked.discount) ? linked.discount : null;
+   * it to the license service, which hands the app the new key for it.
+   * A checkout the app made (switching plans) arrives as ?_ptxn=<transaction id>. Paddle.js would open it from
+   * the address by itself, but the id must not reach Google or Reddit either, so it is taken out here, before
+   * Paddle.Initialize and analytics.js, and openLinked() opens it.
+   * All three leave the address bar for the same reason as the email, and stay in this tab's history entry so a
+   * reload keeps them (taken in one call: each call replaces what the last one kept). */
+  var kept = window.MediaFlowUrl.takeParams(["discount", "_ptxn", "claim"], true);
+  var linkDiscount = /^[A-Za-z0-9]{1,32}$/.test(kept.discount || "") ? kept.discount : null;
+  var linkTransaction = /^txn_[a-z0-9]+$/.test(kept._ptxn || "") ? kept._ptxn : null;
   // null: an ordinary visit. "": a claim that is not a token, so the trial checkout stops (LRS-9470).
-  var claim = linked.claim === undefined ? null : /^[0-9a-f]{32}$/.test(linked.claim) ? linked.claim : "";
+  var claim = kept.claim === undefined ? null : /^[0-9a-f]{32}$/.test(kept.claim) ? kept.claim : "";
   var trialCheckout = false; // the last opened checkout was the 14-day card-up-front trial
   var yearOnly = new URLSearchParams(window.location.search).get("period") === "year";
   if (yearOnly) period = "year";
@@ -60,7 +65,7 @@
       var id = priceId(el.getAttribute("data-price-for"));
       el.textContent = prices[id] || "…";
     });
-    pers.forEach(function (el) { el.textContent = period === "month" ? "a month" : "a year"; });
+    pers.forEach(function (el) { el.textContent = per[period]; });
     choices.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-period") === period)); });
     buttons.forEach(function (b) { b.disabled = !ready || !prices[priceId(b.getAttribute("data-buy"))]; });
   }
@@ -69,11 +74,13 @@
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
-  function thanksUrl(transactionId, trial) {
+  /* mark: "trial" (a hint only: thanks.html says "trial" once the key is back), "changed" (a plan change: same key
+   * as before, so the page has none to fetch), or null for an ordinary purchase. */
+  function thanksUrl(transactionId, mark) {
     var url = new URL("/thanks.html", window.location.origin);
     if (cfg.isSandbox()) url.searchParams.set("sandbox", "1");
     if (transactionId) url.searchParams.set("_ptxn", transactionId);
-    if (trial) url.searchParams.set("trial", "1"); // a hint only: thanks.html says "trial" once the key is back
+    if (mark) url.searchParams.set(mark, "1");
     return url.toString();
   }
 
@@ -118,12 +125,23 @@
     Paddle.Checkout.open(open);
   }
 
+  /* Paid: forget the link's checkout, so Back from the thank-you page doesn't open it again. */
+  function forgetLinked() {
+    window.MediaFlowUrl.forgetParams(["_ptxn"]);
+  }
+
+  /* The checkout a link brought, as it was made: its price, credit and plan-change mark are on the transaction. */
+  function openLinked() {
+    if (linkTransaction) Paddle.Checkout.open({ transactionId: linkTransaction, settings: { displayMode: "overlay", theme: theme() } });
+  }
+
   function loadPrices() {
     var env = cfg.environment();
     var items = [];
     cfg.tiers.forEach(function (t) {
       items.push({ priceId: env.prices[t.id].month, quantity: 1 });
       items.push({ priceId: env.prices[t.id].year, quantity: 1 });
+      if (cfg.hasForever()) items.push({ priceId: env.prices[t.id].forever, quantity: 1 });
     });
     // No address: Paddle works out the visitor's country and currency itself.
     Paddle.PricePreview({ items: items }).then(function (result) {
@@ -148,6 +166,10 @@
   if (!cfg) return refuse("the plan list is missing");
   var missing = cfg.missing();
   if (missing) return refuse(missing);
+  // The Forever choice appears only once both one-time prices exist in this environment.
+  // A trial visit (?claim=) never offers it: only the trial is sold then, and Forever has none.
+  cfg.trialVisit = claim !== null; // forever.js, which runs next, then leaves the page's Forever lines hidden too
+  choices.forEach(function (c) { if (c.getAttribute("data-period") === "forever") c.hidden = !cfg.hasForever() || cfg.trialVisit; });
   if (!window.Paddle) return refuse("the payment script did not load");
 
   if (cfg.isSandbox()) {
@@ -160,19 +182,23 @@
       if (event.name === "checkout.completed") {
         var txn = event.data && (event.data.transaction_id || event.data.id);
         reportPurchase(event.data);
+        forgetLinked();
         // The thank-you page sends this email with the number: the number alone no longer gets the key (LON-7267).
         // Kept in this tab only (key-lookup.js); never in the address.
         window.MediaFlowKey.remember(txn, event.data && event.data.customer && event.data.customer.email);
+        // A checkout the app made to change a plan (the license service marks it) keeps the buyer's key.
+        var planChange = Boolean(event.data && event.data.custom_data && event.data.custom_data.plan_change);
         // Kept now: opening another plan before the redirect below would change trialCheckout (LRS-10223).
-        var trial = trialCheckout;
+        var trial = trialCheckout && !planChange;
         // The claim token is one-time: going back to the plans in this tab and buying again must not reuse it (LRS-9716).
         if (trial) { claim = null; window.MediaFlowUrl.forgetParams(["claim"]); }
-        say(trial ? "Your free trial has started. Fetching your license key…" : "Payment complete. Fetching your license key…");
-        setTimeout(function () { window.location.href = thanksUrl(txn, trial); }, 1500);
+        say(planChange ? "Payment complete." : trial ? "Your free trial has started. Fetching your license key…" : "Payment complete. Fetching your license key…");
+        setTimeout(function () { window.location.href = thanksUrl(txn, planChange ? "changed" : trial ? "trial" : null); }, 1500);
       }
       if (event.name === "checkout.error" || event.name === "checkout.payment-error") console.warn(event.name, event);
     }
   });
   render();
   loadPrices();
+  openLinked();
 })();

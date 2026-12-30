@@ -62,11 +62,17 @@ test("the index builds from the pages and has every kind of page in it", () => {
 });
 
 test("the Worker and the index builder split words the same way", () => {
-  const samples = ["Importing clips from SD cards", "What's new in 1.12.3?", "Organized, organizing, organizes", "Archive to USB — drives' labels", "Clear Card refuses a read-only card"];
+  const samples = ["Importing clips from SD cards", "What's new in 1.12.3?", "Organized, organizing, organizes", "Archive to USB — drives' labels", "Clear Card refuses a read-only card",
+    "It won't open and doesn’t say why", "We'll see if they’ve won"];
   const py = execFileSync("python3", ["-c", `import importlib.util,json,sys
 spec=importlib.util.spec_from_file_location("b","tools/build-ask-index.py");m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 print(json.dumps([m.tokens(s) for s in json.loads(sys.argv[1])]))`, JSON.stringify(samples)]).toString();
   assert.deepEqual(samples.map(tokens), JSON.parse(py));
+});
+
+test("a contraction is filler, not half a word: won't is not won", () => {
+  assert.deepEqual(tokens("The clips won't import, it doesn’t say why and we've, they’ll, you're"), tokens("The clips import, it say why and"));
+  assert.deepEqual(tokens("Who won?"), ["won"]);
 });
 
 test("10 known questions: answered from the right page, with links to real pages", async () => {
@@ -221,21 +227,25 @@ test("search is cheap enough for the free plan's CPU limit", () => {
   assert.ok((performance.now() - t) / CASES.known.length < 5, "a search takes under 5 ms");
 });
 
-test("the footer gets Ask a question after Support, except on the checkout pages", async () => {
-  const { askInFooter, ASK_LINK } = await import("./ask-footer.js");
-  const used = [];
+test("every page gets Ask a question after Support and as the corner button, except the checkout pages", async () => {
+  const { askInFooter, ASK_LINK, ASK_FLOAT } = await import("./ask-footer.js");
   class Rewriter {
-    on(selector, handler) { this.selector = selector; this.handler = handler; return this; }
-    transform(resp) {
-      used.push(this.selector);
-      const after = [];
-      this.handler.element({ after: (html, opts) => after.push([html, opts]) });
-      return { resp, after };
+    rules = [];
+    on(selector, handler) { this.rules.push([selector, handler]); return this; }
+    transform() {
+      return this.rules.map(([selector, handler]) => {
+        const after = [];
+        handler.element({ after: (html, opts) => after.push([html, opts]) });
+        return [selector, after];
+      });
     }
   }
   const out = askInFooter("page", "/support.html", Rewriter);
-  assert.deepEqual(used, ['footer nav a[href="/support.html"]']);
-  assert.deepEqual(out.after, [[ASK_LINK, { html: true }]]);
+  assert.deepEqual(out, [
+    ['footer nav a[href="/support.html"]', [[ASK_LINK, { html: true }]]],
+    ["body > footer", [[ASK_FLOAT, { html: true }]]],
+  ]);
+  assert.match(ASK_FLOAT, /class="ask-float" href="\/contact.html" data-ask-open>Ask a question</);
   assert.match(ASK_LINK, /href="\/contact.html" data-ask-open>Ask a question</);
   for (const p of ["/thanks.html", "/thanks", "/key.html", "/key", "/proof-copy/thanks.html", "/proof-copy/key"]) assert.equal(askInFooter("page", p, Rewriter), "page", p);
   // Every footer the rule looks for really has a Support link (so the helper is reachable from every page).
