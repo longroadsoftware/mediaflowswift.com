@@ -2,11 +2,13 @@
    site Worker (Miniflare), at desktop, narrow-window and phone size. On each page the button is on screen in the corner at the top
    and at the bottom of the page, is what a click there really lands on, covers no footer link, loads nothing until it
    is clicked, then opens the helper; Escape closes it and focus goes back to the button. The analytics notice stays
-   clickable on top of it.
+   clickable on top of it. Then, on a phone, the pages with long commands or paths: main clips what is too wide (it
+   stops the sideways scroll), so each must scroll by itself or wrap, never be cut off.
 
      node tools/ask-button-path-test.mjs          this repo's pages through the site Worker
      node tools/ask-button-path-test.mjs --live   the live site
    CHROME=/path/to/chrome overrides the browser. Exit 0 = all passed. */
+import fs from "node:fs";
 import http from "node:http";
 import { chrome, sleep } from "./chrome-cdp.mjs";
 
@@ -14,6 +16,8 @@ const LIVE = process.argv.includes("--live");
 const PAGES = ["/", "/faq.html", "/support.html", "/download.html", "/about/", "/vs/offshoot/", "/no-such-page",
   "/manual/importing-media/", "/manual/organizing-media/", "/guides/organize-ski-snowboard-trip-footage-on-mac/"]
   .concat(LIVE ? ["/manual/", "/blog/", "/guides/", "/terms.html"] : []);
+const CODE_PAGES = ["/blog/2026/10/find-all-video-files-on-mac/", "/blog/2026/10/rsync-verify-copied-files/",
+  "/blog/2026/10/cant-find-video-files-on-sd-card/", "/guides/organize-insta360-footage-on-mac/"];
 let pass = 0, fail = 0;
 const ok = (name, cond, more = "") => { if (cond) pass++; else { fail++; console.log("FAIL:", name, more); } };
 
@@ -76,6 +80,25 @@ try {
       for (const type of ["keyDown", "keyUp"]) await page("Input.dispatchKeyEvent", { type, key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
       ok(`${name}: Escape closes it, focus back on the button`, await js("document.querySelector('.ask-backdrop').hidden && document.activeElement.className === 'ask-float'"));
     }
+  }
+  // Still phone size. Jekyll isn't here, so locally the page's own code is put into a real page as Jekyll marks it up.
+  for (const p of CODE_PAGES) {
+    await page("Page.navigate", { url: base + (LIVE ? p : "/about/") });
+    await sleep(300);
+    await until("document.readyState === 'complete'");
+    if (!LIVE) {
+      const md = fs.readFileSync(`.${p}index.md`, "utf8"), fence = /^```.*\n([\s\S]*?)^```/gm;
+      const blocks = [...md.matchAll(fence)].map((m) => m[1]), inline = [...md.replace(fence, "").matchAll(/`([^`\n]+)`/g)].map((m) => m[1]);
+      await js(`(() => { const a = document.createElement("article"); a.className = "doc manual";
+        const put = (tag, t) => { const e = document.createElement(tag), c = document.createElement("code"); c.textContent = t; e.append(c); a.append(e); };
+        ${JSON.stringify(blocks)}.forEach((t) => put("pre", t)); ${JSON.stringify(inline)}.forEach((t) => put("p", t));
+        document.querySelector("main").append(a); })()`);
+    }
+    const cut = await js(`(() => { const w = document.documentElement.clientWidth, code = [...document.querySelectorAll("main code")];
+      if (!code.length) return ["no code on the page"];
+      return code.filter((c) => { const s = c.closest("pre"), scrolls = s && getComputedStyle(s).overflowX === "auto";
+        return (scrolls ? s : c).getBoundingClientRect().right > w + 1; }).map((c) => c.textContent.slice(0, 50)); })()`);
+    ok(`phone ${p}: no code cut off`, cut.length === 0, cut.join(" | "));
   }
 } catch (e) { fail++; console.log("FAIL: the run stopped:", e.message); } finally { close(); if (server) server.close(); if (mf) await mf.dispose(); }
 console.log(`ask button (${LIVE ? "live" : "local"}): ${pass} passed, ${fail} failed`);

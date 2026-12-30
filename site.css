@@ -176,6 +176,9 @@ header.top nav.menu { margin-left: 0.35rem; }
 /* Slow-moving light behind the hero */
 /* The glow is wider than the page on purpose; without this it made phones (and narrow windows) scroll sideways. */
 main { overflow-x: clip; }
+/* So nothing in the text may be wider than a phone: a code block scrolls by itself, a long path in a line wraps. */
+pre { overflow-x: auto; }
+article code { overflow-wrap: anywhere; }
 .aurora { position: absolute; inset: -6rem -10vw auto; height: 46rem; z-index: 0; pointer-events: none; overflow: hidden; filter: blur(60px); opacity: 0.7; }
 .aurora span { position: absolute; border-radius: 50%; mix-blend-mode: screen; }
 .aurora span:nth-child(1) { width: 34rem; height: 34rem; left: 50%; top: -6rem; background: radial-gradient(circle, rgba(63, 208, 212, 0.55), transparent 65%); }
