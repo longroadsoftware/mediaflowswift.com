@@ -102,6 +102,17 @@
     Paddle.Checkout.open(open);
   }
 
+  /* Paid: forget the link's checkout, so Back from the thank-you page doesn't open it again. */
+  function forgetLinked() {
+    try {
+      var state = window.history.state;
+      if (!state || !state.taken || !state.taken._ptxn) return;
+      var taken = Object.assign({}, state.taken);
+      delete taken._ptxn;
+      window.history.replaceState(Object.assign({}, state, { taken: taken }), "");
+    } catch (e) { /* no history API: nothing kept */ }
+  }
+
   /* The checkout a link brought, as it was made: its price, credit and plan-change mark are on the transaction. */
   function openLinked() {
     if (linkTransaction) Paddle.Checkout.open({ transactionId: linkTransaction, settings: { displayMode: "overlay", theme: theme() } });
@@ -152,6 +163,7 @@
       if (event.name === "checkout.completed") {
         var txn = event.data && (event.data.transaction_id || event.data.id);
         reportPurchase(event.data);
+        forgetLinked();
         // The thank-you page sends this email with the number: the number alone no longer gets the key (LON-7267).
         // Kept in this tab only (key-lookup.js); never in the address.
         window.MediaFlowKey.remember(txn, event.data && event.data.customer && event.data.customer.email);

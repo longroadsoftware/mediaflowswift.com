@@ -148,7 +148,7 @@ function checkoutPage({ search = "", listeners = {}, log = [] } = {}) {
   const buyButton = { listeners: [], getAttribute: () => "pro", set disabled(v) {}, addEventListener(t, f) { this.listeners.push(f); } };
   const el = () => ({ textContent: "", hidden: true, disabled: false, getAttribute: () => "pro", setAttribute() {}, addEventListener() {} });
   const loc = { search, pathname: "/", hash: "#plans", origin: "https://mediaflowswift.com", set href(v) { log.push(["redirect", v]); }, get href() { return ""; } };
-  const history = { state: null, replaceState(st, t, u) { log.push(["address", u]); const q = u.indexOf("?"); loc.search = q < 0 ? "" : u.slice(q, u.indexOf("#") < 0 ? undefined : u.indexOf("#")); } };
+  const history = { state: null, replaceState(st, t, u) { this.state = st; if (u === undefined) return; log.push(["address", u]); const q = u.indexOf("?"); loc.search = q < 0 ? "" : u.slice(q, u.indexOf("#") < 0 ? undefined : u.indexOf("#")); } };
   const stored = new Map();
   const win = { location: loc, history, matchMedia: () => ({ matches: false }),
     sessionStorage: { getItem: k => stored.get(k) ?? null, setItem: (k, v) => stored.set(k, v) } };
@@ -171,7 +171,7 @@ function checkoutPage({ search = "", listeners = {}, log = [] } = {}) {
   const laters = [];
   new Function("window", "document", "Paddle", "CustomEvent", "setTimeout", "console", pricingSrc)(
     win, doc, Paddle, FakeCustomEvent, (f) => laters.push(f), { error() {}, warn() {} });
-  return { fire: (name, data) => callback({ name, data }), log, loc, win, stored, notice, buy: () => buyButton.listeners.forEach(f => f()), runLaters: () => laters.splice(0).forEach(f => f()) };
+  return { fire: (name, data) => callback({ name, data }), log, loc, win, history, stored, notice, buy: () => buyButton.listeners.forEach(f => f()), runLaters: () => laters.splice(0).forEach(f => f()) };
 }
 /* checkout.completed as Paddle.js v2 sends it (shape from developer.paddle.com, checkout-completed). */
 const completed = (total = 32.66) => ({
@@ -256,12 +256,14 @@ for (const [what, search, left] of [["live", `?_ptxn=${APP_TXN}`, ""], ["sandbox
     const checkouts = page.log.filter(l => l[0] === "checkout");
     ok(`${name}: that one checkout opens`, checkouts.length === 1 && checkouts[0][1].transactionId === APP_TXN && !checkouts[0][1].items);
     t = run({ listeners }); await tick();
+    ok(`${name}: kept for a reload until it is paid`, page.history.state.taken._ptxn === APP_TXN);
     const data = Object.assign(completed(158.05), planChange ? { custom_data: { plan_change: "pro_forever" } } : {});
     page.fire("checkout.completed", data); page.fire("checkout.completed", data);
     ok(`${name}: the sale is counted ${what === "live" ? "once" : "never"}`, purchasesOf(t).length === (what === "live" ? 1 : 0));
     ok(`${name}: no transaction id in what we hand Google or Reddit`, !/txn_/.test(JSON.stringify([t.sent, t.win.rdt.callQueue.map(a => Array.from(a)), (t.win.dataLayer || []).map(a => Array.from(a))])));
     ok(`${name}: says the ${planChange ? "payment is complete" : "key is being fetched"}`,
       page.notice.textContent === (planChange ? "Payment complete." : "Payment complete. Fetching your license key…"));
+    ok(`${name}: once paid it is forgotten, so Back does not open it again`, !/txn_/.test(JSON.stringify(page.history.state)));
     page.runLaters();
     const to = new URL(page.log.find(l => l[0] === "redirect")[1]).searchParams;
     ok(`${name}: the thank-you page is told ${planChange ? "the key stays the same" : "to fetch the key"}`,
