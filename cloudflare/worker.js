@@ -16,7 +16,8 @@
 // /api/ask is the "Ask a question" helper (cloudflare/ask.js).
 import { handleAsk } from "./ask.js";
 import { askInFooter } from "./ask-footer.js";
-import { landingFor, recordVisit, chicagoDate, carryParams, guideParams, rewriteLinks, whoIs, stats, mustAsk, launchFromRequest, recordLaunch } from "./traffic.js";
+import { releaseFile } from "./release-file.js";
+import { finishedFor, recordFinished, landingFor, recordVisit, chicagoDate, carryParams, guideParams, rewriteLinks, whoIs, stats, mustAsk, launchFromRequest, recordLaunch } from "./traffic.js";
 
 const SITE = "mediaflowswift.com";
 
@@ -91,6 +92,22 @@ function page(resp, request, env, ctx, status) {
   }
 }
 
+/** Counts a Download-button download once its last byte has gone out; null for anything else (the app's updates, a
+ *  plain link to the zip), which is then passed straight through. At most 3 a minute from one address. */
+function finishedCounter(request, env, version) {
+  const f = env.TRAFFIC ? finishedFor(request, env, version) : null;
+  if (!f) return null;
+  return async () => {
+    try {
+      const key = request.headers.get("CF-Connecting-IP") || "";
+      if (env.FINISHED_RATE && key && !(await env.FINISHED_RATE.limit({ key })).success) return;
+      await recordFinished(env.TRAFFIC, SITE, chicagoDate(), f);
+    } catch (e) {
+      console.error("finished count failed", String(e));
+    }
+  };
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -135,15 +152,7 @@ export default {
       }
       if (older) return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
       const src = `https://github.com/longroadsoftware/mediaflowswift.com/releases/download/v${zip[2]}/${zip[1]}`;
-      const r = await fetch(src, { method: request.method, redirect: "follow", cf: { cacheEverything: true, cacheTtl: 86400 } });
-      if (r.status !== 200) return new Response("Not found", { status: 404 });
-      const h = new Headers();
-      h.set("Content-Type", "application/zip");
-      const len = r.headers.get("Content-Length");
-      if (len) h.set("Content-Length", len);
-      h.set("Cache-Control", "public, max-age=3600");
-      h.set("X-Robots-Tag", "noindex");
-      return new Response(request.method === "HEAD" ? null : r.body, { status: 200, headers: h });
+      return releaseFile(request, ctx, src, "application/zip", finishedCounter(request, env, zip[2]));
     }
 
     // The Windows installer (LRS-8707), the same way: tools/publish-windows-release.sh puts it on the GitHub Release
@@ -151,15 +160,7 @@ export default {
     const msi = path.match(/^\/downloads\/windows\/(MediaFlowSwift-(\d+(?:\.\d+)+)\.msi)$/);
     if (msi && (request.method === "GET" || request.method === "HEAD")) {
       const src = `https://github.com/longroadsoftware/mediaflowswift.com/releases/download/windows-v${msi[2]}/${msi[1]}`;
-      const r = await fetch(src, { method: request.method, redirect: "follow", cf: { cacheEverything: true, cacheTtl: 86400 } });
-      if (r.status !== 200) return new Response("Not found", { status: 404 });
-      const h = new Headers();
-      h.set("Content-Type", "application/x-msi");
-      const len = r.headers.get("Content-Length");
-      if (len) h.set("Content-Length", len);
-      h.set("Cache-Control", "public, max-age=3600");
-      h.set("X-Robots-Tag", "noindex");
-      return new Response(request.method === "HEAD" ? null : r.body, { status: 200, headers: h });
+      return releaseFile(request, ctx, src, "application/x-msi");
     }
 
     // 301 a guessable address to the real page, before the file/asset lookup below (see ALIAS above).

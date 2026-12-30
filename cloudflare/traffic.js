@@ -165,6 +165,29 @@ export async function recordVisit(db, site, day, v) {
   ).bind(day, site, v.who, v.source, v.medium, v.campaign, v.landing, v.country, v.device).run();
 }
 
+/** What to count when a Download-button download has gone out whole, or null when this isn't one. lrs-downloads
+ *  (mediaflowswift.com/get) sends the browser here with via=get, or via=us for Mike's and Sheri's marked browsers
+ *  (their cookie is only sent to /get), plus the visit's src/med/cmp. The app's own updates carry no `via`. */
+export function finishedFor(request, env, version) {
+  const q = new URL(request.url).searchParams, via = q.get("via");
+  if (request.method !== "GET" || (via !== "get" && via !== "us")) return null;
+  return {
+    who: via === "us" ? "us" : whoIs(request, env),
+    version,
+    source: clean(q.get("src"), 60) || "unknown", medium: clean(q.get("med")), campaign: clean(q.get("cmp")),
+    country: clean((request.cf && request.cf.country) || "", 2) || "xx",
+    device: deviceOf(request.headers.get("User-Agent")),
+  };
+}
+
+export async function recordFinished(db, site, day, f) {
+  await db.prepare(
+    `INSERT INTO downloads_finished (day, site, who, version, source, medium, campaign, country, device, n)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, 1)
+     ON CONFLICT (day, site, who, version, source, medium, campaign, country, device) DO UPDATE SET n = n + 1`
+  ).bind(day, site, f.who, f.version, f.source, f.medium, f.campaign, f.country, f.device).run();
+}
+
 // First-launch count (LRS-7627). Mike's decision is board task LRS-7620 (2026-12-13), which replaces LON-1646's
 // "skip the anonymous daily count" for this one count; the app sends it only after the person says yes (house rule).
 // MediaFlowSwift sends one POST the first time a new copy opens, with its version number. The day's total goes up
@@ -293,7 +316,10 @@ export async function stats(db, days) {
   // Until Hermes runs the launches migration on lrs-traffic, the table is missing: report none rather than fail.
   const l = await db.prepare(`SELECT day, who, version, source, n FROM launches WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all()
     .catch(() => ({ results: [] }));
-  return { since, visits: v.results, downloads: d.results, launches: l.results };
+  // The same for downloads that were sent whole.
+  const f = await db.prepare(`SELECT day, site, who, version, source, medium, campaign, country, device, n FROM downloads_finished WHERE day >= ?1 ORDER BY day, n DESC`).bind(since).all()
+    .catch(() => ({ results: [] }));
+  return { since, visits: v.results, downloads: d.results, finished: f.results, launches: l.results };
 }
 
 // Where the law asks for a yes before analytics cookies (Mike, 2026-11-13): the EU, the rest of the

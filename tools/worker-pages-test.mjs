@@ -54,6 +54,22 @@ async function aliasChecks() {
     const r = await mf.dispatchFetch(site + p, { method: p.endsWith(".zip") ? "HEAD" : "GET", redirect: "manual" });
     ok(`${p}: 200, no redirect`, r.status === 200 && !r.headers.get("Location"), String(r.status));
   }
+  // The Download button's own address (via=get) goes through the finished-download pipe: same file, no redirect.
+  const { mf: counted } = await startSiteWorker({ traffic: true });
+  try {
+    const r = await counted.dispatchFetch(site + `/downloads/MediaFlowswift-${version}.zip?via=get&src=test`, { redirect: "manual",
+      headers: { "User-Agent": "Mozilla/5.0 worker-pages-test", "Accept-Language": "en-US" } });
+    ok("button download: 200, the whole file", r.status === 200 && (await r.text()) === "zip" && r.headers.get("Content-Length") === "3", String(r.status));
+    const db = await counted.getD1Database("TRAFFIC");
+    let row = null;
+    for (let i = 0; i < 40 && !row; i++) {
+      row = await db.prepare("SELECT who, version, source, n FROM downloads_finished").first();
+      if (!row) await new Promise((done) => setTimeout(done, 50));
+    }
+    ok("button download: counted once it was sent", JSON.stringify(row) === JSON.stringify({ who: "human", version, source: "test", n: 1 }), JSON.stringify(row));
+  } finally {
+    await counted.dispose();
+  }
   ok("zip streamed from its GitHub Release", zipFetches.some((u) => u.endsWith(`/v${version}/MediaFlowswift-${version}.zip`)), JSON.stringify(zipFetches));
 }
 
