@@ -143,5 +143,15 @@ await tick();
 ok("key: a wrong email shows no key", wrong.fetched.length === 1 && wrong.els.keybox.hidden && /No purchase matches/.test(wrong.els.status.textContent));
 ok("key: sandbox=1 stays in the address", load("key.html", `?sandbox=1&transaction_id=${TXN}`).loc.search === "?sandbox=1");
 
+// A plan change made from the app keeps the buyer's key: say so, and never ask for an email or look a key up.
+const moved = load("thanks.html", `?sandbox=1&_ptxn=${TXN}&changed=1`);
+await tick();
+ok("thanks: a plan change says the key stays the same", /key stays the same/.test(moved.els.lead.textContent));
+ok("thanks: a plan change looks up no key and asks no email", moved.fetched.length === 0 && (!moved.els.ask || moved.els.ask.hidden));
+ok("thanks: a plan change hides the steps for entering a key", moved.els.enter.hidden);
+ok("thanks: a plan change tidies the address, sandbox stays", moved.loc.search === "?sandbox=1");
+const again = load("thanks.html", moved.loc.search, { state: moved.history.state });
+ok("thanks: a reload after a plan change says the same", /key stays the same/.test(again.els.lead.textContent));
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -1,9 +1,9 @@
 ---
 layout: guide
-title: "6 OffShoot (Hedge) Alternatives for Mac in 2026"
-description: "Six Mac apps that verify a card copy with a checksum like OffShoot (Hedge) does: what each costs, who it's for, and what we don't do compared to it."
+title: "OffShoot (Hedge) Alternatives for Mac: Free to $899 a Year"
+description: "OffShoot (Hedge) costs $169 to $249. See 6 Mac alternatives, from a free offload tool to a full DIT suite, with real prices and what each one does."
 published: "2026-11-05"
-updated: "2026-12-22"
+updated: "2026-12-27"
 permalink: /alternatives/hedge-offshoot/
 faq:
   - q: "Is Hedge the same app as OffShoot?"

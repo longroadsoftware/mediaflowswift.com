@@ -3,7 +3,7 @@ layout: guide
 title: "Is It Safe to Erase Your Card After Importing on a Mac?"
 description: "Checksums, not playback, prove a copy is safe. See how MediaFlowSwift checks a copy at import, at organize, and once more before Clear Card erases a card."
 published: "2026-10-13"
-updated: "2026-12-21"
+updated: "2026-12-29"
 permalink: /guides/verify-footage-copied-before-erasing-card/
 faq:
   - q: "What actually proves a copy is good?"
@@ -13,7 +13,7 @@ faq:
   - q: "What does Clear Card never check?"
     a: "On an ordinary card, Clear Card only scans the DCIM folder; nothing else on the card is checked. Import also leaves some formats out, such as camera raw stills other than DNG, AVCHD's MTS and M2TS, Insta360's INSV and INSP, MXF, BRAW, R3D and TIFF, so Clear Card never has a copy to check them against. Check the card in Finder and copy those files out yourself before you format."
   - q: "Why aren't the checks all the same?"
-    a: "Import and Clear Card always read the whole file back. Organize is the one step that can be lighter: with the setting \"Verify organized copies by reading them back\" turned off, it checks the size plus three 1 MB samples. A damaged copy is then caught at Clear Card instead, and that clip stays on the card. Leave read-back verification on if you plan to clear cards."
+    a: "Import and Clear Card always read the whole file back. Organize is the one step that can be lighter: with the setting \"Verify organized copies by reading them back (slower, safest)\" turned off, it checks the size plus three 1 MB samples. A damaged copy is then caught at Clear Card instead, and that clip stays on the card. Leave read-back verification on if you plan to clear cards."
   - q: "What if a copy fails?"
     a: "Don't erase the card. Try the import again. A failed check usually means a bad read, a loose cable, or a card reader hiccup, and a second attempt from the same original often succeeds. If it keeps failing, check the card or the connection before you trust anything else from that shoot."
 ---
@@ -35,17 +35,25 @@ A copy can land with the right file name and the right file size and still have 
 
 Dragging files in Finder tells you the copy finished. It doesn't tell you the copy is intact, because Finder doesn't compare what landed on the drive against what's on the card.
 
+<figure class="guide-figure"><video controls playsinline preload="none" poster="/images/copy-complete-video-poster.jpg" width="1280" height="720" style="max-width:100%;height:auto" aria-label="Video: why &quot;copy complete&quot; doesn't mean your footage is safe" aria-describedby="copy-complete-caption"><source src="/videos/copy-complete-explained.mp4" type="video/mp4"></video><figcaption id="copy-complete-caption">74 seconds, with captions on screen: why "copy complete" doesn't prove a copy is good, and how a file fingerprint does. The voice is an AI clone of Mike's, who makes the app. The app screens are real, with test footage.</figcaption></figure>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoObject","name":"Why \"Copy Complete\" Doesn't Mean Your Footage Is Safe","description":"Why a finished copy can still be wrong, how a file fingerprint (checksum) proves it is good, and how MediaFlowSwift checks every clip it imports.","thumbnailUrl":"https://mediaflowswift.com/images/copy-complete-video-poster.jpg","uploadDate":"2026-12-29T12:00:00-06:00","duration":"PT1M14S","contentUrl":"https://mediaflowswift.com/videos/copy-complete-explained.mp4"}
+</script>
+
 ## What actually proves a copy is good?
 
 A real check compares a fingerprint of the copy with a fingerprint of the original. That fingerprint is a checksum, calculated from every byte of the file. MediaFlowSwift uses [SHA-256](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), the hash function set out in the US government's own Secure Hash Standard. If the two checksums match, the files are identical. If they don't, something went wrong in the copy, and the original is still on the card to try again.
 
 ## How does MediaFlowSwift check a copy before you can erase a card?
 
-Clearing a card in MediaFlowSwift is a separate, deliberate step from importing. Clear Card only offers to delete clips that already have an organized copy it can vouch for. Three checked steps get a clip there:
+Clearing a card in MediaFlowSwift is a separate, deliberate step from importing. Clear Card only offers to delete clips that already have an organized copy it can vouch for. Three checked steps get a clip there.
 
-1. **Import.** As each file is copied, MediaFlowSwift computes its SHA-256 checksum from the card and writes the copy to the drive. It then reads the whole copy back from the drive, not from the Mac's memory, and compares the two. A copy that doesn't match is made once more; if it fails again, the import stops and names the file. Import never deletes anything from the card.
-2. **Organize.** MediaFlowSwift files each clip into its Category and Camera folder at the project's destination. It checks that copy against the checksum taken from the card at import.
-3. **Clear Card.** When you confirm, Clear Card reads each organized copy back in full and matches it against the recorded checksum before it deletes the card file. It never relies on the check made at organize time. It checks again, from scratch, right before anything is deleted. If the clip also has a second copy from Also copy to, Clear Card reads that one back too, and keeps the clip on the card unless both copies match.
+First, Import: as each file is copied, MediaFlowSwift computes its SHA-256 checksum from the card and writes the copy to the drive, then reads the whole copy back from the drive, not from the Mac's memory, and compares the two. A copy that doesn't match is made once more; if it fails again, the import stops and names the file. Import never deletes anything from the card.
+
+Second, Organize: MediaFlowSwift files each clip into its Category and Camera folder at the project's destination, and checks that copy against the checksum taken from the card at import.
+
+Third, Clear Card: when you confirm, Clear Card reads each organized copy back in full and matches it against the recorded checksum before it deletes the card file. It never relies on the check made at organize time; it checks again, from scratch, right before anything is deleted. If the clip also has a second copy from Also copy to, Clear Card reads that one back too, and keeps the clip on the card unless both copies match.
 
 Formatting the card afterwards happens in the camera, not in MediaFlowSwift. By that point Clear Card has checked every clip it imported and organized from the card. As the next section covers, that is not necessarily every file on the card.
 
@@ -69,12 +77,7 @@ So before you format any card, check it in Finder first. Copy out anything in an
 
 ## Why aren't the checks all the same?
 
-Import's checksum check is always full; there's no setting for it. Clear Card's check is always full too. The one step that can be lighter is Organize:
-
-- **Organize** is governed by a setting: Settings › Storage › Organize Media has "Verify organized copies by reading them back (slower, safest)." With it off, MediaFlowSwift checks the size of the copy plus three 1 MB samples at the start, middle and end. That is much faster over a network, but it won't catch corruption outside those sampled ranges.
-- **Import** and **Clear Card** both read the whole file back, whatever that setting says.
-
-So Organize is the only step in the chain that can run on samples rather than a full read.
+Import's checksum check is always full; there's no setting for it. Clear Card's check is always full too. The one step that can be lighter is Organize, which is governed by a setting: Settings › Storage › Organize Media has "Verify organized copies by reading them back (slower, safest)." With it off, MediaFlowSwift checks the size of the copy plus three 1 MB samples at the start, middle and end. That is much faster over a network, but it won't catch corruption outside those sampled ranges. Import and Clear Card both read the whole file back regardless of that setting, so Organize is the only step in the chain that can run on samples rather than a full read.
 
 The manual's own advice: leave read-back verification on if you plan to clear cards. With it off, Organize only spot-checks each copy, so a damaged copy is caught at Clear Card instead. That clip stays on the card, with the reason listed. It has to be organized again before the card can be cleared.
 
@@ -104,6 +107,7 @@ Don't erase the card. Try the import again. A failed check usually means a bad r
 - [How to Automate Video File Organization on Your Mac](/guides/automate-video-file-organization-on-mac/) — Category and Camera folders, sorted the same way every time.
 - [How to Back Up RV Trip Footage Without Losing Your Mac's Storage](/guides/back-up-rv-footage-without-losing-mac-storage/) — two checked copies on the road, then space cleared on your Mac.
 - [How to Avoid Importing the Same Footage Twice on a Mac](/guides/avoid-importing-duplicate-footage-twice-mac/) — re-importing a card after a later shoot without copying what you already imported and verified.
+- [How to Back Up Drone Footage Without Cloud Storage on a Mac](/guides/back-up-drone-footage-without-cloud-storage/) — the same checksum chain, with Clear Card checking a drone card.
 
 [All guides](/guides/) — the full list.
 

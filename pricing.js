@@ -60,10 +60,11 @@
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
-  function thanksUrl(transactionId) {
+  function thanksUrl(transactionId, planChange) {
     var url = new URL("/thanks.html", window.location.origin);
     if (cfg.isSandbox()) url.searchParams.set("sandbox", "1");
     if (transactionId) url.searchParams.set("_ptxn", transactionId);
+    if (planChange) url.searchParams.set("changed", "1"); // same key as before, so the page has none to fetch
     return url.toString();
   }
 
@@ -147,8 +148,10 @@
         // The thank-you page sends this email with the number: the number alone no longer gets the key (LON-7267).
         // Kept in this tab only (key-lookup.js); never in the address.
         window.MediaFlowKey.remember(txn, event.data && event.data.customer && event.data.customer.email);
-        say("Payment complete. Fetching your license key…");
-        setTimeout(function () { window.location.href = thanksUrl(txn); }, 1500);
+        // A checkout the app made to change a plan (the license service marks it) keeps the buyer's key.
+        var planChange = Boolean(event.data && event.data.custom_data && event.data.custom_data.plan_change);
+        say(planChange ? "Payment complete." : "Payment complete. Fetching your license key…");
+        setTimeout(function () { window.location.href = thanksUrl(txn, planChange); }, 1500);
       }
       if (event.name === "checkout.error" || event.name === "checkout.payment-error") console.warn(event.name, event);
     }

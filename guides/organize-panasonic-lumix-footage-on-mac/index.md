@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize Panasonic Lumix Footage on a Mac"
 description: "What a Lumix GH, G9 or S body writes to its card, why it's not the same as a Panasonic P2 card, and how to import, file and clear it safely."
 published: "2026-12-19"
-updated: "2026-12-21"
+updated: "2026-12-28"
 permalink: /guides/organize-panasonic-lumix-footage-on-mac/
 howto_name: "How to import a Panasonic Lumix card on a Mac"
 howto_steps:
@@ -25,7 +25,7 @@ faq:
 ---
 # How to Organize Panasonic Lumix Footage on a Mac
 
-A Lumix card recording MOV or MP4 is a plain DCIM card, the same layout as a GoPro's or a phone's. That's not the Panasonic P2 format the manual also talks about, so Clear Card handles it differently from a P2 camcorder card. (If your Lumix records AVCHD, that's the exception, covered below.) Import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media: every clip gets copied into a folder for its category and a folder for its camera, and each copy is checked against the original as it's made. Organize never deletes anything from the card. Clips come off the card only when you run Clear Card, or when you tick the card group in Free Up Space, which moves them into a Cleanup folder on your Mac. Both check each copy again first.
+To organize Panasonic Lumix footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and each copy is checked as it's made. A Lumix card recording MOV or MP4 is a plain DCIM card, the same layout as a GoPro's or a phone's. That's not the Panasonic P2 format the manual also covers, so Clear Card handles it differently from a P2 camcorder card. (If your Lumix records AVCHD, that's the exception, covered below.)
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -83,7 +83,7 @@ Chips of different kinds must all match, so `camera:s5ii cat:interview` finds on
 
 ## When is the card safe to format?
 
-Use Clear Card, not Finder. Because a Lumix card recording MOV or MP4 isn't one of the cards a camera keeps its own clip list on, Clear Card falls back to its ordinary rule:
+Use Clear Card, not Finder. Organize never deletes anything from the card itself; clips come off only when you run Clear Card, or when you tick the card group in Free Up Space, which moves them into a Cleanup folder on your Mac instead. Both check each copy again first. Because a Lumix card recording MOV or MP4 isn't one of the cards a camera keeps its own clip list on, Clear Card falls back to its ordinary rule:
 
 > Only the card's DCIM folder is scanned. Nothing else on the card is read or touched.
 
@@ -105,6 +105,7 @@ Formatting the card in the camera after that is your call. Before you do, make s
 
 - [How to Organize Sony and Canon Mirrorless Footage on a Mac](/guides/organize-sony-canon-camera-footage-on-mac/) — a Sony mirrorless card keeps its own clip list (PRIVATE/M4ROOT) and gets Clear Card's camera-owned rule, while a Canon mirrorless card is cleared inside DCIM, like a Lumix one.
 - [How to Organize Blackmagic Camera Footage on a Mac](/guides/organize-blackmagic-camera-footage-on-mac/) — a card with no DCIM folder at all, so Clear Card can't help there, and a raw format MediaFlowSwift doesn't import yet.
+- [How to Organize Fujifilm Footage on a Mac](/guides/organize-fujifilm-footage-on-mac/) — another plain DCIM mirrorless card, with F-Log baked into the clip the same way V-Log is here.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — a second checked copy before the card goes back in the camera.
 - [How to Review Footage and Pick Your Selects on a Mac](/guides/review-and-pick-selects-on-a-mac/) — rating and tagging the clips once they're in.
 

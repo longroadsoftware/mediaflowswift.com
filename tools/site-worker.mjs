@@ -132,7 +132,7 @@ export async function startSiteWorker({ markdown = false } = {}) {
     // The newest date the last Miniflare 4 runtime supports; wrangler.jsonc has 2026-11-01. HTMLRewriter is the same.
     compatibilityDate: "2026-08-01",
     serviceBindings: { ASSETS: assets },
-    bindings: { TURNSTILE_SITE_KEY: "", EXCLUDE_IPS: "" },
+    bindings: { TURNSTILE_SITE_KEY: "", HOME_IPS: "" },
     // The Worker streams the app zip from the GitHub Release; answer that here so the tests run offline.
     outboundService: (request) => {
       zipFetches.push(request.url);

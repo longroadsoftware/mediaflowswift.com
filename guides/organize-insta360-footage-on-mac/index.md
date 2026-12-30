@@ -121,6 +121,7 @@ Single-lens MP4 clips you imported from the card can reach that state. The .insv
 - [How to Organize RV Trip Footage on a Mac](/guides/organize-rv-trip-footage-on-mac/) — keeping a 360° camera's clips apart from every other device on the same trip.
 - [How to Organize Multi-Camera Event Footage on a Mac](/guides/multi-camera-event-footage-workflow/) — keeping each camera's clips apart at an event, a 360° camera included, then lining them up with Audio Sync.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — what each check proves before you format a card.
+- [How to Organize Livestream and VOD Recording Footage on a Mac](/guides/organize-livestream-vod-footage-on-mac/) — the same checked-import routine for a long recording instead of a 360° card.
 
 [All guides](/guides/) — the full list.
 

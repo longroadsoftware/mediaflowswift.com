@@ -130,6 +130,15 @@ for (const [where, text] of Object.entries(TRIAL)) {
 }
 const trialRow = visible((pages["/privacy.html"].html.match(/<tr id="trial-check">[\s\S]*?<\/tr>/) || [""])[0]);
 ok("Trial check row: nothing until Start Free Trial", /nothing until you click Start Free Trial/.test(trialRow));
+// Once the row describes the 1.14 checkout (mediaflowswift.com#450, release day), it must say all of it: the
+// charge in the words Mike approved, the one-time code, where the code goes and what the service keeps.
+if (/version 1\.14/.test(trialRow)) {
+  ok("Trial check row: 1.14 says when the card is charged",
+    trialRow.includes("Unless you cancel first, Paddle charges that card for the plan shown at checkout when the 14 days end."));
+  ok("Trial check row: 1.14 names the one-time code and where it goes", /random one-time code/.test(trialRow) && /passes it to Paddle/.test(trialRow));
+  ok("Trial check row: 1.14 says what the service keeps", /hands the key over once/.test(trialRow)
+    && /keeps the code and which subscription it came with/.test(trialRow) && /can never hand out a second key/.test(trialRow));
+}
 ok("Trial check row: says what is sent and what is kept", /one-way code/.test(trialRow) && /The license service keeps the code/.test(trialRow));
 const count = (text) => (text.match(/\b(\w+) things only/) || [])[1]?.toLowerCase();
 const said = count(privacyText);
@@ -190,6 +199,16 @@ for (const where of ["privacy.html", "faq.html", "faq.html JSON-LD"]) {
   const links = [...pages["/support.html"].html.matchAll(/href="\/manual\/troubleshooting\/#([^"]+)"/g)].map(m => m[1]);
   ok("support.html links into the manual", links.length >= 2);
   for (const id of links) ok(`support.html -> manual #${id} is a heading`, ids.includes(id));
+}
+
+// The short version says what the license service keeps, and the sections it points to say the same (LRS-9361).
+{
+  const p = visible(pages["/privacy.html"].html);
+  ok("privacy: the short version limits the license-service sentence to the app",
+    p.includes("From the app, our license service keeps only what is listed below: what it needs to check a trial or a license key, and a daily and a monthly total of how many Macs check a paid key, one total across all keys. Nothing about what you do in the app is kept."));
+  ok("privacy: the License check row lists those totals",
+    /count how many Macs check a paid key each day and each month: one total across all keys/.test(p));
+  ok("privacy: the school-email copy, which comes from the website, is still described", /keeps a scrambled copy of the address/.test(p));
 }
 
 server.close();
