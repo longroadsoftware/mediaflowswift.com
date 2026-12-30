@@ -24,8 +24,8 @@ window.MediaFlowPaddle = (function () {
       token: "live_f5b3acbcf166c01adb719e99b9a", // client-side token "mediaflowswift.com", Long Road Software LLC account, made 2026-10-11
       licenceService: "https://mediaflow-licence-production.mediaflow-licence.workers.dev",
       prices: {
-        studio: { month: "pri_01m4mhm37z25v41ja1x2pa76ks", year: "pri_01m4mhm3q1q66zjeze0f8g4aqa", forever: "" },
-        pro:    { month: "pri_01m4mhm4xr2es76r2xadgpp0d1", year: "pri_01m4mhm5fyefrj2wh81j3pqwh0", forever: "" }
+        studio: { month: "pri_01m4mhm37z25v41ja1x2pa76ks", year: "pri_01m4mhm3q1q66zjeze0f8g4aqa", forever: "pri_01mb3j7d3hh5qbyhhx6bdr874a" },
+        pro:    { month: "pri_01m4mhm4xr2es76r2xadgpp0d1", year: "pri_01m4mhm5fyefrj2wh81j3pqwh0", forever: "pri_01mb3j7dd0vbajvegww88a5t6y" }
       }
     }
   };
