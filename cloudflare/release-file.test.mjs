@@ -114,3 +114,31 @@ test("over the limit, before the migration, or with the database down: the file 
   const early = await visit(ZIP + "?via=get", BROWSER, { db: database(false) });
   assert.deepEqual([early.body, early.rows], [FILE, []]);
 });
+
+test("from the download page: the button's file is counted only once it is all sent, an app update never", async () => {
+  const site = (p) => fs.readFileSync(new URL(".." + p, import.meta.url), "utf8");
+  const manifest = site("/download.html").match(/fetch\("(\/downloads\/latest\.json)"/)[1];
+  const { url, version } = JSON.parse(site(manifest));
+  assert.equal(new URL(url).origin, "https://mediaflowswift.com");
+
+  const db = database(), waits = [], real = globalThis.fetch;
+  const totals = async () => { const s = await stats(db, 7); return { pressed: s.downloads.length, finished: s.finished.map((r) => [r.version, r.n]) }; };
+  const ask = (address, headers) => worker.fetch(new Request(address, { headers }), { TRAFFIC: db }, { waitUntil: (p) => waits.push(p) });
+  const isOurZip = (res) => assert.deepEqual([res.status, res.headers.get("Content-Type"), res.headers.get("Location")], [200, "application/zip", null]);
+  globalThis.fetch = github;
+  try {
+    const update = await ask(url, { "User-Agent": "MediaFlowSwift/1.12.2" });
+    isOurZip(update);
+    assert.equal(await update.text(), FILE);
+    await Promise.all(waits);
+    assert.deepEqual(await totals(), { pressed: 0, finished: [] });
+
+    const button = await ask(url + "?via=get", BROWSER);
+    isOurZip(button);
+    await new Promise((done) => setTimeout(done, 50)); // time enough to count too early, if it were going to
+    assert.deepEqual(await totals(), { pressed: 0, finished: [] });
+    assert.equal(await button.text(), FILE);
+    await Promise.all(waits);
+    assert.deepEqual(await totals(), { pressed: 0, finished: [[version, 1]] });
+  } finally { globalThis.fetch = real; }
+});
