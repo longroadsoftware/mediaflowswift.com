@@ -161,8 +161,8 @@
       var mb = Math.round(m.size / 1000000 * 10) / 10;
       meta.textContent = "· " + mb + " MB" + (m.published ? " · " + m.published : "");
       // The button goes through our download counter (lrs-downloads), which adds one to a daily total,
-      // skips Mike and Sheri, stores nothing about the visitor, and redirects to the GitHub Release copy.
-      // The app's updater keeps using m.url, so updates are never counted.
+      // skips Mike and Sheri, stores nothing about the visitor, and redirects to our own zip (m.url), tagged so a finished download is counted.
+      // The app's updater uses m.url without the tag, so updates are never counted.
       // Pass on where this visit came from (src/med/cmp, added to our links by the site Worker; no cookie),
       // so the counter can add the download to that source's daily total. A visitor who landed right here
       // (an ad pointing at this page) has no src in the address yet: the Worker then put it on this
