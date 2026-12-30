@@ -3,7 +3,7 @@ layout: post
 noindex: true
 permalink: /blog/2026/10/video-asset-management-solo-mac-creators/
 published: "2026-10-29"
-updated: "2026-11-24"
+updated: "2026-12-22"
 og_image: "/images/blog/video-asset-management-solo-mac-creators.png"
 title: "Video Asset Management for Solo Mac Creators: What You Need, What to Skip"
 seo_title: "Video Asset Management for Solo Mac Creators"
@@ -168,7 +168,8 @@ MediaFlowSwift fits a solo creator who wants each card to become an organized, r
 
 - It runs only on Macs (Apple silicon and Intel) with macOS 13 or later. A Windows version is coming.
 - It copies to at most two places per import, with Also copy to, not to several drives in one job.
-- It writes no ASC MHL file and does not copy to S3 or other cloud storage.
+- It does not copy to S3 or other cloud storage.
+- An import to one place leaves no ASC MHL list. Since 1.13, an import with Also copy to [does](/manual/importing-media/#asc-mhl-lists).
 
 The [OffShoot](/vs/offshoot/) and [habitat flow](/vs/habitat-flow/) comparisons go further.
 

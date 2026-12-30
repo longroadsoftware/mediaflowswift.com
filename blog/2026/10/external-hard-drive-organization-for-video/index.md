@@ -1,12 +1,13 @@
 ---
 layout: post
+noindex: true
 permalink: /blog/2026/10/external-hard-drive-organization-for-video/
 published: "2026-10-21"
-updated: "2026-11-24"
+updated: "2026-12-27"
 og_image: "/images/blog/external-hard-drive-organization-for-video.png"
 title: "External Hard Drive Organization for Video Creators"
-seo_title: "External Hard Drive Organization for Video Creators"
-description: "How to organize an external hard drive for video: a folder tree, naming rules, the right Mac file system, verified card offloads and safe backups."
+seo_title: "External Drive for Video: 5 Numbered Folders per Shoot"
+description: "Start each shoot with 01-cards for untouched offloads, then 02-selects, 03-project, 04-proxies and 05-exports. Plus naming, file systems and backups."
 slug: "external-hard-drive-organization-for-video"
 category: "organization"
 tags: ["folder-structure", "card-offload", "checksums", "backup", "archive"]
@@ -148,7 +149,7 @@ MediaFlowSwift's import computes a SHA-256 checksum from the card, writes the co
 
 Organize Media then files each clip and checks it against the import checksum. [Clear Card](/manual/organizing-media/#clear-card) deletes only clips that are already organized and verified at the destination. On cards laid out by the camera, such as Sony XAVC cards, Clear Card deletes nothing. It tells you instead when the card is safe to format in the camera.
 
-The limits are real. MediaFlowSwift runs only on Macs (Apple silicon and Intel) with macOS 13 or later, though a Windows version is coming. It writes no ASC MHL file, and it copies to at most two places per import, with Also copy to. Crews that need MHL reports or more destinations at once are better served by OffShoot or Silverstack XT. The [MediaFlowSwift vs OffShoot comparison](/vs/offshoot/) sets out the differences, and [evaluating video file management software](/blog/2026/10/evaluating-video-file-management-software/) covers the wider field.
+The limits are real. MediaFlowSwift runs only on Macs (Apple silicon and Intel) with macOS 13 or later, though a Windows version is coming. It copies to at most two places per import, with Also copy to. Since 1.13 an import like that leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its receipt, but an import to one place doesn't. Crews that need more destinations at once are better served by OffShoot or Silverstack XT. The [MediaFlowSwift vs OffShoot comparison](/vs/offshoot/) sets out the differences, and [evaluating video file management software](/blog/2026/10/evaluating-video-file-management-software/) covers the wider field.
 
 ## How do you decide what to keep, archive, or delete?
 

@@ -13,26 +13,26 @@ NAS setups, RAID, archive tiers, backups and what each kind of storage really co
 
 <ul class="category-chips">
 <li><a href="/blog/category/storage-backup/" aria-current="page">Storage &amp; Backup</a> <span>4</span></li>
-<li><a href="/blog/category/organization/">Footage Organization</a> <span>3</span></li>
+<li><a href="/blog/category/organization/">Footage Organization</a> <span>4</span></li>
 <li><a href="/blog/category/software/">Choosing Software</a> <span>4</span></li>
-<li><a href="/blog/category/workflow/">Workflow</a> <span>9</span></li>
+<li><a href="/blog/category/workflow/">Workflow</a> <span>10</span></li>
 </ul>
 
 <div class="post-list">
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> &middot; <time datetime="2026-11-04">November 4, 2026</time> &middot; 9 min read</p>
 <h2><a href="/blog/2026/11/external-hard-drives-for-video-mac/">External Hard Drives for Video Storage: A Mac Buyer&#x27;s Guide</a></h2>
-<p>How to choose external hard drives for video storage on a Mac: SSD or hard drive, which port, how much capacity per camera, and what two drives cost.</p>
+<p>A 12TB desktop hard drive runs about $55 a terabyte, and a 2TB portable SSD about $240 a terabyte. Here&#x27;s which one you need, and how to size both.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> &middot; <time datetime="2026-11-03">November 3, 2026</time> &middot; 9 min read</p>
 <h2><a href="/blog/2026/11/sd-card-as-backup/">SD Card as Backup for Video Footage: What to Buy, How to Spot Fakes, and How to Verify Copies</a></h2>
-<p>Using an SD card as backup for video footage: which speed class and capacity to buy, how to test for fake cards on a Mac, and how to verify every copy.</p>
+<p>An SD card is fine as a short-term backup, never the only copy. Here&#x27;s the speed class to buy, how to test for a fake card, and how to verify every copy.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> &middot; <time datetime="2026-10-21">October 21, 2026</time> &middot; 10 min read</p>
 <h2><a href="/blog/2026/10/video-archive-storage-lto-vs-nas-vs-cloud/">Video Archive Storage: LTO vs NAS vs Cloud, With Real Five-Year Costs</a></h2>
-<p>Video archive storage compared: five-year cost per TB and restore times for LTO tape, NAS, drives and cloud, using October 2026 prices in US dollars.</p>
+<p>Hard drives, NAS, LTO tape or cloud: what 50 TB of footage actually costs to archive for five years, with real October 2026 prices.</p>
 </article>
 <article class="post-card">
 <p class="post-meta"><a href="/blog/category/storage-backup/">Storage &amp; Backup</a> &middot; <time datetime="2026-10-21">October 21, 2026</time> &middot; 11 min read</p>

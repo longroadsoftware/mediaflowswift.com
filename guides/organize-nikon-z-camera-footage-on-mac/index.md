@@ -3,7 +3,7 @@ layout: guide
 title: "How to Organize Nikon Z Camera Footage on a Mac"
 description: "What a Nikon Z6, Z7, Z8 or Z9 writes to its card, whether it keeps its own clip list, and how to import, file and clear it safely."
 published: "2026-12-20"
-updated: "2026-12-21"
+updated: "2026-12-28"
 permalink: /guides/organize-nikon-z-camera-footage-on-mac/
 howto_name: "How to import a Nikon Z card on a Mac"
 howto_steps:
@@ -25,7 +25,7 @@ faq:
 ---
 # How to Organize Nikon Z Camera Footage on a Mac
 
-A Nikon Z card writes into a plain DCIM folder, the same layout as a GoPro's or a phone's, with no clip list of its own the way a Sony or Canon XF card keeps. That means Clear Card can delete the copied clips from the card itself, instead of just telling you when it's safe to format. Import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media: every clip gets copied into a folder for its category and a folder for its camera, and each copy is checked against the original as it's made. Organize never deletes anything from the card. Clips come off the card only when you run Clear Card, or when you tick the card group in Free Up Space, which moves them into a Cleanup folder on your Mac. Both check each copy again first.
+To organize Nikon Z camera footage on a Mac, import the card in MediaFlowSwift with the Camera picker set to the body, then run Organize Media. Every clip is copied into a folder for its category and a folder for its camera, and each copy is checked as it's made. A Nikon Z card writes into a plain DCIM folder, the same layout as a GoPro's or a phone's, with no clip list of its own the way a Sony or Canon XF card keeps. So unlike with those cards, Clear Card can delete the copied clips straight from a Nikon Z card instead of only telling you it's safe to format.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
@@ -83,7 +83,7 @@ Chips of different kinds must all match, so `camera:z8 cat:interview` finds only
 
 ## When is the card safe to format?
 
-Use Clear Card, not Finder. Because a Nikon Z card isn't one of the cards a camera keeps its own clip list on, Clear Card falls back to its ordinary rule:
+Use Clear Card, not Finder. Organize never deletes anything from the card itself; clips come off only when you run Clear Card, or when you tick the card group in Free Up Space, which moves them into a Cleanup folder on your Mac instead. Both check each copy again first. Because a Nikon Z card isn't one of the cards a camera keeps its own clip list on, Clear Card falls back to its ordinary rule:
 
 > Only the card's DCIM folder is scanned. Nothing else on the card is read or touched.
 

@@ -3,7 +3,7 @@ layout: guide
 title: "Do Archive Drives Go Bad Sitting on a Shelf? How to Check Yours"
 description: "A drive on a shelf can lose files and never tell you. How to check an archive drive once a year on a Mac, and what to do if a file comes back damaged."
 published: "2026-12-21"
-updated: "2026-12-21"
+updated: "2026-12-26"
 permalink: /guides/do-archive-drives-go-bad-on-a-shelf/
 howto_name: "How to check an archive drive on a Mac with Drive Checkup"
 howto_steps:
@@ -98,11 +98,13 @@ One small habit makes every later checkup more useful: check a drive right after
 
 ## Other guides
 
+- [The 3-2-1 Backup Rule for Video Footage](/guides/321-backup-rule-for-video-footage/) — where a checked archive copy fits in the bigger backup picture.
 - [How to Label and Catalog Your Archive Drives for Video](/guides/label-and-catalog-archive-drives-for-video/) — every archive drive gets a number and a record of what's on it, which is what a checkup reads against.
 - [Bring Existing Archive Drives into MediaFlowSwift on a Mac](/guides/bring-existing-archive-drives-into-mediaflow/) — catalog drives you filled by hand, so they can be checked too.
 - [How to Empty Your Memory Cards and Archive the Year's Footage on a Mac](/guides/empty-memory-cards-and-archive-the-year-mac/) — getting the year onto numbered drives in the first place.
 - [How to Keep Two Checked Copies of a Memory Card on a Mac](/guides/two-checked-copies-of-a-card-on-a-mac/) — the second copy that lets you restore a file a checkup finds damaged.
 - [Is It Safe to Erase Your Card After Importing on a Mac?](/guides/verify-footage-copied-before-erasing-card/) — how a checksum proves a copy, from the card onward.
+- [Is It Safe to Delete Raw Video Footage on a Mac?](/guides/safe-to-delete-raw-footage-mac/) — when each copy can go, and why one archive drive on a shelf isn't enough on its own.
 
 [All guides](/guides/) — the full list.
 

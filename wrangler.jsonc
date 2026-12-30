@@ -31,9 +31,8 @@
     // Turnstile for the helper's first question: the site key of the mediaflowswift.com Managed widget (the one
     // the contact handoff uses; public, it is sent to every visitor). Its secret key is the Worker secret
     // TURNSTILE_SECRET. On since LRS-7985; empty = off.
-    "TURNSTILE_SITE_KEY": "0x4AAAAAAGvSNymoZRtOcQMg",
-    // Mike & Sheri's home internet, not counted as visitors (same list as lrs-downloads EXCLUDE_IPS).
-    "EXCLUDE_IPS": "50.42.107.18/32,2001:1960:6800:88df::/64"
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGvSNymoZRtOcQMg"
+    // The home addresses not counted as visitors are the Worker secret HOME_IPS (LRS-11174), never in this file.
   },
   "observability": { "enabled": false }
 }
