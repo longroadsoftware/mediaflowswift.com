@@ -53,13 +53,13 @@ for (const ids of [{ studio: "", pro: "" }, { studio: FILLED.studio, pro: "" }, 
   const what = `live ids ${ids.studio ? "Studio only" : ids.pro ? "Pro only" : "blank"}`;
   const home = await open("index.html", ids);
   ok(`home, ${what}: no Forever button`, home.forever && home.forever.hidden);
-  ok(`home, ${what}: every Forever line hidden`, home.marked.length === 3 && home.marked.every((m) => m.hidden));
+  ok(`home, ${what}: every Forever line hidden`, home.marked.length === 4 && home.marked.every((m) => m.hidden));
   ok(`home, ${what}: no Forever offer for search engines`, home.offers.length === 2 && !/forever/i.test(JSON.stringify(home.offers)));
   ok(`home, ${what}: monthly and yearly prices asked for, nothing else`, home.asked.length === 4 && home.asked.every((id) => /^pri_01/.test(id)));
   home.buys.find((b) => b.attrs["data-buy"] === "studio").click();
   ok(`home, ${what}: Buy opens a monthly checkout`, home.opened.length === 1 && home.opened[0].items[0].priceId === home.asked[0]);
   const compare = await open("compare/index.html", ids);
-  ok(`compare, ${what}: the Forever row is hidden`, compare.marked.length === 1 && compare.marked[0].hidden);
+  ok(`compare, ${what}: the Forever row and line are hidden`, compare.marked.length === 2 && compare.marked.every((m) => m.hidden));
 }
 
 const home = await open("index.html", FILLED);
@@ -88,6 +88,16 @@ const answer = JSON.parse(faq.match(/<script type="application\/ld\+json">([\s\S
   .find((q) => q.name === "What does Forever include?").acceptedAnswer.text;
 const shown = faq.match(/<summary>What does Forever include\?<\/summary>\s*<p>([\s\S]*?)<\/p>/)[1].replace(/&rsaquo;/g, "›").replace(/&rsquo;/g, "’");
 ok("faq: search engines and people read the same Forever answer", answer === shown);
+/* How to upgrade (MediaFlowSwift 1.13): Forever in the app, a monthly or yearly change through support. */
+const plain = (h) => h.replace(/<[^>]*>/g, "").replace(/&rsaquo;/g, "›").replace(/&rsquo;/g, "’").replace(/&hellip;/g, "…").replace(/\s+/g, " ").trim();
+const UPGRADE = "How do I upgrade or change my plan?";
+const upgrade = JSON.parse(faq.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]).mainEntity.find((q) => q.name === UPGRADE).acceptedAnswer.text;
+ok("faq: search engines and people read the same upgrade answer", upgrade === plain(faq.split(`<summary>${UPGRADE}</summary>`)[1].split("</details>")[0]));
+for (const f of ["faq.html", "index.html", "compare/index.html", "support.html"]) {
+  const words = plain(read(f));
+  ok(`${f}: Forever is switched to in the app, a monthly or yearly change goes to support`, /To move to Forever,? open Settings › Plan in the app and click Show Today’s Prices/.test(words)
+    && /To move between Studio and Studio Pro on a monthly or yearly plan, or between monthly and yearly,.{0,60} (write|writes) to support@mediaflowswift\.com/.test(words));
+}
 ok("faq and refunds: 30 days, then no refund", /within 30 days of paying\. After that a Forever license is not refunded/.test(shown)
   && /Forever licenses:<\/strong> a full refund within 30 days of the payment, no reason needed\. After 30 days a Forever license is not refunded/.test(refunds));
 ok("refunds: the 14 days are for monthly and yearly plans", /Monthly and yearly plans, within 14 days/.test(refunds));
