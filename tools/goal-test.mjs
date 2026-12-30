@@ -161,8 +161,9 @@ function checkoutPage({ search = "", listeners = {}, log = [] } = {}) {
     Checkout: { open(o) { log.push(["checkout", JSON.parse(JSON.stringify(o))]); } },
   };
   win.Paddle = Paddle;
+  const notice = el();
   const doc = {
-    getElementById: () => el(),
+    getElementById: () => notice,
     querySelectorAll: (sel) => (sel === "[data-buy]" ? [buyButton] : []),
     dispatchEvent(e) { log.push(["dispatch", e.type, JSON.parse(JSON.stringify(e.detail))]); (listeners[e.type] || []).forEach(f => f(e)); return true; },
   };
@@ -170,7 +171,7 @@ function checkoutPage({ search = "", listeners = {}, log = [] } = {}) {
   const laters = [];
   new Function("window", "document", "Paddle", "CustomEvent", "setTimeout", "console", pricingSrc)(
     win, doc, Paddle, FakeCustomEvent, (f) => laters.push(f), { error() {}, warn() {} });
-  return { fire: (name, data) => callback({ name, data }), log, loc, win, stored, buy: () => buyButton.listeners.forEach(f => f()), runLaters: () => laters.splice(0).forEach(f => f()) };
+  return { fire: (name, data) => callback({ name, data }), log, loc, win, stored, notice, buy: () => buyButton.listeners.forEach(f => f()), runLaters: () => laters.splice(0).forEach(f => f()) };
 }
 /* checkout.completed as Paddle.js v2 sends it (shape from developer.paddle.com, checkout-completed). */
 const completed = (total = 32.66) => ({
@@ -244,6 +245,31 @@ ok("email link: Paddle's checkout is still filled in with it, and the discount s
   opened.customer && opened.customer.email === "sam@example.com" && opened.discountCode === "SPRING26");
 page = checkoutPage({ search: "?sandbox=1" });
 ok("no email in the link: the address is left alone", !page.log.some(l => l[0] === "address"));
+/* Switching plans from the app: its checkout link, the payment, then the thank-you page. */
+const APP_TXN = "txn_01k9ppwf885xk7azx0xgnp6kp1";
+for (const [what, search, left] of [["live", `?_ptxn=${APP_TXN}`, ""], ["sandbox", `?sandbox=1&_ptxn=${APP_TXN}`, "?sandbox=1"]]) {
+  for (const planChange of [true, false]) {
+    const name = `app checkout (${what}, ${planChange ? "plan change" : "no plan change"})`;
+    listeners = {}; page = checkoutPage({ listeners, search });
+    ok(`${name}: the transaction id is out of the address before Paddle starts and before analytics.js runs`,
+      page.loc.search === left && page.log[0] && page.log[0][0] === "address" && !/txn_/.test(page.log[0][1]));
+    const checkouts = page.log.filter(l => l[0] === "checkout");
+    ok(`${name}: that one checkout opens`, checkouts.length === 1 && checkouts[0][1].transactionId === APP_TXN && !checkouts[0][1].items);
+    t = run({ listeners }); await tick();
+    const data = Object.assign(completed(158.05), planChange ? { custom_data: { plan_change: "pro_forever" } } : {});
+    page.fire("checkout.completed", data); page.fire("checkout.completed", data);
+    ok(`${name}: the sale is counted ${what === "live" ? "once" : "never"}`, purchasesOf(t).length === (what === "live" ? 1 : 0));
+    ok(`${name}: no transaction id in what we hand Google or Reddit`, !/txn_/.test(JSON.stringify([t.sent, t.win.rdt.callQueue.map(a => Array.from(a)), (t.win.dataLayer || []).map(a => Array.from(a))])));
+    ok(`${name}: says the ${planChange ? "payment is complete" : "key is being fetched"}`,
+      page.notice.textContent === (planChange ? "Payment complete." : "Payment complete. Fetching your license key…"));
+    page.runLaters();
+    const to = new URL(page.log.find(l => l[0] === "redirect")[1]).searchParams;
+    ok(`${name}: the thank-you page is told ${planChange ? "the key stays the same" : "to fetch the key"}`,
+      to.get("_ptxn") === APP_TXN && to.get("changed") === (planChange ? "1" : null) && to.get("sandbox") === (what === "sandbox" ? "1" : null));
+  }
+}
+ok("a link with something else in _ptxn opens nothing", !checkoutPage({ search: "?_ptxn=%3Cscript%3E" }).log.some(l => l[0] === "checkout"));
+ok("no checkout link: nothing opens by itself", !checkoutPage().log.some(l => l[0] === "checkout"));
 /* The thank-you and key pages: no analytics, no pixel, no purchase report (the redirect target). */
 for (const p of ["thanks.html", "key.html", "site.js"]) {
   const text = fs.readFileSync(p, "utf8");

@@ -23,11 +23,13 @@
 
   /* A link may carry ?discount=CODE (the /education/ page sends a one-time school code this way) and
    * ?period=year to start on the yearly prices, which that code is limited to. The code leaves the address
-   * bar for the same reason as the email, and stays in this tab's history entry so a reload keeps it. */
-  var linkDiscount = (function () {
-    var code = window.MediaFlowUrl.takeParams(["discount"], true).discount;
-    return code && /^[A-Za-z0-9]{1,32}$/.test(code) ? code : null;
-  })();
+   * bar for the same reason as the email, and stays in this tab's history entry so a reload keeps it.
+   * A checkout the app made (switching plans) arrives as ?_ptxn=<transaction id>. Paddle.js would open it from
+   * the address by itself, but the id must not reach Google or Reddit either, so it is taken out here, before
+   * Paddle.Initialize and analytics.js, and openLinked() opens it. */
+  var kept = window.MediaFlowUrl.takeParams(["discount", "_ptxn"], true);
+  var linkDiscount = /^[A-Za-z0-9]{1,32}$/.test(kept.discount || "") ? kept.discount : null;
+  var linkTransaction = /^txn_[a-z0-9]+$/.test(kept._ptxn || "") ? kept._ptxn : null;
   var yearOnly = new URLSearchParams(window.location.search).get("period") === "year";
   if (yearOnly) period = "year";
 
@@ -100,6 +102,11 @@
     Paddle.Checkout.open(open);
   }
 
+  /* The checkout a link brought, as it was made: its price, credit and plan-change mark are on the transaction. */
+  function openLinked() {
+    if (linkTransaction) Paddle.Checkout.open({ transactionId: linkTransaction, settings: { displayMode: "overlay", theme: theme() } });
+  }
+
   function loadPrices() {
     var env = cfg.environment();
     var items = [];
@@ -158,4 +165,5 @@
   });
   render();
   loadPrices();
+  openLinked();
 })();

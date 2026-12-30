@@ -53,7 +53,7 @@ for (const ids of [{ studio: "", pro: "" }, { studio: FILLED.studio, pro: "" }, 
   const what = `live ids ${ids.studio ? "Studio only" : ids.pro ? "Pro only" : "blank"}`;
   const home = await open("index.html", ids);
   ok(`home, ${what}: no Forever button`, home.forever && home.forever.hidden);
-  ok(`home, ${what}: every Forever line hidden`, home.marked.length === 4 && home.marked.every((m) => m.hidden));
+  ok(`home, ${what}: every Forever line hidden`, home.marked.length === 5 && home.marked.every((m) => m.hidden));
   ok(`home, ${what}: no Forever offer for search engines`, home.offers.length === 2 && !/forever/i.test(JSON.stringify(home.offers)));
   ok(`home, ${what}: monthly and yearly prices asked for, nothing else`, home.asked.length === 4 && home.asked.every((id) => /^pri_01/.test(id)));
   home.buys.find((b) => b.attrs["data-buy"] === "studio").click();
