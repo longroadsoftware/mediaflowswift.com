@@ -161,7 +161,7 @@
     });
   });
 
-  if (taken.changed === "1") {   // a plan change from the app: the key it already has now carries the new plan
+  if (taken.changed === "1" && /^txn_[a-z0-9]{26}$/.test(txn)) {   // a plan change from the app: the key it already has now carries the new plan
     lead.textContent = "Your payment went through and your plan is changed. Your license key stays the same, so there is nothing new to enter. Settings › Plan in MediaFlowSwift shows the new plan the next time the app checks your license.";
     document.getElementById("enter").hidden = true;
     return;

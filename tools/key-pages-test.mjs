@@ -153,5 +153,9 @@ ok("thanks: a plan change tidies the address, sandbox stays", moved.loc.search =
 const again = load("thanks.html", moved.loc.search, { state: moved.history.state });
 ok("thanks: a reload after a plan change says the same", /key stays the same/.test(again.els.lead.textContent));
 
+const bare = load("thanks.html", "?changed=1");
+await tick();
+ok("thanks: changed=1 with no transaction number claims no payment", !/payment went through/.test(bare.els.lead.textContent) && /needs the transaction number/.test(bare.els.status.textContent));
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
