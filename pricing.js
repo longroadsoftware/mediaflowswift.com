@@ -192,7 +192,7 @@
         var trial = trialCheckout && !planChange;
         // The claim token is one-time: going back to the plans in this tab and buying again must not reuse it (LRS-9716).
         if (trial) { claim = null; window.MediaFlowUrl.forgetParams(["claim"]); }
-        say(planChange ? "Payment complete." : trial ? "Your free trial has started. Fetching your license key…" : "Payment complete. Fetching your license key…");
+        say(planChange ? "Payment complete." : trial ? "Checkout complete. Fetching your license key…" : "Payment complete. Fetching your license key…");
         setTimeout(function () { window.location.href = thanksUrl(txn, planChange ? "changed" : trial ? "trial" : null); }, 1500);
       }
       if (event.name === "checkout.error" || event.name === "checkout.payment-error") console.warn(event.name, event);

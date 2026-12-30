@@ -81,8 +81,8 @@ valid.buy("pro");
 ok("valid token: Studio Pro monthly opens at its trial price with the token",
   valid.opened.length === 1 && valid.opened[0].items[0].priceId === live.trialPrices.pro.month && valid.opened[0].customData.claim_token === CLAIM);
 valid.complete();
-ok("valid token: the finished checkout says the trial started, not that a payment went through",
-  /free trial has started/.test(valid.notice.textContent) && !/Payment complete/.test(valid.notice.textContent));
+ok("valid token: the finished checkout says it is complete, not that a payment went through",
+  /^Checkout complete\./.test(valid.notice.textContent) && !/Payment complete/.test(valid.notice.textContent));
 ok("valid token: the thank-you page is told it was the trial", /[?&]trial=1/.test(valid.loc.href) && valid.loc.href.includes(TXN));
 
 // A used token (LRS-9716): once the trial checkout completes, the token is gone from this tab's history entry
@@ -193,9 +193,9 @@ ok("trial=1 with a transaction: before the key, the lead claims neither a paymen
   trial.els.lead.textContent === "Your license key is on its way.");
 await tick();
 ok("trial=1 with a transaction: the key is shown with the trial wording",
-  trial.els.key.textContent === "MFS-KEY" && /14-day free trial has started/.test(trial.els.lead.textContent) && !/payment went through/.test(trial.els.lead.textContent));
-ok("trial wording: says how to cancel by the receipt, and nothing about Settings that the manual here doesn't say (LRS-9749)",
-  /the link to cancel is on every receipt\./.test(trial.els.lead.textContent) && !/Settings/.test(trial.els.lead.textContent));
+  trial.els.key.textContent === "MFS-KEY" && /when the 14 days end/.test(trial.els.lead.textContent) && !/payment went through/.test(trial.els.lead.textContent));
+ok("trial wording: the charge and cancel sentence is the one Mike approved, word for word, and the only one about the trial (LRS-11581)",
+  trial.els.lead.textContent === "Here is your license key; keep it somewhere safe. Unless you cancel first, Paddle charges that card for the plan shown at checkout when the 14 days end; the link to cancel is on every receipt, and Settings › Plan in the app says where to find it.");
 ok("trial=1 leaves the address with the transaction number", !/trial|txn_/.test(trial.loc.search));
 const paid = thanks(`?_ptxn=${TXN}`);
 await tick();

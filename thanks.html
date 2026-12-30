@@ -125,7 +125,7 @@
 /* Paddle sends the buyer here with ?_ptxn=<transaction id>. The license service turns that number and the
  * buyer's email into a key. The webhook usually gets there first; if not, the service reads the transaction from Paddle itself.
  * The app's trial checkout (MediaFlowSwift 1.14, LON-6795) adds ?trial=1. That alone proves nothing, so the page
- * says a trial has started only once the service has given the key for this transaction and email (LRS-9470). */
+ * shows the trial wording only once the service has given the key for this transaction and email (LRS-9470). */
 (function () {
   var cfg = window.MediaFlowPaddle;
   var taken = window.MediaFlowUrl.takeParams(["_ptxn", "transaction_id", "changed", "trial"], true); // a reload still shows the key
@@ -151,16 +151,15 @@
   /* The service's answer does not say whether the purchase is a trial yet; if it ever does (body.trial), that
    * decides. Until then, the app's trial=1 counts only with the key the service just gave for this transaction.
    *
-   * The trial's charge and cancel sentence is from the 1.14 Terms Mike approved (VideoProductionManager#2174,
-   * docs/legal/terms.md), without its last clause, which points to Settings > Plan: the manual/ here has no
-   * Manage Subscription... button there until the 1.14 guide import (LRS-9749). The receipt link is in both. */
+   * The trial's charge and cancel sentence is the one Mike approved for the 1.14 Terms, word for word
+   * (VideoProductionManager#2174, comment 7715997706). Don't shorten it or add to it here. */
   function show(body) {
     var trial = typeof body.trial === "boolean" ? body.trial : trialHint;
     ask.hidden = true;
     keyEl.textContent = body.key;
     keybox.hidden = false;
     lead.textContent = trial
-      ? "Your 14-day free trial has started. Unless you cancel first, Paddle charges that card for the plan shown at checkout when the 14 days end; the link to cancel is on every receipt. Here is your license key; keep it somewhere safe."
+      ? "Here is your license key; keep it somewhere safe. Unless you cancel first, Paddle charges that card for the plan shown at checkout when the 14 days end; the link to cancel is on every receipt, and Settings › Plan in the app says where to find it."
       : "Your payment went through. Here is your license key; keep it somewhere safe.";
     say("");
   }
