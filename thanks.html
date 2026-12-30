@@ -49,6 +49,20 @@
     </nav>
   </div>
 </header>
+<script>
+/* Sandbox testing only: a real buyer's URL never has ?sandbox=1. Without this, the
+ * brand/Overview/Plans links below sent a sandbox tester back to the production
+ * site with no Forever choice (Mike hit this between two sandbox test purchases). */
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("sandbox") !== "1") return;
+  document.querySelectorAll('a[href="/"], a[href="/#plans"]').forEach(function (a) {
+    var url = new URL(a.getAttribute("href"), window.location.origin);
+    url.searchParams.set("sandbox", "1");
+    a.setAttribute("href", url.pathname + url.search + url.hash);
+  });
+})();
+</script>
 
 <main class="wrap">
 <article class="doc">
@@ -72,6 +86,7 @@
 
   <p class="paddle-notice" id="status" hidden></p>
 
+  <div id="enter">
   <h2>Enter it in the app</h2>
   <ol class="steps">
     <li>Open MediaFlowSwift and choose <strong>MediaFlowSwift &rsaquo; Settings &rsaquo; Plan</strong>.</li>
@@ -79,6 +94,8 @@
     <li>That Mac now takes one of the key&rsquo;s three places; Settings &rsaquo; Plan lists them, and each Mac can release only itself.</li>
   </ol>
   <p class="note">The key is also on the receipt Paddle emails you, and you can fetch it again any time from <a href="/key.html">Lost your key?</a> with the transaction number on that receipt and the email address you bought with. Questions: <a href="mailto:support@mediaflowswift.com">support@mediaflowswift.com</a>.</p>
+
+  </div>
 
   <h2 id="heard">Where did you hear about MediaFlowSwift?</h2>
   <p>Optional, and it helps us learn where people find the app.</p>
@@ -109,7 +126,7 @@
  * buyer's email into a key. The webhook usually gets there first; if not, the service reads the transaction from Paddle itself. */
 (function () {
   var cfg = window.MediaFlowPaddle;
-  var taken = window.MediaFlowUrl.takeParams(["_ptxn", "transaction_id"], true); // a reload still shows the key
+  var taken = window.MediaFlowUrl.takeParams(["_ptxn", "transaction_id", "changed"], true); // a reload still shows the key
   var txn = taken._ptxn || taken.transaction_id || "";
   var status = document.getElementById("status");
   var lead = document.getElementById("lead");
@@ -144,6 +161,11 @@
     });
   });
 
+  if (taken.changed === "1" && /^txn_[a-z0-9]{26}$/.test(txn)) {   // a plan change from the app: the key it already has now carries the new plan
+    lead.textContent = "Your payment went through and your plan is changed. Your license key stays the same, so there is nothing new to enter. Settings › Plan in MediaFlowSwift shows the new plan the next time the app checks your license.";
+    document.getElementById("enter").hidden = true;
+    return;
+  }
   if (!/^txn_[a-z0-9]{26}$/.test(txn)) {
     say("This page needs the transaction number from your receipt. Use Lost your key? to look it up.");
     return;
