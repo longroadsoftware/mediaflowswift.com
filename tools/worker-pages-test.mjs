@@ -18,6 +18,7 @@ const ok = (name, cond, more = "") => { if (cond) pass++; else { fail++; console
 const { mf, zipFetches } = await startSiteWorker();
 
 /** Every footer link, in order, as "href|text" (the ?src= tag the Worker adds to internal links is left out). */
+const floats = (html) => (html.match(/<\/footer><a class="ask-float" href="\/contact\.html[^"]*" data-ask-open>Ask a question<\/a>/g) || []).length;
 const footerLinks = (html) => {
   const footer = (html.match(/<footer[\s\S]*?<\/footer>/) || [""])[0];
   return [...footer.matchAll(/<a\s([^>]*)>([^<]*)<\/a>/g)].map((m) => `${(m[1].match(/href="([^"?#]*)/) || [])[1]}|${m[2].trim()}`);
@@ -54,6 +55,22 @@ async function aliasChecks() {
     const r = await mf.dispatchFetch(site + p, { method: p.endsWith(".zip") ? "HEAD" : "GET", redirect: "manual" });
     ok(`${p}: 200, no redirect`, r.status === 200 && !r.headers.get("Location"), String(r.status));
   }
+  // The Download button's own address (via=get) goes through the finished-download pipe: same file, no redirect.
+  const { mf: counted } = await startSiteWorker({ traffic: true });
+  try {
+    const r = await counted.dispatchFetch(site + `/downloads/MediaFlowswift-${version}.zip?via=get&src=test`, { redirect: "manual",
+      headers: { "User-Agent": "Mozilla/5.0 worker-pages-test", "Accept-Language": "en-US" } });
+    ok("button download: 200, the whole file", r.status === 200 && (await r.text()) === "zip" && r.headers.get("Content-Length") === "3", String(r.status));
+    const db = await counted.getD1Database("TRAFFIC");
+    let row = null;
+    for (let i = 0; i < 40 && !row; i++) {
+      row = await db.prepare("SELECT who, version, source, n FROM downloads_finished").first();
+      if (!row) await new Promise((done) => setTimeout(done, 50));
+    }
+    ok("button download: counted once it was sent", JSON.stringify(row) === JSON.stringify({ who: "human", version, source: "test", n: 1 }), JSON.stringify(row));
+  } finally {
+    await counted.dispose();
+  }
   ok("zip streamed from its GitHub Release", zipFetches.some((u) => u.endsWith(`/v${version}/MediaFlowswift-${version}.zip`)), JSON.stringify(zipFetches));
 }
 
@@ -76,12 +93,16 @@ try {
     } else {
       ok(`${urlPath}: Ask a question once in the footer`, asks.length === 1, JSON.stringify(asks));
       ok(`${urlPath}: right after Support`, links[links.indexOf("/support.html|Support") + 1] === "/contact.html|Ask a question");
+      ok(`${urlPath}: one corner button, outside the footer`, floats(html) === 1 && html.split('class="ask-float"').length === 2);
+      ok(`${urlPath}: loads the button's style and script`, /href="\/?site\.css"/.test(html) && html.includes('src="/site.js"'));
       ok(`${urlPath}: link opens the helper`, /<footer[\s\S]*<a href="\/contact\.html[^"]*" data-ask-open>Ask a question<\/a>[\s\S]*<\/footer>/.test(html));
     }
   }
   // A missing page gets the 404 page, which has the shared footer too.
   const nf = await mf.dispatchFetch("https://mediaflowswift.com/no-such-page");
-  ok("/no-such-page: 404 page with Ask a question", nf.status === 404 && footerLinks(await nf.text()).includes("/contact.html|Ask a question"), String(nf.status));
+  const nfHtml = await nf.text();
+  ok("/no-such-page: 404 page with Ask a question", nf.status === 404 && footerLinks(nfHtml).includes("/contact.html|Ask a question"), String(nf.status));
+  ok("/no-such-page: corner button too", floats(nfHtml) === 1);
   // The checkout pages, by file name and by their short addresses (the Worker maps /thanks to thanks.html).
   for (const p of ["/thanks.html", "/thanks", "/key.html", "/key"]) {
     const html = await (await mf.dispatchFetch("https://mediaflowswift.com" + p)).text();

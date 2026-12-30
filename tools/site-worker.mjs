@@ -109,8 +109,9 @@ export function jekyllPages(liquid = null) {
   return pages;
 }
 
-/** Starts the Worker. Returns { mf, zipFetches }; call mf.dispose() when done. */
-export async function startSiteWorker({ markdown = false } = {}) {
+/** Starts the Worker. Returns { mf, zipFetches }; call mf.dispose() when done. `traffic` gives it an empty counting
+    database made from cloudflare/traffic-schema.sql. */
+export async function startSiteWorker({ markdown = false, traffic = false } = {}) {
   const standIns = markdown && ROOT === "." ? jekyllPages(await jekyllLiquid()) : new Map();
   /** Stand-in for the static-assets binding: the site's files, 404 for anything else (as Cloudflare does). */
   const assets = (request) => {
@@ -132,6 +133,7 @@ export async function startSiteWorker({ markdown = false } = {}) {
     // The newest date the last Miniflare 4 runtime supports; wrangler.jsonc has 2026-11-01. HTMLRewriter is the same.
     compatibilityDate: "2026-08-01",
     serviceBindings: { ASSETS: assets },
+    ...(traffic ? { d1Databases: ["TRAFFIC"] } : {}),
     bindings: { TURNSTILE_SITE_KEY: "", HOME_IPS: "" },
     // The Worker streams the app zip from the GitHub Release; answer that here so the tests run offline.
     outboundService: (request) => {
@@ -139,5 +141,10 @@ export async function startSiteWorker({ markdown = false } = {}) {
       return new Response("zip", { status: 200, headers: { "Content-Length": "3" } });
     },
   });
+  if (traffic) {
+    const db = await mf.getD1Database("TRAFFIC");
+    const sql = fs.readFileSync("cloudflare/traffic-schema.sql", "utf8").replace(/--.*$/gm, "");
+    for (const one of sql.split(";").map((x) => x.trim()).filter(Boolean)) await db.prepare(one).run();
+  }
   return { mf, zipFetches };
 }
