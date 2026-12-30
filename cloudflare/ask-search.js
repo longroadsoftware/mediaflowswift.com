@@ -19,8 +19,12 @@ export function stem(w) {
   return w;
 }
 
+// Contractions are filler, like the words they stand for. Split at the apostrophe, "won't" became "won", so "Who won
+// the Super Bowl?" matched every passage that says "won't".
+const CONTRACTION = /\b[a-z]+n['’]t\b|['’](?:ll|re|ve)\b/g;
+
 export function tokens(text) {
-  return String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" ")
+  return String(text).toLowerCase().replace(CONTRACTION, " ").replace(/[^a-z0-9]+/g, " ").split(" ")
     .filter((w) => w.length > 1 && !STOP.has(w)).map(stem);
 }
 

@@ -11,14 +11,15 @@ import http from "node:http";
 import { chrome, sleep } from "./chrome-cdp.mjs";
 
 const LIVE = process.argv.includes("--live");
-const PAGES = ["/", "/faq.html", "/support.html", "/download.html", "/about/", "/vs/offshoot/", "/no-such-page"]
+const PAGES = ["/", "/faq.html", "/support.html", "/download.html", "/about/", "/vs/offshoot/", "/no-such-page",
+  "/manual/importing-media/", "/manual/organizing-media/", "/guides/organize-ski-snowboard-trip-footage-on-mac/"]
   .concat(LIVE ? ["/manual/", "/blog/", "/guides/", "/terms.html"] : []);
 let pass = 0, fail = 0;
 const ok = (name, cond, more = "") => { if (cond) pass++; else { fail++; console.log("FAIL:", name, more); } };
 
 let base = "https://mediaflowswift.com", server, mf;
 if (!LIVE) {
-  ({ mf } = await (await import("./site-worker.mjs")).startSiteWorker());
+  ({ mf } = await (await import("./site-worker.mjs")).startSiteWorker({ markdown: true }));
   server = http.createServer(async (req, res) => {
     const r = await mf.dispatchFetch("https://mediaflowswift.com" + req.url, { headers: { "User-Agent": "Mozilla/5.0 ask-button-path-test" }, redirect: "manual" });
     const h = Object.fromEntries(r.headers); delete h["content-encoding"]; delete h["content-length"]; delete h["strict-transport-security"];
@@ -51,6 +52,11 @@ try {
           return n.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })()`));
         await js("document.querySelector('.consent [data-said=no]').click()");
         await sleep(200);
+      }
+      if (await js("!!document.querySelector('.menu-drop')")) {
+        await js("document.querySelector('.menu-drop').open = true");
+        ok(`${name}: hidden while the Products menu is open`, await js("getComputedStyle(document.querySelector('.ask-float')).visibility === 'hidden'"));
+        await js("document.querySelector('.menu-drop').open = false");
       }
       const top = await spot();
       ok(`${name}: in the corner at the top`, corner(top), JSON.stringify(top));

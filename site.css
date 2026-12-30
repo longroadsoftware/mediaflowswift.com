@@ -546,6 +546,8 @@ ol.steps li { margin: 0.4rem 0; }
 .ask-float:hover { background: #63dde0; color: var(--accent-ink); }
 .ask-float:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 @media (max-width: 40rem) { .ask-float { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); min-height: 44px; padding: 0 1rem; font-size: 0.95rem; } }
+/* Out of the way while the Products menu is open: on a short phone screen the menu can reach this corner. */
+body:has(.menu-drop[open]) .ask-float { visibility: hidden; }
 @media print { .ask-float { display: none; } }
 
 /* FAQ accordion: one question open at a time (faq.html) */

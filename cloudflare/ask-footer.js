@@ -11,5 +11,5 @@ export const ASK_FLOAT = '<a class="ask-float" href="/contact.html" data-ask-ope
 export function askInFooter(resp, path, Rewriter = HTMLRewriter) {
   if (/(?:^|\/)(thanks|key)(\.html)?$/.test(path)) return resp;
   return new Rewriter().on('footer nav a[href="/support.html"]', { element(el) { el.after(ASK_LINK, { html: true }); } })
-    .on("footer", { element(el) { el.after(ASK_FLOAT, { html: true }); } }).transform(resp);
+    .on("body > footer", { element(el) { el.after(ASK_FLOAT, { html: true }); } }).transform(resp);
 }
