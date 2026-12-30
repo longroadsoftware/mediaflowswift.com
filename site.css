@@ -174,6 +174,8 @@ header.top nav.menu { margin-left: 0.35rem; }
 @keyframes rec-blink { 50% { opacity: 0.2; } }
 
 /* Slow-moving light behind the hero */
+/* The glow is wider than the page on purpose; without this it made phones (and narrow windows) scroll sideways. */
+main { overflow-x: clip; }
 .aurora { position: absolute; inset: -6rem -10vw auto; height: 46rem; z-index: 0; pointer-events: none; overflow: hidden; filter: blur(60px); opacity: 0.7; }
 .aurora span { position: absolute; border-radius: 50%; mix-blend-mode: screen; }
 .aurora span:nth-child(1) { width: 34rem; height: 34rem; left: 50%; top: -6rem; background: radial-gradient(circle, rgba(63, 208, 212, 0.55), transparent 65%); }
@@ -337,7 +339,7 @@ section.tinted { background: var(--paper-2); }
 .panel .notify-forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
 
 /* ───────── Footer ───────── */
-footer { border-top: 1px solid var(--line); padding: 2.5rem 0 3rem; color: var(--ink-2); font-size: 0.95rem; background: #07090d; }
+footer { border-top: 1px solid var(--line); padding: 2.5rem 0 5.5rem; color: var(--ink-2); font-size: 0.95rem; background: #07090d; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between; }
 footer nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
 footer a { color: var(--ink-2); }
@@ -530,6 +532,21 @@ ol.steps li { margin: 0.4rem 0; }
 /* Phone-only line on the home and download pages; shown in the narrow-screen block below. */
 .send-to-mac { display: none; }
 .consent-change { font: inherit; font-size: inherit; font-weight: 600; cursor: pointer; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* "Ask a question" button, always in the lower right corner (cloudflare/ask-footer.js adds it; site.js opens the
+   helper). Under the analytics notice (z-index 50), so it never covers the Yes and No buttons. The footer's bottom
+   padding leaves room for it. */
+.ask-float {
+  position: fixed; z-index: 40;
+  right: calc(1.25rem + env(safe-area-inset-right, 0px)); bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem;
+  background: var(--accent); color: var(--accent-ink); border-radius: 999px;
+  font-size: 1rem; font-weight: 600; text-decoration: none; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+.ask-float:hover { background: #63dde0; color: var(--accent-ink); }
+.ask-float:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 40rem) { .ask-float { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); min-height: 44px; padding: 0 1rem; font-size: 0.95rem; } }
+@media print { .ask-float { display: none; } }
 
 /* FAQ accordion: one question open at a time (faq.html) */
 details.faq { border-bottom: 1px solid var(--line); }
