@@ -51,8 +51,12 @@ def stem(w):
     return w
 
 
+# Contractions are filler, like the words they stand for (see CONTRACTION in cloudflare/ask-search.js).
+CONTRACTION = re.compile(r"\b[a-z]+n['’]t\b|['’](?:ll|re|ve)\b")
+
+
 def tokens(text):
-    words = re.sub(r"[^a-z0-9]+", " ", text.lower()).split()
+    words = re.sub(r"[^a-z0-9]+", " ", CONTRACTION.sub(" ", text.lower())).split()
     return [stem(w) for w in words if len(w) > 1 and w not in STOP]
 
 
