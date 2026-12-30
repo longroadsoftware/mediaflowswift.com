@@ -89,6 +89,11 @@ const downloadsPara = (privacyText.match(/For a download it also notes[^.]*\.[^.
 ok("privacy.html says a download notes the browser kind and system", /kind of browser and system/.test(downloadsPara));
 ok("privacy.html names one-word examples (Safari, macOS)", /Safari/.test(downloadsPara) && /macOS/.test(downloadsPara));
 ok("privacy.html says the browser version is never kept", /never the browser.s version/.test(downloadsPara));
+// The Download button hands out our own copy of the app, and finished downloads have their own daily total.
+ok("privacy.html says the button's file comes from this site", /sends you on to the file, which also comes from this site/.test(privacyText));
+ok("privacy.html says finished downloads are counted, and nothing about you is kept", /When the whole file has been sent, we add one to a second daily total[^]*?no IP address, no visitor id/.test(privacyText));
+ok("privacy.html says the app's own updates are in neither count", /Updates the app installs itself are in neither count/.test(privacyText));
+ok("privacy.html no longer sends the Download button to GitHub", !/on to the file on GitHub/.test(privacyText) && /pressing Download doesn.t connect your browser to GitHub/.test(privacyText));
 for (const [where, text] of Object.entries(SEND))
   ok(`${where} does not say downloads keep no browser details`, !/no browser details/i.test(text));
 
