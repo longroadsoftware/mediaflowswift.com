@@ -62,7 +62,7 @@ Both apps let you log and tag clips. MediaFlowSwift adds steps that Kyno's own p
 
 A dash means the feature is not offered, or is not listed on that app's own pages.
 
-MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. Prefer to pay once? Studio Forever is $149 and Studio Pro Forever is $299. Each is one payment and includes every update we release to the Mac app for that plan. If a Windows version ships, the same key covers it. A refund or a chargeback ends the key. The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
+MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. Prefer to pay once? Studio Forever is $149 and Studio Pro Forever is $299, with every update we release to the Mac app for that plan. The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
 
 In US dollars, as listed on [Kyno's pricing page](https://lesspain.software/kyno/pricing/) on 21 December 2026: Kyno is $159 once and Kyno Premium is $349 once. Each includes a year of updates. Another year of updates is $79 for Kyno or $169 for Premium. If you don't renew, you keep the version you have and still get bug fixes for it. Student prices are $59 and $99. There is a free trial, but no free tier. Kyno's site doesn't say how long the trial lasts.
 

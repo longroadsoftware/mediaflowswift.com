@@ -11,7 +11,7 @@ faq:
   - q: "What is a good alternative to OffShoot?"
     a: "It depends on the job. For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro. To browse and convert footage on Mac or Windows, look at Kyno. For a light offload tool, look at habitat flow. If you shoot and edit your own footage on a Mac and want one app from card to archive, look at MediaFlowSwift, which we make."
   - q: "Is there a free alternative to OffShoot?"
-    a: "habitat flow has a free plan for up to 150 GB a week, as of 5 November 2026, and it checks every copy with xxHash64. You can also copy a card in Finder for nothing, but Finder alone doesn't run a checksum, so a damaged file can slip through."
+    a: "habitat flow has a free plan for up to 150 GB a week, as of 21 December 2026, and it checks every copy with xxHash64. You can also copy a card in Finder for nothing, but Finder alone doesn't run a checksum, so a damaged file can slip through."
   - q: "Which OffShoot alternatives run on Windows?"
     a: "ShotPut Pro and Kyno both run on Mac and Windows, and so does OffShoot itself. MediaFlowSwift is Mac only."
   - q: "Does MediaFlowSwift do everything OffShoot does?"
@@ -46,7 +46,7 @@ OffShoot is a fast, well-made offload tool. It copies many sources to many desti
 MediaFlowSwift proves every copy with SHA-256, then keeps going. It gives each clip a category, files it into Category and Camera folders, and lets you review clips with star ratings and tags. It frees up space only after every clip is proved copied ([how every copy is proved](/proof/)). You can search clips by what was said in them, and it archives to numbered drives with a record of what went where. Studio Pro drafts YouTube titles, descriptions, chapters and tags.
 
 - **Not for you if:** you need a DIT-style transfer report, or you work on Windows. MediaFlowSwift is Mac only. It also copies a card to at most two places per import, with Also copy to, not many sources to many drives in one job. An import with Also copy to leaves an [ASC MHL list](/manual/importing-media/#asc-mhl-lists) beside its receipt, but an import to one place doesn't. A second copy can also come later, when you archive.
-- **Price:** Studio is $49.99 a year and Studio Pro is $99.99 a year, or $4.99 and $9.99 a month. Prefer to pay once? Studio Forever is $149 and Studio Pro Forever is $299. Each is one payment and includes every update we release to the Mac app for that plan. If a Windows version ships, the same key covers it. A refund or a chargeback ends the key. There's a 14-day free trial with no card, and one key covers up to three Macs.
+- **Price:** Studio is $49.99 a year and Studio Pro is $99.99 a year, or $4.99 and $9.99 a month. Prefer to pay once? Studio Forever is $149 and Studio Pro Forever is $299, with every update we release to the Mac app for that plan. There's a 14-day free trial with no card, and one key covers up to three Macs.
 
 ## 2. ShotPut Pro: a long-standing offload tool for Mac and Windows
 
@@ -115,7 +115,7 @@ A dash means the feature is not offered, or is not listed on that app's own page
 
 **What is a good alternative to OffShoot?** It depends on the job. For a DIT on a film set, look at Silverstack XT, Offload Manager or ShotPut Pro. To browse and convert footage on Mac or Windows, look at Kyno. For a light offload tool, look at habitat flow. If you shoot and edit your own footage on a Mac and want one app from card to archive, look at MediaFlowSwift, which we make.
 
-**Is there a free alternative to OffShoot?** habitat flow has a free plan for up to 150 GB a week, as of 5 November 2026, and it checks every copy with xxHash64. You can also copy a card in Finder for nothing, but Finder alone doesn't run a checksum, so a damaged file can slip through.
+**Is there a free alternative to OffShoot?** habitat flow has a free plan for up to 150 GB a week, as of 21 December 2026, and it checks every copy with xxHash64. You can also copy a card in Finder for nothing, but Finder alone doesn't run a checksum, so a damaged file can slip through.
 
 **Which OffShoot alternatives run on Windows?** ShotPut Pro and Kyno both run on Mac and Windows, and so does OffShoot itself. MediaFlowSwift is Mac only.
 

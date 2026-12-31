@@ -63,7 +63,7 @@ Silverstack XT can sort, rate, label and search clips too, so the difference her
 
 A dash means the feature is not offered, or is not listed on that app's own pages.
 
-MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. Prefer to pay once? Studio Forever is $149 and Studio Pro Forever is $299. Each is one payment and includes every update we release to the Mac app for that plan. If a Windows version ships, the same key covers it. A refund or a chargeback ends the key. The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
+MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. Prefer to pay once? Studio Forever is $149 and Studio Pro Forever is $299, with every update we release to the Mac app for that plan. The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
 
 In US dollars, as listed in Pomfort's store on 21 December 2026, before any tax:
 
