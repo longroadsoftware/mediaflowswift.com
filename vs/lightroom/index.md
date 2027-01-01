@@ -39,7 +39,7 @@ Lightroom Classic's video features center on import, preview, poster frames and 
 - MediaFlowSwift does no RAW photo editing and has no photo catalog. If stills are most of your work, Lightroom covers that job. For fast still-photo culling, see [MediaFlowSwift vs Photo Mechanic](/vs/photo-mechanic/).
 - MediaFlowSwift has no cloud storage and no phone or web app; your projects and archives stay on your own drives. Its optional shared database lets your own Macs share a record of each project and its clips, through a database file or server on your own network, not through a cloud service.
 - Adobe's Lightroom Classic help pages describe no checksum check on import, no safe card-clearing step, and no speech search.
-- Lightroom is sold by subscription only, with a 7-day free trial. MediaFlowSwift's Studio and Studio Pro plans are monthly or yearly. Prefer to pay once? Studio Forever is $149 and Studio Pro Forever is $299, with every update we release to the Mac app for that plan. The full app runs free for 14 days with no card needed.
+- Lightroom is sold by subscription only, with a 7-day free trial. MediaFlowSwift's Studio and Studio Pro plans are monthly or yearly. Prefer to pay once? Both plans also come as a one-time Forever license ([see the plans](/#plans)). The full app runs free for 14 days with no card needed.
 
 ## Side by side
 
