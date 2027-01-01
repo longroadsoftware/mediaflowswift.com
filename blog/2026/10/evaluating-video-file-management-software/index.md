@@ -2,7 +2,7 @@
 layout: post
 permalink: /blog/2026/10/evaluating-video-file-management-software/
 published: "2026-10-21"
-updated: "2026-12-27"
+updated: "2027-01-01"
 og_image: "/images/blog/evaluating-video-file-management-software.png"
 title: "Evaluating Video File Management Software: A Pass/Fail Checklist for Mac"
 # seo_title is the search-result <title> only; title stays the full headline (H1, Open Graph, JSON-LD, blog listings, OG image).
@@ -168,7 +168,7 @@ Ask four questions before you pay.
 
 **Is the trial long enough for one full cycle?** You should be able to offload, organize, archive and clear a real card. OffShoot and Silverstack XT offer 10-day trials. MediaFlowSwift's trial runs 14 days with no card.
 
-**Do you prefer a subscription or a one-time license?** OffShoot, ShotPut and MediaTools Pro sell one-time licenses. Silverstack XT and MediaFlowSwift are subscriptions. habitat flow offers both.
+**Do you prefer a subscription or a one-time license?** OffShoot, ShotPut and MediaTools Pro sell one-time licenses. Silverstack XT is a subscription. MediaFlowSwift and habitat flow offer both.
 
 **What is the exit?** Ask where your metadata lives and what still works if you stop paying. MediaFlowSwift files clips as ordinary files in folders on your own drives. When a plan ends, it still opens every project and shows where every clip is. Restoring from an archive and copying footage out keep working. Its [reports](/manual/reports/) export PDF, HTML, CSV and FCPXML for an editor.
 

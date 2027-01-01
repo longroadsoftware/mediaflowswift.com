@@ -3,11 +3,11 @@ layout: guide
 title: "NeoFinder Alternative for Mac: MediaFlowSwift vs NeoFinder"
 description: "Looking for a NeoFinder alternative built around the camera card? See how MediaFlowSwift compares to NeoFinder: what each actually verifies, what each does better, and which fits how you work."
 published: "2026-12-07"
-updated: "2026-12-28"
+updated: "2027-01-01"
 permalink: /vs/neofinder/
 ---
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","@id":"https://mediaflowswift.com/vs/neofinder/#faq","mainEntity":[{"@type":"Question","name":"What does each app actually verify?","acceptedAnswer":{"@type":"Answer","text":"MediaFlowSwift checks every file it imports with a SHA-256 checksum and a full read-back from the drive, and checks again right before Clear Card deletes anything from the card. NeoFinder's own pages describe cataloging files that are already on a drive, or ingesting a shoot through the Mac's Image Capture feature with renaming and metadata added in one step; neither of those pages describes a checksum check of the copy."}},{"@type":"Question","name":"What does NeoFinder do better?","acceptedAnswer":{"@type":"Answer","text":"NeoFinder catalogs almost anything: photos, video, music and documents, from internal and external drives, network and cloud volumes, Blu-rays, LTO tape and audio CDs, including drives that are unplugged and off-line. It reads EXIF, IPTC and XMP metadata, lets you rate and keyword files with its XMP editor, runs on Windows through a companion app, has an iPhone and iPad app, and sells a one-time Private License with no subscription."}},{"@type":"Question","name":"What does MediaFlowSwift do better?","acceptedAnswer":{"@type":"Answer","text":"MediaFlowSwift is built around the moment a card comes off a camera: a checksummed copy that is proved before the card is cleared, automatic sorting into category and camera folders, frame-accurate review with star ratings and selects, search by what was said in a clip, and a record of which archive drive holds which project. NeoFinder's own pages don't describe a card-safe-delete step, automatic category or camera sorting, or frame-level review of a clip."}},{"@type":"Question","name":"Which one should you pick?","acceptedAnswer":{"@type":"Answer","text":"Pick NeoFinder if you need to catalog a mixed library of photos, documents, music and video across many kinds of media, including drives you keep unplugged on a shelf, and would rather pay once than subscribe. Pick MediaFlowSwift if the job starts at the camera card: a checked copy, sorted and reviewed footage, and an archive you can still search once the drive comes off the shelf."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","@id":"https://mediaflowswift.com/vs/neofinder/#faq","mainEntity":[{"@type":"Question","name":"What does each app actually verify?","acceptedAnswer":{"@type":"Answer","text":"MediaFlowSwift checks every file it imports with a SHA-256 checksum and a full read-back from the drive, and checks again right before Clear Card deletes anything from the card. NeoFinder's own pages describe cataloging files that are already on a drive, or ingesting a shoot through the Mac's Image Capture feature with renaming and metadata added in one step; neither of those pages describes a checksum check of the copy."}},{"@type":"Question","name":"What does NeoFinder do better?","acceptedAnswer":{"@type":"Answer","text":"NeoFinder catalogs almost anything: photos, video, music and documents, from internal and external drives, network and cloud volumes, Blu-rays, LTO tape and audio CDs, including drives that are unplugged and off-line. It reads EXIF, IPTC and XMP metadata, lets you rate and keyword files with its XMP editor, runs on Windows through a companion app, has an iPhone and iPad app, and sells its one-time Private License for less than MediaFlowSwift's."}},{"@type":"Question","name":"What does MediaFlowSwift do better?","acceptedAnswer":{"@type":"Answer","text":"MediaFlowSwift is built around the moment a card comes off a camera: a checksummed copy that is proved before the card is cleared, automatic sorting into category and camera folders, frame-accurate review with star ratings and selects, search by what was said in a clip, and a record of which archive drive holds which project. NeoFinder's own pages don't describe a card-safe-delete step, automatic category or camera sorting, or frame-level review of a clip."}},{"@type":"Question","name":"Which one should you pick?","acceptedAnswer":{"@type":"Answer","text":"Pick NeoFinder if you need to catalog a mixed library of photos, documents, music and video across many kinds of media, including drives you keep unplugged on a shelf, and want the lower one-time price. Pick MediaFlowSwift if the job starts at the camera card: a checked copy, sorted and reviewed footage, and an archive you can still search once the drive comes off the shelf."}}]}
 </script>
 
 # NeoFinder Alternative for Mac: MediaFlowSwift vs NeoFinder
@@ -42,7 +42,7 @@ NeoFinder's own pages are written for cataloging a library that already exists, 
 - MediaFlowSwift imports MP4, MOV, M4V and AVI video, JPG, JPEG, PNG, HEIC and DNG stills, and WAV, MP3, AAC and M4A audio. It leaves out BRAW, R3D, documents, music formats like FLAC and audio CDs, and it doesn't catalog LTO tape, Blu-ray, DVDs or network and cloud volumes the way NeoFinder does.
 - NeoFinder's own pages don't describe a checksum check of an import, a safe-delete step tied to a card, automatic sorting into category or camera folders, or frame-accurate review within a clip; cataloging leaves files where they already sit.
 - MediaFlowSwift needs an Apple silicon or Intel Mac running macOS 13 or later, with no Windows build. NeoFinder needs macOS 10.15 or later, and reaches Windows through a separate companion app (abeMeda) and iOS through its own app.
-- MediaFlowSwift has no one-time-purchase option: Studio and Studio Pro are sold by subscription only, yearly or monthly. NeoFinder's Private License is a one-time purchase with no subscription, though moving to the next major version later costs an upgrade fee.
+- Both can be bought once, with no subscription, but NeoFinder's Private License costs less than MediaFlowSwift's Forever license. Forever includes every update we release to the Mac app for that plan. With NeoFinder, moving to the next major version later costs an upgrade fee.
 
 ## Side by side
 
@@ -63,20 +63,20 @@ NeoFinder's own pages are written for cataloging a library that already exists, 
   <tr><td>Search clips by what was said</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td>Archive to numbered drives with a record of what went where</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td colspan="3" class="group">Getting the price</td></tr>
-  <tr><td>One-time purchase, no subscription</td><td>&mdash;</td><td>&#10003;</td></tr>
+  <tr><td>One-time purchase, no subscription</td><td>&#10003;</td><td>&#10003;</td></tr>
   <tr><td>Price shown on the site, no quote needed</td><td>&#10003;</td><td>&#10003;</td></tr>
 </table>
 </div>
 
 A dash means the feature is not offered, or is not described in that app's own pages.
 
-MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
+MediaFlowSwift's Studio plan is $49.99 a year, and Studio Pro is $99.99 a year. Both are also sold monthly, at $4.99 and $9.99. Prefer to pay once? Both plans also come as a one-time Forever license ([see the plans](/#plans)). The full app runs free for 14 days, with no card needed. One key covers up to three Macs.
 
 NeoFinder's Private License is a one-time $39.99 purchase covering up to three Macs, with no server sharing, auto-updater or database sync. A 2-user Business License, which adds catalog sharing on a server, is $149.90 one time. Both are listed on [NeoFinder's store page](https://www.cdfinder.de/store.html), checked 2026-12-07. A free demo is available, limited to ten catalogs.
 
 ## Which one should you pick?
 
-Pick NeoFinder if the job is cataloging a mixed library across many kinds of media, including drives, tape and discs you keep unplugged on a shelf, and you'd rather pay once than subscribe. Pick MediaFlowSwift if the job starts at the camera card: a checked copy, sorted and reviewed footage, and an archive you can still search once the drive comes off the shelf. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
+Pick NeoFinder if the job is cataloging a mixed library across many kinds of media, including drives, tape and discs you keep unplugged on a shelf, and you want the lower one-time price. Pick MediaFlowSwift if the job starts at the camera card: a checked copy, sorted and reviewed footage, and an archive you can still search once the drive comes off the shelf. [Try MediaFlowSwift free for 14 days](/download.html), with no card, and see which one fits how you work.
 
 <div class="hero-actions">
   <a class="cta" href="/download.html">Download the free trial <span aria-hidden="true">&rarr;</span></a>
