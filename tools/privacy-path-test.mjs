@@ -94,6 +94,7 @@ ok("privacy.html says the browser version is never kept", /never the browser.s v
 // The Download button hands out our own copy of the app, and finished downloads have their own daily total.
 ok("privacy.html says the button's file comes from this site", /sends you on to the file, which also comes from this site/.test(privacyText));
 ok("privacy.html says finished downloads are counted, and nothing about you is kept", /When the whole file has been sent, we add one to a second daily total[^]*?no IP address, no visitor id/.test(privacyText));
+ok("privacy.html says the finished count looks at the IP address in memory, per minute, to limit abuse", /finished downloads from each IP address over one minute, in memory; that count is not stored/.test(privacyText));
 ok("privacy.html says the app's own updates are in neither count", /Updates the app installs itself are in neither count/.test(privacyText));
 ok("privacy.html no longer sends the Download button to GitHub", !/on to the file on GitHub/.test(privacyText) && /pressing Download doesn.t connect your browser to GitHub/.test(privacyText));
 // The same promise, walked: download page -> the manifest its script reads -> the zip, asked of the real site
