@@ -3,7 +3,7 @@ layout: guide
 title: "Lightroom for Video Footage? MediaFlowSwift vs Adobe Lightroom"
 description: "Already paying for Adobe Lightroom? See what it does and doesn't do for your video, and how MediaFlowSwift's card-to-archive pipeline compares and fits alongside it."
 published: "2026-12-10"
-updated: "2026-12-28"
+updated: "2027-01-01"
 permalink: /vs/lightroom/
 ---
 <script type="application/ld+json">
@@ -39,7 +39,7 @@ Lightroom Classic's video features center on import, preview, poster frames and 
 - MediaFlowSwift does no RAW photo editing and has no photo catalog. If stills are most of your work, Lightroom covers that job. For fast still-photo culling, see [MediaFlowSwift vs Photo Mechanic](/vs/photo-mechanic/).
 - MediaFlowSwift has no cloud storage and no phone or web app; your projects and archives stay on your own drives. Its optional shared database lets your own Macs share a record of each project and its clips, through a database file or server on your own network, not through a cloud service.
 - Adobe's Lightroom Classic help pages describe no checksum check on import, no safe card-clearing step, and no speech search.
-- Both are sold by subscription only, with no one-time-purchase option. Lightroom's plans come with a 7-day free trial; MediaFlowSwift's Studio and Studio Pro plans are monthly or yearly, and the full app runs free for 14 days with no card needed.
+- Lightroom is sold by subscription only, with a 7-day free trial. MediaFlowSwift's Studio and Studio Pro plans are monthly or yearly. Prefer to pay once? Studio Forever is $149 and Studio Pro Forever is $299, with every update we release to the Mac app for that plan. The full app runs free for 14 days with no card needed.
 
 ## Side by side
 
@@ -63,7 +63,7 @@ Lightroom Classic's video features center on import, preview, poster frames and 
   <tr><td>Archive to numbered drives with a record of what went where</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td>Drafts YouTube titles, descriptions, chapters and tags (Studio Pro)</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td colspan="3" class="group">Price</td></tr>
-  <tr><td>One-time purchase, no subscription</td><td>&mdash;</td><td>&mdash;</td></tr>
+  <tr><td>One-time purchase, no subscription</td><td>&#10003;</td><td>&mdash;</td></tr>
   <tr><td>Free trial</td><td>&#10003;</td><td>&#10003;</td></tr>
 </table>
 </div>

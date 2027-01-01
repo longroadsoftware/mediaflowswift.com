@@ -102,6 +102,14 @@ ok("faq and refunds: 30 days, then no refund", /within 30 days of paying\. After
   && /Forever licenses:<\/strong> a full refund within 30 days of the payment, no reason needed\. After 30 days a Forever license is not refunded/.test(refunds));
 ok("refunds: the 14 days are for monthly and yearly plans", /Monthly and yearly plans, within 14 days/.test(refunds));
 
+/* No page may say MediaFlowSwift can't be bought once: two comparison pages and a blog post still did after Forever went on sale. */
+const pages = fs.readdirSync(".", { recursive: true }).filter((f) => /\.(md|html|txt)$/.test(f) && !/^(_site|node_modules|docs|tools|changes|\.git)\//.test(f));
+ok("every page: the site's pages were found", pages.length > 100);
+const NOT_ONCE = [/MediaFlowSwift has no one-time/i, /\bboth are (sold by )?subscription/i, /MediaFlowSwift (is|are) (a )?subscription/i,
+  /(MediaFlowSwift|Studio Pro)[^.]{0,80}subscription only/i, /<td>One-time purchase, no subscription<\/td><td>&mdash;<\/td>/];
+for (const f of pages) for (const re of NOT_ONCE) ok(`${f}: says MediaFlowSwift is subscription only (${re})`, !re.test(read(f)));
+for (const f of ["vs/neofinder/index.md", "vs/lightroom/index.md"]) ok(`${f}: both one-time prices`, /\$149/.test(read(f)) && /\$299/.test(read(f)));
+
 if (process.argv.includes("--go-live")) {
   const ids = [...cfgSrc.slice(liveAt).matchAll(/forever: "([^"]*)"/g)].map((m) => m[1]);
   ok("go-live: both live Forever ids are in, and are not the test ones", ids.length === 2 && ids[0] !== ids[1]
