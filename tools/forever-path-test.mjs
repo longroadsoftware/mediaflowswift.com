@@ -76,6 +76,16 @@ for (const tier of ["studio", "pro"]) {
 }
 ok("compare, on sale: the Forever row shows", (await open("compare/index.html", FILLED)).marked.every((m) => !m.hidden));
 
+/* The app's trial link sells only the trial, which Forever doesn't have (LRS-11574): no Forever button or line, and
+   even a click on the hidden choice opens no checkout. */
+for (const claim of ["a".repeat(32), "broken"]) {
+  const trial = await open("index.html", FILLED, `?claim=${claim}`);
+  ok(`trial visit (${claim.slice(0, 6)}): no Forever button and no Forever line`, trial.forever.hidden && trial.marked.length === 5 && trial.marked.every((m) => m.hidden));
+  trial.forever.click();
+  trial.buys.forEach((b) => b.click());
+  ok(`trial visit (${claim.slice(0, 6)}): Forever opens no checkout`, trial.opened.length === 0);
+}
+
 const sandbox = await open("index.html", { studio: "", pro: "" }, "?sandbox=1");
 ok("sandbox: Forever shows with the test prices", !sandbox.forever.hidden && sandbox.marked.every((m) => !m.hidden));
 ok("sandbox: test prices are not offered to search engines", sandbox.offers.length === 2);
